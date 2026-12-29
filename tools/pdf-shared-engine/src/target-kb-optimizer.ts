@@ -2,21 +2,22 @@ import {
   PDFDocument,
   PDFName,
   PDFRawStream,
-  PDFRef,
   PDFNumber,
   PDFDict,
 } from '@cantoo/pdf-lib';
+import { unzlibSync } from 'fflate';
 import { scrubPdfMetadata } from './metadata-scrubber';
 import { qpdfOptimizeAndLinearize } from './qpdf-service';
 import { loadPdfResilient } from './pdf-loader';
 
-export type CompressionMode = 'lossless' | 'balanced' | 'target-kb';
+export type CompressionMode = 'lossless' | 'balanced' | 'extreme' | 'target-kb';
 
 export interface CompressPdfOptions {
   mode: CompressionMode;
   targetKB?: number;
   stripMetadata?: boolean;
   linearize?: boolean;
+  grayscale?: boolean;
   allowRasterFallback?: boolean;
   onProgress?: (percent: number, message: string) => void;
 }
@@ -34,15 +35,86 @@ export interface CompressPdfResult {
   linearized: boolean;
 }
 
+function drawBitmapToCanvas(
+  bitmap: ImageBitmap | OffscreenCanvas,
+  targetW: number,
+  targetH: number,
+  grayscale: boolean
+): OffscreenCanvas | null {
+  const canvas = new OffscreenCanvas(targetW, targetH);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  if (grayscale && 'filter' in ctx) {
+    ctx.filter = 'grayscale(100%)';
+  }
+  ctx.drawImage(bitmap, 0, 0, targetW, targetH);
+  if (grayscale && !('filter' in ctx)) {
+    const imgData = ctx.getImageData(0, 0, targetW, targetH);
+    const d = imgData.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const y = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+      d[i] = y;
+      d[i + 1] = y;
+      d[i + 2] = y;
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }
+  return canvas;
+}
+
 /**
- * Re-encodes JPEG image XObjects in-place (preserving vector text, /SMask alpha pairs,
- * and document structure) to a target JPEG quality and max pixel dimension.
+ * Decodes an 8-bpc /FlateDecode RGB or Grayscale PDF Image XObject into an OffscreenCanvas
+ * so large PNG/Figma/Canva/Word raster embeds can also be optimized cleanly.
+ */
+function decodeFlateImageToCanvas(
+  raw: Uint8Array,
+  width: number,
+  height: number,
+  channels: 1 | 3
+): OffscreenCanvas | null {
+  try {
+    const pixels = unzlibSync(raw);
+    const expected = width * height * channels;
+    if (pixels.byteLength < expected) return null;
+    const rgba = new Uint8ClampedArray(width * height * 4);
+    if (channels === 3) {
+      for (let s = 0, d = 0; s < expected; s += 3, d += 4) {
+        rgba[d] = pixels[s];
+        rgba[d + 1] = pixels[s + 1];
+        rgba[d + 2] = pixels[s + 2];
+        rgba[d + 3] = 255;
+      }
+    } else {
+      for (let s = 0, d = 0; s < expected; s++, d += 4) {
+        const v = pixels[s];
+        rgba[d] = v;
+        rgba[d + 1] = v;
+        rgba[d + 2] = v;
+        rgba[d + 3] = 255;
+      }
+    }
+    const srcCanvas = new OffscreenCanvas(width, height);
+    const sCtx = srcCanvas.getContext('2d');
+    if (!sCtx) return null;
+    sCtx.putImageData(new ImageData(rgba, width, height), 0, 0);
+    return srcCanvas;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Re-encodes JPEG (/DCTDecode) and large RGB/Gray (/FlateDecode) image XObjects in-place
+ * while strictly preserving vector text, /SMask alpha pairs, and CMYK color integrity.
  */
 async function reencodeImageXObjects(
   baseBytes: Uint8Array,
   quality: number,
   maxDimension: number,
-  stripMetadata: boolean
+  stripMetadata: boolean,
+  grayscale = false
 ): Promise<{ bytes: Uint8Array; reencodedCount: number }> {
   const doc = await PDFDocument.load(baseBytes, { updateMetadata: false });
   if (stripMetadata) scrubPdfMetadata(doc);
@@ -60,43 +132,67 @@ async function reencodeImageXObjects(
       const subtype = dict.lookup(PDFName.of('Subtype'));
       if (!(subtype instanceof PDFName) || subtype.asString() !== '/Image') continue;
 
-      // Preserve soft masks (/SMask) directly — never re-encode mask channel as lossy JPEG
-      if (dict.has(PDFName.of('ImageMask'))) continue;
+      // Never re-encode stencil masks or hard-masked images
+      if (dict.has(PDFName.of('ImageMask')) || dict.has(PDFName.of('Mask'))) continue;
       const hasSMask = dict.has(PDFName.of('SMask'));
 
       const filterObj = dict.lookup(PDFName.of('Filter'));
       const filterStr = filterObj instanceof PDFName ? filterObj.asString() : '';
 
-      // Direct JPEG (/DCTDecode) safe in-place re-encoding (skip CMYK to avoid color inversion)
-      if (filterStr !== '/DCTDecode') continue;
-
       const csObj = dict.lookup(PDFName.of('ColorSpace'));
       const csStr = csObj instanceof PDFName ? csObj.asString() : '';
-      if (csStr === '/DeviceCMYK') continue;
+      // Skip CMYK / Indexed / Lab / Separation color spaces to guarantee zero color shifts
+      if (csStr && csStr !== '/DeviceRGB' && csStr !== '/DeviceGray') continue;
 
       const raw = obj.contents;
       if (!raw || raw.byteLength < 6000) continue; // skip tiny icons/logos
 
       try {
-        const blob = new Blob([raw as BlobPart], { type: 'image/jpeg' });
-        const bitmap = await createImageBitmap(blob);
-        const origW = bitmap.width;
-        const origH = bitmap.height;
+        let origW = 0;
+        let origH = 0;
+        let sourceDrawable: ImageBitmap | OffscreenCanvas | null = null;
+        let closeBitmap: ImageBitmap | null = null;
 
-        const scale = Math.min(1, maxDimension / Math.max(origW, origH));
+        if (filterStr === '/DCTDecode') {
+          const blob = new Blob([raw as BlobPart], { type: 'image/jpeg' });
+          const bitmap = await createImageBitmap(blob);
+          origW = bitmap.width;
+          origH = bitmap.height;
+          sourceDrawable = bitmap;
+          closeBitmap = bitmap;
+        } else if (filterStr === '/FlateDecode' && !hasSMask && !dict.has(PDFName.of('DecodeParms'))) {
+          // Only re-encode large raw RGB / Grayscale Flate images (common in Figma/Canva/PowerPoint PDFs)
+          const bpc = dict.lookup(PDFName.of('BitsPerComponent'));
+          const wObj = dict.lookup(PDFName.of('Width'));
+          const hObj = dict.lookup(PDFName.of('Height'));
+          if (
+            bpc instanceof PDFNumber &&
+            bpc.asNumber() === 8 &&
+            wObj instanceof PDFNumber &&
+            hObj instanceof PDFNumber &&
+            (csStr === '/DeviceRGB' || csStr === '/DeviceGray')
+          ) {
+            origW = wObj.asNumber();
+            origH = hObj.asNumber();
+            if (origW * origH <= 24_000_000 && origW >= 64 && origH >= 64) {
+              sourceDrawable = decodeFlateImageToCanvas(raw, origW, origH, csStr === '/DeviceGray' ? 1 : 3);
+            }
+          }
+        }
+
+        if (!sourceDrawable || !origW || !origH) {
+          closeBitmap?.close();
+          continue;
+        }
+
+        // CRITICAL: Never rescale an image with an attached /SMask so dimensions stay 1:1 with the mask!
+        const scale = hasSMask ? 1 : Math.min(1, maxDimension / Math.max(origW, origH));
         const targetW = Math.max(16, Math.round(origW * scale));
         const targetH = Math.max(16, Math.round(origH * scale));
 
-        const canvas = new OffscreenCanvas(targetW, targetH);
-        const ctx = canvas.getContext('2d');
-        if (!ctx) {
-          bitmap.close();
-          continue;
-        }
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(bitmap, 0, 0, targetW, targetH);
-        bitmap.close();
+        const canvas = drawBitmapToCanvas(sourceDrawable, targetW, targetH, grayscale);
+        closeBitmap?.close();
+        if (!canvas) continue;
 
         const encodedBlob = await canvas.convertToBlob({
           type: 'image/jpeg',
@@ -104,8 +200,8 @@ async function reencodeImageXObjects(
         });
         const newBytes = new Uint8Array(await encodedBlob.arrayBuffer());
 
-        // Only replace if strictly smaller!
-        if (newBytes.byteLength < raw.byteLength * 0.96) {
+        // Replace ONLY when strictly smaller (or grayscale conversion was explicitly requested)
+        if (newBytes.byteLength < raw.byteLength * 0.96 || (grayscale && newBytes.byteLength <= raw.byteLength)) {
           (obj as unknown as { contents: Uint8Array }).contents = newBytes;
           dict.set(PDFName.of('Width'), PDFNumber.of(targetW));
           dict.set(PDFName.of('Height'), PDFNumber.of(targetH));
@@ -114,11 +210,6 @@ async function reencodeImageXObjects(
           dict.set(PDFName.of('BitsPerComponent'), PDFNumber.of(8));
           dict.set(PDFName.of('Filter'), PDFName.of('/DCTDecode'));
           dict.delete(PDFName.of('DecodeParms'));
-          // Keep existing /SMask untouched if dimensions match, else only safe when unscaled
-          if (hasSMask && (targetW !== origW || targetH !== origH)) {
-            // Skip rescaling masked image to prevent mismatch
-            continue;
-          }
           reencodedCount++;
         }
       } catch {
@@ -132,24 +223,46 @@ async function reencodeImageXObjects(
 }
 
 /**
- * Optional user-approved Raster Fallback: renders every PDF page into a clean JPEG
- * via pdfjs-dist + OffscreenCanvas to smash through pure vector/font floor limits.
+ * Renders PDF pages into clean flattened JPEGs via pdfjs-dist + OffscreenCanvas.
+ * When `onlyPages` (0-based Set) is supplied, unmentioned pages are copied losslessly as vectors
+ * (ideal for irreversible selective page redaction!).
  */
-async function flattenPdfToRaster(
+export async function flattenPdfToRaster(
   baseBytes: Uint8Array,
   dpi: number,
-  jpegQuality: number
+  jpegQuality: number,
+  opts?: {
+    grayscale?: boolean;
+    onlyPages?: Set<number>;
+    pageOverlays?: Map<number, (ctx: OffscreenCanvasRenderingContext2D, width: number, height: number) => void>;
+    onProgress?: (percent: number, message: string) => void;
+  }
 ): Promise<Uint8Array> {
   const pdfjs = await import('pdfjs-dist');
-  pdfjs.GlobalWorkerOptions.workerSrc = '/wasm/pdf.worker.mjs';
+  if (typeof window !== 'undefined') {
+    pdfjs.GlobalWorkerOptions.workerSrc = '/wasm/pdf.worker.mjs';
+  }
 
-  const loadingTask = pdfjs.getDocument({ data: baseBytes.slice() });
+  const loadingTask = pdfjs.getDocument({
+    data: baseBytes.slice(),
+    standardFontDataUrl: typeof window !== 'undefined' ? '/wasm/standard_fonts/' : undefined,
+  });
   const srcPdf = await loadingTask.promise;
+  const srcLibDoc = opts?.onlyPages ? await PDFDocument.load(baseBytes, { updateMetadata: false }) : null;
   const outDoc = await PDFDocument.create();
 
   try {
     const scale = dpi / 72;
     for (let p = 1; p <= srcPdf.numPages; p++) {
+      const zeroIdx = p - 1;
+      opts?.onProgress?.(Math.round((p / srcPdf.numPages) * 90), `Rendering page ${p} of ${srcPdf.numPages}…`);
+
+      if (opts?.onlyPages && !opts.onlyPages.has(zeroIdx) && srcLibDoc) {
+        const [copied] = await outDoc.copyPages(srcLibDoc, [zeroIdx]);
+        outDoc.addPage(copied);
+        continue;
+      }
+
       const page = await srcPdf.getPage(p);
       const vpOrig = page.getViewport({ scale: 1 });
       const vp = page.getViewport({ scale });
@@ -159,7 +272,27 @@ async function flattenPdfToRaster(
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      await page.render({ canvasContext: ctx as unknown as CanvasRenderingContext2D, viewport: vp, canvas: canvas as unknown as HTMLCanvasElement }).promise;
+      await page.render({
+        canvasContext: ctx as unknown as CanvasRenderingContext2D,
+        viewport: vp,
+        canvas: canvas as unknown as HTMLCanvasElement,
+      }).promise;
+
+      if (opts?.grayscale) {
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const y = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+          d[i] = y;
+          d[i + 1] = y;
+          d[i + 2] = y;
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+
+      const overlay = opts?.pageOverlays?.get(zeroIdx);
+      if (overlay) overlay(ctx, canvas.width, canvas.height);
+
       const blob = await canvas.convertToBlob({ type: 'image/jpeg', quality: jpegQuality });
       const jpgBytes = new Uint8Array(await blob.arrayBuffer());
       const img = await outDoc.embedJpg(jpgBytes);
@@ -168,7 +301,7 @@ async function flattenPdfToRaster(
       page.cleanup();
     }
   } finally {
-    await srcPdf.destroy();
+    await loadingTask.destroy().catch(() => {});
   }
 
   return new Uint8Array(await outDoc.save({ useObjectStreams: true }));
@@ -181,13 +314,14 @@ export async function compressPdf(
   const originalBytes = inputBytes.byteLength;
   const stripMetadata = opts.stripMetadata !== false;
   const linearize = opts.linearize !== false;
+  const grayscale = Boolean(opts.grayscale);
 
   opts.onProgress?.(10, 'Parsing PDF structure & repairing XRef…');
   const { doc } = await loadPdfResilient(inputBytes, { allowQpdfRepair: true });
   if (stripMetadata) scrubPdfMetadata(doc);
   const scrubbedBytes = new Uint8Array(await doc.save({ useObjectStreams: true }));
 
-  opts.onProgress?.(25, 'Running QPDF 12.4.4 lossless optimization…');
+  opts.onProgress?.(25, 'Running QPDF lossless stream optimization…');
   let losslessBytes = scrubbedBytes;
   let didLinearize = false;
   try {
@@ -216,9 +350,21 @@ export async function compressPdf(
     };
   }
 
-  if (opts.mode === 'balanced') {
-    opts.onProgress?.(55, 'Optimizing embedded images (Balanced 150 DPI)…');
-    const step = await reencodeImageXObjects(scrubbedBytes, 0.72, 1280, stripMetadata);
+  if (opts.mode === 'balanced' || opts.mode === 'extreme') {
+    const isExtreme = opts.mode === 'extreme';
+    opts.onProgress?.(
+      55,
+      isExtreme
+        ? 'Running aggressive image downsampling (96 DPI)…'
+        : 'Optimizing embedded images (Balanced 150 DPI)…'
+    );
+    const step = await reencodeImageXObjects(
+      scrubbedBytes,
+      isExtreme ? 0.46 : 0.72,
+      isExtreme ? 920 : 1360,
+      stripMetadata,
+      grayscale
+    );
     let best = step.bytes;
     if (linearize) {
       try {
@@ -231,14 +377,14 @@ export async function compressPdf(
         // keep pdf-lib output
       }
     }
-    if (losslessBytes.byteLength < best.byteLength) best = losslessBytes;
-    opts.onProgress?.(100, 'Balanced compression complete.');
+    if (!grayscale && losslessBytes.byteLength < best.byteLength) best = losslessBytes;
+    opts.onProgress?.(100, isExtreme ? 'Extreme compression complete.' : 'Balanced compression complete.');
     return {
       bytes: best,
       originalBytes,
       finalBytes: best.byteLength,
       ratioPct: Math.max(0, Math.round((1 - best.byteLength / originalBytes) * 100)),
-      modeUsed: 'balanced',
+      modeUsed: opts.mode,
       imagesReencoded: step.reencodedCount,
       iterations: 1,
       linearized: didLinearize,
@@ -248,8 +394,8 @@ export async function compressPdf(
   // --- Target-KB 5-iteration binary search ---
   const targetBytes = Math.max(10_240, (opts.targetKB || 200) * 1024);
 
-  if (losslessBytes.byteLength <= targetBytes) {
-    opts.onProgress?.(100, `Already under ${opts.targetKB} KB after lossless optimization!`);
+  if (!grayscale && losslessBytes.byteLength <= targetBytes) {
+    opts.onProgress?.(100, `Already under ${opts.targetKB} KB after lossless optimization.`);
     return {
       bytes: losslessBytes,
       originalBytes,
@@ -276,7 +422,7 @@ export async function compressPdf(
     const maxDim = Math.round(420 + t * 1480);
 
     opts.onProgress?.(35 + i * 11, `Binary search pass ${i + 1}/5 (q=${Math.round(quality * 100)}%, max ${maxDim}px)…`);
-    const attempt = await reencodeImageXObjects(scrubbedBytes, quality, maxDim, stripMetadata);
+    const attempt = await reencodeImageXObjects(scrubbedBytes, quality, maxDim, stripMetadata, grayscale);
     const sz = attempt.bytes.byteLength;
 
     if (sz < smallestCandidate.bytes.byteLength) {
@@ -287,7 +433,6 @@ export async function compressPdf(
       if (!bestUnder || sz > bestUnder.bytes.byteLength) {
         bestUnder = { bytes: attempt.bytes, count: attempt.reencodedCount };
       }
-      // Within 92–100% sweet spot! Stop early.
       if (sz >= targetBytes * 0.92) break;
       lo = t;
     } else {
@@ -308,7 +453,7 @@ export async function compressPdf(
         const dpi = Math.round(52 + t * 108);
         const q = 0.24 + t * 0.56;
         opts.onProgress?.(82 + i * 4, `Raster fallback pass ${i + 1}/4 (${dpi} DPI, q=${Math.round(q * 100)}%)…`);
-        const flat = await flattenPdfToRaster(scrubbedBytes, dpi, q);
+        const flat = await flattenPdfToRaster(scrubbedBytes, dpi, q, { grayscale });
         if (flat.byteLength < rSmallest.byteLength) rSmallest = flat;
         if (flat.byteLength <= targetBytes) {
           if (!rBest || flat.byteLength > rBest.byteLength) rBest = flat;

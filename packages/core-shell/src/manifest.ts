@@ -94,6 +94,7 @@ export interface ToolManifest {
   secondarySampleUrl?: string;
   secondarySampleName?: string;
   icon:
+    | 'cutout'
     | 'sparkles'
     | 'merge'
     | 'split'
@@ -103,7 +104,14 @@ export interface ToolManifest {
     | 'img-to-pdf'
     | 'lock'
     | 'unlock'
-    | 'watermark';
+    | 'watermark'
+    | 'sign'
+    | 'edit'
+    | 'crop'
+    | 'redact'
+    | 'markdown'
+    | 'compare'
+    | 'repair';
   engines: EngineAsset[];
   chainTargets: string[];
   defaultConfig?: Record<string, unknown>;

@@ -17,6 +17,13 @@ const LOADERS: Record<string, () => Promise<{ default: ComponentType<{ initialCo
   'pdf-protect': () => import('@allmytools/pdf-protect'),
   'pdf-unlock': () => import('@allmytools/pdf-unlock'),
   'pdf-watermark': () => import('@allmytools/pdf-watermark'),
+  'pdf-sign': () => import('@allmytools/pdf-sign'),
+  'pdf-edit': () => import('@allmytools/pdf-edit'),
+  'pdf-crop': () => import('@allmytools/pdf-crop'),
+  'pdf-redact': () => import('@allmytools/pdf-redact'),
+  'pdf-to-markdown': () => import('@allmytools/pdf-to-markdown'),
+  'pdf-compare': () => import('@allmytools/pdf-compare'),
+  'pdf-repair': () => import('@allmytools/pdf-repair'),
 };
 
 export default function ToolStudioRouter({ toolId, initialConfig }: ToolStudioRouterProps) {

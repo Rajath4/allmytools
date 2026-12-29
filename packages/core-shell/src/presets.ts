@@ -1100,4 +1100,172 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       },
     },
   },
+  {
+    slug: 'extract-pdf-pages',
+    parentToolId: 'pdf-split',
+    label: 'Extract PDF Pages',
+    shortLabel: 'Extract Pages',
+    defaultConfig: { mode: 'extract' },
+    seoKey: 'preset.extract_pdf_pages',
+    relatedPresets: ['delete-pdf-pages', 'rotate-pdf', 'compress-pdf-to-200kb', 'merge-pdf-offline'],
+    seo: {
+      title: 'Extract PDF Pages Free — Local | allmytools.app',
+      h1: 'Extract Pages from a PDF — Zero Uploads',
+      metaDescription:
+        'Select exact pages from any PDF visually and extract them into one clean PDF or separate 1-page PDFs locally inside your browser. Zero uploads, zero watermarks.',
+      badge: 'MODE: EXTRACT SELECTED PAGES',
+      lead: 'Pick the exact pages you need from long reports or statements and export them as a clean combined PDF or individual files.',
+      howToTitle: 'Extract selected pages locally',
+      howToSteps: [
+        { title: 'Open your PDF privately', body: 'All page thumbnails render locally inside browser RAM with zero server upload.' },
+        { title: 'Click pages or pick Odd/Even', body: 'Click individual page cards or use All, Odd, Even, or Invert selection helpers.' },
+        { title: 'Export combined or separate PDFs', body: 'Save selected pages as a single PDF or separate 1-page PDFs bundled in a local .ZIP.' },
+      ],
+      edgeCasesTitle: 'Lossless page extraction details',
+      edgeCases: [
+        { title: 'Zero recompression quality loss', body: 'Extracts native PDF page objects directly so fonts, links, and vector charts remain untouched.' },
+        { title: 'Works on encrypted PDFs', body: 'Enter your known password locally in RAM to unlock and extract specific pages cleanly.' },
+      ],
+      qa: [
+        { q: 'Can I extract non-contiguous pages like 1, 4, and 9 into one PDF?', a: 'Yes—click pages 1, 4, and 9 with Combine into single PDF enabled and download immediately.' },
+        { q: 'Can I save every selected page as its own separate PDF?', a: 'Yes—uncheck Combine into single PDF to download every page individually inside a clean .ZIP archive.' },
+      ],
+      referenceCard: {
+        title: 'Page Extraction Capabilities',
+        subtitle: 'Lossless vector preservation for selective excerpts',
+        rows: [
+          { label: 'Selection Modes', value: 'Click · Odd · Even · Invert', note: 'Plus zoom inspection lightbox' },
+          { label: 'Output Formats', value: 'Single PDF or .ZIP', note: 'One file or 1-page-per-PDF' },
+          { label: 'Vector Fidelity', value: '100% Lossless', note: 'Native page object copy' },
+          { label: 'Network Upload', value: '0 Bytes', note: 'Zero cloud file retention' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'flatten-pdf',
+    parentToolId: 'pdf-repair',
+    label: 'Flatten PDF Forms & Pages',
+    shortLabel: 'Flatten PDF',
+    defaultConfig: { mode: 'flatten' },
+    seoKey: 'preset.flatten_pdf',
+    relatedPresets: ['edit-pdf-metadata', 'compress-pdf-to-200kb', 'merge-pdf-offline', 'add-page-numbers'],
+    seo: {
+      title: 'Flatten PDF Forms & Pages Free | allmytools.app',
+      h1: 'Flatten PDF Forms & Annotations — Local',
+      metaDescription:
+        'Lock interactive PDF form fields into static text or raster-flatten pages at 150–300 DPI for print shops and portals directly in your browser. Zero uploads.',
+      badge: 'MODE: FLATTEN PDF',
+      lead: 'Prevent filled form fields, signatures, and annotations from shifting or being edited when shared with printers, banks, or courts.',
+      howToTitle: 'Flatten a PDF locally in 3 steps',
+      howToSteps: [
+        { title: 'Drop your interactive PDF', body: 'Inspect detected AcroForm fields, annotations, and page dimensions locally.' },
+        { title: 'Choose Vector Form or Raster Flatten', body: 'Flatten AcroForm fields cleanly as vector text, or bake all layers at 150–300 DPI for strict print fidelity.' },
+        { title: 'Download locked output', body: 'Export a static PDF that renders identically in Adobe Acrobat, Preview, Chrome, and print drivers.' },
+      ],
+      edgeCasesTitle: 'Vector vs. Raster flattening',
+      edgeCases: [
+        { title: 'When to use Vector Form Flatten', body: 'Best for filled W-9s, HR forms, and applications—keeps text crisp and searchable while making fields non-editable.' },
+        { title: 'When to use Print-Safe Raster Flatten', body: 'Ideal when transparent stamps, custom fonts, or complex annotations display inconsistently across viewers.' },
+      ],
+      qa: [
+        { q: 'Will flattening make my filled form fields read-only?', a: 'Yes—AcroForm inputs are baked permanently into the page content stream so recipients cannot alter them.' },
+        { q: 'Are my tax or legal forms uploaded anywhere?', a: 'Never. Flattening runs strictly in your local browser memory with zero network uploads.' },
+      ],
+      referenceCard: {
+        title: 'PDF Flattening Modes',
+        subtitle: 'Choose between vector AcroForm lock and print-safe raster bake',
+        rows: [
+          { label: 'Vector Form Flatten', value: 'AcroForm → Static', note: 'Keeps text selectable & sharp' },
+          { label: 'Print-Safe Raster', value: '150 / 200 / 300 DPI', note: 'Bakes all layers, fonts & masks' },
+          { label: 'File Inspection', value: 'Built-in Diagnostics', note: 'Counts forms, annotations & XMP' },
+          { label: 'Privacy Guarantee', value: '0 Bytes Uploaded', note: 'Local QPDF + pdf-lib engine' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'edit-pdf-metadata',
+    parentToolId: 'pdf-repair',
+    label: 'Edit & Scrub PDF Metadata',
+    shortLabel: 'PDF Metadata',
+    defaultConfig: { mode: 'metadata' },
+    seoKey: 'preset.edit_pdf_metadata',
+    relatedPresets: ['flatten-pdf', 'compress-pdf-to-200kb', 'merge-pdf-offline', 'add-page-numbers'],
+    seo: {
+      title: 'Edit & Scrub PDF Metadata Free | allmytools.app',
+      h1: 'Edit or Scrub PDF Metadata & XMP — Local',
+      metaDescription:
+        'View, edit, or permanently scrub PDF Title, Author, Subject, Keywords, Creator, Producer, and hidden XMP XML metadata streams inside your browser with zero uploads.',
+      badge: 'MODE: METADATA & XMP',
+      lead: 'Inspect and clean hidden Author, software tool, and XML XMP traces before publishing reports, resumes, or blind-review filings.',
+      howToTitle: 'Inspect, update, or wipe PDF metadata',
+      howToSteps: [
+        { title: 'Open your PDF privately', body: 'Displays every embedded Info dictionary property and flags whether an XMP XML stream is present.' },
+        { title: 'Edit fields or click Scrub All', body: 'Update Title, Author, Subject, and Keywords for SEO/archiving—or wipe all Info + XMP fields in one click.' },
+        { title: 'Download sanitized PDF', body: 'Exports cleanly with updated or scrubbed properties and zero visual changes.' },
+      ],
+      edgeCasesTitle: 'Hidden PDF privacy leaks',
+      edgeCases: [
+        { title: 'Why wiping Info alone is not enough', body: 'Microsoft Word and Adobe tools duplicate Author and machine names inside a separate Catalog /Metadata XMP XML stream—we scrub both.' },
+        { title: 'Embedded thumbnail cleanup', body: 'Scrubbing also removes legacy page /Thumb preview streams that can leak pre-edit page visuals.' },
+      ],
+      qa: [
+        { q: 'Does editing metadata affect page layout or fonts?', a: 'No—only document-level metadata dictionaries and XMP streams are modified.' },
+        { q: 'Can I remove Microsoft Word or macOS Quartz producer tags?', a: 'Yes—click Scrub All Info & XMP to strip all software producer and author tags completely.' },
+      ],
+      referenceCard: {
+        title: 'PDF Metadata Coverage',
+        subtitle: 'Complete Info dictionary & Catalog XMP control',
+        rows: [
+          { label: 'Editable Fields', value: '6 Standard Properties', note: 'Title, Author, Subject, Keywords, Creator, Producer' },
+          { label: 'XMP XML Stream', value: 'Detected & Scrubbed', note: 'Removes hidden Catalog /Metadata' },
+          { label: 'Page Thumbnails', value: 'Auto-Cleaned', note: 'Strips legacy /Thumb leaks' },
+          { label: 'Privacy Guarantee', value: '0 Bytes Uploaded', note: '100% browser RAM processing' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'pdf-to-text',
+    parentToolId: 'pdf-to-markdown',
+    label: 'PDF to Plain Text (.TXT)',
+    shortLabel: 'PDF to TXT',
+    defaultConfig: { format: 'txt' },
+    seoKey: 'preset.pdf_to_text',
+    relatedPresets: ['compress-pdf-to-200kb', 'extract-pdf-pages', 'merge-pdf-offline', 'pdf-to-png'],
+    seo: {
+      title: 'PDF to Plain Text Extractor Free | allmytools.app',
+      h1: 'Convert PDF to Plain Text (.TXT) — Local',
+      metaDescription:
+        'Extract clean, layout-ordered plain text from any PDF directly inside your browser with live word/token counts, 1-click copy, and .TXT download. Zero uploads.',
+      badge: 'FORMAT: PLAIN TEXT (.TXT)',
+      lead: 'Pull clean, reading-order plain text from multi-page PDFs with zero server uploads—ready to copy, search, or save as UTF-8 .TXT.',
+      howToTitle: 'Extract plain text from PDF locally',
+      howToSteps: [
+        { title: 'Drop your PDF privately', body: 'Text coordinates parse locally via pdfjs-dist in your browser with zero uploads.' },
+        { title: 'Inspect reading-order text', body: 'Lines reconstruct top-to-bottom across every page with live word, character, and LLM token counts.' },
+        { title: 'Copy or download .TXT', body: 'Copy to clipboard in one click or save a clean UTF-8 .TXT file (or switch tabs to Markdown/HTML/JSON).' },
+      ],
+      edgeCasesTitle: 'Plain text extraction notes',
+      edgeCases: [
+        { title: 'Multi-column & table preservation', body: 'Switch to Markdown or CSV export in the same studio whenever your document contains structured data tables.' },
+        { title: 'Password-protected documents', body: 'Locked PDFs trigger an inline local password dialog so you can extract text without uploading.' },
+      ],
+      qa: [
+        { q: 'Is the exported .TXT encoded in UTF-8?', a: 'Yes—full UTF-8 encoding preserves accents, currency symbols, Hindi, Japanese, and mathematical notation.' },
+        { q: 'Can I switch to Markdown after loading my file?', a: 'Yes—toggle between Plain Text (.txt), Markdown (.md), HTML, and JSON tabs instantaneously without re-parsing.' },
+      ],
+      referenceCard: {
+        title: 'Plain Text Extraction Specs',
+        subtitle: 'Instant local text extraction with zero uploads',
+        rows: [
+          { label: 'Default Output', value: 'UTF-8 Plain Text (.txt)', note: 'Plus Markdown, HTML, JSON & CSV tabs' },
+          { label: 'Telemetry', value: 'Words · Chars · Tokens', note: 'Live LLM token estimation' },
+          { label: 'Clipboard Action', value: '1-Click Copy', note: 'Instant paste anywhere' },
+          { label: 'Privacy Guarantee', value: '0 Bytes Uploaded', note: 'Runs locally via pdfjs-dist' },
+        ],
+      },
+    },
+  },
 ];

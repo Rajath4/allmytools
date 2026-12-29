@@ -31,6 +31,13 @@ const REQUIRED_EN_ROUTES = [
   '/protect-pdf',
   '/unlock-pdf',
   '/watermark-pdf',
+  '/sign-pdf',
+  '/edit-pdf',
+  '/crop-pdf',
+  '/redact-pdf',
+  '/pdf-to-markdown',
+  '/compare-pdf',
+  '/repair-pdf',
   '/compress-pdf-to-50kb',
   '/compress-pdf-to-100kb',
   '/compress-pdf-to-200kb',
@@ -57,16 +64,20 @@ const REQUIRED_EN_ROUTES = [
   '/delete-pdf-pages',
   '/add-page-numbers',
   '/merge-pdf-offline',
+  '/extract-pdf-pages',
+  '/flatten-pdf',
+  '/edit-pdf-metadata',
+  '/pdf-to-text',
 ];
 
 const LOCALES = ['es', 'de', 'fr', 'pt', 'hi', 'ja'];
 const LOCALIZED_TOOL_SLUGS = {
-  es: ['quitar-fondo', 'unir-pdf', 'dividir-pdf', 'comprimir-pdf', 'organizar-pdf', 'pdf-a-jpg', 'jpg-a-pdf', 'proteger-pdf', 'desbloquear-pdf', 'marca-de-agua-pdf'],
-  de: ['hintergrund-entfernen', 'pdf-zusammenfuegen', 'pdf-teilen', 'pdf-komprimieren', 'pdf-organisieren', 'pdf-in-jpg', 'jpg-in-pdf', 'pdf-schuetzen', 'pdf-entsperren', 'pdf-wasserzeichen'],
-  fr: ['supprimer-fond', 'fusionner-pdf', 'diviser-pdf', 'compresser-pdf', 'organiser-pdf', 'pdf-en-jpg', 'jpg-en-pdf', 'proteger-pdf', 'deverrouiller-pdf', 'filigrane-pdf'],
-  pt: ['remover-fundo', 'juntar-pdf', 'dividir-pdf', 'comprimir-pdf', 'organizar-pdf', 'pdf-para-jpg', 'jpg-para-pdf', 'proteger-pdf', 'desbloquear-pdf', 'marca-dagua-pdf'],
-  hi: ['background-remove', 'merge-pdf', 'split-pdf', 'compress-pdf', 'organize-pdf', 'pdf-to-jpg', 'jpg-to-pdf', 'protect-pdf', 'unlock-pdf', 'watermark-pdf'],
-  ja: ['background-remove', 'merge-pdf', 'split-pdf', 'compress-pdf', 'organize-pdf', 'pdf-to-jpg', 'jpg-to-pdf', 'protect-pdf', 'unlock-pdf', 'watermark-pdf'],
+  es: ['quitar-fondo', 'unir-pdf', 'dividir-pdf', 'comprimir-pdf', 'organizar-pdf', 'pdf-a-jpg', 'jpg-a-pdf', 'proteger-pdf', 'desbloquear-pdf', 'marca-de-agua-pdf', 'firmar-pdf', 'editar-pdf', 'recortar-pdf', 'censurar-pdf', 'pdf-a-markdown', 'comparar-pdf', 'reparar-pdf'],
+  de: ['hintergrund-entfernen', 'pdf-zusammenfuegen', 'pdf-teilen', 'pdf-komprimieren', 'pdf-organisieren', 'pdf-in-jpg', 'jpg-in-pdf', 'pdf-schuetzen', 'pdf-entsperren', 'pdf-wasserzeichen', 'pdf-unterschreiben', 'pdf-bearbeiten', 'pdf-zuschneiden', 'pdf-schwaerzen', 'pdf-in-markdown', 'pdf-vergleichen', 'pdf-reparieren'],
+  fr: ['supprimer-fond', 'fusionner-pdf', 'diviser-pdf', 'compresser-pdf', 'organiser-pdf', 'pdf-en-jpg', 'jpg-en-pdf', 'proteger-pdf', 'deverrouiller-pdf', 'filigrane-pdf', 'signer-pdf', 'modifier-pdf', 'rogner-pdf', 'biffer-pdf', 'pdf-en-markdown', 'comparer-pdf', 'reparer-pdf'],
+  pt: ['remover-fundo', 'juntar-pdf', 'dividir-pdf', 'comprimir-pdf', 'organizar-pdf', 'pdf-para-jpg', 'jpg-para-pdf', 'proteger-pdf', 'desbloquear-pdf', 'marca-dagua-pdf', 'assinar-pdf', 'editar-pdf', 'cortar-pdf', 'ocultar-pdf', 'pdf-para-markdown', 'comparar-pdf', 'reparar-pdf'],
+  hi: ['background-remove', 'merge-pdf', 'split-pdf', 'compress-pdf', 'organize-pdf', 'pdf-to-jpg', 'jpg-to-pdf', 'protect-pdf', 'unlock-pdf', 'watermark-pdf', 'sign-pdf', 'edit-pdf', 'crop-pdf', 'redact-pdf', 'pdf-to-markdown', 'compare-pdf', 'repair-pdf'],
+  ja: ['background-remove', 'merge-pdf', 'split-pdf', 'compress-pdf', 'organize-pdf', 'pdf-to-jpg', 'jpg-to-pdf', 'protect-pdf', 'unlock-pdf', 'watermark-pdf', 'sign-pdf', 'edit-pdf', 'crop-pdf', 'redact-pdf', 'pdf-to-markdown', 'compare-pdf', 'repair-pdf'],
 };
 const REQUIRED_I18N_ROUTES = LOCALES.flatMap((lang) => [
   `/${lang}`,

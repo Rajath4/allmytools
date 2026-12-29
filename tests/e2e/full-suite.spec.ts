@@ -113,10 +113,15 @@ test.describe('allmytools.app — Full End-to-End Enterprise Suite & Visual Capt
     await expect(page.locator('text=Rendering…')).toHaveCount(0, { timeout: 15_000 });
     await page.screenshot({ path: path.join(SHOTS_DIR, '05-merge-pdf-grid.png'), fullPage: true });
 
-    // Compress 200KB preset screenshot
+    // Compress 200KB preset + visual before/after SplitSlider QA check
     await page.goto('/compress-pdf-to-200kb', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: /Try Sample Report/i }).click();
     await expect(page.getByTestId('compressed-size')).not.toHaveText('…', { timeout: 45_000 });
+    await expect(page.getByTestId('split-slider')).toBeVisible({ timeout: 15_000 });
+    await page.waitForFunction(() => {
+      const imgs = Array.from(document.querySelectorAll('[data-testid="split-slider"] img')) as HTMLImageElement[];
+      return imgs.length === 2 && imgs.every((img) => img.complete && img.naturalWidth > 0);
+    });
     await page.screenshot({ path: path.join(SHOTS_DIR, '06-compress-200kb.png'), fullPage: true });
 
     // Split PDF download
@@ -154,6 +159,116 @@ test.describe('allmytools.app — Full End-to-End Enterprise Suite & Visual Capt
       page.getByRole('button', { name: /Apply & Download PDF/i }).click(),
     ]);
     expect(wmDl.suggestedFilename()).toContain('annotated.pdf');
+  });
+
+  test('PDF Hub (/pdf-tools) + all 7 new flagship PDF studios (Sign, Edit, Crop, Redact, Markdown, Compare, Repair)', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+
+    // 1. /pdf-tools Hub Light & Dark visual capture
+    await page.goto('/pdf-tools', { waitUntil: 'networkidle' });
+    await expect(page.locator('h1')).toContainText('16 Local Tools');
+    await expect(page.locator('body')).toContainText('Sign PDF');
+    await expect(page.locator('body')).toContainText('Redact PDF');
+    await expect(page.locator('body')).toContainText('Compare PDF');
+    await page.screenshot({ path: path.join(SHOTS_DIR, '09-pdf-hub-light.png'), fullPage: true });
+
+    // 2. Sign PDF: load sample, switch to Type, place signature & download signed PDF
+    await page.goto('/sign-pdf', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /Try Sample Report/i }).click();
+    await expect(page.getByTestId('place-signature-btn')).toBeVisible({ timeout: 20_000 });
+    await page.getByRole('button', { name: /^type$/i }).click();
+    await page.getByTestId('sign-type-input').fill('Dr. Jane Doe');
+    await page.getByTestId('place-signature-btn').click();
+    await page.screenshot({ path: path.join(SHOTS_DIR, '10-sign-pdf-studio.png'), fullPage: true });
+    const [signDl] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByTestId('sign-download-btn').click(),
+    ]);
+    expect(signDl.suggestedFilename()).toContain('-signed.pdf');
+
+    // 3. Edit PDF: load sample, click page to place text, save & download edited PDF
+    await page.goto('/edit-pdf', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /Try Sample Report/i }).click();
+    await expect(page.getByTestId('edit-download-btn')).toBeVisible({ timeout: 20_000 });
+    await page.getByTestId('edit-tool-text').click();
+    await page.locator('img[alt="Page 1"]').click({ position: { x: 140, y: 140 }, force: true });
+    const [editDl] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByTestId('edit-download-btn').click(),
+    ]);
+    expect(editDl.suggestedFilename()).toContain('-edited.pdf');
+
+    // 4. Crop PDF: load sample, click Auto-Trim Whitespace, screenshot & download cropped PDF
+    await page.goto('/crop-pdf', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /Try Sample Report/i }).click();
+    await expect(page.getByTestId('crop-auto-trim-btn')).toBeVisible({ timeout: 20_000 });
+    await page.getByTestId('crop-auto-trim-btn').click();
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: path.join(SHOTS_DIR, '11-crop-pdf-studio.png'), fullPage: true });
+    const [cropDl] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByTestId('crop-download-btn').click(),
+    ]);
+    expect(cropDl.suggestedFilename()).toContain('-cropped.pdf');
+
+    // 5. Redact PDF: load sample, search & mark word "allmytools", burn irreversibly & verify 0 leaked chars
+    await page.goto('/redact-pdf', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /Try Sample Report/i }).click();
+    await expect(page.getByTestId('redact-search-input')).toBeVisible({ timeout: 25_000 });
+    await page.getByTestId('redact-search-input').fill('Executive');
+    await page.getByTestId('redact-mark-btn').click();
+    await expect(page.getByTestId('redact-download-btn')).toBeEnabled({ timeout: 10_000 });
+    await page.screenshot({ path: path.join(SHOTS_DIR, '12-redact-pdf-studio.png'), fullPage: true });
+    const [redactDl] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByTestId('redact-download-btn').click(),
+    ]);
+    expect(redactDl.suggestedFilename()).toContain('-redacted.pdf');
+    await expect(page.locator('body')).toContainText('0 extractable text bytes', { timeout: 25_000 });
+
+    // 6. PDF to Markdown: load sample, verify extracted text & download .md
+    await page.goto('/pdf-to-markdown', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /Try Sample Report/i }).click();
+    const mdArea = page.getByTestId('md-output-textarea');
+    await expect(mdArea).toBeVisible({ timeout: 25_000 });
+    await expect(mdArea).toHaveValue(/Executive/i, { timeout: 15_000 });
+    const [mdDl] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByTestId('md-download-btn').click(),
+    ]);
+    expect(mdDl.suggestedFilename()).toContain('.md');
+
+    // 7. Compare PDF: run built-in sample v1 vs v2 diff, verify pixel diff > 0%, text diff (+1) & export report
+    await page.goto('/compare-pdf', { waitUntil: 'networkidle' });
+    await page.getByTestId('compare-sample-btn').click();
+    await expect(page.getByTestId('compare-diff-pct')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('button', { name: /Text Diff \(\+1 \/ -0\)/i })).toBeVisible({ timeout: 10_000 });
+    await page.waitForTimeout(600);
+    await page.screenshot({ path: path.join(SHOTS_DIR, '13-compare-pdf-studio.png'), fullPage: true });
+    const [cmpDl] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByTestId('compare-export-btn').click(),
+    ]);
+    expect(cmpDl.suggestedFilename()).toContain('pdf-comparison-report.md');
+
+    // 8. Repair & Flatten PDF: load sample, check diagnostic grid & download repaired PDF
+    await page.goto('/repair-pdf', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /Try Sample Report/i }).click();
+    await expect(page.getByTestId('repair-download-btn')).toBeVisible({ timeout: 25_000 });
+    await expect(page.locator('body')).toContainText('Bookmarks / Annots');
+    const [repDl] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByTestId('repair-download-btn').click(),
+    ]);
+    expect(repDl.suggestedFilename()).toContain('-repaired.pdf');
+
+    // 9. Mobile 390px check on /pdf-tools hub
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/pdf-tools', { waitUntil: 'networkidle' });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+    await page.screenshot({ path: path.join(SHOTS_DIR, '14-mobile-390-pdf-hub.png'), fullPage: true });
   });
 
   test('localized routes, hreflang tags & Mobile 390px zero-overflow audit', async ({ page }) => {

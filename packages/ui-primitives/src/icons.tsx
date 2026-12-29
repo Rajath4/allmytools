@@ -107,6 +107,59 @@ export function ToolIcon({ name, size = 18, class: cls = '' }: { name: string; s
           <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
         </svg>
       );
+    case 'sign':
+      return (
+        <svg {...base(size, cls)}>
+          <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+          <path d="M2 22h20" />
+        </svg>
+      );
+    case 'edit':
+      return (
+        <svg {...base(size, cls)}>
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+        </svg>
+      );
+    case 'crop':
+      return (
+        <svg {...base(size, cls)}>
+          <path d="M6 2v14a2 2 0 0 0 2 2h14" />
+          <path d="M18 22V8a2 2 0 0 0-2-2H2" />
+        </svg>
+      );
+    case 'redact':
+      return (
+        <svg {...base(size, cls)}>
+          <rect width="18" height="18" x="3" y="3" rx="2" />
+          <path d="M7 9h10" />
+          <path d="M7 15h6" />
+          <path d="m3 3 18 18" />
+        </svg>
+      );
+    case 'markdown':
+      return (
+        <svg {...base(size, cls)}>
+          <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+          <polyline points="14 2 14 8 20 8" />
+          <path d="M8 13h8" />
+          <path d="M8 17h5" />
+        </svg>
+      );
+    case 'compare':
+      return (
+        <svg {...base(size, cls)}>
+          <rect width="8" height="16" x="2" y="4" rx="1.5" />
+          <rect width="8" height="16" x="14" y="4" rx="1.5" />
+          <path d="M10 12h4" />
+        </svg>
+      );
+    case 'repair':
+      return (
+        <svg {...base(size, cls)}>
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+        </svg>
+      );
     default:
       return (
         <svg {...base(size, cls)}>
@@ -205,5 +258,34 @@ export const IconSun = ({ size = 16, class: cls = '' }: IconProps) => (
 export const IconMoon = ({ size = 16, class: cls = '' }: IconProps) => (
   <svg {...base(size, cls)}>
     <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+  </svg>
+);
+
+export const IconEye = ({ size = 15, class: cls = '' }: IconProps) => (
+  <svg {...base(size, cls)}>
+    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+    <circle cx="12" cy="12" r="3" />
+  </svg>
+);
+
+export const IconCopy = ({ size = 15, class: cls = '' }: IconProps) => (
+  <svg {...base(size, cls)}>
+    <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+  </svg>
+);
+
+export const IconZoomIn = ({ size = 14, class: cls = '' }: IconProps) => (
+  <svg {...base(size, cls)}>
+    <circle cx="11" cy="11" r="8" />
+    <path d="m21 21-4.3-4.3" />
+    <path d="M11 8v6" />
+    <path d="M8 11h6" />
+  </svg>
+);
+
+export const IconCheck = ({ size = 14, class: cls = '' }: IconProps) => (
+  <svg {...base(size, cls)}>
+    <path d="M20 6 9 17l-5-5" />
   </svg>
 );

@@ -4,12 +4,22 @@ import { describe, expect, it } from 'vitest';
 import {
   PDFDocument,
   PDFName,
+  applyPdfMetadata,
+  computeTextDiff,
+  convertMarkdownToSimpleHtml,
+  convertPagesToMarkdown,
+  convertPagesToPlainText,
+  detectPiiMatches,
   extractBookmarks,
+  extractEmbeddedImages,
+  inspectPdfDocument,
   parsePageRanges,
   qpdfDecrypt,
   qpdfEncryptAes256,
+  qpdfEncryptionInfo,
   qpdfIsEncrypted,
   qpdfOptimizeAndLinearize,
+  qpdfUnlockOwnerOnly,
   remapBookmarks,
   scrubPdfMetadata,
   writeBookmarks,
@@ -23,7 +33,6 @@ describe('PDF Shared Engine (Real PDFs & QPDF 12.4.4 WASM)', () => {
 
   it('scrubs Info dictionary fields and Catalog /Metadata XMP stream cleanly', async () => {
     const doc = await PDFDocument.load(sampleBytes, { updateMetadata: false });
-    // Attach synthetic XMP stream to prove removal
     const xmpStream = doc.context.stream('<x:xmpmeta>SecretAuthor</x:xmpmeta>', {
       Type: 'Metadata',
       Subtype: 'XML',
@@ -49,7 +58,6 @@ describe('PDF Shared Engine (Real PDFs & QPDF 12.4.4 WASM)', () => {
     expect(origBookmarks).toHaveLength(6);
     expect(origBookmarks[0].title).toContain('Executive Summary');
 
-    // Reorder: put pages [5, 0, 2] into a new merged doc (dropping 1, 3, 4)
     const out = await PDFDocument.create();
     const order = [5, 0, 2];
     const map = new Map<number, number>();
@@ -71,7 +79,7 @@ describe('PDF Shared Engine (Real PDFs & QPDF 12.4.4 WASM)', () => {
     expect(finalBm.find((b) => b.title.includes('WebGPU'))?.pageIndex).toBe(2);
   });
 
-  it('encrypts with AES-256 R=6, detects encryption, decrypts roundtrip, and rejects wrong passwords', async () => {
+  it('encrypts with AES-256 R=6, detects encryption, unlocks owner-only locks, and rejects wrong passwords', async () => {
     expect(await qpdfIsEncrypted(sampleBytes)).toBe(false);
     expect(await qpdfIsEncrypted(lockedBytes)).toBe(true);
 
@@ -79,7 +87,9 @@ describe('PDF Shared Engine (Real PDFs & QPDF 12.4.4 WASM)', () => {
       userPassword: 'EnterpriseSecret!2026',
       permissions: { allowPrint: true, allowCopy: false, allowModify: false, allowAnnotate: false },
     });
-    expect(await qpdfIsEncrypted(encrypted)).toBe(true);
+    const infoLocked = await qpdfEncryptionInfo(encrypted);
+    expect(infoLocked.encrypted).toBe(true);
+    expect(infoLocked.needsUserPassword).toBe(true);
 
     await expect(qpdfDecrypt(encrypted, 'wrong-password')).rejects.toThrow(/WRONG_PASSWORD/);
 
@@ -87,6 +97,18 @@ describe('PDF Shared Engine (Real PDFs & QPDF 12.4.4 WASM)', () => {
     expect(await qpdfIsEncrypted(decrypted)).toBe(false);
     const reloaded = await PDFDocument.load(decrypted, { updateMetadata: false });
     expect(reloaded.getPageCount()).toBe(6);
+
+    // Owner-only restriction (empty open password) -> 1-click unlock without password
+    const ownerOnly = await qpdfEncryptAes256(sampleBytes, {
+      userPassword: '',
+      ownerPassword: 'OwnerOnlySecret!99',
+      permissions: { allowPrint: false, allowCopy: false, allowModify: false, allowAnnotate: false },
+    });
+    const ownerInfo = await qpdfEncryptionInfo(ownerOnly);
+    expect(ownerInfo.encrypted).toBe(true);
+    expect(ownerInfo.needsUserPassword).toBe(false);
+    const ownerUnlocked = await qpdfUnlockOwnerOnly(ownerOnly);
+    expect(await qpdfIsEncrypted(ownerUnlocked)).toBe(false);
 
     // Also decrypt built-in sample-locked.pdf with password "demo"
     const unlockedSample = await qpdfDecrypt(lockedBytes, 'demo');
@@ -99,6 +121,106 @@ describe('PDF Shared Engine (Real PDFs & QPDF 12.4.4 WASM)', () => {
     expect(opt.byteLength).toBeGreaterThan(1000);
     const header = Buffer.from(opt.subarray(0, 1024)).toString('latin1');
     expect(header).toContain('/Linearized');
+  });
+
+  it('inspects PDF diagnostics, updates metadata, and extracts native embedded images', async () => {
+    const diag = await inspectPdfDocument(sampleBytes);
+    expect(diag.pageCount).toBe(6);
+    expect(diag.bookmarksCount).toBe(6);
+    expect(diag.images.count).toBeGreaterThanOrEqual(1);
+
+    const extracted = await extractEmbeddedImages(sampleBytes);
+    expect(extracted.length).toBeGreaterThanOrEqual(1);
+    expect(extracted[0].bytes.byteLength).toBeGreaterThan(1000);
+
+    const doc = await PDFDocument.load(sampleBytes, { updateMetadata: false });
+    applyPdfMetadata(doc, { title: 'Audited Spec 2026', author: 'QA Suite', keywords: 'pdf, local, zero-upload' });
+    const updated = new Uint8Array(await doc.save());
+    const afterDiag = await inspectPdfDocument(updated);
+    expect(afterDiag.metadata.title).toBe('Audited Spec 2026');
+    expect(afterDiag.metadata.author).toBe('QA Suite');
+  });
+
+  it('reconstructs Markdown headings, pipe tables, HTML, PII boxes, and LCS line diffs cleanly', () => {
+    const mockPages = [
+      {
+        pageNumber: 1,
+        width: 600,
+        height: 800,
+        plainText: 'Quarterly Report\nContact alice@example.com or 415-555-0199\nItem Price\nWidget $20',
+        lines: [
+          {
+            y: 740,
+            x: 50,
+            maxX: 250,
+            fontSize: 22,
+            text: 'Quarterly Report',
+            items: [{ str: 'Quarterly Report', x: 50, y: 740, width: 200, height: 22, fontSize: 22, hasEOL: true }],
+          },
+          {
+            y: 700,
+            x: 50,
+            maxX: 400,
+            fontSize: 11,
+            text: 'Contact alice@example.com or 415-555-0199 regarding SSN 123-45-6789.',
+            items: [
+              {
+                str: 'Contact alice@example.com or 415-555-0199 regarding SSN 123-45-6789.',
+                x: 50,
+                y: 700,
+                width: 350,
+                height: 11,
+                fontSize: 11,
+                hasEOL: true,
+              },
+            ],
+          },
+          {
+            y: 660,
+            x: 50,
+            maxX: 300,
+            fontSize: 11,
+            text: 'Item Price',
+            items: [
+              { str: 'Item', x: 50, y: 660, width: 30, height: 11, fontSize: 11, hasEOL: false },
+              { str: 'Price', x: 240, y: 660, width: 35, height: 11, fontSize: 11, hasEOL: true },
+            ],
+          },
+          {
+            y: 642,
+            x: 50,
+            maxX: 300,
+            fontSize: 11,
+            text: 'Widget $20',
+            items: [
+              { str: 'Widget', x: 50, y: 642, width: 40, height: 11, fontSize: 11, hasEOL: false },
+              { str: '$20', x: 240, y: 642, width: 25, height: 11, fontSize: 11, hasEOL: true },
+            ],
+          },
+        ],
+      },
+    ];
+
+    const md = convertPagesToMarkdown(mockPages);
+    expect(md.markdown).toContain('# Quarterly Report');
+    expect(md.markdown).toContain('| Item | Price |');
+    expect(md.tablesCsv).toHaveLength(1);
+    expect(md.tablesCsv[0]).toContain('"Widget","$20"');
+    expect(md.wordCount).toBeGreaterThan(5);
+
+    const txt = convertPagesToPlainText(mockPages);
+    expect(txt).toContain('Quarterly Report');
+
+    const html = convertMarkdownToSimpleHtml(md.markdown, 'Test');
+    expect(html).toContain('<h1>Quarterly Report</h1>');
+    expect(html).toContain('<table>');
+
+    const pii = detectPiiMatches(mockPages, { categories: ['email', 'phone', 'ssn'] });
+    expect(pii.map((m) => m.category).sort()).toEqual(['email', 'phone', 'ssn']);
+
+    const diff = computeTextDiff(['Line A', 'Line B', 'Line C'], ['Line A', 'Line B2', 'Line C', 'Line D']);
+    expect(diff.filter((d) => d.type === 'del').map((d) => d.text)).toEqual(['Line B']);
+    expect(diff.filter((d) => d.type === 'add').map((d) => d.text)).toEqual(['Line B2', 'Line D']);
   });
 
   it('parses custom page ranges and throws on out-of-bounds syntax', () => {

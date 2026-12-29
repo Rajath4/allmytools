@@ -32,9 +32,18 @@ importers:
       '@allmytools/jpg-to-pdf':
         specifier: workspace:*
         version: link:../../tools/jpg-to-pdf
+      '@allmytools/pdf-compare':
+        specifier: workspace:*
+        version: link:../../tools/pdf-compare
       '@allmytools/pdf-compress':
         specifier: workspace:*
         version: link:../../tools/pdf-compress
+      '@allmytools/pdf-crop':
+        specifier: workspace:*
+        version: link:../../tools/pdf-crop
+      '@allmytools/pdf-edit':
+        specifier: workspace:*
+        version: link:../../tools/pdf-edit
       '@allmytools/pdf-merge':
         specifier: workspace:*
         version: link:../../tools/pdf-merge
@@ -44,15 +53,27 @@ importers:
       '@allmytools/pdf-protect':
         specifier: workspace:*
         version: link:../../tools/pdf-protect
+      '@allmytools/pdf-redact':
+        specifier: workspace:*
+        version: link:../../tools/pdf-redact
+      '@allmytools/pdf-repair':
+        specifier: workspace:*
+        version: link:../../tools/pdf-repair
       '@allmytools/pdf-shared-engine':
         specifier: workspace:*
         version: link:../../tools/pdf-shared-engine
+      '@allmytools/pdf-sign':
+        specifier: workspace:*
+        version: link:../../tools/pdf-sign
       '@allmytools/pdf-split':
         specifier: workspace:*
         version: link:../../tools/pdf-split
       '@allmytools/pdf-to-jpg':
         specifier: workspace:*
         version: link:../../tools/pdf-to-jpg
+      '@allmytools/pdf-to-markdown':
+        specifier: workspace:*
+        version: link:../../tools/pdf-to-markdown
       '@allmytools/pdf-unlock':
         specifier: workspace:*
         version: link:../../tools/pdf-unlock
@@ -180,7 +201,79 @@ importers:
         specifier: '>=10'
         version: 11.3.0(preact-render-to-string@6.8.4)
 
+  tools/pdf-compare:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/pdf-shared-engine':
+        specifier: workspace:*
+        version: link:../pdf-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      '@allmytools/worker-bridge':
+        specifier: workspace:*
+        version: link:../../packages/worker-bridge
+      '@preact/signals':
+        specifier: '>=1'
+        version: 2.12.0(preact@11.3.0)
+      preact:
+        specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
   tools/pdf-compress:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/pdf-shared-engine':
+        specifier: workspace:*
+        version: link:../pdf-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      '@allmytools/worker-bridge':
+        specifier: workspace:*
+        version: link:../../packages/worker-bridge
+      '@preact/signals':
+        specifier: '>=1'
+        version: 2.12.0(preact@11.3.0)
+      preact:
+        specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/pdf-crop:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/pdf-shared-engine':
+        specifier: workspace:*
+        version: link:../pdf-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      '@allmytools/worker-bridge':
+        specifier: workspace:*
+        version: link:../../packages/worker-bridge
+      '@preact/signals':
+        specifier: '>=1'
+        version: 2.12.0(preact@11.3.0)
+      preact:
+        specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/pdf-edit:
     dependencies:
       '@allmytools/core-shell':
         specifier: workspace:*
@@ -276,6 +369,54 @@ importers:
         specifier: '>=10'
         version: 11.3.0(preact-render-to-string@6.8.4)
 
+  tools/pdf-redact:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/pdf-shared-engine':
+        specifier: workspace:*
+        version: link:../pdf-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      '@allmytools/worker-bridge':
+        specifier: workspace:*
+        version: link:../../packages/worker-bridge
+      '@preact/signals':
+        specifier: '>=1'
+        version: 2.12.0(preact@11.3.0)
+      preact:
+        specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/pdf-repair:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/pdf-shared-engine':
+        specifier: workspace:*
+        version: link:../pdf-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      '@allmytools/worker-bridge':
+        specifier: workspace:*
+        version: link:../../packages/worker-bridge
+      '@preact/signals':
+        specifier: '>=1'
+        version: 2.12.0(preact@11.3.0)
+      preact:
+        specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
   tools/pdf-shared-engine:
     dependencies:
       '@allmytools/core-shell':
@@ -299,6 +440,30 @@ importers:
       pdfjs-dist:
         specifier: ^6.5.438
         version: 6.5.438
+
+  tools/pdf-sign:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/pdf-shared-engine':
+        specifier: workspace:*
+        version: link:../pdf-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      '@allmytools/worker-bridge':
+        specifier: workspace:*
+        version: link:../../packages/worker-bridge
+      '@preact/signals':
+        specifier: '>=1'
+        version: 2.12.0(preact@11.3.0)
+      preact:
+        specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
 
   tools/pdf-split:
     dependencies:
@@ -325,6 +490,30 @@ importers:
         version: 11.3.0(preact-render-to-string@6.8.4)
 
   tools/pdf-to-jpg:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/pdf-shared-engine':
+        specifier: workspace:*
+        version: link:../pdf-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      '@allmytools/worker-bridge':
+        specifier: workspace:*
+        version: link:../../packages/worker-bridge
+      '@preact/signals':
+        specifier: '>=1'
+        version: 2.12.0(preact@11.3.0)
+      preact:
+        specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/pdf-to-markdown:
     dependencies:
       '@allmytools/core-shell':
         specifier: workspace:*

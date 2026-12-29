@@ -1,6 +1,6 @@
 import fontkit from '@pdf-lib/fontkit';
 import type { PDFDocument, PDFPage, RGB } from '@cantoo/pdf-lib';
-import { degrees, rgb } from '@cantoo/pdf-lib';
+import { StandardFonts, degrees, rgb } from '@cantoo/pdf-lib';
 
 /** Returns true if text fits safely inside PDF Standard WinAnsi (Basic Latin + Windows-1252). */
 export function isWinAnsiSafe(text: string): boolean {
@@ -35,7 +35,6 @@ export async function drawUnicodeText(
   const color = hexToRgb(opts.colorHex);
 
   if (isWinAnsiSafe(text)) {
-    const { StandardFonts } = await import('@cantoo/pdf-lib');
     const font = await doc.embedFont(opts.bold ? StandardFonts.HelveticaBold : StandardFonts.Helvetica);
     const width = font.widthOfTextAtSize(text, opts.size);
     let drawX = opts.x;

@@ -109,6 +109,22 @@ test.describe('Zero-Upload Cryptographic Egress & Strict CSP Verification', () =
     ]);
     expect(mergeDownload.suggestedFilename()).toContain('merged');
 
+    // 4b. Verify new flagship PDF studios also have 0 uploads, 0 3rd-party calls, 0 CSP violations
+    await page.goto('/pdf-tools', { waitUntil: 'networkidle' });
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('16 Local Tools');
+
+    await page.goto('/pdf-to-markdown', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /Try Sample Report/i }).click();
+    await expect(page.getByTestId('md-output-textarea')).toBeVisible({ timeout: 25_000 });
+
+    await page.goto('/compare-pdf', { waitUntil: 'networkidle' });
+    await page.getByTestId('compare-sample-btn').click();
+    await expect(page.getByTestId('compare-diff-pct')).toBeVisible({ timeout: 30_000 });
+
+    await page.goto('/repair-pdf', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /Try Sample Report/i }).click();
+    await expect(page.getByTestId('repair-download-btn')).toBeVisible({ timeout: 25_000 });
+
     // 5. Real AI Background Remover with verified 42.26 MB ORMBG q8 ONNX model!
     await page.goto('/remove-background', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: /Try Sample Portrait/i }).click();

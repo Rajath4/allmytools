@@ -25,6 +25,13 @@ export const TOOL_LITE_LIST: ToolLiteMeta[] = [
   { id: 'pdf-protect', slug: 'protect-pdf', name: 'Protect PDF (AES-256)', shortName: 'Protect PDF', icon: 'lock', maxFileSizeMB: 250, mobileMaxFileSizeMB: 80, maxBatchCount: 1, chainTargets: ['unlock-pdf', 'compress-pdf'] },
   { id: 'pdf-unlock', slug: 'unlock-pdf', name: 'Unlock PDF', shortName: 'Unlock PDF', icon: 'unlock', maxFileSizeMB: 250, mobileMaxFileSizeMB: 80, maxBatchCount: 1, chainTargets: ['merge-pdf', 'compress-pdf', 'split-pdf', 'organize-pdf'] },
   { id: 'pdf-watermark', slug: 'watermark-pdf', name: 'Watermark & Page Numbers', shortName: 'Watermark PDF', icon: 'watermark', maxFileSizeMB: 250, mobileMaxFileSizeMB: 80, maxBatchCount: 1, chainTargets: ['protect-pdf', 'compress-pdf', 'merge-pdf'] },
+  { id: 'pdf-sign', slug: 'sign-pdf', name: 'Sign PDF (e-Sign)', shortName: 'Sign PDF', icon: 'sign', maxFileSizeMB: 250, mobileMaxFileSizeMB: 80, maxBatchCount: 1, chainTargets: ['protect-pdf', 'compress-pdf', 'repair-pdf'] },
+  { id: 'pdf-edit', slug: 'edit-pdf', name: 'Edit & Annotate PDF', shortName: 'Edit PDF', icon: 'edit', maxFileSizeMB: 250, mobileMaxFileSizeMB: 80, maxBatchCount: 1, chainTargets: ['sign-pdf', 'compress-pdf', 'protect-pdf', 'repair-pdf'] },
+  { id: 'pdf-crop', slug: 'crop-pdf', name: 'Crop PDF & Trim Margins', shortName: 'Crop PDF', icon: 'crop', maxFileSizeMB: 250, mobileMaxFileSizeMB: 80, maxBatchCount: 1, chainTargets: ['compress-pdf', 'merge-pdf', 'pdf-to-jpg'] },
+  { id: 'pdf-redact', slug: 'redact-pdf', name: 'Redact PDF (Permanent)', shortName: 'Redact PDF', icon: 'redact', maxFileSizeMB: 250, mobileMaxFileSizeMB: 80, maxBatchCount: 1, chainTargets: ['protect-pdf', 'compress-pdf', 'repair-pdf'] },
+  { id: 'pdf-to-markdown', slug: 'pdf-to-markdown', name: 'PDF to Markdown & Text', shortName: 'PDF to Markdown', icon: 'markdown', maxFileSizeMB: 250, mobileMaxFileSizeMB: 80, maxBatchCount: 1, chainTargets: [] },
+  { id: 'pdf-compare', slug: 'compare-pdf', name: 'Compare PDF (Visual Diff)', shortName: 'Compare PDF', icon: 'compare', maxFileSizeMB: 250, mobileMaxFileSizeMB: 80, maxBatchCount: 2, chainTargets: [] },
+  { id: 'pdf-repair', slug: 'repair-pdf', name: 'Repair, Flatten & Inspect PDF', shortName: 'Repair & Flatten', icon: 'repair', maxFileSizeMB: 250, mobileMaxFileSizeMB: 80, maxBatchCount: 1, chainTargets: ['compress-pdf', 'protect-pdf', 'merge-pdf'] },
 ];
 
 export function getToolLiteById(id: string): ToolLiteMeta | undefined {

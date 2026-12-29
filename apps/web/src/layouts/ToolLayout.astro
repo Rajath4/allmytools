@@ -98,7 +98,21 @@ const bgBenchmarkCard: PresetReferenceCard | undefined =
       }
     : undefined;
 
-const effectiveReferenceCard = referenceCard || bgBenchmarkCard;
+const pdfBenchmarkCard: PresetReferenceCard | undefined =
+  !referenceCard && tool.category === 'pdf'
+    ? {
+        title: 'Local Browser PDF Engine vs. Cloud PDF Services',
+        subtitle: 'Objective technical specifications — zero uploads, zero daily caps, full output fidelity',
+        rows: [
+          { label: 'File Upload & Privacy', value: '0 B Uploaded', note: 'QPDF WASM & pdf-lib run strictly inside browser memory' },
+          { label: 'Daily Task & Batch Limits', value: 'Unlimited', note: 'No 2-tasks/day ceilings, login prompts, or watermarks' },
+          { label: 'Max Local File Budget', value: `${tool.maxFileSizeMB} MB Desktop`, note: `${tool.mobileMaxFileSizeMB} MB adaptive mobile safety guard` },
+          { label: 'Offline & Cross-Tool Chain', value: 'PWA + OPFS Handoff', note: 'Works offline and chains cleanly between all 16 PDF studios' },
+        ],
+      }
+    : undefined;
+
+const effectiveReferenceCard = referenceCard || bgBenchmarkCard || pdfBenchmarkCard;
 ---
 
 <ShellLayout

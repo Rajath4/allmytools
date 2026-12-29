@@ -1,4 +1,4 @@
-import { RUNTIME_CHECKSUMS } from '@allmytools/core-shell';
+import { RUNTIME_CHECKSUMS } from '@allmytools/core-shell/client';
 import { loadVerifiedBinary } from '@allmytools/storage-opfs';
 
 export interface QpdfEncryptPermissions {
@@ -208,19 +208,92 @@ export async function qpdfDecrypt(inputBytes: Uint8Array, password: string): Pro
 
 /** Returns true if a PDF requires a password to open or decrypt. */
 export async function qpdfIsEncrypted(inputBytes: Uint8Array): Promise<boolean> {
+  const info = await qpdfEncryptionInfo(inputBytes);
+  return info.encrypted;
+}
+
+export interface QpdfEncryptionDetails {
+  encrypted: boolean;
+  needsUserPassword: boolean;
+  cipher: string;
+  permissions: {
+    print: boolean;
+    copy: boolean;
+    modify: boolean;
+    annotate: boolean;
+  };
+  raw: string;
+}
+
+/** Inspects PDF encryption status, cipher strength, and whether an empty user password can decrypt owner-only restrictions. */
+export async function qpdfEncryptionInfo(inputBytes: Uint8Array): Promise<QpdfEncryptionDetails> {
   const rt = await ensureQpdfRuntime();
   try {
     const res = await rt.exec(['--show-encryption', '/input.pdf'], {
       files: [{ name: '/input.pdf', data: inputBytes }],
       outputs: [],
     });
-    return !/File is not encrypted/i.test(`${res.stdout}\n${res.stderr}`);
+    const combined = `${res.stdout}\n${res.stderr}`.trim();
+    const notEncrypted = /File is not encrypted/i.test(combined);
+    if (notEncrypted) {
+      return {
+        encrypted: false,
+        needsUserPassword: false,
+        cipher: 'None',
+        permissions: { print: true, copy: true, modify: true, annotate: true },
+        raw: combined,
+      };
+    }
+    const needsUserPassword =
+      res.exitCode !== 0 || /incorrect password|invalid password/i.test(combined);
+    const rMatch = combined.match(/R\s*=\s*(\d+)/i);
+    const vMatch = combined.match(/V\s*=\s*(\d+)/i);
+    const cipher =
+      rMatch?.[1] === '6'
+        ? 'AES-256 (PDF 2.0 R=6)'
+        : rMatch?.[1] === '5'
+          ? 'AES-256 (R=5)'
+          : vMatch?.[1] === '4'
+            ? 'AES-128 (V=4)'
+            : 'RC4 / Legacy';
+    return {
+      encrypted: true,
+      needsUserPassword,
+      cipher,
+      permissions: {
+        print: !/print\s*:\s*none|print high resolution:\s*not allowed|print low resolution:\s*not allowed/i.test(combined),
+        copy: !/extract for any purpose:\s*not allowed|extract text:\s*not allowed|copy:\s*not allowed/i.test(combined),
+        modify: !/modify anything:\s*not allowed|modify document:\s*not allowed|modify:\s*none/i.test(combined),
+        annotate: !/modify annotations:\s*not allowed|annotate:\s*not allowed/i.test(combined),
+      },
+      raw: combined,
+    };
   } catch (err) {
     const stderr = (err as { stderr?: string }).stderr || '';
     const msg = err instanceof Error ? err.message : String(err);
-    if (/invalid password|encrypted|password/i.test(`${msg} ${stderr}`)) return true;
-    return false;
+    const combined = `${msg}\n${stderr}`.trim();
+    if (/invalid password|encrypted|password/i.test(combined)) {
+      return {
+        encrypted: true,
+        needsUserPassword: true,
+        cipher: 'Password-Protected (AES/RC4)',
+        permissions: { print: false, copy: false, modify: false, annotate: false },
+        raw: combined,
+      };
+    }
+    return {
+      encrypted: false,
+      needsUserPassword: false,
+      cipher: 'None',
+      permissions: { print: true, copy: true, modify: true, annotate: true },
+      raw: combined,
+    };
   } finally {
     rt.dispose();
   }
+}
+
+/** Removes owner-only restrictions (print/copy/edit lock) when the PDF has an empty open password. */
+export async function qpdfUnlockOwnerOnly(inputBytes: Uint8Array): Promise<Uint8Array> {
+  return qpdfDecrypt(inputBytes, '');
 }
