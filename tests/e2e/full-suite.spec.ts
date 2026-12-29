@@ -31,6 +31,7 @@ test.describe('allmytools.app — Full End-to-End Enterprise Suite & Visual Capt
     await expect(drawer).toContainText('0 B');
     await expect(drawer).toContainText('ormbg-q8.onnx');
     await expect(drawer).toContainText('qpdf-core.wasm');
+    await page.waitForTimeout(250);
     await page.screenshot({ path: path.join(SHOTS_DIR, '03-privacy-audit-dark.png') });
     await page.keyboard.press('Escape');
     await expect(drawer).toBeHidden();
@@ -40,6 +41,7 @@ test.describe('allmytools.app — Full End-to-End Enterprise Suite & Visual Capt
     const palette = page.getByTestId('command-palette');
     await expect(palette).toBeVisible();
     await palette.locator('input').fill('200kb');
+    await expect(palette.locator('li').first()).toContainText('200KB');
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/compress-pdf-to-200kb/);
     await expect(page.locator('body')).toContainText('TARGET: <= 200 KB');
@@ -77,8 +79,8 @@ test.describe('allmytools.app — Full End-to-End Enterprise Suite & Visual Capt
     await page.goto('/merge-pdf', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: /Try Sample Report/i }).click();
     await expect(page.getByTestId('merge-download-btn')).toBeVisible({ timeout: 25_000 });
-    await page.waitForTimeout(800);
     await expect(page.locator('body')).toContainText('6 bookmark(s) detected');
+    await expect(page.locator('text=Rendering…')).toHaveCount(0, { timeout: 15_000 });
     await page.screenshot({ path: path.join(SHOTS_DIR, '05-merge-pdf-grid.png'), fullPage: true });
 
     // Compress 200KB preset screenshot

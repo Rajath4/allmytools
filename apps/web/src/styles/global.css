@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source "../../../../packages/ui-primitives/src";
+@source "../../../../tools";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {

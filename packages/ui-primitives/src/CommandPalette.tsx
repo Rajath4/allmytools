@@ -10,7 +10,12 @@ export interface CommandPaletteProps {
   localePrefix?: string;
 }
 
-export function CommandPalette({ open, onClose, onOpenPrivacyAudit, onToggleTheme, localePrefix = '' }: CommandPaletteProps) {
+export function CommandPalette(props: CommandPaletteProps) {
+  if (!props.open) return null;
+  return <CommandPaletteDialog {...props} />;
+}
+
+function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, localePrefix = '' }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [activeIdx, setActiveIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -40,8 +45,8 @@ export function CommandPalette({ open, onClose, onOpenPrivacyAudit, onToggleThem
     return [...base, ...actions];
   }, [localePrefix]);
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+  const filterItems = (rawQuery: string) => {
+    const q = rawQuery.trim().toLowerCase();
     if (!q) return items.slice(0, 14);
     return items
       .filter((it) => {
@@ -49,21 +54,13 @@ export function CommandPalette({ open, onClose, onOpenPrivacyAudit, onToggleThem
         return q.split(/\s+/).every((term) => hay.includes(term));
       })
       .slice(0, 16);
-  }, [query, items]);
+  };
+
+  const filtered = useMemo(() => filterItems(query), [query, items]);
 
   useEffect(() => {
-    if (open) {
-      setQuery('');
-      setActiveIdx(0);
-      setTimeout(() => inputRef.current?.focus(), 10);
-    }
-  }, [open]);
-
-  useEffect(() => {
-    setActiveIdx(0);
-  }, [query]);
-
-  if (!open) return null;
+    inputRef.current?.focus();
+  }, []);
 
   const selectItem = (item: CommandPaletteItem) => {
     if (item.id === 'action:privacy') {
@@ -98,7 +95,10 @@ export function CommandPalette({ open, onClose, onOpenPrivacyAudit, onToggleThem
             ref={inputRef}
             type="text"
             value={query}
-            onInput={(e) => setQuery(e.currentTarget.value)}
+            onInput={(e) => {
+              setQuery(e.currentTarget.value);
+              setActiveIdx(0);
+            }}
             onKeyDown={(e) => {
               if (e.key === 'Escape') {
                 e.preventDefault();
@@ -109,9 +109,14 @@ export function CommandPalette({ open, onClose, onOpenPrivacyAudit, onToggleThem
               } else if (e.key === 'ArrowUp') {
                 e.preventDefault();
                 setActiveIdx((i) => Math.max(0, i - 1));
-              } else if (e.key === 'Enter' && filtered[activeIdx]) {
+              } else if (e.key === 'Enter') {
                 e.preventDefault();
-                selectItem(filtered[activeIdx]);
+                const currentMatches = filterItems(e.currentTarget.value);
+                const chosen =
+                  e.currentTarget.value === query
+                    ? currentMatches[activeIdx] || currentMatches[0]
+                    : currentMatches[0];
+                if (chosen) selectItem(chosen);
               }
             }}
             placeholder="Search tools, presets (e.g. 200kb, amazon, passport), or actions…"

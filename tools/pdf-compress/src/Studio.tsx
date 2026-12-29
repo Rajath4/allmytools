@@ -179,7 +179,9 @@ export default function PdfCompressStudio({ initialConfig }: PdfCompressStudioPr
                 <div class="mt-5 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4 text-xs sm:grid-cols-4 dark:border-slate-800">
                   <div>
                     <p class="text-slate-500 dark:text-slate-400">Mode</p>
-                    <p class="font-semibold text-slate-900 capitalize dark:text-slate-100">{result.modeUsed}</p>
+                    <p class="font-semibold text-slate-900 dark:text-slate-100">
+                      {result.modeUsed === 'target-kb' ? 'Target-KB' : result.modeUsed === 'raster-fallback' ? 'Raster Fallback' : result.modeUsed === 'balanced' ? 'Balanced' : 'Lossless'}
+                    </p>
                   </div>
                   <div>
                     <p class="text-slate-500 dark:text-slate-400">Images tuned</p>

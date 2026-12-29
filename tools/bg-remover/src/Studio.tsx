@@ -446,7 +446,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
           multiple
           maxFileSizeMB={maxSizeMB}
           maxBatchCount={20}
-          badgeText={bgFill === '#ffffff' ? 'PURE #FFFFFF READY' : cropPreset !== 'original' ? `PRESET: ${cropPreset.toUpperCase()}` : 'FULL NATIVE HD · WEBGPU ORMBG'}
+          badgeText={bgFill === '#ffffff' ? undefined : cropPreset !== 'original' ? `PRESET: ${cropPreset.toUpperCase()}` : 'FULL NATIVE HD · WEBGPU ORMBG'}
           title="Drop up to 20 images here — or paste Ctrl+V"
           subtitle="JPG, PNG, WebP, AVIF, BMP · Zero uploads · Edge decontamination + Erase/Restore brushes"
           ctaLabel="Choose Images Locally"

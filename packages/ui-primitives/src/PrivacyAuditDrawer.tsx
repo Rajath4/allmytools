@@ -246,18 +246,18 @@ export function PrivacyAuditPanel({ onClose }: { onClose?: () => void }) {
               <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                 {catalogRows.map((row) => (
                   <tr key={row.name} class="text-slate-700 dark:text-slate-300">
-                    <td class="px-3 py-2 font-mono font-medium">{row.name}</td>
-                    <td class="px-3 py-2 tabular-nums">{formatBytes(row.live?.sizeBytes || row.sizeBytes)}</td>
-                    <td class="px-3 py-2 font-mono text-[10px] text-slate-500 dark:text-slate-400">
-                      {(row.live?.sha256 || row.sha256).slice(0, 16)}…
+                    <td class="px-2.5 py-2 font-mono font-medium whitespace-nowrap">{row.name}</td>
+                    <td class="px-2.5 py-2 whitespace-nowrap tabular-nums">{formatBytes(row.live?.sizeBytes || row.sizeBytes)}</td>
+                    <td class="px-2.5 py-2 font-mono text-[10px] whitespace-nowrap text-slate-500 dark:text-slate-400">
+                      {(row.live?.sha256 || row.sha256).slice(0, 12)}…
                     </td>
-                    <td class="px-3 py-2">
+                    <td class="px-2.5 py-2 whitespace-nowrap">
                       {row.live ? (
-                        <span class="rounded bg-teal-50 px-1.5 py-0.5 text-[10px] font-semibold text-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
+                        <span class="inline-block whitespace-nowrap rounded bg-teal-50 px-1.5 py-0.5 text-[10px] font-semibold text-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
                           {row.live.source === 'opfs-cache' ? 'OPFS Verified' : 'Verified'}
                         </span>
                       ) : (
-                        <span class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                        <span class="inline-block whitespace-nowrap rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-400">
                           Lazy ({row.license})
                         </span>
                       )}
@@ -358,7 +358,7 @@ export function PrivacyAuditDrawer({ open, onClose, embedded = false }: PrivacyA
         aria-label="Client-Side Privacy Audit Drawer"
         data-testid="privacy-audit-drawer"
         onClick={(e) => e.stopPropagation()}
-        class="h-full w-full max-w-xl border-l border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-950"
+        class="h-full w-full max-w-2xl border-l border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-950"
       >
         <PrivacyAuditPanel onClose={onClose} />
       </aside>

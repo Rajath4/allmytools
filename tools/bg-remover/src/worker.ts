@@ -72,7 +72,10 @@ async function ensureSession(
     },
   });
 
-  const hasWebGpu = !forceWasmFallback && typeof navigator !== 'undefined' && 'gpu' in navigator;
+  // ORMBG q8 uses MaxPool ceil_mode=1 which onnxruntime-web@1.31.1 WebGPU EP does not yet implement;
+  // route ORMBG directly to fast WASM SIMD for zero-error inference, and keep WebGPU primary for BiRefNet 2K.
+  const modelSupportsWebGpu = modelId !== 'ormbg-q8';
+  const hasWebGpu = !forceWasmFallback && modelSupportsWebGpu && typeof navigator !== 'undefined' && 'gpu' in navigator;
   let provider: 'webgpu' | 'wasm' = hasWebGpu ? 'webgpu' : 'wasm';
 
   // Listen to WebGPU device loss to fall back seamlessly to WASM SIMD
@@ -212,13 +215,46 @@ exposeWorkerHandlers({
     });
 
     const inputName = cached.session.inputNames[0];
-    const inputTensor = new ort.Tensor('float32', inputData, [1, 3, targetSide, targetSide]);
+    let activeProvider = cached.provider;
     let results: ort.InferenceSession.OnnxValueMapType | null = null;
 
+    const runWithSession = async (sess: ort.InferenceSession) => {
+      const inputTensor = new ort.Tensor('float32', inputData, [1, 3, targetSide, targetSide]);
+      try {
+        return await sess.run({ [sess.inputNames[0] || inputName]: inputTensor });
+      } finally {
+        inputTensor.dispose();
+      }
+    };
+
     try {
-      results = await cached.session.run({ [inputName]: inputTensor });
-    } finally {
-      inputTensor.dispose();
+      results = await runWithSession(cached.session);
+    } catch (runErr) {
+      // Automatic seamless fallback to WASM SIMD if WebGPU kernel fails
+      // (e.g. ORMBG MaxPool ceil_mode not yet supported on WebGPU EP or device lost)
+      if (activeProvider === 'webgpu') {
+        ctx.report({
+          phase: 'fallback',
+          percent: 78,
+          message: `Switching ${entry.id} seamlessly to WASM SIMD fallback…`,
+          telemetry: 'WASM SIMD · Fallback',
+        });
+        try {
+          await cached.session.release();
+        } catch {
+          // ignore
+        }
+        forceWasmFallback = true;
+        activeSession = null;
+        const wasmCached = await ensureSession(modelId, ctx.report);
+        activeProvider = wasmCached.provider;
+        results = await runWithSession(wasmCached.session);
+        // Update outputName lookup below via wasmCached
+        cached.session = wasmCached.session;
+        cached.provider = wasmCached.provider;
+      } else {
+        throw runErr;
+      }
     }
 
     ctx.report({
