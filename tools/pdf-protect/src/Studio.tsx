@@ -6,6 +6,8 @@ import {
   CollapsibleSection,
   StudioHeader,
   AlertBanner,
+  ExportNotice,
+  WindowDropOverlay,
   ProgressBanner,
   ChainBar,
   triggerBlobDownload,
@@ -126,6 +128,7 @@ export default function PdfProtectStudio() {
           }}
           class="mx-auto max-w-2xl space-y-4 rounded-xl border border-line bg-surface p-6"
         >
+          <WindowDropOverlay onFiles={(f) => { setFile(f[0]); setOutputBytes(null); }} label="Drop a PDF to protect locally" />
           <div class="flex items-center justify-between border-b border-line pb-3">
             <div class="flex items-center gap-2.5">
               <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-verified/25 bg-verified-soft text-verified-text">
@@ -191,10 +194,11 @@ export default function PdfProtectStudio() {
           </button>
 
           {outputBytes && (
-            <AlertBanner tone="success">
-              Encrypted with PDF 2.0 AES-256 R=6 ({formatBytes(outputBytes.byteLength)}).{' '}
-              {stripMetadata ? 'Info + XMP metadata scrubbed.' : ''}
-            </AlertBanner>
+            <ExportNotice
+              fileName={`${stripExt(file.name)}-protected.pdf`}
+              sizeBytes={outputBytes.byteLength}
+              detail={`AES-256 R=6${stripMetadata ? ' · XMP scrubbed' : ''}`}
+            />
           )}
         </form>
       )}

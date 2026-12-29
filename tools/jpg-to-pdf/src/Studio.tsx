@@ -5,6 +5,8 @@ import {
   Dropzone,
   StudioHeader,
   AlertBanner,
+  ExportNotice,
+  WindowDropOverlay,
   ProgressBanner,
   ChainBar,
   triggerBlobDownload,
@@ -191,7 +193,16 @@ export default function JpgToPdfStudio({ initialConfig }: JpgToPdfStudioProps) {
           onError={setError}
         />
       ) : (
-        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div class="space-y-4">
+          <WindowDropOverlay onFiles={addImages} label="Drop images to append to this PDF" />
+          {outputBytes && (
+            <ExportNotice
+              fileName="images-to-pdf-allmytools.pdf"
+              sizeBytes={outputBytes.byteLength}
+              detail={`${items.length} page(s)`}
+            />
+          )}
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
           <div class="space-y-3 lg:col-span-8">
             <div class="flex items-center justify-between">
               <button
@@ -276,6 +287,7 @@ export default function JpgToPdfStudio({ initialConfig }: JpgToPdfStudioProps) {
               Create & Download PDF
             </button>
           </aside>
+        </div>
         </div>
       )}
 

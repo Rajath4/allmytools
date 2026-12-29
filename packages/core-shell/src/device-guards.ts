@@ -62,6 +62,14 @@ export function getAdaptiveMaxFileSizeMB(manifest: Pick<ToolManifest, 'maxFileSi
   return manifest.maxFileSizeMB;
 }
 
+export function getAdaptiveMaxBatchCount(desktopCap: number, mobileCap = Math.min(20, desktopCap)): number {
+  const profile = detectDeviceProfile();
+  if (profile.isMobile || (profile.deviceMemoryGB !== null && profile.deviceMemoryGB <= 4)) {
+    return mobileCap;
+  }
+  return desktopCap;
+}
+
 export function computeSafeDimensions(
   width: number,
   height: number,

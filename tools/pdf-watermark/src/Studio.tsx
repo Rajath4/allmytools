@@ -6,6 +6,8 @@ import {
   CollapsibleSection,
   StudioHeader,
   AlertBanner,
+  ExportNotice,
+  WindowDropOverlay,
   ProgressBanner,
   ChainBar,
   UnlockPdfModal,
@@ -241,7 +243,16 @@ export default function PdfWatermarkStudio({ initialConfig }: PdfWatermarkStudio
           onError={setError}
         />
       ) : (
-        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div class="space-y-4">
+          <WindowDropOverlay onFiles={(f) => loadFile(f[0])} label="Drop a PDF to annotate locally" />
+          {outputBytes && (
+            <ExportNotice
+              fileName={`${stripExt(file.name)}-annotated.pdf`}
+              sizeBytes={outputBytes.byteLength}
+              detail={`${pageCount} page(s)`}
+            />
+          )}
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Live Page 1 Visual Placement Preview */}
           <div class="flex items-center justify-center rounded-xl border border-line bg-surface-subtle p-6 lg:col-span-7">
             <div class="relative w-full max-w-md overflow-hidden rounded-lg bg-white shadow-lg">
@@ -354,6 +365,7 @@ export default function PdfWatermarkStudio({ initialConfig }: PdfWatermarkStudio
               Apply & Download PDF
             </button>
           </aside>
+        </div>
         </div>
       )}
 

@@ -10,6 +10,7 @@ export interface SplitSliderProps {
   backdropClass?: string;
   aspectRatio?: string;
   alt?: string;
+  testId?: string;
 }
 
 export function SplitSlider({
@@ -22,6 +23,7 @@ export function SplitSlider({
   backdropClass = 'bg-checkerboard',
   aspectRatio = '4 / 3',
   alt = 'Before and after comparison',
+  testId = 'split-slider',
 }: SplitSliderProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState(initialPosition);
@@ -38,7 +40,7 @@ export function SplitSlider({
   return (
     <div
       ref={containerRef}
-      data-testid="split-slider"
+      data-testid={testId}
       tabIndex={0}
       role="slider"
       aria-label="Before and after comparison slider"

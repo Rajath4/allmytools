@@ -5,6 +5,8 @@ import {
   Dropzone,
   StudioHeader,
   AlertBanner,
+  ExportNotice,
+  WindowDropOverlay,
   ProgressBanner,
   ChainBar,
   UnlockPdfModal,
@@ -30,6 +32,7 @@ export default function PdfSplitStudio() {
   const [progress, setProgress] = useState<{ percent: number; message: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [lastPdfBytes, setLastPdfBytes] = useState<Uint8Array | null>(null);
+  const [lastExport, setLastExport] = useState<{ fileName: string; sizeBytes: number; detail?: string } | null>(null);
   const [pendingLocked, setPendingLocked] = useState<{ file: File; error?: string } | null>(null);
   const maxSizeMB = useMemo(() => getAdaptiveMaxFileSizeMB(pdfSplitManifest), []);
 
@@ -152,13 +155,16 @@ export default function PdfSplitStudio() {
       if (outParts.length === 1) {
         setLastPdfBytes(outParts[0].bytes);
         triggerBlobDownload(outParts[0].bytes, outParts[0].name, 'application/pdf');
+        setLastExport({ fileName: outParts[0].name, sizeBytes: outParts[0].bytes.byteLength, detail: '1 file' });
       } else {
         const { zipSync } = await import('@allmytools/pdf-shared-engine');
         const map: Record<string, Uint8Array> = {};
         for (const p of outParts) map[p.name] = p.bytes;
         const zip = zipSync(map, { level: 0 });
+        const zipName = `${stripExt(file.name)}-split-${outParts.length}-parts.zip`;
         setLastPdfBytes(outParts[0].bytes);
-        triggerBlobDownload(zip, `${stripExt(file.name)}-split-${outParts.length}-parts.zip`, 'application/zip');
+        triggerBlobDownload(zip, zipName, 'application/zip');
+        setLastExport({ fileName: zipName, sizeBytes: zip.byteLength, detail: `${outParts.length} PDFs` });
       }
       setProgress(null);
     } catch (err) {
@@ -172,6 +178,7 @@ export default function PdfSplitStudio() {
     setBytes(null);
     setThumbs({});
     setLastPdfBytes(null);
+    setLastExport(null);
     setError(null);
   };
 
@@ -205,7 +212,10 @@ export default function PdfSplitStudio() {
           onError={setError}
         />
       ) : (
-        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div class="space-y-4">
+          <WindowDropOverlay onFiles={(f) => loadFile(f[0])} label="Drop a PDF to split locally" />
+          {lastExport && <ExportNotice fileName={lastExport.fileName} sizeBytes={lastExport.sizeBytes} detail={lastExport.detail} />}
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
           <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:col-span-8">
             {Array.from({ length: pageCount }, (_, i) => i + 1).map((p) => {
               const isCut = cutAfterPages.has(p);
@@ -301,6 +311,7 @@ export default function PdfSplitStudio() {
               Split & Download
             </button>
           </aside>
+        </div>
         </div>
       )}
 

@@ -52,8 +52,8 @@
 
 ### Screen 2 — Unified Studio Anatomy (All 10 Utilities)
 - **Unified `<StudioHeader>`:** Left shows active file telemetry (`filename · dims/pages · size`) or concise pre-drop specs; right shows `<TelemetryPill>` + consistent 1-click **`Reset`** trigger whenever files are loaded.
-- **Pre-Drop Workbench:** Fixed-height `<Dropzone>` (`CLS = 0.00`) with primary Carbon CTA (`Select Images` / `Select PDF`) and 1-click local `"Try Sample ..."` loader. Never duplicates preset header badges.
-- **Active Workspace:** `lg:col-span-8` interactive canvas / virtualized page grid paired with `lg:col-span-4` inspector (or centered `max-w-xl` card for Protect/Unlock), unlocked pro controls inside `<CollapsibleSection>`, accessible `<ProgressBanner>`, `<AlertBanner>`, and post-completion `<ChainBar>` (`Continue in:`).
+- **Pre-Drop Workbench:** Fixed-height `<Dropzone>` (`CLS = 0.00`) with full-viewport `<WindowDropOverlay>` (ignoring internal page-reorder drags), primary Carbon CTA (`Select Images` / `Select PDF`), and 1-click local `"Try Sample ..."` loader. On visual image tools like `/remove-background`, a compact desktop `lg:col-span-5` **Engine Output Preview** card renders an interactive Before/After specimen from our actual local model (`Portrait` / `Product` switchable).
+- **Active Workspace:** `lg:col-span-8` interactive canvas / virtualized page grid paired with `lg:col-span-4` inspector (or centered `max-w-xl` card for Protect/Unlock), unlocked pro controls inside `<CollapsibleSection>`, accessible `<ProgressBanner>`, `<AlertBanner>`, verified `<ExportNotice>` post-download, `<WindowDropOverlay>` for drag-appending/replacing files, and post-completion `<ChainBar>` (`Continue in:`).
 
 ### Screen 3 — Programmatic SEO Presets & Mobile 390px
 - **Desktop Preset (`/compress-pdf-to-200kb`, `/remove-background-amazon`, etc.):** Breadcrumbs → single Preset Spec tag → H1 → pre-locked studio → Bespoke Specification Table → 3-Step Guide → Edge Cases & Q&A → Related Presets & Tools mesh.

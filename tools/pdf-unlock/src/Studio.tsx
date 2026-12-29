@@ -5,6 +5,8 @@ import {
   Dropzone,
   StudioHeader,
   AlertBanner,
+  ExportNotice,
+  WindowDropOverlay,
   ProgressBanner,
   ChainBar,
   triggerBlobDownload,
@@ -90,6 +92,7 @@ export default function PdfUnlockStudio() {
         />
       ) : (
         <form onSubmit={handleUnlock} class="mx-auto max-w-xl space-y-4 rounded-xl border border-line bg-surface p-6">
+          <WindowDropOverlay onFiles={(f) => { setFile(f[0]); setOutputBytes(null); setError(null); }} label="Drop a locked PDF to unlock locally" />
           <div class="border-b border-line pb-3">
             <p class="text-sm font-semibold text-ink">{file.name}</p>
             <p class="font-mono text-xs text-ink-muted tabular-nums">{formatBytes(file.size)}</p>
@@ -118,9 +121,11 @@ export default function PdfUnlockStudio() {
           </button>
 
           {outputBytes && (
-            <AlertBanner tone="success">
-              Unlocked cleanly ({formatBytes(outputBytes.byteLength)}). Continue directly in another tool below.
-            </AlertBanner>
+            <ExportNotice
+              fileName={`${stripExt(file.name)}-unlocked.pdf`}
+              sizeBytes={outputBytes.byteLength}
+              detail="Decrypted in memory"
+            />
           )}
         </form>
       )}

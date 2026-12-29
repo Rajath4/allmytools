@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { formatBytes, detectDeviceProfile, getAdaptiveMaxFileSizeMB, getToolLiteById } from '@allmytools/core-shell/client';
+import { formatBytes, detectDeviceProfile, getAdaptiveMaxFileSizeMB, getAdaptiveMaxBatchCount, getToolLiteById } from '@allmytools/core-shell/client';
 import { readAndPurgeHandoff, recordVerifiedEngine } from '@allmytools/storage-opfs';
 import { WorkerRpcClient } from '@allmytools/worker-bridge';
 import {
@@ -8,6 +8,8 @@ import {
   CollapsibleSection,
   StudioHeader,
   AlertBanner,
+  ExportNotice,
+  WindowDropOverlay,
   ProgressBanner,
   ChainBar,
   triggerBlobDownload,
@@ -88,6 +90,25 @@ const EXTRA_SAMPLES = [
   { label: 'Product (Sneakers)', url: '/samples/sample-product.jpg', name: 'sample-product.jpg' },
   { label: 'Pet (Puppies)', url: '/samples/sample-pet.jpg', name: 'sample-pet.jpg' },
 ];
+
+const SPECIMENS = {
+  portrait: {
+    label: 'Portrait',
+    beforeUrl: '/samples/specimen-portrait-before.webp',
+    afterUrl: '/samples/specimen-portrait-after.webp',
+    sampleUrl: '/samples/sample-portrait.jpg',
+    sampleName: 'sample-portrait.jpg',
+    caption: 'Hair strands & edge decontamination',
+  },
+  product: {
+    label: 'Product',
+    beforeUrl: '/samples/specimen-product-before.webp',
+    afterUrl: '/samples/specimen-product-after.webp',
+    sampleUrl: '/samples/sample-product.jpg',
+    sampleName: 'sample-product.jpg',
+    caption: 'Crisp studio contour isolation',
+  },
+} as const;
 
 interface ComposeOptions {
   decontamStrength: number;
@@ -325,6 +346,10 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
   const [activeId, setActiveId] = useState<string | null>(null);
   const [progress, setProgress] = useState<{ percent: number; message: string; telemetry?: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [lastExport, setLastExport] = useState<{ fileName: string; sizeBytes: number; detail?: string } | null>(null);
+  const [specimenKey, setSpecimenKey] = useState<'portrait' | 'product'>(
+    initCrop === 'amazon' ? 'product' : 'portrait'
+  );
   const [telemetryLabel, setTelemetryLabel] = useState('Detecting GPU / WASM…');
 
   // AI Engine & Refinement controls
@@ -380,6 +405,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
 
   const activeItem = useMemo(() => items.find((i) => i.id === activeId) || items[0] || null, [items, activeId]);
   const maxSizeMB = useMemo(() => getAdaptiveMaxFileSizeMB(bgRemoverLite as never), []);
+  const maxBatchCount = useMemo(() => getAdaptiveMaxBatchCount(bgRemoverLite.maxBatchCount, 20), []);
 
   const ensureRpc = () => {
     if (!rpcRef.current) {
@@ -665,8 +691,10 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
 
   const processFiles = async (incoming: File[], overrideModel?: BgModelPreference) => {
     setError(null);
+    setLastExport(null);
     const chosenModel = overrideModel || modelPref;
-    const batch = incoming.slice(0, bgRemoverLite.maxBatchCount);
+    const remaining = Math.max(0, maxBatchCount - items.length);
+    const batch = incoming.slice(0, remaining || maxBatchCount);
 
     for (let i = 0; i < batch.length; i++) {
       try {
@@ -802,7 +830,13 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
   const handleDownloadActive = async () => {
     if (!activeItem) return;
     const { blob, ext } = await renderItemBlob(activeItem);
-    triggerBlobDownload(blob, `${stripExt(activeItem.file.name)}-nobg.${ext}`, blob.type);
+    const fileName = `${stripExt(activeItem.file.name)}-nobg.${ext}`;
+    triggerBlobDownload(blob, fileName, blob.type);
+    setLastExport({
+      fileName,
+      sizeBytes: blob.size,
+      detail: outputDims ? `${outputDims.w}×${outputDims.h}px` : undefined,
+    });
   };
 
   const handleCopyPng = async () => {
@@ -835,7 +869,9 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
         );
       }
       const zipped = zipSync(entries, { level: 0 });
-      triggerBlobDownload(zipped, `allmytools-cutouts-${items.length}.zip`, 'application/zip');
+      const zipName = `allmytools-cutouts-${items.length}.zip`;
+      triggerBlobDownload(zipped, zipName, 'application/zip');
+      setLastExport({ fileName: zipName, sizeBytes: zipped.byteLength, detail: `${items.length} images` });
     } finally {
       setZipping(false);
     }
@@ -877,8 +913,11 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
     for (const it of items) URL.revokeObjectURL(it.originalUrl);
     setItems([]);
     setActiveId(null);
+    setLastExport(null);
     setError(null);
   };
+
+  const activeSpecimen = SPECIMENS[specimenKey];
 
   return (
     <div class="space-y-4">
@@ -886,7 +925,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
         meta={
           activeItem
             ? `${activeItem.file.name} · ${activeItem.width}×${activeItem.height}px (${formatBytes(activeItem.file.size)})`
-            : 'Native resolution · Hair decontamination · Local WebGPU / WASM'
+            : `Native resolution · Hair decontamination · Up to ${maxBatchCount} images`
         }
         telemetryLabel={telemetryLabel}
         telemetryTone={progress ? 'compute' : 'ready'}
@@ -897,40 +936,93 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
       {error && <AlertBanner tone="error">{error}</AlertBanner>}
 
       {!activeItem ? (
-        <div class="space-y-3">
-          <Dropzone
-            accept="image/jpeg,image/png,image/webp,image/avif,image/bmp"
-            multiple
-            maxFileSizeMB={maxSizeMB}
-            maxBatchCount={20}
-            title="Drop up to 20 images here, or paste (Ctrl+V)"
-            subtitle="JPG, PNG, WebP, AVIF, BMP · Native resolution with edge-aware refinement"
-            ctaLabel="Select Images"
-            sampleLabel="Try Sample Portrait"
-            sampleUrl="/samples/sample-portrait.jpg"
-            sampleName="sample-portrait.jpg"
-            onFiles={processFiles}
-            onError={setError}
-          />
+        <div class="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
+          <div class="flex flex-col gap-3 lg:col-span-7">
+            <Dropzone
+              accept="image/jpeg,image/png,image/webp,image/avif,image/bmp"
+              multiple
+              fullHeight
+              maxFileSizeMB={maxSizeMB}
+              maxBatchCount={maxBatchCount}
+              title={`Drop up to ${maxBatchCount} images here, or paste (Ctrl+V)`}
+              subtitle="JPG, PNG, WebP, AVIF, BMP · Native resolution with edge-aware refinement"
+              ctaLabel="Select Images"
+              sampleLabel="Try Sample Portrait"
+              sampleUrl="/samples/sample-portrait.jpg"
+              sampleName="sample-portrait.jpg"
+              onFiles={processFiles}
+              onError={setError}
+            />
 
-          {/* 1-click real photo sample gallery for instant quality verification */}
-          <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-ink-muted">
-            <span class="font-medium">Sample assets:</span>
-            {EXTRA_SAMPLES.map((s) => (
+            {/* 1-click real photo sample bar for instant live testing */}
+            <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-ink-muted">
+              <span class="font-medium">Live samples:</span>
+              {EXTRA_SAMPLES.map((s) => (
+                <button
+                  key={s.url}
+                  type="button"
+                  onClick={() => handleLoadSampleUrl(s.url, s.name)}
+                  class="inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink-2 transition-colors duration-100 hover:border-accent hover:text-ink"
+                >
+                  <img src={s.url} alt="" class="h-4 w-4 rounded-xs object-cover" loading="lazy" />
+                  {s.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Interactive Before/After Engine Output Specimen (real local model cutout) */}
+          <div class="flex flex-col justify-between rounded-xl border border-line bg-surface p-3 lg:col-span-5">
+            <div class="mb-2 flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
+                Engine Output Preview
+              </span>
+              <div class="inline-flex rounded-md border border-line bg-surface-subtle p-0.5 text-[11px] font-medium">
+                {(['portrait', 'product'] as const).map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => setSpecimenKey(k)}
+                    class={`cursor-pointer rounded px-2 py-0.5 transition-colors duration-100 ${
+                      specimenKey === k ? 'bg-surface font-semibold text-ink shadow-xs' : 'text-ink-muted hover:text-ink'
+                    }`}
+                  >
+                    {SPECIMENS[k].label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <SplitSlider
+              key={specimenKey}
+              testId="specimen-slider"
+              beforeUrl={activeSpecimen.beforeUrl}
+              afterUrl={activeSpecimen.afterUrl}
+              beforeLabel="Original"
+              afterLabel="Cutout"
+              initialPosition={52}
+              aspectRatio="4 / 3"
+              alt={`${activeSpecimen.label} cutout preview`}
+            />
+
+            <div class="mt-2.5 flex items-center justify-between gap-2 text-[11px]">
+              <span class="truncate text-ink-muted">{activeSpecimen.caption}</span>
               <button
-                key={s.url}
                 type="button"
-                onClick={() => handleLoadSampleUrl(s.url, s.name)}
-                class="inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink-2 transition-colors duration-100 hover:border-accent hover:text-ink"
+                onClick={() => handleLoadSampleUrl(activeSpecimen.sampleUrl, activeSpecimen.sampleName)}
+                class="shrink-0 cursor-pointer font-semibold text-accent-text hover:underline"
               >
-                <img src={s.url} alt="" class="h-4 w-4 rounded-xs object-cover" loading="lazy" />
-                {s.label}
+                Open in studio →
               </button>
-            ))}
+            </div>
           </div>
         </div>
       ) : (
         <div class="space-y-4">
+          <WindowDropOverlay onFiles={processFiles} label="Drop images to add to this batch" />
+          {lastExport && (
+            <ExportNotice fileName={lastExport.fileName} sizeBytes={lastExport.sizeBytes} detail={lastExport.detail} />
+          )}
           {activeItem.safariScaled && (
             <AlertBanner tone="warn">
               Safari 16 MP guard: Image scaled to {activeItem.width}×{activeItem.height}px to stay within iOS canvas memory limits.
@@ -1000,7 +1092,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                   )}
 
                   <label class="inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-2.5 py-1 text-xs font-medium text-ink transition-colors duration-100 hover:border-ink/40">
-                    + Add ({items.length}/20)
+                    + Add ({items.length}/{maxBatchCount})
                     <input
                       type="file"
                       accept="image/*"
@@ -1740,14 +1832,17 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                     </div>
                   ))}
                 </div>
-                <button
-                  type="button"
-                  disabled={zipping}
-                  onClick={handleDownloadZip}
-                  class="min-h-[38px] cursor-pointer rounded-lg bg-action px-3.5 py-2 text-xs font-semibold text-action-ink hover:bg-action-hover"
-                >
-                  {zipping ? 'Packing ZIP…' : `Download All (${items.length}) .ZIP`}
-                </button>
+                <div class="flex flex-wrap items-center gap-3">
+                  <span class="text-[11px] text-ink-muted">Active style &amp; format apply to all {items.length} images</span>
+                  <button
+                    type="button"
+                    disabled={zipping}
+                    onClick={handleDownloadZip}
+                    class="min-h-[38px] cursor-pointer rounded-lg bg-action px-3.5 py-2 text-xs font-semibold text-action-ink hover:bg-action-hover"
+                  >
+                    {zipping ? 'Packing ZIP…' : `Download All (${items.length}) .ZIP`}
+                  </button>
+                </div>
               </div>
             )}
 

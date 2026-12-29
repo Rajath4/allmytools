@@ -5,6 +5,8 @@ import {
   Dropzone,
   StudioHeader,
   AlertBanner,
+  ExportNotice,
+  WindowDropOverlay,
   ProgressBanner,
   ChainBar,
   UnlockPdfModal,
@@ -210,6 +212,14 @@ export default function PdfOrganizeStudio({ initialConfig: _initialConfig }: Pdf
         />
       ) : (
         <div class="space-y-4">
+          <WindowDropOverlay onFiles={(f) => loadFile(f[0])} label="Drop a PDF to organize locally" />
+          {outputBytes && (
+            <ExportNotice
+              fileName={`${stripExt(file.name)}-organized.pdf`}
+              sizeBytes={outputBytes.byteLength}
+              detail={`${pages.length} page(s)`}
+            />
+          )}
           <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-surface px-3 py-2">
             <div class="flex flex-wrap items-center gap-1.5">
               <button type="button" onClick={() => rotateSelected(90)} class="min-h-[34px] cursor-pointer rounded-lg border border-line bg-surface-subtle px-2.5 py-1.5 text-xs font-medium text-ink-2 hover:border-line-strong hover:text-ink">

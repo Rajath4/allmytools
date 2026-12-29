@@ -19,14 +19,14 @@ export const TOOL_REGISTRY: ToolManifest[] = [
     shortName: 'Remove Background',
     tagline: 'Native-resolution cutouts with WebGPU BiRefNet, hair matting, and edge brush',
     description:
-      'Remove image backgrounds at full native resolution locally via WebGPU BiRefNet Lite HD + ORMBG q8 fallback. Features multi-level hair decontamination, native-res guided edge snap, Magic Edge Brush, drop shadows, sticker outlines, and 20-image batch ZIP.',
+      'Remove image backgrounds at full native resolution locally via WebGPU BiRefNet Lite HD + ORMBG q8 fallback. Features multi-level hair decontamination, native-res guided edge snap, edge-aware brush refinement, drop shadows, outlines, and up to 50-image batch ZIP.',
     category: 'image',
     phase: 1,
     acceptsMime: ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/bmp'],
     acceptsExt: ['.jpg', '.jpeg', '.png', '.webp', '.avif', '.bmp'],
     maxFileSizeMB: 50,
     mobileMaxFileSizeMB: 25,
-    maxBatchCount: 20,
+    maxBatchCount: 50,
     requiresCOI: false,
     sampleAssetUrl: '/samples/sample-portrait.jpg',
     sampleAssetName: 'sample-portrait.jpg',
@@ -56,7 +56,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       h1: 'AI Background Remover — Free Full-Res HD, Zero Uploads',
       metaDescription:
         'Remove image backgrounds in full native HD directly inside your browser via WebGPU BiRefNet AI. Multi-level hair decontamination, Magic Edge Brush, shadows, outlines & batch ZIP.',
-      highlights: ['BiRefNet WebGPU SOTA Hair/Fur', 'Multi-Level Color Decontamination', 'Magic Edge Brush + Shadows/Outlines', 'Full Native HD · 20-Image Batch'],
+      highlights: ['BiRefNet WebGPU Hair & Fur Matting', 'Multi-Level Color Decontamination', 'Edge-Aware Brush, Shadows & Outlines', 'Full Native Resolution · 50-Image Batch'],
       howToSteps: [
         { title: 'Drop, paste, or try a real photo', body: 'Accepts JPG, PNG, WebP, AVIF, and BMP up to 50 MB desktop (25 MB mobile) with automatic EXIF upright handling.' },
         { title: 'BiRefNet WebGPU AI + Matting Engine', body: 'Runs MIT BiRefNet Lite HD on hardware WebGPU (~2s) or Apache-2.0 ORMBG q8 on WASM SIMD, followed by native-resolution guided edge snap and multi-level color decontamination.' },
@@ -68,6 +68,8 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       ],
       qa: [
         { q: 'Is it really free at full resolution?', a: 'Yes. Because inference runs on your own device GPU/CPU, there are zero server costs, zero credits, and no 500px paywalls.' },
+        { q: 'Does removing a background add an "AI-generated" metadata tag?', a: 'No. Exported PNG, WebP, and JPG files are rendered directly from clean browser Canvas buffers with zero C2PA AI-content labels, watermarks, or vendor EXIF tags—safe for Amazon, Shopify, TikTok, and Instagram.' },
+        { q: 'Can I bulk-remove backgrounds from up to 50 product photos?', a: 'Yes. Drop up to 50 images on desktop (20 on mobile), apply consistent white, gradient, shadow, or 2000×2000px framing across the batch, and download a single local ZIP archive.' },
         { q: 'Are my photos uploaded anywhere?', a: 'Never. Strict Content-Security-Policy headers block all third-party network traffic and zero bytes of your image leave your browser.' },
       ],
     },

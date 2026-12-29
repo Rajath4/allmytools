@@ -86,12 +86,12 @@ Every tool in `tools/<id>/src/Studio.tsx` MUST implement the identical interacti
 
 1. **Sticky Top Shell (`48px`):** Swappable `<BrandMark />` + `allmytools.app` | Center `⌘K` Search trigger | Live Execution Status pill (`● 0 B Uploaded` on local routes; `Cloud-Assisted · Zero-Retention` on approved `hybrid`/`server` routes) | Language selector | Light/Dark theme toggle.
 2. **Unified `<StudioHeader>`:** Every studio starts with `<StudioHeader>` showing active file specs (or concise pre-drop capability line) on the left, and `<TelemetryPill>` + 1-click **`Reset`** action (whenever files are loaded) on the right.
-3. **Fixed-Height Pre-Drop Workbench (`CLS = 0.00`):** `<Dropzone>` reserves `min-h-[256px]` / `sm:min-h-[276px]` with subtle optical drafting-dot backdrop, clipboard paste (`⌘V`/`Ctrl+V`), primary Carbon CTA, and 1-click local `"Try Sample ..."` button. Never duplicate the page's preset badge inside the Dropzone.
+3. **Fixed-Height Pre-Drop Workbench (`CLS = 0.00`) & Window-Wide Drop:** `<Dropzone>` reserves `min-h-[256px]` / `sm:min-h-[276px]` with subtle optical drafting-dot backdrop, full-viewport `<WindowDropOverlay>` (ignoring internal DOM drag-reorders), clipboard paste (`⌘V`/`Ctrl+V`), primary Carbon CTA, and 1-click local `"Try Sample ..."` button. For visual transformation tools (like Background Remover), pair the pre-drop dropzone on desktop (`lg:col-span-7` / `lg:col-span-5`) with an interactive **real-output Before/After specimen** using pre-computed `< 60 KB` WebP outputs from our actual model (`testId="specimen-slider"`). Never duplicate the page's preset badge inside the Dropzone.
 4. **Workspace Architecture:**
    - Visual/multi-control tools: `lg:grid-cols-12` (`lg:col-span-8` primary canvas/grid + `lg:col-span-4` sticky right inspector).
    - Single-form security tools (Protect/Unlock): Centered `max-w-xl` / `max-w-2xl` surface card with full keyboard `Enter` submit.
    - Simple 1-click controls + primary Export CTA always visible above the fold; unlocked advanced parameters tucked cleanly inside `<CollapsibleSection>` accordions.
-5. **Unified Feedback & Chaining:** Use `<ProgressBanner>` (`aria-live="polite"`), `<AlertBanner>` (`role="alert"`), `<UnlockPdfModal>` (for encrypted PDFs), and `<ChainBar>` (`Continue in:`) post-completion.
+5. **Unified Feedback, Export Proof & Chaining:** Use `<ProgressBanner>` (`aria-live="polite"`), `<AlertBanner>` (`role="alert"`), `<ExportNotice>` (exact saved filename + byte count + `0 B uploaded` post-download), `<UnlockPdfModal>` (for encrypted PDFs), `<WindowDropOverlay>` (for drag-appending/replacing files in active studios), and `<ChainBar>` (`Continue in:`) post-completion.
 6. **Cross-Device Ergonomics (Desktop, Tablet & Mobile 390px):**
    - Zero horizontal overflow (`scrollWidth <= innerWidth`) on every route at 390px.
    - Touch targets `>= 40px` (`min-h-10`) on primary actions and toolbar triggers.

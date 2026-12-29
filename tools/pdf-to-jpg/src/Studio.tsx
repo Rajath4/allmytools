@@ -5,6 +5,8 @@ import {
   Dropzone,
   StudioHeader,
   AlertBanner,
+  ExportNotice,
+  WindowDropOverlay,
   ProgressBanner,
   ChainBar,
   UnlockPdfModal,
@@ -37,6 +39,7 @@ export default function PdfToJpgStudio({ initialConfig }: PdfToJpgStudioProps) {
   const [error, setError] = useState<string | null>(null);
   const [pendingLocked, setPendingLocked] = useState<{ file: File; error?: string } | null>(null);
   const [exportedFiles, setExportedFiles] = useState<File[]>([]);
+  const [lastExport, setLastExport] = useState<{ fileName: string; sizeBytes: number; detail?: string } | null>(null);
   const poolRef = useRef<{ load: (b: Uint8Array, pw?: string) => Promise<number>; renderThumbnail: (p: number, w?: number) => Promise<string>; renderPageToBlob: (p: number, dpi: number, fmt: ImgFmt, q: number) => Promise<{ blob: Blob; width: number; height: number }>; dispose: () => void } | null>(null);
   const maxSizeMB = useMemo(() => getAdaptiveMaxFileSizeMB(pdfToJpgManifest), []);
 
@@ -109,12 +112,15 @@ export default function PdfToJpgStudio({ initialConfig }: PdfToJpgStudioProps) {
       setExportedFiles(outFiles);
       if (outFiles.length === 1) {
         triggerBlobDownload(outFiles[0], outFiles[0].name, outFiles[0].type);
+        setLastExport({ fileName: outFiles[0].name, sizeBytes: outFiles[0].size, detail: `${dpi} DPI` });
       } else {
         const { zipSync } = await import('@allmytools/pdf-shared-engine');
         const map: Record<string, Uint8Array> = {};
         for (const f of outFiles) map[f.name] = new Uint8Array(await f.arrayBuffer());
         const zip = zipSync(map, { level: 0 });
-        triggerBlobDownload(zip, `${stripExt(file.name)}-${dpi}dpi-${ext}.zip`, 'application/zip');
+        const zipName = `${stripExt(file.name)}-${dpi}dpi-${ext}.zip`;
+        triggerBlobDownload(zip, zipName, 'application/zip');
+        setLastExport({ fileName: zipName, sizeBytes: zip.byteLength, detail: `${outFiles.length} images · ${dpi} DPI` });
       }
       setProgress(null);
     } catch (err) {
@@ -131,6 +137,7 @@ export default function PdfToJpgStudio({ initialConfig }: PdfToJpgStudioProps) {
     setThumbs({});
     setSelected(new Set());
     setExportedFiles([]);
+    setLastExport(null);
     setError(null);
   };
 
@@ -164,7 +171,10 @@ export default function PdfToJpgStudio({ initialConfig }: PdfToJpgStudioProps) {
           onError={setError}
         />
       ) : (
-        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div class="space-y-4">
+          <WindowDropOverlay onFiles={(f) => loadFile(f[0])} label="Drop a PDF to convert to images locally" />
+          {lastExport && <ExportNotice fileName={lastExport.fileName} sizeBytes={lastExport.sizeBytes} detail={lastExport.detail} />}
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
           <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:col-span-8">
             {Array.from({ length: pageCount }, (_, i) => i + 1).map((p) => {
               const isSel = selected.has(p);
@@ -249,6 +259,7 @@ export default function PdfToJpgStudio({ initialConfig }: PdfToJpgStudioProps) {
               <button type="button" onClick={() => setSelected(new Set())} class="cursor-pointer hover:text-ink hover:underline">Clear Selection</button>
             </div>
           </aside>
+        </div>
         </div>
       )}
 

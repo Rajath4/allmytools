@@ -52,6 +52,8 @@ test.describe('allmytools.app — Full End-to-End Enterprise Suite & Visual Capt
   test('BG Remover studio post-inference split slider, brush refine & OPFS chain to Image-to-PDF', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/remove-background', { waitUntil: 'networkidle' });
+    await expect(page.getByTestId('specimen-slider')).toBeVisible({ timeout: 15_000 });
+    await page.screenshot({ path: path.join(SHOTS_DIR, '03b-bg-remover-pre-drop.png'), fullPage: true });
     await page.getByRole('button', { name: /Try Sample Portrait/i }).click();
     await expect(page.getByTestId('split-slider')).toBeVisible({ timeout: 75_000 });
 

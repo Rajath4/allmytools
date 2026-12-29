@@ -3,6 +3,8 @@ export * from './icons';
 export * from './download';
 export * from './StudioHeader';
 export * from './AlertBanner';
+export * from './ExportNotice';
+export * from './WindowDropOverlay';
 export * from './Dropzone';
 export * from './SplitSlider';
 export * from './CollapsibleSection';

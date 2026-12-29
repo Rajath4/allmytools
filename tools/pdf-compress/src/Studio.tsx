@@ -6,6 +6,8 @@ import {
   CollapsibleSection,
   StudioHeader,
   AlertBanner,
+  ExportNotice,
+  WindowDropOverlay,
   ProgressBanner,
   ChainBar,
   UnlockPdfModal,
@@ -36,6 +38,7 @@ export default function PdfCompressStudio({ initialConfig }: PdfCompressStudioPr
 
   const [progress, setProgress] = useState<{ percent: number; message: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [lastExport, setLastExport] = useState<{ fileName: string; sizeBytes: number } | null>(null);
   const [result, setResult] = useState<{
     bytes: Uint8Array;
     originalBytes: number;
@@ -116,6 +119,7 @@ export default function PdfCompressStudio({ initialConfig }: PdfCompressStudioPr
     setFile(null);
     setRawBytes(null);
     setResult(null);
+    setLastExport(null);
     setError(null);
   };
 
@@ -149,7 +153,10 @@ export default function PdfCompressStudio({ initialConfig }: PdfCompressStudioPr
           onError={setError}
         />
       ) : (
-        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div class="space-y-4">
+          <WindowDropOverlay onFiles={(f) => acceptFile(f[0])} label="Drop a PDF to compress locally" />
+          {lastExport && <ExportNotice fileName={lastExport.fileName} sizeBytes={lastExport.sizeBytes} />}
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Left Delta Summary Card */}
           <div class="space-y-4 lg:col-span-8">
             <div class="rounded-xl border border-line bg-surface p-6">
@@ -174,7 +181,11 @@ export default function PdfCompressStudio({ initialConfig }: PdfCompressStudioPr
                   <button
                     type="button"
                     data-testid="compress-download-btn"
-                    onClick={() => triggerBlobDownload(result.bytes, `${stripExt(file.name)}-compressed.pdf`, 'application/pdf')}
+                    onClick={() => {
+                      const outName = `${stripExt(file.name)}-compressed.pdf`;
+                      triggerBlobDownload(result.bytes, outName, 'application/pdf');
+                      setLastExport({ fileName: outName, sizeBytes: result.bytes.byteLength });
+                    }}
                     class="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-lg bg-action px-5 py-2.5 text-sm font-semibold text-action-ink transition-colors duration-100 hover:bg-action-hover"
                   >
                     <IconDownload size={16} />
@@ -318,6 +329,7 @@ export default function PdfCompressStudio({ initialConfig }: PdfCompressStudioPr
               </label>
             </CollapsibleSection>
           </aside>
+        </div>
         </div>
       )}
 

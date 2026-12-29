@@ -110,6 +110,8 @@ Always compose new studios from these shared primitives instead of re-implementi
 | `<TelemetryPill>` | Live engine status (`ready` emerald LED, `compute` pulsing vermilion LED, `warn` amber LED) |
 | `<ProgressBanner>` | Accessible `aria-live="polite"` progress bar with optional telemetry and cancel trigger |
 | `<AlertBanner>` | Unified `error` / `warn` / `info` / `success` inline alert (`role="alert"` on errors) |
+| `<ExportNotice>` | Verified post-download confirmation strip displaying exact saved filename, byte size, and `0 B uploaded` |
+| `<WindowDropOverlay>` | Full-viewport OS file drag overlay (ignores internal DOM drag-reorder) preventing accidental browser file navigation |
 | `<CollapsibleSection>` | Progressive disclosure accordion for unlocked pro-grade controls |
 | `<SplitSlider>` | 60fps pointer-captured Before/After comparator with Signal Vermilion precision beam |
 | `<ChainBar>` | Post-completion `Continue in:` zero-copy OPFS handoff strip |

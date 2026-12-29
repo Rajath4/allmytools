@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect } from 'preact/hooks';
 import { formatBytes } from '@allmytools/core-shell/client';
 import { IconUpload } from './icons';
+import { WindowDropOverlay } from './WindowDropOverlay';
 
 export interface DropzoneProps {
   accept: string;
@@ -19,6 +20,7 @@ export interface DropzoneProps {
   onFiles: (files: File[]) => void;
   onError?: (msg: string) => void;
   compact?: boolean;
+  fullHeight?: boolean;
   testId?: string;
 }
 
@@ -39,6 +41,7 @@ export function Dropzone({
   onFiles,
   onError,
   compact = false,
+  fullHeight = false,
   testId = 'smart-dropzone',
 }: DropzoneProps) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -99,21 +102,26 @@ export function Dropzone({
   };
 
   return (
-    <div
-      data-testid={testId}
-      onDragOver={(e) => {
-        e.preventDefault();
-        setDragActive(true);
-      }}
-      onDragLeave={() => setDragActive(false)}
-      onDrop={(e) => {
-        e.preventDefault();
-        setDragActive(false);
-        if (e.dataTransfer?.files?.length) validateAndEmit(e.dataTransfer.files);
-      }}
-      class={`bg-workbench-grid relative flex flex-col items-center justify-center rounded-xl border border-dashed text-center transition-colors duration-100 ${
-        compact ? 'min-h-[168px] px-5 py-6' : 'min-h-[256px] px-5 py-9 sm:min-h-[276px] sm:px-8'
-      } ${
+    <>
+      <WindowDropOverlay onFiles={validateAndEmit} label={title} />
+      <div
+        data-testid={testId}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragActive(true);
+        }}
+        onDragLeave={() => setDragActive(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          (e as unknown as { __amtHandled?: boolean }).__amtHandled = true;
+          setDragActive(false);
+          if (e.dataTransfer?.files?.length) validateAndEmit(e.dataTransfer.files);
+        }}
+        class={`bg-workbench-grid relative flex flex-col items-center justify-center rounded-xl border border-dashed text-center transition-colors duration-100 ${
+          fullHeight ? 'flex-1 ' : ''
+        }${
+          compact ? 'min-h-[168px] px-5 py-6' : 'min-h-[256px] px-5 py-9 sm:min-h-[276px] sm:px-8'
+        } ${
         dragActive
           ? 'border-accent bg-accent-soft/70'
           : 'border-line-strong bg-surface hover:border-ink/40'
@@ -191,6 +199,7 @@ export function Dropzone({
         <span aria-hidden="true">·</span>
         <span class="whitespace-nowrap">Offline-ready</span>
       </p>
-    </div>
+      </div>
+    </>
   );
 }

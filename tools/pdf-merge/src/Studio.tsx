@@ -6,6 +6,8 @@ import {
   CollapsibleSection,
   StudioHeader,
   AlertBanner,
+  ExportNotice,
+  WindowDropOverlay,
   ProgressBanner,
   ChainBar,
   UnlockPdfModal,
@@ -347,6 +349,14 @@ export default function PdfMergeStudio({ initialConfig }: PdfMergeStudioProps) {
         />
       ) : (
         <div class="space-y-4">
+          <WindowDropOverlay onFiles={(f) => addFiles(f)} label="Drop PDFs or images to append to this merge" />
+          {outputBytes && (
+            <ExportNotice
+              fileName="merged-allmytools.pdf"
+              sizeBytes={outputBytes.byteLength}
+              detail={`${pages.length} page(s)`}
+            />
+          )}
           {/* Top Action Toolbar */}
           <div class="flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2">
             <button
