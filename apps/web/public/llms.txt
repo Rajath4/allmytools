@@ -1,0 +1,50 @@
+# allmytools.app
+
+> Local-first image and PDF utilities that run entirely in the browser. Files stay on the device. Zero uploads.
+
+allmytools.app is a privacy-first utility platform. Every listed tool executes with WebGPU, WebAssembly, and Web APIs. There are no watermarks, login walls, daily quotas, or analytics beacons.
+
+## Hubs
+
+- [Home](https://allmytools.app/): Universal dropzone plus the full tool catalog
+- [PDF Tools](https://allmytools.app/pdf-tools): 16 local PDF studios
+- [Image Tools](https://allmytools.app/image-tools): Background removal and image-to-PDF
+
+## Core tools
+
+- [Remove Background](https://allmytools.app/remove-background): Native-resolution AI cutouts
+- [Merge PDF](https://allmytools.app/merge-pdf)
+- [Split PDF](https://allmytools.app/split-pdf)
+- [Compress PDF](https://allmytools.app/compress-pdf): Exact Target-KB compression
+- [Organize PDF](https://allmytools.app/organize-pdf)
+- [PDF to JPG](https://allmytools.app/pdf-to-jpg)
+- [JPG to PDF](https://allmytools.app/jpg-to-pdf)
+- [Protect PDF](https://allmytools.app/protect-pdf): PDF 2.0 AES-256
+- [Unlock PDF](https://allmytools.app/unlock-pdf)
+- [Watermark PDF](https://allmytools.app/watermark-pdf)
+- [Sign PDF](https://allmytools.app/sign-pdf)
+- [Edit PDF](https://allmytools.app/edit-pdf)
+- [Crop PDF](https://allmytools.app/crop-pdf)
+- [Redact PDF](https://allmytools.app/redact-pdf)
+- [PDF to Markdown](https://allmytools.app/pdf-to-markdown)
+- [Compare PDF](https://allmytools.app/compare-pdf)
+- [Repair PDF](https://allmytools.app/repair-pdf)
+
+## High-intent presets
+
+- [Compress PDF to 50KB](https://allmytools.app/compress-pdf-to-50kb)
+- [Compress PDF to 100KB](https://allmytools.app/compress-pdf-to-100kb)
+- [Compress PDF to 200KB](https://allmytools.app/compress-pdf-to-200kb)
+- [Passport photo background](https://allmytools.app/remove-background-passport)
+- [Amazon product photo](https://allmytools.app/remove-background-amazon)
+- [Transparent background maker](https://allmytools.app/transparent-background-maker)
+
+## Trust
+
+- [Privacy architecture](https://allmytools.app/privacy-architecture)
+- [Offline mode](https://allmytools.app/offline-mode)
+
+## Optional
+
+- [Sitemap](https://allmytools.app/sitemap-index.xml)
+- [Robots](https://allmytools.app/robots.txt)

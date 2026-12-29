@@ -3,6 +3,8 @@ import type { LocaleCode } from '@allmytools/core-shell';
 export interface LocalizedStrings {
   heroTitle: string;
   heroSubtitle: string;
+  homeTitle: string;
+  homeMetaDescription: string;
   searchPlaceholder: string;
   privacyBadge: string;
   dropzoneTitle: string;
@@ -17,6 +19,9 @@ export const I18N_STRINGS: Record<LocaleCode, LocalizedStrings> = {
   en: {
     heroTitle: 'Image and PDF tools that stay on your device.',
     heroSubtitle: 'Native resolution · Local WebGPU and WASM · Zero uploads',
+    homeTitle: 'Free Local Image & PDF Tools | allmytools.app',
+    homeMetaDescription:
+      'Local-first browser utilities. Remove image backgrounds, merge, compress, sign, edit, redact, compare, and encrypt PDFs with zero uploads.',
     searchPlaceholder: 'Search tools or presets…',
     privacyBadge: '0 B Uploaded',
     dropzoneTitle: 'Drop an image or PDF here, or paste (Ctrl+V)',
@@ -29,6 +34,9 @@ export const I18N_STRINGS: Record<LocaleCode, LocalizedStrings> = {
   es: {
     heroTitle: 'Herramientas de imagen y PDF en tu dispositivo.',
     heroSubtitle: 'Resolución nativa · WebGPU y WASM locales · Cero subidas',
+    homeTitle: 'Herramientas locales de imagen y PDF | allmytools.app',
+    homeMetaDescription:
+      'Utilidades locales en el navegador. Quita fondos, une, comprime, firma, edita, censura, compara y cifra PDF sin subir archivos.',
     searchPlaceholder: 'Buscar herramientas…',
     privacyBadge: '0 Bytes Subidos',
     dropzoneTitle: 'Suelta una imagen o PDF aquí, o pega (Ctrl+V)',
@@ -59,6 +67,9 @@ export const I18N_STRINGS: Record<LocaleCode, LocalizedStrings> = {
   de: {
     heroTitle: 'Bild- und PDF-Tools, die auf Ihrem Gerät bleiben.',
     heroSubtitle: 'Native Auflösung · Lokales WebGPU und WASM · Keine Uploads',
+    homeTitle: 'Lokale Bild- und PDF-Tools | allmytools.app',
+    homeMetaDescription:
+      'Lokale Browser-Tools: Hintergründe entfernen, PDFs zusammenfügen, komprimieren, signieren, bearbeiten, schwärzen, vergleichen und verschlüsseln.',
     searchPlaceholder: 'Tools oder Vorlagen suchen…',
     privacyBadge: '0 Bytes hochgeladen',
     dropzoneTitle: 'Bild oder PDF hier ablegen oder einfügen (Ctrl+V)',
@@ -89,6 +100,9 @@ export const I18N_STRINGS: Record<LocaleCode, LocalizedStrings> = {
   fr: {
     heroTitle: 'Outils image et PDF qui restent sur votre appareil.',
     heroSubtitle: 'Résolution native · WebGPU et WASM locaux · Zéro envoi',
+    homeTitle: 'Outils image et PDF locaux | allmytools.app',
+    homeMetaDescription:
+      'Utilitaires locaux dans le navigateur. Détourez, fusionnez, compressez, signez, modifiez, biffez, comparez et chiffrez des PDF sans envoi.',
     searchPlaceholder: 'Rechercher un outil…',
     privacyBadge: '0 octet envoyé',
     dropzoneTitle: 'Déposez une image ou un PDF ici, ou collez (Ctrl+V)',
@@ -119,6 +133,9 @@ export const I18N_STRINGS: Record<LocaleCode, LocalizedStrings> = {
   pt: {
     heroTitle: 'Ferramentas de imagem e PDF no seu dispositivo.',
     heroSubtitle: 'Resolução nativa · WebGPU e WASM locais · Zero uploads',
+    homeTitle: 'Ferramentas locais de imagem e PDF | allmytools.app',
+    homeMetaDescription:
+      'Utilitários locais no navegador. Remova fundos, junte, comprima, assine, edite, oculte, compare e proteja PDFs sem enviar arquivos.',
     searchPlaceholder: 'Buscar ferramentas…',
     privacyBadge: '0 Bytes Enviados',
     dropzoneTitle: 'Solte uma imagem ou PDF aqui, ou cole (Ctrl+V)',
@@ -149,6 +166,9 @@ export const I18N_STRINGS: Record<LocaleCode, LocalizedStrings> = {
   hi: {
     heroTitle: 'इमेज और PDF टूल, जो आपके डिवाइस पर रहते हैं।',
     heroSubtitle: 'मूल रिज़ॉल्यूशन · लोकल WebGPU और WASM · शून्य अपलोड',
+    homeTitle: 'लोकल इमेज और PDF टूल | allmytools.app',
+    homeMetaDescription:
+      'ब्राउज़र में लोकल टूल। बैकग्राउंड हटाएं, PDF मर्ज, कंप्रेस, साइन, एडिट, रेडैक्ट, तुलना और एन्क्रिप्ट करें — बिना अपलोड के।',
     searchPlaceholder: 'टूल या प्रीसेट खोजें…',
     privacyBadge: '0 बाइट अपलोड',
     dropzoneTitle: 'इमेज या PDF यहाँ छोड़ें, या पेस्ट करें (Ctrl+V)',
@@ -179,6 +199,9 @@ export const I18N_STRINGS: Record<LocaleCode, LocalizedStrings> = {
   ja: {
     heroTitle: '画像とPDFのツールを、デバイス上で完結。',
     heroSubtitle: 'ネイティブ解像度 · ローカル WebGPU / WASM · アップロードなし',
+    homeTitle: 'ローカル画像・PDFツール | allmytools.app',
+    homeMetaDescription:
+      'ブラウザ内で完結するローカルツール。背景透過、PDFの結合・圧縮・署名・編集・墨消し・比較・暗号化を、ファイルをアップロードせずに実行できます。',
     searchPlaceholder: 'ツール・プリセットを検索…',
     privacyBadge: '0バイト送信',
     dropzoneTitle: '画像またはPDFをドロップ、または貼り付け (Ctrl+V)',

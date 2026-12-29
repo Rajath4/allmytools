@@ -10,6 +10,7 @@ export interface CommandPaletteProps {
   onOpenPrivacyAudit?: () => void;
   onToggleTheme?: () => void;
   localePrefix?: string;
+  initialQuery?: string;
 }
 
 export function CommandPalette(props: CommandPaletteProps) {
@@ -17,8 +18,8 @@ export function CommandPalette(props: CommandPaletteProps) {
   return <CommandPaletteDialog {...props} />;
 }
 
-function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, localePrefix = '' }: CommandPaletteProps) {
-  const [query, setQuery] = useState('');
+function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, localePrefix = '', initialQuery = '' }: CommandPaletteProps) {
+  const [query, setQuery] = useState(initialQuery);
   const [activeIdx, setActiveIdx] = useState(0);
   const [baseItems, setBaseItems] = useState<CommandPaletteItem[]>(() =>
     cachedIndexBuilder ? cachedIndexBuilder(localePrefix) : []

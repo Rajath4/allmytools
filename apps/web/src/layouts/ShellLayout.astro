@@ -19,6 +19,7 @@ export interface Props {
   jsonLd?: Record<string, unknown>;
   ogImage?: string;
   preloadImage?: string;
+  robots?: string;
 }
 
 const {
@@ -30,6 +31,7 @@ const {
   jsonLd,
   ogImage = '/og-card.jpg',
   preloadImage,
+  robots = 'index, follow, max-image-preview:large, max-snippet:-1',
 } = Astro.props;
 
 const canonical = buildCanonicalUrl(canonicalPath);
@@ -51,7 +53,7 @@ const homeHref = langPrefix ? `/${langPrefix}` : '/';
     {hreflangAlternates.map((alt) => (
       <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
     ))}
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="robots" content={robots} />
     <meta name="theme-color" content="#141413" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
@@ -67,6 +69,8 @@ const homeHref = langPrefix ? `/${langPrefix}` : '/';
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
     <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     {preloadImage && <link rel="preload" as="image" type="image/webp" href={preloadImage} fetchpriority="high" />}
 

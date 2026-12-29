@@ -14,7 +14,7 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       title: 'Compress PDF to 50KB Free — Local | allmytools.app',
       h1: 'Compress PDF to 50KB Online — Zero Uploads',
       metaDescription:
-        'Shrink PDF resumes, signatures, and ID scans to under 50KB directly in your browser using QPDF WASM and binary-search image optimization. Zero uploads, zero watermarks.',
+        'Shrink PDF resumes, signatures, and ID scans to under 50KB in your browser with QPDF WASM and binary-search image optimization. Zero uploads.',
       badge: 'TARGET: <= 50 KB',
       lead: 'Engineered for strict government recruitment, scholarship, and exam upload portals that reject files over 50KB.',
       howToTitle: 'How to shrink a PDF under 50KB locally',
@@ -56,7 +56,7 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       title: 'Compress PDF to 100KB Free — Local | allmytools.app',
       h1: 'Compress PDF to 100KB Online — Zero Uploads',
       metaDescription:
-        'Reduce PDFs to 100KB locally for job applications, KYC verification, and university forms. Preserves selectable vector text with QPDF WASM and zero cloud uploads.',
+        'Reduce PDFs to 100KB locally for job applications, KYC, and university forms. Preserves selectable vector text with QPDF WASM and zero uploads.',
       badge: 'TARGET: <= 100 KB',
       lead: 'Pre-configured for KYC, banking, and university admission portals enforcing a strict 100KB ceiling.',
       howToTitle: 'How to compress a PDF to 100KB',
@@ -226,7 +226,7 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       title: 'Remove Background Native HD — No Upload | allmytools.app',
       h1: 'Native-Resolution Background Remover',
       metaDescription:
-        'Remove image backgrounds at full native HD resolution with no 500px paywall, no credits, and zero uploads. WebGPU BiRefNet Lite HD + ORMBG q8 + multi-level hair decontamination.',
+        'Remove image backgrounds at full native HD with no 500px paywall or credits. WebGPU BiRefNet Lite HD, ORMBG q8 fallback, and hair decontamination.',
       badge: 'FULL NATIVE HD · LOCAL EXPORT',
       lead: 'Zero 500px preview caps. Export crisp full-resolution transparent PNGs with multi-level hair decontamination powered by local BiRefNet WebGPU AI.',
       howToTitle: 'Remove backgrounds in full HD locally',
@@ -436,7 +436,7 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       title: 'Transparent Background Maker Free — Local | allmytools.app',
       h1: 'Transparent Background Maker (Auto-Trim PNG) — Zero Uploads',
       metaDescription:
-        'Make any image background 100% transparent PNG and automatically trim empty margins directly in your browser. BiRefNet WebGPU AI, full native HD, zero watermarks.',
+        'Make any image background a transparent PNG and trim empty margins in your browser. BiRefNet WebGPU AI, full native HD, zero watermarks.',
       badge: 'AUTO-TRIM · TRANSPARENT PNG',
       lead: 'Removes cluttered backdrops cleanly into true 32-bit RGBA PNG and automatically trims empty transparent borders for logos, stickers, slides, and UI mockups.',
       howToTitle: 'Make a transparent auto-trimmed PNG locally',
@@ -478,7 +478,7 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       title: 'Blur Photo Background Free Online — Local | allmytools.app',
       h1: 'Blur Photo Background with DSLR Bokeh Depth — Zero Uploads',
       metaDescription:
-        'Add natural DSLR optical bokeh blur behind portraits, pets, and products while keeping your subject razor-sharp. 100% browser WebGPU AI with adjustable blur radius.',
+        'Add natural optical bokeh blur behind portraits, pets, and products while keeping the subject sharp. Local WebGPU AI with adjustable blur radius.',
       badge: 'MODE: OPTICAL BOKEH BLUR',
       lead: 'Turn cluttered rooms and busy streets into shallow depth-of-field DSLR portraits—keeping hair and shoulders crisp while smoothly softening the background.',
       howToTitle: 'Blur any photo background in seconds',
@@ -520,7 +520,7 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       title: 'Change Photo Background Free — No Upload | allmytools.app',
       h1: 'Change Photo Background (Colors, Gradients & Photos) — Local',
       metaDescription:
-        'Replace any photo background with studio gradients, custom solid colors, or your own backdrop image in full HD. Halo-free hair matting, drop shadows, zero uploads.',
+        'Replace photo backgrounds with studio gradients, solid colors, or your own image in full HD. Halo-free hair matting, drop shadows, zero uploads.',
       badge: 'STUDIO BACKGROUND REPLACER',
       lead: 'Swap boring or messy backgrounds for curated studio gradients, custom hex colors, or your own office/travel photos with natural color-decontaminated edges.',
       howToTitle: 'Replace a photo background locally',
@@ -562,7 +562,7 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       title: 'Add White Outline to Image Free — Local | allmytools.app',
       h1: 'Add White Outline to Image',
       metaDescription:
-        'Remove backgrounds and add crisp, smooth white or colored sticker outlines around people, pets, and products. Exact round Euclidean borders + drop shadow, zero uploads.',
+        'Remove backgrounds and add crisp white or colored sticker outlines around people, pets, and products, with optional drop shadow. Zero uploads.',
       badge: 'OUTLINE · STICKER BORDER',
       lead: 'Instantly cut out any subject and wrap it in a mathematically round, anti-aliased outline—built for vinyl stickers, YouTube thumbnails, and social promos.',
       howToTitle: 'Create an outlined sticker or thumbnail cutout',
@@ -604,7 +604,7 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       title: 'Shopify Product Background Remover Free | allmytools.app',
       h1: 'Shopify & Etsy Product Background Remover (WebP + Shadow)',
       metaDescription:
-        'Prep Shopify, Etsy, and WooCommerce product photos locally: pure #FFFFFF background, 2000×2000 square framing, realistic ground contact shadow, and fast WebP export.',
+        'Prep Shopify, Etsy, and WooCommerce product photos locally: pure white background, 2000×2000 framing, contact shadow, and WebP export.',
       badge: 'SHOPIFY 2000×2000 · WEBP + SHADOW',
       lead: 'Built for high-converting e-commerce storefronts: auto-centered 2000×2000 pure white square, realistic studio floor shadow, and lightweight WebP for instant store LCP.',
       howToTitle: 'Batch-prep Shopify product listings locally',
@@ -646,7 +646,7 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       title: 'YouTube Thumbnail Cutout & Outline Free | allmytools.app',
       h1: 'YouTube Thumbnail Background Remover & White Outline (1280×720)',
       metaDescription:
-        'Cut out reaction faces and products for YouTube thumbnails with instant white outlines, floating drop shadows, and 1280×720 16:9 framing. 100% free local WebGPU AI.',
+        'Cut out faces and products for YouTube thumbnails with white outlines, drop shadows, and 1280×720 framing. Free local WebGPU AI.',
       badge: 'YOUTUBE 1280×720 · OUTLINE',
       lead: 'One-click creator workflow: isolates expressive faces and hair cleanly, adds a punchy white sticker outline + float shadow, and frames to 1280×720 (16:9).',
       howToTitle: 'Make punchy YouTube thumbnail cutouts',
@@ -688,7 +688,7 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       title: 'Instagram Photo Background Remover Free | allmytools.app',
       h1: 'Instagram Photo Background Remover (1080×1080 Studio)',
       metaDescription:
-        'Remove and replace backgrounds for Instagram posts and carousels at exact 1080×1080 resolution with warm studio gradients and soft shadows. Free local WebGPU AI.',
+        'Replace backgrounds for Instagram posts and carousels at 1080×1080 with studio gradients and soft shadows. Free local WebGPU AI.',
       badge: 'INSTAGRAM 1080×1080 · 1:1',
       lead: 'Turn everyday product shots, outfits, and portraits into cohesive 1080×1080 Instagram feed graphics with studio gradients, soft drop shadows, and zero watermarks.',
       howToTitle: 'Style Instagram cutouts in 3 clicks',
@@ -730,7 +730,7 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       title: 'Black Background Maker Free — No Upload | allmytools.app',
       h1: 'Make Image Background Black & Dark Studio — Zero Halos',
       metaDescription:
-        'Replace bright or cluttered photo backgrounds with sleek obsidian black in full HD. Multi-level color decontamination eliminates white halos around dark hair and products.',
+        'Replace bright or cluttered photo backgrounds with obsidian black in full HD. Color decontamination removes white halos around hair and products.',
       badge: 'BG: LUXURY DARK STUDIO',
       lead: 'The ultimate test of background removal: drop portraits, watches, sneakers, or tech gear onto dramatic obsidian black with zero white edge halos.',
       howToTitle: 'Put any subject on a dramatic black background',
@@ -1196,7 +1196,7 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       title: 'Edit & Scrub PDF Metadata Free | allmytools.app',
       h1: 'Edit or Scrub PDF Metadata & XMP — Local',
       metaDescription:
-        'View, edit, or permanently scrub PDF Title, Author, Subject, Keywords, Creator, Producer, and hidden XMP XML metadata streams inside your browser with zero uploads.',
+        'View, edit, or scrub PDF Title, Author, Subject, Keywords, Creator, Producer, and hidden XMP metadata inside your browser. Zero uploads.',
       badge: 'MODE: METADATA & XMP',
       lead: 'Inspect and clean hidden Author, software tool, and XML XMP traces before publishing reports, resumes, or blind-review filings.',
       howToTitle: 'Inspect, update, or wipe PDF metadata',

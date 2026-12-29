@@ -6,6 +6,8 @@ import {
   TOOL_REGISTRY,
   TRUST_PAGES,
   buildCommandPaletteIndex,
+  buildLocalizedToolDescription,
+  buildLocalizedToolTitle,
   buildWebApplicationJsonLd,
   buildWebSiteJsonLd,
   getAllCanonicalEnglishRoutes,
@@ -52,6 +54,37 @@ describe('ToolRegistry & SEO Blueprint Compliance', () => {
     for (const tr of TRUST_PAGES) expect(tr.title.length, `trust ${tr.path}`).toBeLessThanOrEqual(60);
   });
 
+  it('keeps every English meta description within 70–160 characters', () => {
+    for (const h of HUB_DEFINITIONS) {
+      expect(h.metaDescription.length, `hub ${h.path}`).toBeGreaterThanOrEqual(70);
+      expect(h.metaDescription.length, `hub ${h.path}`).toBeLessThanOrEqual(160);
+    }
+    for (const t of TOOL_REGISTRY) {
+      expect(t.seo.metaDescription.length, `tool ${t.slug}`).toBeGreaterThanOrEqual(70);
+      expect(t.seo.metaDescription.length, `tool ${t.slug}`).toBeLessThanOrEqual(160);
+    }
+    for (const p of PRESET_DEFINITIONS) {
+      expect(p.seo.metaDescription.length, `preset ${p.slug}`).toBeGreaterThanOrEqual(70);
+      expect(p.seo.metaDescription.length, `preset ${p.slug}`).toBeLessThanOrEqual(160);
+    }
+    for (const tr of TRUST_PAGES) {
+      expect(tr.metaDescription.length, `trust ${tr.path}`).toBeGreaterThanOrEqual(70);
+      expect(tr.metaDescription.length, `trust ${tr.path}`).toBeLessThanOrEqual(160);
+    }
+  });
+
+  it('builds localized tool titles and descriptions within SERP limits', () => {
+    for (const lang of ['es', 'de', 'fr', 'pt', 'hi', 'ja'] as const) {
+      for (const tool of TOOL_REGISTRY) {
+        const title = buildLocalizedToolTitle(tool.name, lang);
+        const description = buildLocalizedToolDescription(tool.seo.h1, tool.tagline, lang);
+        expect(title.length, `${lang} ${tool.slug} title`).toBeLessThanOrEqual(60);
+        expect(description.length, `${lang} ${tool.slug} desc`).toBeGreaterThanOrEqual(50);
+        expect(description.length, `${lang} ${tool.slug} desc`).toBeLessThanOrEqual(160);
+      }
+    }
+  });
+
   it('ensures every preset has unique defaults, reference card, edge cases, Q&A, and valid parent tool', () => {
     const slugs = new Set<string>();
     for (const p of PRESET_DEFINITIONS) {
@@ -64,6 +97,12 @@ describe('ToolRegistry & SEO Blueprint Compliance', () => {
       expect(p.seo.qa.length).toBeGreaterThanOrEqual(2);
       expect(p.seo.howToSteps.length).toBe(3);
     }
+  });
+
+  it('drops trailing slashes in Cloudflare HTML handling so canonical URLs return 200', async () => {
+    const { readFileSync } = await import('node:fs');
+    const wrangler = readFileSync(new URL('../../apps/web/wrangler.jsonc', import.meta.url), 'utf8');
+    expect(wrangler).toContain('"html_handling": "drop-trailing-slash"');
   });
 
   it('builds symmetric hreflang alternates including x-default', () => {

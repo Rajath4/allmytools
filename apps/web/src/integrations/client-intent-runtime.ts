@@ -33,6 +33,7 @@ export default (load: () => Promise<() => Promise<void>>) => {
   const early = (window as unknown as { __AMT_EARLY__?: { files?: unknown[]; cmdK?: boolean; audit?: boolean } }).__AMT_EARLY__;
   const hasHandoff =
     location.search.includes('handoff=') ||
+    new URLSearchParams(location.search).has('q') ||
     Boolean(early && (early.files?.length || early.cmdK || early.audit));
 
   if (hasHandoff) {

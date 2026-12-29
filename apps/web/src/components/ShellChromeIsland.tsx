@@ -9,6 +9,7 @@ export interface ShellChromeIslandProps {
 export default function ShellChromeIsland({ localePrefix = '' }: ShellChromeIslandProps) {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [auditOpen, setAuditOpen] = useState(false);
+  const [paletteQuery, setPaletteQuery] = useState('');
 
   const toggleTheme = () => {
     const html = document.documentElement;
@@ -33,7 +34,11 @@ export default function ShellChromeIsland({ localePrefix = '' }: ShellChromeIsla
 
     // Honor any early intents captured before hydration finished
     const win = window as unknown as { __AMT_EARLY__?: { cmdK?: boolean; audit?: boolean } };
-    if (win.__AMT_EARLY__?.cmdK) {
+    const searchQuery = new URLSearchParams(window.location.search).get('q')?.trim() || '';
+    if (searchQuery) {
+      setPaletteQuery(searchQuery);
+      setPaletteOpen(true);
+    } else if (win.__AMT_EARLY__?.cmdK) {
       win.__AMT_EARLY__.cmdK = false;
       setPaletteOpen(true);
     }
@@ -91,6 +96,7 @@ export default function ShellChromeIsland({ localePrefix = '' }: ShellChromeIsla
         onOpenPrivacyAudit={() => setAuditOpen(true)}
         onToggleTheme={toggleTheme}
         localePrefix={localePrefix}
+        initialQuery={paletteQuery}
       />
       <PrivacyAuditDrawer open={auditOpen} onClose={() => setAuditOpen(false)} />
     </>

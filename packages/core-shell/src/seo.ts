@@ -16,6 +16,42 @@ export function buildPageTitle(verbAndNoun: string, suffix = 'Free Online — Lo
   return minimal.length <= 60 ? minimal : minimal.slice(0, 59) + '…';
 }
 
+const LOCALIZED_TITLE_SUFFIX: Record<string, string> = {
+  es: 'Gratis — Sin Subidas',
+  de: 'Kostenlos — Ohne Upload',
+  fr: 'Gratuit — Sans envoi',
+  pt: 'Grátis — Sem Upload',
+  hi: 'मुफ़्त — बिना अपलोड',
+  ja: '無料 — アップロード不要',
+};
+
+const LOCALIZED_DESC_TAIL: Record<string, string> = {
+  es: 'Procesamiento local en el navegador. Cero subidas.',
+  de: 'Lokale Verarbeitung im Browser. Keine Uploads.',
+  fr: 'Traitement local dans le navigateur. Zéro envoi.',
+  pt: 'Processamento local no navegador. Zero uploads.',
+  hi: 'ब्राउज़र में लोकल प्रोसेसिंग। शून्य अपलोड।',
+  ja: 'ブラウザ内でローカル処理。アップロードなし。',
+};
+
+export function buildLocalizedToolTitle(name: string, locale: string): string {
+  const suffix = LOCALIZED_TITLE_SUFFIX[locale];
+  if (!suffix) return buildPageTitle(name);
+  const full = `${name} ${suffix} | ${SITE_NAME}`;
+  if (full.length <= 60) return full;
+  const minimal = `${name} | ${SITE_NAME}`;
+  return minimal.length <= 60 ? minimal : `${minimal.slice(0, 59)}…`;
+}
+
+export function buildLocalizedToolDescription(h1: string, tagline: string, locale: string): string {
+  const tail = LOCALIZED_DESC_TAIL[locale] || 'Local browser processing. Zero uploads.';
+  const combined = `${h1}. ${tagline}. ${tail}`.replace(/\s+/g, ' ').trim();
+  if (combined.length <= 160) return combined;
+  const shorter = `${tagline}. ${tail}`.replace(/\s+/g, ' ').trim();
+  if (shorter.length <= 160) return shorter;
+  return shorter.slice(0, 157).trimEnd() + '…';
+}
+
 export function buildWebSiteJsonLd(itemList: Array<{ name: string; url: string }>): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',

@@ -55,7 +55,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       title: 'Remove Background Free HD — No Upload | allmytools.app',
       h1: 'AI Background Remover',
       metaDescription:
-        'Remove image backgrounds in full native HD directly inside your browser via WebGPU BiRefNet AI. Multi-level hair decontamination, Edge-Aware Brush, shadows, outlines & batch ZIP.',
+        'Remove image backgrounds in full native HD inside your browser with WebGPU BiRefNet AI, hair decontamination, edge brush, shadows, outlines, and batch ZIP.',
       highlights: ['BiRefNet WebGPU Hair & Fur Matting', 'Multi-Level Color Decontamination', 'Edge-Aware Brush, Shadows & Outlines', 'Full Native Resolution · 50-Image Batch'],
       howToSteps: [
         { title: 'Drop, paste, or try a real photo', body: 'Accepts JPG, PNG, WebP, AVIF, and BMP up to 50 MB desktop (25 MB mobile) with automatic EXIF upright handling.' },
@@ -125,7 +125,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       title: 'Merge PDF Free Online — No Upload | allmytools.app',
       h1: 'Merge PDF Files',
       metaDescription:
-        'Combine multiple PDFs and images directly in your browser with page-level drag-and-drop reorder, blank page insertion, /Outlines bookmark remapping, and optional compression.',
+        'Combine PDFs and images in your browser with page-level drag-and-drop reorder, blank pages, bookmark remapping, and optional compression. Zero uploads.',
       highlights: ['Page-Level Drag & Drop', '/Outlines Bookmark Remapper', 'Drop Images Directly as Pages', 'Optional Compress + AES-256'],
       howToSteps: [
         { title: 'Add PDFs or image sheets', body: 'Drop up to 50 PDF files—or mix in JPG, PNG, and WebP images directly into the page grid.' },
@@ -219,7 +219,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       title: 'Compress PDF Free — Target KB Local | allmytools.app',
       h1: 'Compress PDF to Exact KB',
       metaDescription:
-        'Hit exact 50KB, 100KB, 200KB, 500KB, or 1MB PDF limits locally using QPDF 12.4.4 WASM and 5-iteration binary search while preserving vector text and /SMask alpha.',
+        'Hit exact 50KB, 100KB, 200KB, 500KB, or 1MB PDF limits locally with QPDF WASM binary search while preserving vector text and image alpha.',
       highlights: ['Target-KB Binary Search', 'Vector-Floor Detection', 'Preserves Vector Text & /SMask', 'QPDF --linearize Fast Web View'],
       howToSteps: [
         { title: 'Drop your PDF privately', body: 'Inspect exact starting size, page count, and embedded raster image weight immediately.' },
@@ -415,7 +415,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       title: 'Protect PDF AES-256 Free — Local | allmytools.app',
       h1: 'Protect PDF with AES-256',
       metaDescription:
-        'Encrypt PDFs with true PDF 2.0 AES-256 (R=6) using QPDF 12.4.4 WASM inside your browser. Passwords never leave RAM. Includes print/copy flags & XMP scrubbing.',
+        'Encrypt PDFs with true PDF 2.0 AES-256 (R=6) using QPDF WASM in your browser. Passwords stay in RAM, with print/copy flags and XMP scrubbing.',
       highlights: ['True AES-256 (PDF 2.0 R=6)', 'Passwords Never Leave RAM', 'Print / Copy / Edit Flags', 'Info + XMP Metadata Scrub'],
       howToSteps: [
         { title: 'Drop your sensitive PDF', body: 'Contracts, payroll, and medical files stay cryptographically isolated inside your browser.' },
@@ -508,7 +508,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       title: 'Watermark & Number PDF Free Local | allmytools.app',
       h1: 'Watermark PDF & Add Page Numbers',
       metaDescription:
-        'Add tiled or centered Unicode text/logo watermarks and "Page X of Y" numbering with live preview, skip-cover toggle, and custom opacity. 100% browser-based.',
+        'Add tiled or centered Unicode text or logo watermarks and Page X of Y numbering with live preview, skip-cover, and custom opacity. Runs in your browser.',
       highlights: ['Full Unicode (fontkit + Fallback)', 'Text & PNG Logo Modes', 'Live Visual Page Preview', 'Page X of Y + Skip Cover'],
       howToSteps: [
         { title: 'Drop your PDF', body: 'Page 1 renders instantly as a live interactive preview canvas.' },
@@ -551,7 +551,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       title: 'Sign PDF Free Online — Draw, Type & Scan | allmytools.app',
       h1: 'Sign PDF Electronically',
       metaDescription:
-        'Sign contracts and forms directly in your browser with drawn, typed, or scanned signatures (automatic white-paper removal), dates, and stamps. Zero uploads, zero accounts.',
+        'Sign contracts and forms in your browser with drawn, typed, or scanned signatures, automatic paper cleanup, dates, and stamps. Zero uploads.',
       highlights: ['Draw, Type or Scan Signature', 'Auto Paper-Background Removal', 'Repeat Signature Across Pages', 'Zero Cloud Contract Uploads'],
       howToSteps: [
         { title: 'Open your contract locally', body: 'Drop your PDF into the workspace. Legal and HR files stay 100% inside browser RAM.' },
@@ -593,7 +593,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       title: 'Edit PDF Free Online — Text & Forms | allmytools.app',
       h1: 'Edit & Annotate PDF',
       metaDescription:
-        'Edit PDFs locally in your browser: insert text, whiteout cover-ups, highlight, draw freehand, insert images, and fill or flatten interactive AcroForms with zero uploads.',
+        'Edit PDFs locally: insert text, whiteout, highlight, draw, add images, and fill or flatten AcroForms. Zero uploads.',
       highlights: ['Text, Whiteout & Highlight', 'Freehand Draw, Shapes & Images', 'Interactive AcroForm Filler', 'Full Undo / Redo Stack'],
       howToSteps: [
         { title: 'Load your PDF privately', body: 'Renders crisp page previews locally and automatically detects any interactive AcroForm fields.' },
@@ -635,7 +635,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       title: 'Crop PDF Free — Visual & Auto-Trim | allmytools.app',
       h1: 'Crop PDF & Trim Margins',
       metaDescription:
-        'Trim PDF whitespace and crop margins losslessly in your browser with interactive 8-handle framing, 1-click Auto-Trim content detection, and per-page or batch ranges.',
+        'Trim PDF whitespace and crop margins losslessly with 8-handle framing, 1-click Auto-Trim, and per-page or batch ranges. Zero uploads.',
       highlights: ['1-Click Auto-Trim Whitespace', '8-Handle Visual Framing', 'Lossless Vector CropBox', 'All / Current / Odd / Even Scope'],
       howToSteps: [
         { title: 'Open your PDF locally', body: 'Inspect exact page dimensions in millimeters, inches, or PDF points.' },
@@ -677,7 +677,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       title: 'Redact PDF Permanently — Local PII Scan | allmytools.app',
       h1: 'Permanently Redact PDF',
       metaDescription:
-        'Permanently black out confidential data in PDFs inside your browser. Local PII auto-detector (emails, SSNs, phones, cards), irreversible raster burn, and XMP scrub.',
+        'Permanently black out confidential PDF data in your browser. Local PII detection, irreversible raster burn, and XMP scrub. Zero uploads.',
       highlights: ['True Irreversible Pixel Burn', 'Local PII Auto-Detector', 'Zero-Leak Text Verification', 'Full Info + XMP Scrub'],
       howToSteps: [
         { title: 'Load sensitive files strictly offline', body: 'Legal filings, medical records, and tax returns never leave your computer.' },
@@ -719,7 +719,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       title: 'PDF to Markdown & Text Free — LLM Ready | allmytools.app',
       h1: 'Convert PDF to Markdown & Text',
       metaDescription:
-        'Extract clean Markdown, Plain Text, HTML, JSON, and CSV tables from PDFs locally in your browser with heading detection, line de-hyphenation, and LLM token counts.',
+        'Extract Markdown, plain text, HTML, JSON, and CSV tables from PDFs locally, with heading detection, de-hyphenation, and token counts.',
       highlights: ['Heading & List Reconstruction', 'Pipe Tables + CSV Export', 'Live LLM Token Counter', '1-Click Copy for AI Prompts'],
       howToSteps: [
         { title: 'Drop any text-based PDF', body: 'Research papers, manuals, and reports parse off-thread in your browser with zero uploads.' },
@@ -762,7 +762,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       title: 'Compare PDF Side-by-Side & Diff Free | allmytools.app',
       h1: 'Compare PDF Documents',
       metaDescription:
-        'Spot every visual and textual change between two PDF versions locally. Features pixel overlay heatmap, side-by-side page sync, LCS text diff, and Markdown diff reports.',
+        'Compare two PDF versions locally with pixel overlay heatmaps, side-by-side sync, LCS text diff, and Markdown reports. Zero uploads.',
       highlights: ['Pixel Overlay Diff Heatmap', 'Side-by-Side Synced Viewer', 'Line-by-Line LCS Text Diff', 'Export Markdown Diff Report'],
       howToSteps: [
         { title: 'Load Original (A) and Revised (B)', body: 'Drop two contract, spec, or layout revisions—or click Try Sample Comparison to see a live v1 vs v2 diff.' },
@@ -813,7 +813,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       title: 'Repair, Flatten & Inspect PDF Free | allmytools.app',
       h1: 'Repair, Flatten & Inspect PDF',
       metaDescription:
-        'Fix damaged PDF XRef tables with QPDF WASM, flatten interactive AcroForms or pages for print, inspect internal diagnostics, and edit or scrub Info/XMP metadata locally.',
+        'Repair damaged PDF XRef tables with QPDF WASM, flatten forms or pages, inspect diagnostics, and edit or scrub Info/XMP metadata locally.',
       highlights: ['QPDF 12.4.4 XRef Recovery', 'Form & Print-Safe Flattening', 'Deep Diagnostic Inspector', 'Info + XMP Metadata Editor'],
       howToSteps: [
         { title: 'Drop your PDF for instant diagnosis', body: 'Inspect PDF version, dimensions, linearization, embedded image weight, bookmarks, form fields, and XMP status locally.' },
@@ -842,7 +842,7 @@ export const HUB_DEFINITIONS: HubDefinition[] = [
     slug: '',
     path: '/',
     name: 'Home',
-    title: 'allmytools.app — Free Local-First AI & PDF Tools',
+    title: 'Free Local Image & PDF Tools | allmytools.app',
     h1: 'Image and PDF tools that stay on your device.',
     metaDescription:
       'Local-first browser utilities. Remove image backgrounds, merge, compress, sign, edit, redact, compare, and encrypt PDFs with zero uploads.',
@@ -856,7 +856,7 @@ export const HUB_DEFINITIONS: HubDefinition[] = [
     title: 'Free Offline PDF Suite — 16 Local Tools | allmytools.app',
     h1: 'Complete PDF Suite — 16 Local Tools, Zero Uploads',
     metaDescription:
-      'Merge, split, compress to exact KB, edit, sign, crop, permanently redact, compare, repair, flatten, convert, encrypt AES-256, unlock & watermark PDFs locally.',
+      'Merge, split, compress to exact KB, edit, sign, crop, redact, compare, repair, convert, encrypt AES-256, unlock, and watermark PDFs locally.',
     category: 'pdf',
     toolIds: TOOL_REGISTRY.filter((t) => t.category === 'pdf').map((t) => t.id),
   },
@@ -868,7 +868,7 @@ export const HUB_DEFINITIONS: HubDefinition[] = [
     title: 'Free Local AI Image Tools — No Upload | allmytools.app',
     h1: 'AI Image Studio — Native Resolution, Zero Uploads',
     metaDescription:
-      'Remove backgrounds in full HD with WebGPU BiRefNet AI, multi-level hair decontamination, bokeh blur, sticker outlines, e-commerce/passport presets, and Image-to-PDF conversion.',
+      'Remove backgrounds in full HD with WebGPU BiRefNet AI, hair matting, bokeh blur, sticker outlines, passport presets, and Image-to-PDF conversion.',
     category: 'image',
     toolIds: ['bg-remover', 'jpg-to-pdf', 'pdf-to-jpg'],
   },
@@ -882,7 +882,7 @@ export const TRUST_PAGES = [
     title: 'Zero-Upload Privacy Architecture | allmytools.app',
     h1: 'Cryptographically Verified Zero-Upload Architecture',
     metaDescription:
-      'Inspect how allmytools.app guarantees 0 bytes uploaded using strict CSP headers, SHA-256 verified WASM/ONNX binaries, zero analytics beacons, and Playwright CI gates.',
+      'See how allmytools.app keeps 0 bytes uploaded with strict CSP headers, SHA-256 verified WASM/ONNX binaries, and zero analytics beacons.',
   },
   {
     slug: 'offline-mode',
@@ -891,7 +891,7 @@ export const TRUST_PAGES = [
     title: 'Offline Mode & OPFS Cache Manager | allmytools.app',
     h1: 'Offline-Ready PWA & Local OPFS Cache Control',
     metaDescription:
-      'Run AI background removal and PDF tools in Airplane Mode. Inspect Service Worker status, cached ONNX/WASM binaries, Safari 7-day eviction health, and clear storage.',
+      'Run AI background removal and PDF tools in Airplane Mode. Inspect Service Worker status, cached ONNX/WASM binaries, and clear local storage.',
   },
 ];
 

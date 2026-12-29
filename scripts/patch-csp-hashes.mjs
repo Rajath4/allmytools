@@ -85,6 +85,32 @@ const headersContent = `/*
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+/samples/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+
+/icons/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+
+/og-card.jpg
+  Cache-Control: public, max-age=86400
+  X-Content-Type-Options: nosniff
+
+/og-remove-bg.jpg
+  Cache-Control: public, max-age=86400
+  X-Content-Type-Options: nosniff
+
+/favicon.ico
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+
+/manifest.webmanifest
+  Cache-Control: public, max-age=86400
+
+/llms.txt
+  Cache-Control: public, max-age=86400
+
 /sw.js
   Cache-Control: no-cache, must-revalidate
 

@@ -62,5 +62,5 @@ X-Content-Type-Options: nosniff
    node scripts/patch-csp-hashes.mjs
    node scripts/check-budgets.mjs
    ```
-2. Deploy `apps/web/dist/` using Wrangler (`apps/web/wrangler.jsonc` configures Cloudflare Workers Static Assets with `html_handling: "auto-trailing-slash"` and `not_found_handling: "404-page"`).
+2. Deploy `apps/web/dist/` using Wrangler (`apps/web/wrangler.jsonc` configures Cloudflare Workers Static Assets with `html_handling: "drop-trailing-slash"` and `not_found_handling: "404-page"` so canonical URLs without a trailing slash return 200).
 3. Verify live HTTP response headers on `https://allmytools.app` match `apps/web/dist/_headers` (strict SHA-256 CSP, HSTS preload, `nosniff`, `frame-ancestors 'none'`).

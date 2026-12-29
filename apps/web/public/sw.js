@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'amt-shell-v1';
-const RUNTIME_CACHE = 'amt-runtime-v1';
+const SHELL_CACHE = 'amt-shell-v2';
+const RUNTIME_CACHE = 'amt-runtime-v2';
 const CORE_PRECACHE = ['/', '/pdf-tools', '/image-tools', '/offline-mode', '/privacy-architecture', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
@@ -35,7 +35,9 @@ self.addEventListener('fetch', (event) => {
     url.pathname.startsWith('/_astro/') ||
     url.pathname.startsWith('/wasm/') ||
     url.pathname.startsWith('/ort/') ||
-    url.pathname.startsWith('/icons/')
+    url.pathname.startsWith('/icons/') ||
+    url.pathname.startsWith('/samples/') ||
+    url.pathname === '/favicon.ico'
   ) {
     event.respondWith(
       caches.open(RUNTIME_CACHE).then(async (cache) => {
