@@ -1,0 +1,75 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import {
+  PRESET_DEFINITIONS,
+  TOOL_REGISTRY,
+  buildWebApplicationJsonLd,
+  getToolById,
+  getToolHreflangAlternates,
+  type ToolManifest,
+  type ToolPreset,
+} from '@allmytools/core-shell';
+
+export function getStaticPaths() {
+  const toolPaths = TOOL_REGISTRY.map((tool) => ({
+    params: { slug: tool.slug },
+    props: { kind: 'tool' as const, tool },
+  }));
+  const presetPaths = PRESET_DEFINITIONS.map((preset) => ({
+    params: { slug: preset.slug },
+    props: { kind: 'preset' as const, preset, tool: getToolById(preset.parentToolId)! },
+  }));
+  return [...toolPaths, ...presetPaths];
+}
+
+type Props =
+  | { kind: 'tool'; tool: ToolManifest }
+  | { kind: 'preset'; preset: ToolPreset; tool: ToolManifest };
+
+const props = Astro.props as Props;
+const tool = props.tool;
+const hubPath = tool.category === 'image' ? '/image-tools' : '/pdf-tools';
+const hubName = tool.category === 'image' ? 'Image Tools' : 'PDF Tools';
+
+const isPreset = props.kind === 'preset';
+const preset = isPreset ? props.preset : undefined;
+
+const canonicalPath = isPreset ? `/${preset!.slug}` : `/${tool.slug}`;
+const jsonLd = buildWebApplicationJsonLd({
+  name: isPreset ? preset!.label : tool.name,
+  description: isPreset ? preset!.seo.metaDescription : tool.description,
+  url: canonicalPath,
+  breadcrumbs: isPreset
+    ? [
+        { name: 'Home', url: '/' },
+        { name: hubName, url: hubPath },
+        { name: tool.name, url: `/${tool.slug}` },
+        { name: preset!.label, url: canonicalPath },
+      ]
+    : [
+        { name: 'Home', url: '/' },
+        { name: hubName, url: hubPath },
+        { name: tool.name, url: canonicalPath },
+      ],
+});
+---
+
+<ToolLayout
+  tool={tool}
+  title={isPreset ? preset!.seo.title : tool.seo.title}
+  h1={isPreset ? preset!.seo.h1 : tool.seo.h1}
+  description={isPreset ? preset!.seo.metaDescription : tool.seo.metaDescription}
+  canonicalPath={canonicalPath}
+  hreflangAlternates={isPreset ? [] : getToolHreflangAlternates(tool.slug)}
+  jsonLd={jsonLd}
+  badge={isPreset ? preset!.seo.badge : undefined}
+  lead={isPreset ? preset!.seo.lead : undefined}
+  initialConfig={isPreset ? preset!.defaultConfig : undefined}
+  howToTitle={isPreset ? preset!.seo.howToTitle : undefined}
+  howToSteps={isPreset ? preset!.seo.howToSteps : tool.seo.howToSteps}
+  edgeCasesTitle={isPreset ? preset!.seo.edgeCasesTitle : undefined}
+  edgeCases={isPreset ? preset!.seo.edgeCases : tool.seo.edgeCases}
+  qa={isPreset ? preset!.seo.qa : tool.seo.qa}
+  referenceCard={isPreset ? preset!.seo.referenceCard : undefined}
+  relatedPresetSlugs={isPreset ? preset!.relatedPresets : undefined}
+/>

@@ -1,0 +1,56 @@
+---
+import ShellLayout from '../layouts/ShellLayout.astro';
+import {
+  HUB_DEFINITIONS,
+  PRESET_DEFINITIONS,
+  TOOL_REGISTRY,
+  buildHubItemListJsonLd,
+} from '@allmytools/core-shell';
+
+const hub = HUB_DEFINITIONS.find((h) => h.id === 'pdf-tools')!;
+const tools = TOOL_REGISTRY.filter((t) => t.category === 'pdf');
+const presets = PRESET_DEFINITIONS.filter((p) => p.parentToolId !== 'bg-remover');
+const jsonLd = buildHubItemListJsonLd({
+  name: hub.h1,
+  url: hub.path,
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'PDF Tools', url: '/pdf-tools' },
+  ],
+  items: tools.map((t) => ({ name: t.name, url: `/${t.slug}`, description: t.description })),
+});
+---
+
+<ShellLayout title={hub.title} description={hub.metaDescription} canonicalPath={hub.path} jsonLd={jsonLd}>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mb-3 text-xs text-slate-600 dark:text-slate-400">
+      <a href="/" class="hover:text-teal-700">allmytools.app</a> / <span class="font-medium text-slate-900 dark:text-slate-100">PDF Tools</span>
+    </nav>
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50">{hub.h1}</h1>
+    <p class="mt-2 max-w-3xl text-sm text-slate-600 dark:text-slate-300">{hub.metaDescription}</p>
+
+    <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {tools.map((t) => (
+        <a href={`/${t.slug}`} class="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-500 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-teal-400">
+          <div class="flex items-center justify-between">
+            <span class="rounded bg-teal-50 px-2 py-0.5 text-[10px] font-bold text-teal-800 uppercase dark:bg-teal-950/60 dark:text-teal-300">Local WASM</span>
+            <span class="text-sm text-slate-400 group-hover:text-teal-600">→</span>
+          </div>
+          <h2 class="mt-3 text-base font-bold text-slate-900 dark:text-slate-50">{t.name}</h2>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{t.tagline}</p>
+        </a>
+      ))}
+    </div>
+
+    <section class="mt-12">
+      <h2 class="mb-3 text-sm font-bold tracking-wide text-slate-900 uppercase dark:text-slate-100">Quick PDF Presets</h2>
+      <div class="flex flex-wrap gap-2">
+        {presets.map((p) => (
+          <a href={`/${p.slug}`} class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-teal-500 hover:text-teal-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+            {p.label}
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</ShellLayout>

@@ -1,0 +1,96 @@
+{
+  "generatedAt": "2026-12-29T04:49:52.571Z",
+  "entries": [
+    {
+      "key": "models/ormbg-q8.onnx",
+      "url": "https://models.allmytools.app/models/ormbg-q8.onnx",
+      "sizeBytes": 44315136,
+      "sha256": "905f6c0d4e10d64e9ee54216ab2ae0f6ee01f5ee017dadedaba120c4eb854714",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "wasm/browser-qpdf.js",
+      "url": "https://models.allmytools.app/wasm/browser-qpdf.js",
+      "sizeBytes": 13558,
+      "sha256": "6d3e93b1d8882d1ff200b24ba09fc3d29f195d7bca01e67af17ccbecdaf35da4",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "wasm/pdf.worker.mjs",
+      "url": "https://models.allmytools.app/wasm/pdf.worker.mjs",
+      "sizeBytes": 1271915,
+      "sha256": "1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "wasm/qpdf-core.js",
+      "url": "https://models.allmytools.app/wasm/qpdf-core.js",
+      "sizeBytes": 66848,
+      "sha256": "59d28dd577657878bc2217ee76892eb02f8e806a75113ee72581baaab76475bb",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "wasm/qpdf-core.wasm",
+      "url": "https://models.allmytools.app/wasm/qpdf-core.wasm",
+      "sizeBytes": 1399195,
+      "sha256": "6b78d4673531989b673fbc711ab8cf4cb6cbe7ef88d1d3670d9def48660e271d",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "ort/ort-wasm-simd-threaded.asyncify.mjs",
+      "url": "https://models.allmytools.app/ort/ort-wasm-simd-threaded.asyncify.mjs",
+      "sizeBytes": 53457,
+      "sha256": "59cf781530e1a16df2a291d78798e3ec1152467edaec402d6f9599d85047c302",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "ort/ort-wasm-simd-threaded.asyncify.wasm",
+      "url": "https://models.allmytools.app/ort/ort-wasm-simd-threaded.asyncify.wasm",
+      "sizeBytes": 28747738,
+      "sha256": "ca319e9539cd0f1e291cf56074760121eaf39650f5dbf84b6e52c07f4b2944ec",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "ort/ort-wasm-simd-threaded.jsep.mjs",
+      "url": "https://models.allmytools.app/ort/ort-wasm-simd-threaded.jsep.mjs",
+      "sizeBytes": 47250,
+      "sha256": "7838b4b2e77d6f1a739cd0de800e7f18a089328b365e6af4d416a88a94fd7fd3",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "ort/ort-wasm-simd-threaded.jsep.wasm",
+      "url": "https://models.allmytools.app/ort/ort-wasm-simd-threaded.jsep.wasm",
+      "sizeBytes": 29520971,
+      "sha256": "5ab8361783822d02a57d1e97cf2514bceb451a628f2b29ae0d7b6e618201ff8f",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "ort/ort-wasm-simd-threaded.jspi.mjs",
+      "url": "https://models.allmytools.app/ort/ort-wasm-simd-threaded.jspi.mjs",
+      "sizeBytes": 51321,
+      "sha256": "eeb051cdbdb9f6edd8992cb4f81ad3c94ad01e4d8f767ffb415143e8afc41fc5",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "ort/ort-wasm-simd-threaded.jspi.wasm",
+      "url": "https://models.allmytools.app/ort/ort-wasm-simd-threaded.jspi.wasm",
+      "sizeBytes": 17920659,
+      "sha256": "b89a3efceeb6df2ba29a66fef59f48fd7b7c22a62af54c3cfe05e63863a07fd5",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "ort/ort-wasm-simd-threaded.mjs",
+      "url": "https://models.allmytools.app/ort/ort-wasm-simd-threaded.mjs",
+      "sizeBytes": 24738,
+      "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "ort/ort-wasm-simd-threaded.wasm",
+      "url": "https://models.allmytools.app/ort/ort-wasm-simd-threaded.wasm",
+      "sizeBytes": 14848852,
+      "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+      "cacheControl": "public, max-age=31536000, immutable"
+    }
+  ]
+}

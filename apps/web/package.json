@@ -1,0 +1,42 @@
+{
+  "name": "@allmytools/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build",
+    "preview": "astro preview --port 4321",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@allmytools/bg-remover": "workspace:*",
+    "@allmytools/core-shell": "workspace:*",
+    "@allmytools/jpg-to-pdf": "workspace:*",
+    "@allmytools/pdf-compress": "workspace:*",
+    "@allmytools/pdf-merge": "workspace:*",
+    "@allmytools/pdf-organize": "workspace:*",
+    "@allmytools/pdf-protect": "workspace:*",
+    "@allmytools/pdf-shared-engine": "workspace:*",
+    "@allmytools/pdf-split": "workspace:*",
+    "@allmytools/pdf-to-jpg": "workspace:*",
+    "@allmytools/pdf-unlock": "workspace:*",
+    "@allmytools/pdf-watermark": "workspace:*",
+    "@allmytools/storage-opfs": "workspace:*",
+    "@allmytools/ui-primitives": "workspace:*",
+    "@allmytools/worker-bridge": "workspace:*",
+    "@astrojs/preact": "^6.1.1",
+    "@cantoo/pdf-lib": "^2.11.1",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "@preact/signals": "^2.2.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@wasm-zoo/qpdf": "^1.0.0",
+    "astro": "^7.5.3",
+    "fflate": "^0.8.2",
+    "onnxruntime-web": "^1.31.1",
+    "pdfjs-dist": "^6.5.438",
+    "preact": "^11.3.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@allmytools/ui-primitives",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@allmytools/core-shell": "workspace:*",
+    "@allmytools/storage-opfs": "workspace:*"
+  },
+  "peerDependencies": {
+    "preact": ">=10",
+    "@preact/signals": ">=1"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

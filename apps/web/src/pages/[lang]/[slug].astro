@@ -1,0 +1,63 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import {
+  LOCALIZED_SLUGS,
+  TOOL_REGISTRY,
+  buildWebApplicationJsonLd,
+  getLocalizedToolPath,
+  getToolHreflangAlternates,
+  type LocaleCode,
+  type ToolManifest,
+} from '@allmytools/core-shell';
+import { I18N_STRINGS } from '../../i18n/dictionaries';
+
+export function getStaticPaths() {
+  const paths: Array<{
+    params: { lang: string; slug: string };
+    props: { lang: Exclude<LocaleCode, 'en'>; tool: ToolManifest; slug: string };
+  }> = [];
+
+  for (const lang of Object.keys(LOCALIZED_SLUGS) as Array<Exclude<LocaleCode, 'en'>>) {
+    for (const tool of TOOL_REGISTRY) {
+      const slug = LOCALIZED_SLUGS[lang][tool.slug] || tool.slug;
+      paths.push({ params: { lang, slug }, props: { lang, tool, slug } });
+    }
+  }
+  return paths;
+}
+
+const { lang, tool } = Astro.props as { lang: Exclude<LocaleCode, 'en'>; tool: ToolManifest; slug: string };
+const t = I18N_STRINGS[lang];
+const loc = t.toolPrefix[tool.id];
+const canonicalPath = getLocalizedToolPath(tool.slug, lang);
+
+const title = `${loc?.name || tool.name} | allmytools.app`;
+const h1 = loc?.h1 || tool.seo.h1;
+const description = loc?.tagline || tool.seo.metaDescription;
+
+const jsonLd = buildWebApplicationJsonLd({
+  name: loc?.name || tool.name,
+  description,
+  url: canonicalPath,
+  locale: lang,
+  breadcrumbs: [
+    { name: 'allmytools.app', url: `/${lang}` },
+    { name: loc?.name || tool.name, url: canonicalPath },
+  ],
+});
+---
+
+<ToolLayout
+  tool={tool}
+  title={title}
+  h1={h1}
+  description={description}
+  canonicalPath={canonicalPath}
+  locale={lang}
+  hreflangAlternates={getToolHreflangAlternates(tool.slug)}
+  jsonLd={jsonLd}
+  lead={loc?.tagline || tool.tagline}
+  howToSteps={tool.seo.howToSteps}
+  edgeCases={tool.seo.edgeCases}
+  qa={tool.seo.qa}
+/>

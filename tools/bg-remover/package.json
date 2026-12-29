@@ -1,0 +1,24 @@
+{
+  "name": "@allmytools/bg-remover",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/Studio.tsx",
+    "./manifest": "./manifest.ts",
+    "./decontamination": "./src/decontamination.ts",
+    "./preset-crop": "./src/preset-crop.ts"
+  },
+  "dependencies": {
+    "@allmytools/core-shell": "workspace:*",
+    "@allmytools/storage-opfs": "workspace:*",
+    "@allmytools/ui-primitives": "workspace:*",
+    "@allmytools/worker-bridge": "workspace:*",
+    "fflate": "^0.8.2",
+    "onnxruntime-web": "^1.31.1"
+  },
+  "peerDependencies": {
+    "preact": ">=10",
+    "@preact/signals": ">=1"
+  }
+}

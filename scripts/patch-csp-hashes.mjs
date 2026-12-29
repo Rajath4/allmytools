@@ -1,0 +1,97 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const DIST_DIR = path.join(ROOT, 'apps/web/dist');
+const HEADERS_OUT = path.join(DIST_DIR, '_headers');
+
+function walkHtml(dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkHtml(full, out);
+    else if (entry.name.endsWith('.html')) out.push(full);
+  }
+  return out;
+}
+
+if (!fs.existsSync(DIST_DIR)) {
+  console.error('[patch-csp-hashes] dist/ not found.');
+  process.exit(1);
+}
+
+const hashes = new Set();
+const scriptRe = /<script(?![^>]*\bsrc=)(?![^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi;
+
+const htmlFiles = walkHtml(DIST_DIR);
+for (const file of htmlFiles) {
+  const html = fs.readFileSync(file, 'utf8');
+  let match;
+  while ((match = scriptRe.exec(html)) !== null) {
+    const body = match[1];
+    if (!body) continue;
+    const digest = crypto.createHash('sha256').update(body, 'utf8').digest('base64');
+    hashes.add(`'sha256-${digest}'`);
+  }
+}
+
+const scriptSrcHashes = [...hashes].sort().join(' ');
+const scriptSrc = scriptSrcHashes
+  ? `'self' ${scriptSrcHashes} 'wasm-unsafe-eval'`
+  : `'self' 'wasm-unsafe-eval'`;
+
+const csp = [
+  `default-src 'self'`,
+  `script-src ${scriptSrc}`,
+  `style-src 'self' 'unsafe-inline'`,
+  `img-src 'self' blob: data:`,
+  `font-src 'self'`,
+  `media-src 'self' blob:`,
+  `worker-src 'self' blob:`,
+  `connect-src 'self' https://models.allmytools.app blob: data:`,
+  `manifest-src 'self'`,
+  `form-action 'self'`,
+  `object-src 'none'`,
+  `base-uri 'self'`,
+  `frame-ancestors 'none'`,
+].join('; ');
+
+const headersContent = `/*
+  Content-Security-Policy: ${csp};
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+/models/*
+  Cache-Control: public, max-age=31536000, immutable
+  Cross-Origin-Resource-Policy: cross-origin
+  X-Content-Type-Options: nosniff
+
+/wasm/*
+  Cache-Control: public, max-age=31536000, immutable
+  Cross-Origin-Resource-Policy: cross-origin
+  X-Content-Type-Options: nosniff
+
+/ort/*
+  Cache-Control: public, max-age=31536000, immutable
+  Cross-Origin-Resource-Policy: cross-origin
+  X-Content-Type-Options: nosniff
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/sw.js
+  Cache-Control: no-cache, must-revalidate
+
+/convert-video*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+`;
+
+fs.writeFileSync(HEADERS_OUT, headersContent);
+console.log(`[patch-csp-hashes] Scanned ${htmlFiles.length} HTML pages, locked ${hashes.size} inline script SHA-256 hash(es) into dist/_headers (no 'unsafe-inline' in script-src).`);

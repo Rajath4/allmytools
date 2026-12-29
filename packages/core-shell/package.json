@@ -1,0 +1,18 @@
+{
+  "name": "@allmytools/core-shell",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./manifest": "./src/manifest.ts",
+    "./registry": "./src/registry.ts",
+    "./seo": "./src/seo.ts",
+    "./device-guards": "./src/device-guards.ts",
+    "./model-manifest": "./src/model-manifest.ts",
+    "./runtime-checksums": "./src/runtime-checksums.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

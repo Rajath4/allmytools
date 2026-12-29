@@ -1,0 +1,194 @@
+---
+import ShellLayout from '../layouts/ShellLayout.astro';
+import UniversalDropzoneIsland from '../components/UniversalDropzoneIsland';
+import {
+  PRESET_DEFINITIONS,
+  TOOL_REGISTRY,
+  buildWebSiteJsonLd,
+  getHomeHreflangAlternates,
+} from '@allmytools/core-shell';
+import { I18N_STRINGS } from '../i18n/dictionaries';
+
+const t = I18N_STRINGS.en;
+const jsonLd = buildWebSiteJsonLd(
+  TOOL_REGISTRY.map((tool) => ({ name: tool.name, url: `/${tool.slug}` }))
+);
+const flagship = [
+  {
+    title: 'AI Background Remover',
+    badge: 'WebGPU ORMBG + Brush Refine',
+    desc: 'Full native HD cutouts with zero 500px paywalls, hair color decontamination, solid/blur/custom backgrounds, and 20-image batch ZIP.',
+    href: '/remove-background',
+    sublinks: [
+      { label: 'Amazon 2000px', href: '/remove-background-amazon' },
+      { label: 'Passport 2×2"', href: '/remove-background-passport' },
+      { label: 'Pure White BG', href: '/remove-background-white' },
+    ],
+  },
+  {
+    title: 'Merge & Organize PDF',
+    badge: 'Visual Grid + Bookmark Remap',
+    desc: 'Cross-file drag-and-drop page reordering, blank page insertion, drop images straight as pages, lossless 90° rotate, and /Outlines preservation.',
+    href: '/merge-pdf',
+    sublinks: [
+      { label: 'Split PDF', href: '/split-pdf' },
+      { label: 'Rotate PDF', href: '/rotate-pdf' },
+      { label: 'Delete Pages', href: '/delete-pdf-pages' },
+    ],
+  },
+  {
+    title: 'Compress & Protect PDF',
+    badge: 'Target-KB + AES-256 R=6',
+    desc: 'Hit exact 50KB–1MB portal limits with QPDF 12.4.4 binary search while preserving vector text, plus true PDF 2.0 AES-256 encryption & XMP scrubbing.',
+    href: '/compress-pdf',
+    sublinks: [
+      { label: 'To 200KB', href: '/compress-pdf-to-200kb' },
+      { label: 'Protect AES-256', href: '/protect-pdf' },
+      { label: 'Unlock PDF', href: '/unlock-pdf' },
+    ],
+  },
+];
+---
+
+<ShellLayout
+  title="allmytools.app — Free Local-First AI & PDF Tools"
+  description="Enterprise-grade local-first browser utilities. Remove image backgrounds with WebGPU AI and merge, split, compress, encrypt & watermark PDFs with zero uploads."
+  canonicalPath="/"
+  hreflangAlternates={getHomeHreflangAlternates()}
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-7xl px-4 pt-8 pb-10 sm:px-6 sm:pt-12">
+    <!-- Hero -->
+    <section class="mx-auto max-w-3xl text-center">
+      <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-600/20 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800 dark:border-teal-500/30 dark:bg-teal-950/60 dark:text-teal-300">
+        <span class="h-1.5 w-1.5 rounded-full bg-teal-500"></span>
+        100% Local WebGPU & WASM · Cryptographic Zero-Upload Privacy
+      </div>
+      <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.1] dark:text-slate-50">
+        {t.heroTitle}
+      </h1>
+      <p class="mt-3 text-sm font-medium text-slate-600 sm:text-base dark:text-slate-300">
+        {t.heroSubtitle}
+      </p>
+    </section>
+
+    <!-- Centerpiece Universal Smart Dropzone (Fixed min-height prevents CLS) -->
+    <section class="mx-auto mt-7 max-w-4xl sm:mt-9" aria-label="Universal file dropzone">
+      <UniversalDropzoneIsland
+        client:intent
+        title={t.dropzoneTitle}
+        subtitle={t.dropzoneSub}
+        ctaLabel={t.ctaChoose}
+        sampleImageLabel={t.sampleImage}
+        samplePdfLabel={t.samplePdf}
+      />
+    </section>
+
+    <!-- Phase 1 Launch Flagship Strip (3-Column Grid) -->
+    <section class="mt-12">
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="text-sm font-bold tracking-wide text-slate-900 uppercase dark:text-slate-100">
+          Flagship Studios
+        </h2>
+        <div class="flex gap-3 text-xs font-semibold">
+          <a href="/image-tools" class="text-teal-700 hover:underline dark:text-teal-400">Image Hub →</a>
+          <a href="/pdf-tools" class="text-teal-700 hover:underline dark:text-teal-400">PDF Hub →</a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {flagship.map((card) => (
+          <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-teal-500/70 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-teal-500/60">
+            <div>
+              <span class="inline-block rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                {card.badge}
+              </span>
+              <h3 class="mt-3 text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50">
+                <a href={card.href} class="hover:text-teal-700 dark:hover:text-teal-400">{card.title}</a>
+              </h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{card.desc}</p>
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3 dark:border-slate-800">
+              {card.sublinks.map((sl) => (
+                <a
+                  href={sl.href}
+                  class="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-medium text-slate-700 hover:border-teal-500 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-teal-400"
+                >
+                  {sl.label}
+                </a>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- All 10 Phase 1 Tools Directory -->
+    <section class="mt-12">
+      <h2 class="mb-4 text-sm font-bold tracking-wide text-slate-900 uppercase dark:text-slate-100">
+        All 10 Phase 1 Local Utilities
+      </h2>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {TOOL_REGISTRY.map((tool) => (
+          <a
+            href={`/${tool.slug}`}
+            class="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 transition hover:border-teal-500 hover:shadow-xs dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-teal-400"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded bg-teal-50 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-teal-800 uppercase dark:bg-teal-950/60 dark:text-teal-300">
+                  {tool.category}
+                </span>
+                <span class="text-xs text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-teal-600">→</span>
+              </div>
+              <h3 class="mt-2.5 text-sm font-semibold text-slate-900 dark:text-slate-100">{tool.name}</h3>
+              <p class="mt-1 text-[11px] leading-snug text-slate-600 dark:text-slate-400">{tool.tagline}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- High-Intent Presets Strip -->
+    <section class="mt-12">
+      <h2 class="mb-3 text-sm font-bold tracking-wide text-slate-900 uppercase dark:text-slate-100">
+        Popular Instant Presets
+      </h2>
+      <div class="flex flex-wrap gap-2">
+        {PRESET_DEFINITIONS.map((p) => (
+          <a
+            href={`/${p.slug}`}
+            class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-teal-500 hover:bg-white hover:text-teal-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-teal-400"
+          >
+            {p.label}
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Enterprise Engineering Metrics Strip -->
+    <section class="mt-12 grid grid-cols-2 gap-3 rounded-2xl border border-slate-200 bg-slate-50/80 p-5 md:grid-cols-4 dark:border-slate-800 dark:bg-slate-900/50">
+      <div>
+        <p class="text-2xl font-extrabold text-teal-700 tabular-nums dark:text-teal-400">0 B</p>
+        <p class="mt-0.5 text-xs font-semibold text-slate-800 dark:text-slate-200">User Bytes Uploaded</p>
+        <p class="text-[11px] text-slate-600 dark:text-slate-400">CSP & CI verified</p>
+      </div>
+      <div>
+        <p class="text-2xl font-extrabold text-slate-900 tabular-nums dark:text-slate-50">0 KB</p>
+        <p class="mt-0.5 text-xs font-semibold text-slate-800 dark:text-slate-200">Render-Blocking JS</p>
+        <p class="text-[11px] text-slate-600 dark:text-slate-400">Astro 7.5 + Preact islands</p>
+      </div>
+      <div>
+        <p class="text-2xl font-extrabold text-indigo-700 tabular-nums dark:text-indigo-400">89.99%</p>
+        <p class="mt-0.5 text-xs font-semibold text-slate-800 dark:text-slate-200">WebGPU Coverage</p>
+        <p class="text-[11px] text-slate-600 dark:text-slate-400">+ auto WASM SIMD fallback</p>
+      </div>
+      <div>
+        <p class="text-2xl font-extrabold text-slate-900 tabular-nums dark:text-slate-50">MIT / A2</p>
+        <p class="mt-0.5 text-xs font-semibold text-slate-800 dark:text-slate-200">Permissive Engines</p>
+        <p class="text-[11px] text-slate-600 dark:text-slate-400">No AGPL or CC-BY-NC traps</p>
+      </div>
+    </section>
+  </div>
+</ShellLayout>
