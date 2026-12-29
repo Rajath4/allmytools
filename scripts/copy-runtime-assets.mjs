@@ -58,6 +58,7 @@ for (const file of ortFiles) {
       checksums[file.replace(/\.wasm$/, '')] = {
         name: file,
         url: `/ort/${file}`,
+        ...(stat.size > 25 * 1024 * 1024 ? { cdnUrl: `https://models.allmytools.app/ort/${file}` } : {}),
         sha256: sha256File(dest),
         sizeBytes: stat.size,
         license: 'MIT',
@@ -116,6 +117,7 @@ const lines = [
   'export interface RuntimeAssetChecksum {',
   '  name: string;',
   '  url: string;',
+  '  cdnUrl?: string;',
   '  sha256: string;',
   '  sizeBytes: number;',
   '  license: string;',

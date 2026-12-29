@@ -102,11 +102,27 @@ async function writeOpfsFile(dir: FileSystemDirectoryHandle, fileName: string, d
   }
 }
 
+const CDN_PREFERRED_HOSTS = new Set(['allmytools.app', 'www.allmytools.app']);
+
+export function prefersCdn(hostname: string): boolean {
+  return CDN_PREFERRED_HOSTS.has(hostname) || hostname.endsWith('.workers.dev');
+}
+
+export function orderAssetCandidates(
+  localUrl: string,
+  cdnUrl?: string,
+  hostname: string = typeof location !== 'undefined' ? location.hostname : ''
+): string[] {
+  if (!cdnUrl) return [localUrl];
+  return prefersCdn(hostname) ? [cdnUrl, localUrl] : [localUrl, cdnUrl];
+}
+
 export interface LoadVerifiedBinaryOptions {
   id: string;
   fileName: string;
   url: string;
-  fallbackUrl?: string;
+  /** R2 CDN URL: preferred on deployed hosts to avoid 404s; local-first on localhost/127.0.0.1 so E2E stays zero-third-party. */
+  cdnUrl?: string;
   expectedSha256: string;
   expectedSizeBytes?: number;
   onProgress?: (loaded: number, total: number, source: 'opfs' | 'download' | 'verify') => void;
@@ -147,10 +163,10 @@ export async function loadVerifiedBinary(opts: LoadVerifiedBinaryOptions): Promi
     }
   }
 
-  // 2. Fetch same-origin (or R2 Custom Domain) with streaming progress
-  const candidates = [opts.url, opts.fallbackUrl].filter((u): u is string => Boolean(u));
+  // 2. Fetch R2 CDN or same-origin (ordered by host) with streaming progress
+  const candidates = orderAssetCandidates(opts.url, opts.cdnUrl);
   let res: Response | null = null;
-  let usedUrl = opts.url;
+  let usedUrl = candidates[0];
   let lastErr: unknown = null;
 
   for (const candidate of candidates) {

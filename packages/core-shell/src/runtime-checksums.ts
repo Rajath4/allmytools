@@ -1,6 +1,7 @@
 export interface RuntimeAssetChecksum {
   name: string;
   url: string;
+  cdnUrl?: string;
   sha256: string;
   sizeBytes: number;
   license: string;
@@ -21,6 +22,7 @@ export const RUNTIME_CHECKSUMS: Record<string, RuntimeAssetChecksum> = {
   "ort-wasm-simd-threaded.jsep": {
     "name": "ort-wasm-simd-threaded.jsep.wasm",
     "url": "/ort/ort-wasm-simd-threaded.jsep.wasm",
+    "cdnUrl": "https://models.allmytools.app/ort/ort-wasm-simd-threaded.jsep.wasm",
     "sha256": "5ab8361783822d02a57d1e97cf2514bceb451a628f2b29ae0d7b6e618201ff8f",
     "sizeBytes": 29520971,
     "license": "MIT"

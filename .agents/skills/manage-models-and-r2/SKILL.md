@@ -45,6 +45,8 @@ node scripts/sync-r2-models.mjs
 
 Inspect `r2-manifest.json` to verify all immutable keys (`models/*`, `wasm/*`, `ort/*`), byte sizes, and SHA-256 checksums.
 
+> **Assets > 25 MiB:** Files exceeding the Cloudflare Workers 25 MiB asset limit are excluded by `.assetsignore` and must define `r2Url`/`cdnUrl` plus a matching upload line in `.github/workflows/sync-r2-models.yml`. `loadVerifiedBinary` prefers the CDN on deployed hosts and stays local-first on localhost/127.0.0.1. ORT's `ort-wasm-simd-threaded.jsep.wasm` is loaded via `loadVerifiedBinary` and passed through `ort.env.wasm.wasmBinary`. Enforced by `tests/unit/asset-delivery.test.ts`.
+
 ### Required R2 Custom Domain (`models.allmytools.app`) Headers
 Mount the R2 bucket on custom domain `models.allmytools.app` behind Cloudflare Edge Cache (0 Worker invocations, >99% edge hit rate, $0/mo through 10M users) with Transform / Response Headers:
 ```text

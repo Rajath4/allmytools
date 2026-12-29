@@ -1,5 +1,5 @@
 import * as ort from 'onnxruntime-web';
-import { MODEL_MANIFEST, computeSafeDimensions } from '@allmytools/core-shell/client';
+import { MODEL_MANIFEST, RUNTIME_CHECKSUMS, computeSafeDimensions } from '@allmytools/core-shell/client';
 import { loadVerifiedBinary, type VerifiedEngineRecord } from '@allmytools/storage-opfs';
 import { exposeWorkerHandlers } from '@allmytools/worker-bridge';
 import { cleanAlphaNoise, decontaminateForeground, guidedEdgeRefine } from './decontamination';
@@ -12,6 +12,32 @@ ort.env.wasm.numThreads =
     : 1;
 ort.env.wasm.simd = true;
 ort.env.logLevel = 'error';
+
+const ORT_RUNTIME = RUNTIME_CHECKSUMS['ort-wasm-simd-threaded.jsep'];
+let ortRuntimeReady: Promise<void> | null = null;
+
+/** ORT's jsep wasm (29.5 MB) exceeds the Workers 25 MiB asset limit, so it ships via R2 on production.
+ *  Load it SHA-256 verified + OPFS cached and hand bytes to ORT so it never fetches /ort/*.jsep.wasm itself. */
+function ensureOrtRuntime(): Promise<void> {
+  if (!ortRuntimeReady) {
+    ortRuntimeReady = loadVerifiedBinary({
+      id: 'ort-wasm-jsep',
+      fileName: ORT_RUNTIME.name,
+      url: ORT_RUNTIME.url,
+      cdnUrl: ORT_RUNTIME.cdnUrl,
+      expectedSha256: ORT_RUNTIME.sha256,
+      expectedSizeBytes: ORT_RUNTIME.sizeBytes,
+    })
+      .then(({ bytes }) => {
+        ort.env.wasm.wasmBinary = bytes;
+      })
+      .catch((err) => {
+        ortRuntimeReady = null;
+        throw err;
+      });
+  }
+  return ortRuntimeReady;
+}
 
 export type BgModelPreference = 'auto' | 'birefnet-lite-fp16' | 'ormbg-q8';
 export type ResolvedModelId = 'birefnet-lite-fp16' | 'ormbg-q8';
@@ -159,32 +185,35 @@ async function ensureSession(
     message: `Checking local OPFS cache for ${friendlyName}…`,
   });
 
-  const { bytes, sha256, source } = await loadVerifiedBinary({
-    id: entry.id,
-    fileName: entry.fileName,
-    url: entry.localUrl,
-    fallbackUrl: entry.r2Url,
-    expectedSha256: entry.sha256,
-    expectedSizeBytes: entry.sizeBytes,
-    onProgress(loaded, total, stage) {
-      if (stage === 'download') {
-        const pct = total > 0 ? Math.min(54, 10 + Math.round((loaded / total) * 44)) : 30;
-        const mb = (loaded / 1024 / 1024).toFixed(1);
-        const totMb = total > 0 ? ` / ${(total / 1024 / 1024).toFixed(1)} MB` : ' MB';
-        onProgress({
-          phase: 'download',
-          percent: pct,
-          message: `Caching ${friendlyName} locally once (${mb}${totMb})…`,
-        });
-      } else if (stage === 'verify') {
-        onProgress({
-          phase: 'verify',
-          percent: 58,
-          message: `Verifying SHA-256 checksum of ${entry.fileName}…`,
-        });
-      }
-    },
-  });
+  const [{ bytes, sha256, source }] = await Promise.all([
+    loadVerifiedBinary({
+      id: entry.id,
+      fileName: entry.fileName,
+      url: entry.localUrl,
+      cdnUrl: entry.r2Url,
+      expectedSha256: entry.sha256,
+      expectedSizeBytes: entry.sizeBytes,
+      onProgress(loaded, total, stage) {
+        if (stage === 'download') {
+          const pct = total > 0 ? Math.min(54, 10 + Math.round((loaded / total) * 44)) : 30;
+          const mb = (loaded / 1024 / 1024).toFixed(1);
+          const totMb = total > 0 ? ` / ${(total / 1024 / 1024).toFixed(1)} MB` : ' MB';
+          onProgress({
+            phase: 'download',
+            percent: pct,
+            message: `Caching ${friendlyName} locally once (${mb}${totMb})…`,
+          });
+        } else if (stage === 'verify') {
+          onProgress({
+            phase: 'verify',
+            percent: 58,
+            message: `Verifying SHA-256 checksum of ${entry.fileName}…`,
+          });
+        }
+      },
+    }),
+    ensureOrtRuntime(),
+  ]);
 
   onProgress({
     phase: 'init-session',
@@ -391,6 +420,8 @@ exposeWorkerHandlers({
       if (!fh) return { warmed: false };
       const file = await fh.getFile();
       if (file.size < 1_000_000) return { warmed: false };
+      const rt = await dir.getFileHandle(ORT_RUNTIME.name, { create: false }).catch(() => null);
+      if (!rt) return { warmed: false };
 
       const session = await ensureSession(target.modelId, target.provider, () => {});
       return { warmed: true, modelId: session.modelId, verifiedEngine: session.verifiedEngine };
