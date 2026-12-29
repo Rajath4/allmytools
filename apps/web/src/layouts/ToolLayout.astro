@@ -67,6 +67,8 @@ const lateralTools = tool.chainTargets
 const presetLinks = relatedPresetSlugs?.length
   ? relatedPresetSlugs.map((s) => getPresetBySlug(s)).filter(Boolean).slice(0, 4)
   : getPresetsForTool(tool.id);
+
+const useBalancedSplit = presetLinks.length > 0 && presetLinks.length <= 4 && lateralTools.length >= 2;
 ---
 
 <ShellLayout
@@ -78,7 +80,7 @@ const presetLinks = relatedPresetSlugs?.length
   jsonLd={jsonLd}
   ogImage={ogImage || (tool.id === 'bg-remover' ? '/og-remove-bg.jpg' : '/og-card.jpg')}
 >
-  <div class="mx-auto max-w-7xl px-4 pt-5 pb-8 sm:px-6">
+  <div class="mx-auto max-w-7xl px-4 pt-6 pb-10 sm:px-6">
     <!-- Breadcrumbs -->
     <nav aria-label="Breadcrumb" class="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-ink-muted">
       <a href={locale === 'en' ? '/' : `/${locale}`} class="hover:text-ink">allmytools.app</a>
@@ -96,28 +98,26 @@ const presetLinks = relatedPresetSlugs?.length
       )}
     </nav>
 
-    <!-- Header -->
-    <div class="mb-5 flex flex-col gap-2">
-      <div>
-        {badge && (
-          <span class="mb-2 inline-flex items-center gap-1.5 rounded-md border border-accent/25 bg-accent-soft px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-accent-text">
-            <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
-            {badge}
-          </span>
-        )}
-        <h1 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">{h1}</h1>
-        <p class="mt-1.5 max-w-3xl text-sm text-ink-2">{lead || tool.tagline}</p>
-      </div>
+    <!-- Concise Enterprise Header -->
+    <div class="mb-5">
+      {badge && (
+        <span class="mb-2 inline-flex items-center gap-1.5 rounded-md border border-accent/25 bg-accent-soft px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-accent-text">
+          <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+          {badge}
+        </span>
+      )}
+      <h1 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-[32px] sm:leading-[1.15]">{h1}</h1>
+      <p class="mt-1.5 max-w-2xl text-sm text-ink-2">{lead || tool.tagline}</p>
     </div>
 
     <!-- Active Interactive Tool Island (Hydrates on first user intent) -->
-    <section aria-label={`${tool.name} workspace`} class="min-h-[310px]">
+    <section aria-label={`${tool.name} workspace`} class="min-h-[340px]">
       <ToolStudioRouter client:intent toolId={tool.id} initialConfig={initialConfig || tool.defaultConfig} />
     </section>
 
     <!-- Below-the-fold Task Reference Table (Programmatic SEO presets) -->
     {referenceCard && (
-      <section class="mt-10 rounded-xl border border-line bg-surface p-6">
+      <section class="mt-12 rounded-xl border border-line bg-surface p-6">
         <h2 class="text-base font-semibold tracking-tight text-ink">{referenceCard.title}</h2>
         <p class="mt-0.5 text-xs text-ink-muted">{referenceCard.subtitle}</p>
         <div class="mt-4 overflow-x-auto rounded-lg border border-line">
@@ -137,7 +137,7 @@ const presetLinks = relatedPresetSlugs?.length
     )}
 
     <!-- 3-Step Local Workflow -->
-    <section class="mt-10">
+    <section class="mt-12">
       <h2 class="text-base font-semibold tracking-tight text-ink">{howToTitle}</h2>
       <div class="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-3">
         {howToSteps.map((step, i) => (
@@ -152,42 +152,62 @@ const presetLinks = relatedPresetSlugs?.length
       </div>
     </section>
 
-    <!-- Edge Cases & Q&A -->
-    <section class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-      <div class="space-y-3">
-        <h2 class="text-base font-semibold tracking-tight text-ink">{edgeCasesTitle}</h2>
+    <!-- Balanced Full-Width Technical Capabilities -->
+    <section class="mt-12">
+      <h2 class="text-base font-semibold tracking-tight text-ink">{edgeCasesTitle}</h2>
+      <div class="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-2">
         {edgeCases.map((item) => (
-          <div class="rounded-xl border border-line bg-surface p-4">
+          <div class="rounded-xl border border-line bg-surface p-5">
             <h3 class="text-sm font-semibold text-ink">{item.title}</h3>
-            <p class="mt-1 text-xs leading-relaxed text-ink-2">{item.body}</p>
-          </div>
-        ))}
-      </div>
-
-      <!-- Visible Q&A prose (NO deprecated FAQPage JSON-LD per May 7, 2026 Google Search update) -->
-      <div class="space-y-3">
-        <h2 class="text-base font-semibold tracking-tight text-ink">Frequently asked questions</h2>
-        {qa.map((item) => (
-          <div class="rounded-xl border border-line bg-surface p-4">
-            <h3 class="text-sm font-semibold text-ink">{item.q}</h3>
-            <p class="mt-1 text-xs leading-relaxed text-ink-2">{item.a}</p>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-2">{item.body}</p>
           </div>
         ))}
       </div>
     </section>
 
-    <!-- Zero-Orphan Use-Case Preset & Tool Matrix -->
-    <section class="mt-10 grid grid-cols-1 gap-6 border-t border-line pt-8 md:grid-cols-2">
+    <!-- Zero-JS Native Enterprise FAQ Accordion (Visible HTML prose; NO deprecated FAQPage JSON-LD) -->
+    <section class="mt-12">
+      <h2 class="text-base font-semibold tracking-tight text-ink">Frequently asked questions</h2>
+      <div class="mt-4 divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
+        {qa.map((item, idx) => (
+          <details open={idx === 0} class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle [&::-webkit-details-marker]:hidden">
+              <span>{item.q}</span>
+              <svg
+                class="faq-chevron shrink-0 text-ink-muted transition-transform duration-150"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <div class="px-5 pb-4 text-xs leading-relaxed text-ink-2">
+              {item.a}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Symmetric Zero-Orphan Use-Case Preset & Tool Matrix -->
+    <section class={`mt-12 border-t border-line pt-8 ${useBalancedSplit ? 'grid grid-cols-1 gap-6 md:grid-cols-2' : 'space-y-8'}`}>
       {presetLinks.length > 0 && (
         <div>
           <h2 class="mb-3 font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
             Use-Case Presets
           </h2>
-          <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div class={`grid grid-cols-1 gap-2.5 sm:grid-cols-2 ${useBalancedSplit ? '' : 'lg:grid-cols-3'}`}>
             {presetLinks.map((p) => (
               <a
                 href={`/${p!.slug}`}
-                class="group flex flex-col justify-between gap-1 rounded-lg border border-line bg-surface px-3.5 py-2.5 transition-colors duration-100 hover:border-accent"
+                class="group flex flex-col justify-between gap-1 rounded-lg border border-line bg-surface px-3.5 py-3 transition-colors duration-100 hover:border-accent"
               >
                 <span class="flex items-center justify-between gap-2 text-xs font-semibold text-ink group-hover:text-accent-text">
                   <span class="truncate">{p!.label}</span>
@@ -207,11 +227,11 @@ const presetLinks = relatedPresetSlugs?.length
           <h2 class="mb-3 font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
             Related Tools
           </h2>
-          <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div class={`grid grid-cols-1 gap-2.5 sm:grid-cols-2 ${useBalancedSplit ? '' : 'lg:grid-cols-4'}`}>
             {lateralTools.map((lt) => (
               <a
                 href={`/${lt.slug}`}
-                class="group flex flex-col justify-between gap-1 rounded-lg border border-line bg-surface px-3.5 py-2.5 transition-colors duration-100 hover:border-accent"
+                class="group flex flex-col justify-between gap-1 rounded-lg border border-line bg-surface px-3.5 py-3 transition-colors duration-100 hover:border-accent"
               >
                 <span class="flex items-center justify-between gap-2 text-xs font-semibold text-ink group-hover:text-accent-text">
                   <span class="truncate">{lt.name}</span>

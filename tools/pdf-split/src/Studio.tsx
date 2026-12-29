@@ -184,16 +184,14 @@ export default function PdfSplitStudio() {
 
   return (
     <div class="space-y-4">
-      <StudioHeader
-        meta={
-          file
-            ? `${file.name} · ${pageCount} pages · ${formatBytes(file.size)}`
-            : 'Custom ranges · Every N pages · Max MB chunks · Visual cuts'
-        }
-        telemetryLabel={progress ? 'Local · Splitting' : 'Local · PDF Split Ready'}
-        telemetryTone={progress ? 'compute' : 'ready'}
-        onReset={file ? handleReset : undefined}
-      />
+      {file && (
+        <StudioHeader
+          meta={`${file.name} · ${pageCount} pages · ${formatBytes(file.size)}`}
+          telemetryLabel={progress ? 'Local · Splitting' : 'Local · PDF Split Ready'}
+          telemetryTone={progress ? 'compute' : 'ready'}
+          onReset={handleReset}
+        />
+      )}
 
       {progress && <ProgressBanner percent={progress.percent} message={progress.message} />}
       {error && <AlertBanner tone="error">{error}</AlertBanner>}
@@ -243,7 +241,7 @@ export default function PdfSplitStudio() {
             })}
           </div>
 
-          <aside class="h-fit space-y-4 rounded-xl border border-line bg-surface p-4 lg:col-span-4">
+          <aside class="shadow-workbench h-fit space-y-4 rounded-xl border border-line bg-surface p-4 lg:sticky lg:top-16 lg:col-span-4">
             <p class="font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">Split Mode</p>
             <div class="grid grid-cols-2 gap-1.5 text-xs">
               {[

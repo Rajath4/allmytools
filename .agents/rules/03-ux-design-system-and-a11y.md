@@ -37,7 +37,7 @@ Defined once in `apps/web/src/styles/global.css` (`:root` + `.dark` + `@theme in
 
 | Semantic Token | Tailwind Class Prefix | Light Mode (Daylight Studio) | Dark Mode (Precision Obsidian) | Verified Contrast | Functional Role |
 | --- | --- | --- | --- | --- | --- |
-| `--amt-canvas` | `canvas` | `#FAFAF9` | `#0C0C0B` | Base | Matte optical page ground |
+| `--amt-canvas` | `canvas` | `#F6F6F3` | `#0A0A09` | Base | Matte optical page ground |
 | `--amt-surface` | `surface` | `#FFFFFF` | `#141413` | L1 lift | Workspaces, dropzones, inspector panels, dialogs |
 | `--amt-surface-subtle` | `surface-subtle` | `#F3F3F0` | `#1C1C1A` | L2 inset | Segmented tracks, table headers, hover wells |
 | `--amt-surface-muted` | `surface-muted` | `#E8E8E3` | `#262623` | L3 inset | Pressed surfaces, subtle tags |
@@ -84,13 +84,13 @@ All UI copy MUST read like a **calm, authoritative production tool** (think Line
 
 Every tool in `tools/<id>/src/Studio.tsx` MUST implement the identical interaction model:
 
-1. **Sticky Top Shell (`48px`):** Swappable `<BrandMark />` + `allmytools.app` | Center `⌘K` Search trigger | Live Execution Status pill (`● 0 B Uploaded` on local routes; `Cloud-Assisted · Zero-Retention` on approved `hybrid`/`server` routes) | Language selector | Light/Dark theme toggle.
-2. **Unified `<StudioHeader>`:** Every studio starts with `<StudioHeader>` showing active file specs (or concise pre-drop capability line) on the left, and `<TelemetryPill>` + 1-click **`Reset`** action (whenever files are loaded) on the right.
-3. **Fixed-Height Pre-Drop Workbench (`CLS = 0.00`) & Window-Wide Drop:** `<Dropzone>` reserves `min-h-[256px]` / `sm:min-h-[276px]` with subtle optical drafting-dot backdrop, full-viewport `<WindowDropOverlay>` (ignoring internal DOM drag-reorders), clipboard paste (`⌘V`/`Ctrl+V`), primary Carbon CTA, and 1-click local `"Try Sample ..."` button. For visual transformation tools (like Background Remover), pair the pre-drop dropzone on desktop (`lg:col-span-7` / `lg:col-span-5`) with an interactive **real-output Before/After specimen** using pre-computed `< 60 KB` WebP outputs from our actual model (`testId="specimen-slider"`). Never duplicate the page's preset badge inside the Dropzone.
-4. **Workspace Architecture:**
-   - Visual/multi-control tools: `lg:grid-cols-12` (`lg:col-span-8` primary canvas/grid + `lg:col-span-4` sticky right inspector).
+1. **Sticky Top Shell (`52px`):** Swappable `<BrandMark />` + `allmytools.app` + primary category links (`Image Tools`, `PDF Tools`) | Center `⌘K` Search trigger | Live Execution Status pill (`● 0 B Uploaded` on local routes; `Cloud-Assisted · Zero-Retention` on approved `hybrid`/`server` routes) | Language selector | Light/Dark theme toggle.
+2. **Active-Only `<StudioHeader>`:** Do NOT render a redundant floating text header bar before files are loaded — jump straight from crisp H1 + 1-line subtitle into the elevated `.shadow-workbench` workbench. Once 1+ files load, render `<StudioHeader>` with active file telemetry, `<TelemetryPill>`, and consistent 1-click `Reset`.
+3. **Unified Elevated Pre-Drop Workbench (`CLS = 0.00`) & Window-Wide Drop:** Standalone `<Dropzone>` uses `.shadow-workbench` + drafting-dot backdrop + full-viewport `<WindowDropOverlay>` + clipboard paste (`⌘V`/`Ctrl+V`). For visual transformation tools (`/remove-background`), unify `<Dropzone embedded fullHeight />` (`lg:col-span-7`) and an edge-to-edge 4:3 interactive **Real Local Output** `<SplitSlider fit="cover" borderless />` (`lg:col-span-5`) inside ONE seamless `rounded-2xl border border-line bg-surface shadow-workbench` card — each sample photo appears ONCE (zero duplicate sample buttons), and zero gray pillarboxes.
+4. **Workspace Architecture & Aspect-Matched Proofing:**
+   - Visual/multi-control tools: `lg:grid-cols-12` (`lg:col-span-8` primary canvas/grid + `lg:col-span-4` sticky `.shadow-workbench` right inspector). Active `<SplitSlider>` MUST pass `fit="stage"` + `imageAspectRatio={width / height}` so checkerboard and split beam hug the actual image canvas with zero lopsided pillarboxes.
    - Single-form security tools (Protect/Unlock): Centered `max-w-xl` / `max-w-2xl` surface card with full keyboard `Enter` submit.
-   - Simple 1-click controls + primary Export CTA always visible above the fold; unlocked advanced parameters tucked cleanly inside `<CollapsibleSection>` accordions.
+   - Below-the-fold symmetry: Render Technical Details in a balanced full-width 2-column grid, Q&A as a zero-JS native `<details>`/`<summary>` accordion, and Use-Case Presets across full width (`lg:grid-cols-3`) whenever `> 4` presets exist (never strand 1 card beside a 7-row list).
 5. **Unified Feedback, Export Proof & Chaining:** Use `<ProgressBanner>` (`aria-live="polite"`), `<AlertBanner>` (`role="alert"`), `<ExportNotice>` (exact saved filename + byte count + `0 B uploaded` post-download), `<UnlockPdfModal>` (for encrypted PDFs), `<WindowDropOverlay>` (for drag-appending/replacing files in active studios), and `<ChainBar>` (`Continue in:`) post-completion.
 6. **Cross-Device Ergonomics (Desktop, Tablet & Mobile 390px):**
    - Zero horizontal overflow (`scrollWidth <= innerWidth`) on every route at 390px.

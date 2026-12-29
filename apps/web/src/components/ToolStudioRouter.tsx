@@ -52,29 +52,20 @@ export default function ToolStudioRouter({ toolId, initialConfig }: ToolStudioRo
 
   if (!Comp) {
     return (
-      <div class="space-y-4">
-        <div class="flex items-center justify-between gap-2 border-b border-line pb-3 text-xs text-ink-muted">
-          <span>Local browser workspace</span>
-          <span class="inline-flex items-center gap-1.5 rounded-md border border-verified/25 bg-verified-soft px-2.5 py-1 font-mono text-[11px] font-medium text-verified-text">
-            <span class="h-1.5 w-1.5 rounded-full bg-verified" />
-            Local · Ready
-          </span>
+      <div class="bg-workbench-grid shadow-workbench flex min-h-[256px] flex-col items-center justify-center rounded-2xl border border-dashed border-line-strong bg-surface p-6 text-center sm:min-h-[340px] sm:p-9">
+        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-surface-subtle text-ink">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
         </div>
-        <div class="bg-workbench-grid flex min-h-[256px] flex-col items-center justify-center rounded-xl border border-dashed border-line-strong bg-surface p-6 text-center sm:min-h-[276px] sm:p-8">
-          <div class="mb-3.5 flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-surface-subtle text-ink">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="17 8 12 3 7 8" />
-              <line x1="12" y1="3" x2="12" y2="15" />
-            </svg>
-          </div>
-          <p class="text-base font-semibold tracking-tight text-ink sm:text-[17px]">
-            Drop files here, or paste (Ctrl+V)
-          </p>
-          <p class="mt-1.5 max-w-md text-xs text-ink-2">
-            Processed locally in your browser. Zero uploads.
-          </p>
-        </div>
+        <p class="text-base font-semibold tracking-tight text-ink sm:text-lg">
+          Drop files here, or paste (Ctrl+V)
+        </p>
+        <p class="mt-1.5 max-w-md text-xs text-ink-2">
+          Processed locally in your browser. Zero uploads.
+        </p>
       </div>
     );
   }

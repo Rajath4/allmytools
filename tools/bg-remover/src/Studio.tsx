@@ -7,6 +7,7 @@ import {
   SplitSlider,
   CollapsibleSection,
   StudioHeader,
+  TelemetryPill,
   AlertBanner,
   ExportNotice,
   WindowDropOverlay,
@@ -86,9 +87,9 @@ const SOLID_SWATCHES = [
 ];
 
 const EXTRA_SAMPLES = [
-  { label: 'Portrait (Hair)', url: '/samples/sample-portrait.jpg', name: 'sample-portrait.jpg' },
-  { label: 'Product (Sneakers)', url: '/samples/sample-product.jpg', name: 'sample-product.jpg' },
-  { label: 'Pet (Puppies)', url: '/samples/sample-pet.jpg', name: 'sample-pet.jpg' },
+  { label: 'Portrait', ariaLabel: 'Try Sample Portrait', url: '/samples/sample-portrait.jpg', name: 'sample-portrait.jpg' },
+  { label: 'Product', ariaLabel: 'Try Sample Product', url: '/samples/sample-product.jpg', name: 'sample-product.jpg' },
+  { label: 'Pet', ariaLabel: 'Try Sample Pet', url: '/samples/sample-pet.jpg', name: 'sample-pet.jpg' },
 ];
 
 const SPECIMENS = {
@@ -921,61 +922,59 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
 
   return (
     <div class="space-y-4">
-      <StudioHeader
-        meta={
-          activeItem
-            ? `${activeItem.file.name} · ${activeItem.width}×${activeItem.height}px (${formatBytes(activeItem.file.size)})`
-            : `Native resolution · Hair decontamination · Up to ${maxBatchCount} images`
-        }
-        telemetryLabel={telemetryLabel}
-        telemetryTone={progress ? 'compute' : 'ready'}
-        onReset={activeItem ? handleResetWorkspace : undefined}
-      />
+      {activeItem && (
+        <StudioHeader
+          meta={`${activeItem.file.name} · ${activeItem.width}×${activeItem.height}px (${formatBytes(activeItem.file.size)})`}
+          telemetryLabel={telemetryLabel}
+          telemetryTone={progress ? 'compute' : 'ready'}
+          onReset={handleResetWorkspace}
+        />
+      )}
 
       {progress && <ProgressBanner percent={progress.percent} message={progress.message} telemetry={progress.telemetry} />}
       {error && <AlertBanner tone="error">{error}</AlertBanner>}
 
       {!activeItem ? (
-        <div class="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
-          <div class="flex flex-col gap-3 lg:col-span-7">
+        <div class="shadow-workbench grid grid-cols-1 overflow-hidden rounded-2xl border border-line bg-surface lg:grid-cols-12">
+          {/* Left Drop Pane (7/12) */}
+          <div class="flex flex-col lg:col-span-7">
             <Dropzone
               accept="image/jpeg,image/png,image/webp,image/avif,image/bmp"
               multiple
+              embedded
               fullHeight
               maxFileSizeMB={maxSizeMB}
               maxBatchCount={maxBatchCount}
-              title={`Drop up to ${maxBatchCount} images here, or paste (Ctrl+V)`}
-              subtitle="JPG, PNG, WebP, AVIF, BMP · Native resolution with edge-aware refinement"
+              title="Drop images here, or paste (Ctrl+V)"
+              subtitle="JPG, PNG, WebP, AVIF, BMP · Native resolution with edge-aware hair matting"
               ctaLabel="Select Images"
-              sampleLabel="Try Sample Portrait"
-              sampleUrl="/samples/sample-portrait.jpg"
-              sampleName="sample-portrait.jpg"
               onFiles={processFiles}
               onError={setError}
+              footerSlot={
+                <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-ink-muted">
+                  <span class="font-medium">Try a sample:</span>
+                  {EXTRA_SAMPLES.map((s) => (
+                    <button
+                      key={s.url}
+                      type="button"
+                      aria-label={s.ariaLabel}
+                      onClick={() => handleLoadSampleUrl(s.url, s.name)}
+                      class="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-surface-subtle px-2.5 py-1 text-xs font-medium text-ink transition-colors duration-100 hover:border-accent hover:bg-surface"
+                    >
+                      <img src={s.url} alt="" class="h-5 w-5 rounded-xs object-cover" loading="lazy" />
+                      <span>{s.label}</span>
+                    </button>
+                  ))}
+                </div>
+              }
             />
-
-            {/* 1-click real photo sample bar for instant live testing */}
-            <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-ink-muted">
-              <span class="font-medium">Live samples:</span>
-              {EXTRA_SAMPLES.map((s) => (
-                <button
-                  key={s.url}
-                  type="button"
-                  onClick={() => handleLoadSampleUrl(s.url, s.name)}
-                  class="inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink-2 transition-colors duration-100 hover:border-accent hover:text-ink"
-                >
-                  <img src={s.url} alt="" class="h-4 w-4 rounded-xs object-cover" loading="lazy" />
-                  {s.label}
-                </button>
-              ))}
-            </div>
           </div>
 
-          {/* Interactive Before/After Engine Output Specimen (real local model cutout) */}
-          <div class="flex flex-col justify-between rounded-xl border border-line bg-surface p-3 lg:col-span-5">
-            <div class="mb-2 flex items-center justify-between gap-2">
+          {/* Right Integrated Output Proof Pane (5/12) — true 4:3 full-bleed real model output */}
+          <div class="flex flex-col justify-between border-t border-line bg-surface lg:col-span-5 lg:border-t-0 lg:border-l">
+            <div class="flex items-center justify-between gap-2 border-b border-line px-4 py-2.5">
               <span class="font-mono text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
-                Engine Output Preview
+                Real Local Output
               </span>
               <div class="inline-flex rounded-md border border-line bg-surface-subtle p-0.5 text-[11px] font-medium">
                 {(['portrait', 'product'] as const).map((k) => (
@@ -983,7 +982,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                     key={k}
                     type="button"
                     onClick={() => setSpecimenKey(k)}
-                    class={`cursor-pointer rounded px-2 py-0.5 transition-colors duration-100 ${
+                    class={`cursor-pointer rounded px-2.5 py-0.5 transition-colors duration-100 ${
                       specimenKey === k ? 'bg-surface font-semibold text-ink shadow-xs' : 'text-ink-muted hover:text-ink'
                     }`}
                   >
@@ -993,27 +992,25 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
               </div>
             </div>
 
-            <SplitSlider
-              key={specimenKey}
-              testId="specimen-slider"
-              beforeUrl={activeSpecimen.beforeUrl}
-              afterUrl={activeSpecimen.afterUrl}
-              beforeLabel="Original"
-              afterLabel="Cutout"
-              initialPosition={52}
-              aspectRatio="4 / 3"
-              alt={`${activeSpecimen.label} cutout preview`}
-            />
+            <div class="flex-1 bg-surface-subtle">
+              <SplitSlider
+                key={specimenKey}
+                testId="specimen-slider"
+                fit="cover"
+                borderless
+                beforeUrl={activeSpecimen.beforeUrl}
+                afterUrl={activeSpecimen.afterUrl}
+                beforeLabel="Original"
+                afterLabel="Cutout"
+                initialPosition={52}
+                aspectRatio="4 / 3"
+                alt={`${activeSpecimen.label} cutout preview`}
+              />
+            </div>
 
-            <div class="mt-2.5 flex items-center justify-between gap-2 text-[11px]">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-[11px]">
               <span class="truncate text-ink-muted">{activeSpecimen.caption}</span>
-              <button
-                type="button"
-                onClick={() => handleLoadSampleUrl(activeSpecimen.sampleUrl, activeSpecimen.sampleName)}
-                class="shrink-0 cursor-pointer font-semibold text-accent-text hover:underline"
-              >
-                Open in studio →
-              </button>
+              <TelemetryPill label={telemetryLabel} tone={progress ? 'compute' : 'ready'} />
             </div>
           </div>
         </div>
@@ -1110,6 +1107,8 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
               {/* Active Viewport */}
               {viewMode === 'split' && splitAfterUrl ? (
                 <SplitSlider
+                  fit="stage"
+                  imageAspectRatio={activeItem.width / activeItem.height}
                   beforeUrl={activeItem.originalUrl}
                   afterUrl={splitAfterUrl}
                   beforeLabel="Original"
@@ -1187,13 +1186,14 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                       setViewMode('brush');
                       setBrushMode('erase');
                     }}
-                    class={`min-h-[30px] cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold transition-colors duration-100 ${
+                    class={`inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors duration-100 ${
                       viewMode === 'brush' && brushMode === 'erase'
                         ? 'bg-danger text-white'
                         : 'border border-line text-ink-2 hover:border-line-strong hover:text-ink'
                     }`}
                   >
-                    [E] Erase
+                    <kbd class="rounded bg-black/10 px-1 py-0.2 font-mono text-[10px] dark:bg-white/15">E</kbd>
+                    <span>Erase</span>
                   </button>
                   <button
                     type="button"
@@ -1201,13 +1201,14 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                       setViewMode('brush');
                       setBrushMode('restore');
                     }}
-                    class={`min-h-[30px] cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold transition-colors duration-100 ${
+                    class={`inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors duration-100 ${
                       viewMode === 'brush' && brushMode === 'restore'
                         ? 'bg-verified text-white'
                         : 'border border-line text-ink-2 hover:border-line-strong hover:text-ink'
                     }`}
                   >
-                    [R] Restore
+                    <kbd class="rounded bg-black/10 px-1 py-0.2 font-mono text-[10px] dark:bg-white/15">R</kbd>
+                    <span>Restore</span>
                   </button>
                   <button
                     type="button"
@@ -1216,7 +1217,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                       setViewMode('brush');
                       setSmartEdgeBrush((v) => !v);
                     }}
-                    class={`min-h-[30px] cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold transition-colors duration-100 ${
+                    class={`inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors duration-100 ${
                       smartEdgeBrush
                         ? 'border border-accent bg-accent-soft text-accent-text'
                         : 'border border-line text-ink-2 hover:border-line-strong hover:text-ink'
@@ -1226,34 +1227,36 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                   </button>
                   <button
                     type="button"
-                    title="Show faint ghost of original background behind transparent areas [G]"
+                    title="Show faint ghost of original background behind transparent areas (G)"
                     onClick={() => {
                       setViewMode('brush');
                       setShowMaskOverlay(false);
                       setShowOriginalGhost((v) => !v);
                     }}
-                    class={`min-h-[30px] cursor-pointer rounded-md px-2 py-1 text-xs font-semibold transition-colors duration-100 ${
+                    class={`inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors duration-100 ${
                       showOriginalGhost && !showMaskOverlay
                         ? 'bg-action text-action-ink'
                         : 'border border-line text-ink-2 hover:border-line-strong hover:text-ink'
                     }`}
                   >
-                    [G] Ghost
+                    <kbd class="rounded bg-black/10 px-1 py-0.2 font-mono text-[10px] dark:bg-white/15">G</kbd>
+                    <span>Ghost</span>
                   </button>
                   <button
                     type="button"
-                    title="Toggle high-contrast alpha mask overlay [M]"
+                    title="Toggle high-contrast alpha mask overlay (M)"
                     onClick={() => {
                       setViewMode('brush');
                       setShowMaskOverlay((v) => !v);
                     }}
-                    class={`min-h-[30px] cursor-pointer rounded-md px-2 py-1 text-xs font-semibold transition-colors duration-100 ${
+                    class={`inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors duration-100 ${
                       showMaskOverlay
                         ? 'bg-accent text-accent-ink'
                         : 'border border-line text-ink-2 hover:border-line-strong hover:text-ink'
                     }`}
                   >
-                    [M] Mask
+                    <kbd class="rounded bg-black/10 px-1 py-0.2 font-mono text-[10px] dark:bg-white/15">M</kbd>
+                    <span>Mask</span>
                   </button>
                 </div>
 
@@ -1320,7 +1323,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
             </div>
 
             {/* Right Inspector Panel (4/12) */}
-            <aside class="flex h-fit flex-col rounded-xl border border-line bg-surface p-4 lg:col-span-4">
+            <aside class="shadow-workbench flex h-fit flex-col rounded-xl border border-line bg-surface p-4 lg:sticky lg:top-16 lg:col-span-4">
               {/* Background Fill Controls */}
               <div>
                 <p class="mb-2 font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">

@@ -1,4 +1,5 @@
 import { useRef, useState, useEffect } from 'preact/hooks';
+import type { ComponentChildren } from 'preact';
 import { formatBytes } from '@allmytools/core-shell/client';
 import { IconUpload } from './icons';
 import { WindowDropOverlay } from './WindowDropOverlay';
@@ -21,6 +22,8 @@ export interface DropzoneProps {
   onError?: (msg: string) => void;
   compact?: boolean;
   fullHeight?: boolean;
+  embedded?: boolean;
+  footerSlot?: ComponentChildren;
   testId?: string;
 }
 
@@ -42,6 +45,8 @@ export function Dropzone({
   onError,
   compact = false,
   fullHeight = false,
+  embedded = false,
+  footerSlot,
   testId = 'smart-dropzone',
 }: DropzoneProps) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -117,88 +122,98 @@ export function Dropzone({
           setDragActive(false);
           if (e.dataTransfer?.files?.length) validateAndEmit(e.dataTransfer.files);
         }}
-        class={`bg-workbench-grid relative flex flex-col items-center justify-center rounded-xl border border-dashed text-center transition-colors duration-100 ${
-          fullHeight ? 'flex-1 ' : ''
+        class={`bg-workbench-grid relative flex flex-col items-center justify-center text-center transition-colors duration-100 ${
+          fullHeight ? 'h-full flex-1 ' : ''
         }${
-          compact ? 'min-h-[168px] px-5 py-6' : 'min-h-[256px] px-5 py-9 sm:min-h-[276px] sm:px-8'
+          compact ? 'min-h-[168px] px-5 py-6' : 'min-h-[256px] px-6 py-9 sm:min-h-[276px] sm:px-9'
         } ${
-        dragActive
-          ? 'border-accent bg-accent-soft/70'
-          : 'border-line-strong bg-surface hover:border-ink/40'
-      }`}
-    >
-      <input
-        ref={inputRef}
-        type="file"
-        accept={accept}
-        multiple={multiple}
-        class="sr-only"
-        aria-label={ctaLabel}
-        onChange={(e) => {
-          const input = e.currentTarget;
-          if (input.files?.length) validateAndEmit(input.files);
-          input.value = '';
-        }}
-      />
-
-      <div
-        class={`mb-3.5 flex h-11 w-11 items-center justify-center rounded-lg border transition-colors duration-100 ${
-          dragActive
-            ? 'border-accent bg-accent text-accent-ink'
-            : 'border-line bg-surface-subtle text-ink'
+          embedded
+            ? dragActive
+              ? 'bg-accent-soft/70'
+              : 'bg-surface'
+            : dragActive
+              ? 'shadow-workbench rounded-2xl border border-dashed border-accent bg-accent-soft/70'
+              : 'shadow-workbench rounded-2xl border border-dashed border-line-strong bg-surface hover:border-ink/40'
         }`}
       >
-        <IconUpload size={20} />
-      </div>
+        <input
+          ref={inputRef}
+          type="file"
+          accept={accept}
+          multiple={multiple}
+          class="sr-only"
+          aria-label={ctaLabel}
+          onChange={(e) => {
+            const input = e.currentTarget;
+            if (input.files?.length) validateAndEmit(input.files);
+            input.value = '';
+          }}
+        />
 
-      <p class="max-w-lg text-base font-semibold tracking-tight text-ink sm:text-[17px]">
-        {title}
-      </p>
-      <p class="mt-1.5 max-w-md text-xs text-ink-2 sm:text-[13px]">{subtitle}</p>
-
-      <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-        <button
-          type="button"
-          onClick={() => inputRef.current?.click()}
-          class="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-lg bg-action px-5 py-2.5 text-sm font-semibold text-action-ink transition-colors duration-100 hover:bg-action-hover active:scale-[0.99]"
+        <div
+          class={`mb-4 flex h-12 w-12 items-center justify-center rounded-xl border transition-colors duration-100 ${
+            dragActive
+              ? 'border-accent bg-accent text-accent-ink'
+              : 'border-line bg-surface-subtle text-ink'
+          }`}
         >
-          {ctaLabel}
-        </button>
+          <IconUpload size={20} />
+        </div>
 
-        {sampleUrl && (
+        <p class="max-w-lg text-base font-semibold tracking-tight text-ink sm:text-lg">
+          {title}
+        </p>
+        <p class="mt-1.5 max-w-md text-xs leading-relaxed text-ink-2 sm:text-[13px]">{subtitle}</p>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
           <button
             type="button"
-            disabled={loadingSample}
-            onClick={() => handleSample(sampleUrl, sampleName)}
-            class="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors duration-100 hover:border-ink/40 hover:bg-surface-subtle disabled:opacity-50"
+            onClick={() => inputRef.current?.click()}
+            class="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl bg-action px-6 py-2.5 text-sm font-semibold text-action-ink transition-colors duration-100 hover:bg-action-hover active:scale-[0.99]"
           >
-            {loadingSample ? 'Loading sample…' : sampleLabel || 'Try Sample'}
+            {ctaLabel}
           </button>
-        )}
 
-        {secondarySampleUrl && (
-          <button
-            type="button"
-            disabled={loadingSample}
-            onClick={() => handleSample(secondarySampleUrl, secondarySampleName)}
-            class="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-3.5 py-2.5 text-sm font-medium text-ink-2 transition-colors duration-100 hover:border-ink/40 hover:text-ink disabled:opacity-50"
-          >
-            {secondarySampleLabel || 'Add Sample'}
-          </button>
-        )}
-      </div>
+          {sampleUrl && (
+            <button
+              type="button"
+              disabled={loadingSample}
+              onClick={() => handleSample(sampleUrl, sampleName)}
+              class="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl border border-line-strong bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors duration-100 hover:border-ink/40 hover:bg-surface-subtle disabled:opacity-50"
+            >
+              {loadingSample ? 'Loading sample…' : sampleLabel || 'Try Sample'}
+            </button>
+          )}
 
-      <p class="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-ink-muted tabular-nums">
-        <span class="whitespace-nowrap">Max {maxFileSizeMB} MB/file</span>
-        {multiple && (
-          <>
-            <span aria-hidden="true">·</span>
-            <span class="whitespace-nowrap">Up to {maxBatchCount} files</span>
-          </>
+          {secondarySampleUrl && (
+            <button
+              type="button"
+              disabled={loadingSample}
+              onClick={() => handleSample(secondarySampleUrl, secondarySampleName)}
+              class="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 text-sm font-medium text-ink-2 transition-colors duration-100 hover:border-ink/40 hover:text-ink disabled:opacity-50"
+            >
+              {secondarySampleLabel || 'Add Sample'}
+            </button>
+          )}
+        </div>
+
+        <p class="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-ink-muted tabular-nums">
+          <span class="whitespace-nowrap">Max {maxFileSizeMB} MB/file</span>
+          {multiple && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span class="whitespace-nowrap">Up to {maxBatchCount} files</span>
+            </>
+          )}
+          <span aria-hidden="true">·</span>
+          <span class="whitespace-nowrap">Offline-ready</span>
+        </p>
+
+        {footerSlot && (
+          <div class="mt-5 w-full border-t border-line pt-4">
+            {footerSlot}
+          </div>
         )}
-        <span aria-hidden="true">·</span>
-        <span class="whitespace-nowrap">Offline-ready</span>
-      </p>
       </div>
     </>
   );

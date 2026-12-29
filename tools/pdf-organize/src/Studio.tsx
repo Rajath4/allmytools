@@ -183,16 +183,14 @@ export default function PdfOrganizeStudio({ initialConfig: _initialConfig }: Pdf
 
   return (
     <div class="space-y-4">
-      <StudioHeader
-        meta={
-          file
-            ? `${file.name} · ${pages.length} pages · ${selectedCount} selected`
-            : 'Shift+Click multi-select · Lossless 90°/180°/270° rotation · Undo/Redo'
-        }
-        telemetryLabel={progress ? 'Local · Exporting' : 'Local · Lossless Page Editor'}
-        telemetryTone={progress ? 'compute' : 'ready'}
-        onReset={file ? handleReset : undefined}
-      />
+      {file && (
+        <StudioHeader
+          meta={`${file.name} · ${pages.length} pages · ${selectedCount} selected`}
+          telemetryLabel={progress ? 'Local · Exporting' : 'Local · Lossless Page Editor'}
+          telemetryTone={progress ? 'compute' : 'ready'}
+          onReset={handleReset}
+        />
+      )}
 
       {progress && <ProgressBanner percent={progress.percent} message={progress.message} />}
       {error && <AlertBanner tone="error">{error}</AlertBanner>}

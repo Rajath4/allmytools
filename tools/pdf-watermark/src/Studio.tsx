@@ -215,16 +215,14 @@ export default function PdfWatermarkStudio({ initialConfig }: PdfWatermarkStudio
 
   return (
     <div class="space-y-4">
-      <StudioHeader
-        meta={
-          file
-            ? `${file.name} · ${pageCount} pages · ${formatBytes(file.size)}`
-            : 'Unicode text · PNG logo stamps · Page X of Y numbering'
-        }
-        telemetryLabel={progress ? 'Local · Stamping' : 'Local · Unicode Engine'}
-        telemetryTone={progress ? 'compute' : 'ready'}
-        onReset={file ? handleReset : undefined}
-      />
+      {file && (
+        <StudioHeader
+          meta={`${file.name} · ${pageCount} pages · ${formatBytes(file.size)}`}
+          telemetryLabel={progress ? 'Local · Stamping' : 'Local · Unicode Engine'}
+          telemetryTone={progress ? 'compute' : 'ready'}
+          onReset={handleReset}
+        />
+      )}
 
       {progress && <ProgressBanner percent={progress.percent} message={progress.message} />}
       {error && <AlertBanner tone="error">{error}</AlertBanner>}
@@ -291,7 +289,7 @@ export default function PdfWatermarkStudio({ initialConfig }: PdfWatermarkStudio
           </div>
 
           {/* Right Controls Drawer */}
-          <aside class="h-fit space-y-2 rounded-xl border border-line bg-surface p-4 lg:col-span-5">
+          <aside class="shadow-workbench h-fit space-y-2 rounded-xl border border-line bg-surface p-4 lg:sticky lg:top-16 lg:col-span-5">
             <CollapsibleSection title="Watermark" badge={watermarkEnabled ? 'ON' : 'OFF'} defaultOpen={watermarkEnabled}>
               <label class="flex cursor-pointer items-center justify-between text-xs font-medium text-ink-2">
                 <span>Enable Watermark</span>

@@ -315,16 +315,14 @@ export default function PdfMergeStudio({ initialConfig }: PdfMergeStudioProps) {
 
   return (
     <div class="space-y-4">
-      <StudioHeader
-        meta={
-          pages.length
-            ? `${docs.length} source file(s) · ${pages.length} pages · ${bookmarkCount} bookmark(s) detected`
-            : 'Visual page reorder · Bookmark remapping · Images as pages'
-        }
-        telemetryLabel={progress ? 'Local · Merging' : 'Local · PDF Engine Ready'}
-        telemetryTone={progress ? 'compute' : 'ready'}
-        onReset={pages.length ? handleReset : undefined}
-      />
+      {pages.length > 0 && (
+        <StudioHeader
+          meta={`${docs.length} source file(s) · ${pages.length} pages · ${bookmarkCount} bookmark(s) detected`}
+          telemetryLabel={progress ? 'Local · Merging' : 'Local · PDF Engine Ready'}
+          telemetryTone={progress ? 'compute' : 'ready'}
+          onReset={handleReset}
+        />
+      )}
 
       {progress && <ProgressBanner percent={progress.percent} message={progress.message} />}
       {error && <AlertBanner tone="error">{error}</AlertBanner>}
@@ -465,7 +463,7 @@ export default function PdfMergeStudio({ initialConfig }: PdfMergeStudioProps) {
             </div>
 
             {/* Right Output Pipeline Drawer (4/12) */}
-            <aside class="h-fit rounded-xl border border-line bg-surface p-4 lg:col-span-4">
+            <aside class="shadow-workbench h-fit rounded-xl border border-line bg-surface p-4 lg:sticky lg:top-16 lg:col-span-4">
               <div class="rounded-lg border border-line bg-surface-subtle p-3">
                 <p class="font-mono text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
                   Estimated Output

@@ -77,19 +77,25 @@ const homeHref = langPrefix ? `/${langPrefix}` : '/';
     )}
   </head>
   <body class="flex min-h-screen flex-col bg-canvas text-ink">
-    <!-- Sticky Top Bar (48px) -->
-    <header class="sticky top-0 z-40 h-12 border-b border-line bg-canvas/92 backdrop-blur-md">
-      <div class="mx-auto flex h-full max-w-7xl items-center justify-between gap-2 px-3 sm:px-6">
-        <!-- Swappable Brand Mark (synced with BrandMark.tsx & public/icons/icon.svg) -->
-        <a href={homeHref} class="flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight text-ink">
-          <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <rect width="28" height="28" rx="6" class="fill-action" />
-            <path d="M7.5 19.5V8.5h13v5" class="stroke-action-ink" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" />
-            <path d="M7.5 14h8" class="stroke-action-ink" stroke-width="2" stroke-linecap="square" />
-            <circle cx="19.5" cy="19.5" r="2.75" class="fill-accent" />
-          </svg>
-          <span>allmytools<span class="text-ink-muted">.app</span></span>
-        </a>
+    <!-- Sticky Top Bar (52px) -->
+    <header class="sticky top-0 z-40 h-[52px] border-b border-line bg-canvas/92 backdrop-blur-md">
+      <div class="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-3 sm:px-6">
+        <!-- Swappable Brand Mark + Primary Category Links -->
+        <div class="flex shrink-0 items-center gap-5">
+          <a href={homeHref} class="flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight text-ink">
+            <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect width="28" height="28" rx="6" class="fill-action" />
+              <path d="M7.5 19.5V8.5h13v5" class="stroke-action-ink" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" />
+              <path d="M7.5 14h8" class="stroke-action-ink" stroke-width="2" stroke-linecap="square" />
+              <circle cx="19.5" cy="19.5" r="2.75" class="fill-accent" />
+            </svg>
+            <span>allmytools<span class="text-ink-muted">.app</span></span>
+          </a>
+          <nav aria-label="Primary categories" class="hidden items-center gap-4 text-xs font-medium text-ink-2 lg:flex">
+            <a href="/image-tools" class="transition-colors hover:text-ink">Image Tools</a>
+            <a href="/pdf-tools" class="transition-colors hover:text-ink">PDF Tools</a>
+          </nav>
+        </div>
 
         <!-- Center Command Search Trigger -->
         <button

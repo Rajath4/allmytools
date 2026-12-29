@@ -125,16 +125,14 @@ export default function PdfCompressStudio({ initialConfig }: PdfCompressStudioPr
 
   return (
     <div class="space-y-4">
-      <StudioHeader
-        meta={
-          file
-            ? `${file.name} · Original: ${formatBytes(file.size)}`
-            : 'Lossless QPDF · Balanced 150 DPI · Exact Target-KB binary search'
-        }
-        telemetryLabel={progress ? 'Local · Compressing' : mode === 'target-kb' ? `Local · Target <= ${targetKB} KB` : 'Local · QPDF Ready'}
-        telemetryTone={progress ? 'compute' : 'ready'}
-        onReset={file ? handleReset : undefined}
-      />
+      {file && (
+        <StudioHeader
+          meta={`${file.name} · Original: ${formatBytes(file.size)}`}
+          telemetryLabel={progress ? 'Local · Compressing' : mode === 'target-kb' ? `Local · Target <= ${targetKB} KB` : 'Local · QPDF Ready'}
+          telemetryTone={progress ? 'compute' : 'ready'}
+          onReset={handleReset}
+        />
+      )}
 
       {progress && <ProgressBanner percent={progress.percent} message={progress.message} />}
       {error && <AlertBanner tone="error">{error}</AlertBanner>}
@@ -247,7 +245,7 @@ export default function PdfCompressStudio({ initialConfig }: PdfCompressStudioPr
           </div>
 
           {/* Right Controls Drawer */}
-          <aside class="h-fit space-y-4 rounded-xl border border-line bg-surface p-4 lg:col-span-4">
+          <aside class="shadow-workbench h-fit space-y-4 rounded-xl border border-line bg-surface p-4 lg:sticky lg:top-16 lg:col-span-4">
             <div>
               <p class="mb-2 font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">Compression Mode</p>
               <div class="space-y-1.5 text-xs">

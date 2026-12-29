@@ -63,16 +63,14 @@ export default function PdfUnlockStudio() {
 
   return (
     <div class="space-y-4">
-      <StudioHeader
-        meta={
-          file
-            ? `${file.name} · ${formatBytes(file.size)}`
-            : 'In-memory PDF decryption · Automatic malformed XRef repair'
-        }
-        telemetryLabel={progress ? 'Local · Decrypting' : 'Local · QPDF In-Memory'}
-        telemetryTone={progress ? 'compute' : 'ready'}
-        onReset={file ? handleReset : undefined}
-      />
+      {file && (
+        <StudioHeader
+          meta={`${file.name} · ${formatBytes(file.size)}`}
+          telemetryLabel={progress ? 'Local · Decrypting' : 'Local · QPDF In-Memory'}
+          telemetryTone={progress ? 'compute' : 'ready'}
+          onReset={handleReset}
+        />
+      )}
 
       {progress && <ProgressBanner percent={progress.percent} message={progress.message} />}
       {error && <AlertBanner tone="error">{error}</AlertBanner>}

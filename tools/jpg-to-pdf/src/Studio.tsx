@@ -163,16 +163,14 @@ export default function JpgToPdfStudio({ initialConfig }: JpgToPdfStudioProps) {
 
   return (
     <div class="space-y-4">
-      <StudioHeader
-        meta={
-          items.length
-            ? `${items.length} image(s) queued · ${pageSize.toUpperCase()} · ${marginPt}pt margin`
-            : 'Auto-EXIF upright · WebP & AVIF decode · A4 / US Letter / Fit'
-        }
-        telemetryLabel={progress ? 'Local · Building PDF' : 'Local · PDF Builder Ready'}
-        telemetryTone={progress ? 'compute' : 'ready'}
-        onReset={items.length ? handleReset : undefined}
-      />
+      {items.length > 0 && (
+        <StudioHeader
+          meta={`${items.length} image(s) queued · ${pageSize.toUpperCase()} · ${marginPt}pt margin`}
+          telemetryLabel={progress ? 'Local · Building PDF' : 'Local · PDF Builder Ready'}
+          telemetryTone={progress ? 'compute' : 'ready'}
+          onReset={handleReset}
+        />
+      )}
 
       {progress && <ProgressBanner percent={progress.percent} message={progress.message} />}
       {error && <AlertBanner tone="error">{error}</AlertBanner>}
@@ -247,7 +245,7 @@ export default function JpgToPdfStudio({ initialConfig }: JpgToPdfStudioProps) {
             </div>
           </div>
 
-          <aside class="h-fit space-y-4 rounded-xl border border-line bg-surface p-4 lg:col-span-4">
+          <aside class="shadow-workbench h-fit space-y-4 rounded-xl border border-line bg-surface p-4 lg:sticky lg:top-16 lg:col-span-4">
             <div>
               <p class="mb-2 font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">Page Size</p>
               <div class="grid grid-cols-3 gap-1.5 text-xs">

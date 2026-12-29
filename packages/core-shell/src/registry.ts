@@ -53,7 +53,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
     defaultConfig: { model: 'auto', background: 'transparent', decontamination: true, format: 'png', cropPreset: 'original' },
     seo: {
       title: 'Remove Background Free HD — No Upload | allmytools.app',
-      h1: 'AI Background Remover — Free Full-Res HD, Zero Uploads',
+      h1: 'AI Background Remover',
       metaDescription:
         'Remove image backgrounds in full native HD directly inside your browser via WebGPU BiRefNet AI. Multi-level hair decontamination, Magic Edge Brush, shadows, outlines & batch ZIP.',
       highlights: ['BiRefNet WebGPU Hair & Fur Matting', 'Multi-Level Color Decontamination', 'Edge-Aware Brush, Shadows & Outlines', 'Full Native Resolution · 50-Image Batch'],
@@ -123,7 +123,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
     chainTargets: ['compress-pdf', 'protect-pdf', 'watermark-pdf', 'split-pdf'],
     seo: {
       title: 'Merge PDF Free Online — No Upload | allmytools.app',
-      h1: 'Merge PDF Files Visually — Zero Uploads, Bookmark Safe',
+      h1: 'Merge PDF Files',
       metaDescription:
         'Combine multiple PDFs and images directly in your browser with page-level drag-and-drop reorder, blank page insertion, /Outlines bookmark remapping, and optional compression.',
       highlights: ['Page-Level Drag & Drop', '/Outlines Bookmark Remapper', 'Drop Images Directly as Pages', 'Optional Compress + AES-256'],
@@ -166,7 +166,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
     chainTargets: ['compress-pdf', 'merge-pdf', 'protect-pdf', 'pdf-to-jpg'],
     seo: {
       title: 'Split PDF Free — Custom Ranges & MB | allmytools.app',
-      h1: 'Split PDF Visually — Ranges, Chunks & Max Size, Zero Uploads',
+      h1: 'Split PDF',
       metaDescription:
         'Split PDFs by custom page ranges, fixed intervals, visual scissor clicks, or max MB file size chunks locally in your browser. Zero uploads, instant ZIP export.',
       highlights: ['Custom Ranges (1-3, 5, 8-end)', 'Split by Max File Size (MB)', 'Visual Scissor Toggle Grid', 'Zero-Upload ZIP Bundling'],
@@ -217,7 +217,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
     chainTargets: ['protect-pdf', 'watermark-pdf', 'merge-pdf', 'split-pdf'],
     seo: {
       title: 'Compress PDF Free — Target KB Local | allmytools.app',
-      h1: 'Compress PDF to Exact KB — Vector Safe, Zero Uploads',
+      h1: 'Compress PDF to Exact KB',
       metaDescription:
         'Hit exact 50KB, 100KB, 200KB, 500KB, or 1MB PDF limits locally using QPDF 12.4.4 WASM and 5-iteration binary search while preserving vector text and /SMask alpha.',
       highlights: ['Target-KB Binary Search', 'Vector-Floor Detection', 'Preserves Vector Text & /SMask', 'QPDF --linearize Fast Web View'],
@@ -266,7 +266,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
     chainTargets: ['compress-pdf', 'protect-pdf', 'watermark-pdf', 'split-pdf'],
     seo: {
       title: 'Organize, Rotate & Delete PDF Free | allmytools.app',
-      h1: 'Organize PDF Pages — Reorder, Rotate & Delete Locally',
+      h1: 'Organize PDF Pages',
       metaDescription:
         'Reorder, rotate 90°/180°/270°, duplicate, and bulk delete PDF pages in one visual grid with Shift+Click multi-select and full Undo/Redo. Zero uploads.',
       highlights: ['Shift+Click Multi-Select', 'Drag-and-Drop Reorder', 'Lossless 90°/180°/270° Rotate', 'Multi-Step Undo / Redo'],
@@ -312,7 +312,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
     chainTargets: ['remove-background', 'jpg-to-pdf'],
     seo: {
       title: 'PDF to JPG, PNG & WebP Free | allmytools.app',
-      h1: 'Convert PDF to JPG, PNG & WebP (Up to 300 DPI) — Local',
+      h1: 'Convert PDF to JPG, PNG & WebP',
       metaDescription:
         'Extract PDF pages as crisp JPG, lossless PNG, or compact WebP images at exact 72, 150, or 300 print DPI directly in your browser. Single or batch ZIP.',
       highlights: ['Exact 72 / 150 / 300 DPI', 'JPG, PNG & WebP Export', 'Selective Page Picker', 'Off-Thread ZIP Bundling'],
@@ -358,7 +358,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
     chainTargets: ['compress-pdf', 'protect-pdf', 'watermark-pdf', 'merge-pdf'],
     seo: {
       title: 'JPG to PDF Free Online — A4 & Auto-EXIF | allmytools.app',
-      h1: 'Convert Images (JPG, PNG, WebP, AVIF) to PDF — Zero Uploads',
+      h1: 'Convert Images to PDF',
       metaDescription:
         'Combine up to 50 photos and screenshots into one PDF with A4, US Letter, or Fit-to-Image sizing, auto-EXIF rotation, margins, and drag-and-drop reordering.',
       highlights: ['Up to 50 Images / Batch', 'Auto-EXIF Upright Rotation', 'WebP & AVIF Off-Thread Decode', 'A4, US Letter & Fit-to-Image'],
@@ -413,7 +413,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
     chainTargets: ['unlock-pdf', 'compress-pdf'],
     seo: {
       title: 'Protect PDF AES-256 Free — Local | allmytools.app',
-      h1: 'Password-Protect PDF with AES-256 (R=6) — Zero Uploads',
+      h1: 'Protect PDF with AES-256',
       metaDescription:
         'Encrypt PDFs with true PDF 2.0 AES-256 (R=6) using QPDF 12.4.4 WASM inside your browser. Passwords never leave RAM. Includes print/copy flags & XMP scrubbing.',
       highlights: ['True AES-256 (PDF 2.0 R=6)', 'Passwords Never Leave RAM', 'Print / Copy / Edit Flags', 'Info + XMP Metadata Scrub'],
@@ -464,7 +464,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
     chainTargets: ['merge-pdf', 'compress-pdf', 'split-pdf', 'organize-pdf'],
     seo: {
       title: 'Unlock PDF Free — Local AES Decrypt | allmytools.app',
-      h1: 'Unlock Password-Protected PDF Locally — Zero Uploads',
+      h1: 'Unlock Password-Protected PDF',
       metaDescription:
         'Remove password prompts from bank statements and PDFs you own directly in your browser using QPDF 12.4.4 WASM. Passwords stay in RAM + auto XRef repair.',
       highlights: ['100% In-RAM Decryption', 'Auto Malformed XRef Repair', 'Zero Bank Data Uploads', 'Instant Chaining to Merge/Compress'],
@@ -506,7 +506,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
     chainTargets: ['protect-pdf', 'compress-pdf', 'merge-pdf'],
     seo: {
       title: 'Watermark & Number PDF Free Local | allmytools.app',
-      h1: 'Watermark PDF & Add Page Numbers — Unicode, Zero Uploads',
+      h1: 'Watermark PDF & Add Page Numbers',
       metaDescription:
         'Add tiled or centered Unicode text/logo watermarks and "Page X of Y" numbering with live preview, skip-cover toggle, and custom opacity. 100% browser-based.',
       highlights: ['Full Unicode (fontkit + Fallback)', 'Text & PNG Logo Modes', 'Live Visual Page Preview', 'Page X of Y + Skip Cover'],

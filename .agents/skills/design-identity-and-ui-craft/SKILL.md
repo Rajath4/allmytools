@@ -66,6 +66,11 @@ Run every single element on your page/studio through this 4-question gate. If an
 
 ### Automatic Rejection List (Delete on Sight)
 - Decorative marketing pills stacked above an H1 that repeat the top bar's `0 B Uploaded` status
+- Spammy dash-stuffed H1 suffixes (`"— Free Full-Res HD, Zero Uploads"`) — keep SEO terms in `<title>` (`<= 60 chars`) and keep visible H1s clean and authoritative
+- Redundant pre-drop `<StudioHeader>` text bars repeating the subtitle directly above the dropzone (show `<StudioHeader>` once files load)
+- Duplicate sample triggers (e.g., two buttons for the same portrait sample in the same viewport)
+- Gray pillarboxes or aspect-ratio distortion inside `<SplitSlider>` (always use `fit="cover"` with true 4:3 specimens pre-drop, and `fit="stage"` + `imageAspectRatio` in active studios)
+- Asymmetric below-the-fold columns (e.g., 1 card beside 7 rows, or 2 cards beside 4 cards)
 - Duplicate preset badges repeated inside both `ToolLayout` and `<Dropzone>`
 - Internal architecture vanity blocks on user-facing hubs (e.g., framework names, license politics, "Phase 1" labels, JS bundle brag cards)
 - Freemium sales copy inside active studios (`"Free HD"`, `"Zero credits"`, `"No 500px paywalls"`, `"100% Free!"`)

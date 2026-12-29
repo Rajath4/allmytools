@@ -93,16 +93,14 @@ export default function PdfProtectStudio() {
 
   return (
     <div class="space-y-4">
-      <StudioHeader
-        meta={
-          file
-            ? `${file.name} · ${formatBytes(file.size)}`
-            : 'PDF 2.0 AES-256 (R=6) · Passwords stay strictly in memory'
-        }
-        telemetryLabel={progress ? 'Local · Encrypting' : 'Local · QPDF AES-256'}
-        telemetryTone={progress ? 'compute' : 'ready'}
-        onReset={file ? handleReset : undefined}
-      />
+      {file && (
+        <StudioHeader
+          meta={`${file.name} · ${formatBytes(file.size)}`}
+          telemetryLabel={progress ? 'Local · Encrypting' : 'Local · QPDF AES-256'}
+          telemetryTone={progress ? 'compute' : 'ready'}
+          onReset={handleReset}
+        />
+      )}
 
       {progress && <ProgressBanner percent={progress.percent} message={progress.message} />}
       {error && <AlertBanner tone="error">{error}</AlertBanner>}
