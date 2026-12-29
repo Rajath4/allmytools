@@ -1,6 +1,13 @@
 {
-  "generatedAt": "2026-12-29T04:58:04.699Z",
+  "generatedAt": "2026-12-29T06:12:49.021Z",
   "entries": [
+    {
+      "key": "models/birefnet-lite-fp16.onnx",
+      "url": "https://models.allmytools.app/models/birefnet-lite-fp16.onnx",
+      "sizeBytes": 123210389,
+      "sha256": "2290313b335cfdb867eefac47b46aa2b225793fc3deb4da8dbc86e71e9cff2d7",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
     {
       "key": "models/ormbg-q8.onnx",
       "url": "https://models.allmytools.app/models/ormbg-q8.onnx",

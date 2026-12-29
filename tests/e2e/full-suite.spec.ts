@@ -54,6 +54,33 @@ test.describe('allmytools.app — Full End-to-End Enterprise Suite & Visual Capt
     await page.getByRole('button', { name: /Try Sample Portrait/i }).click();
     await expect(page.getByTestId('split-slider')).toBeVisible({ timeout: 75_000 });
 
+    // Regression guard: verify real foreground/background separation (subject preserved, background cleanly transparent)
+    const alphaStats = await page.evaluate(async () => {
+      const afterImg = document.querySelector('[data-testid="split-slider"] img');
+      const src = afterImg?.getAttribute('src') || '';
+      const blob = await (await fetch(src)).blob();
+      const bmp = await createImageBitmap(blob);
+      const c = document.createElement('canvas');
+      c.width = bmp.width;
+      c.height = bmp.height;
+      const ctx = c.getContext('2d')!;
+      ctx.drawImage(bmp, 0, 0);
+      const d = ctx.getImageData(0, 0, c.width, c.height).data;
+      const total = c.width * c.height;
+      let fg = 0;
+      let bg = 0;
+      for (let i = 0; i < total; i++) {
+        const a = d[i * 4 + 3];
+        if (a >= 240) fg++;
+        else if (a <= 15) bg++;
+      }
+      return { width: c.width, height: c.height, fgPct: (fg / total) * 100, bgPct: (bg / total) * 100 };
+    });
+    expect(alphaStats.fgPct).toBeGreaterThan(30);
+    expect(alphaStats.fgPct).toBeLessThan(75);
+    expect(alphaStats.bgPct).toBeGreaterThan(25);
+    expect(alphaStats.bgPct).toBeLessThan(70);
+
     // Capture Studio Light screenshot
     await page.screenshot({ path: path.join(SHOTS_DIR, '04-bg-remover-studio.png'), fullPage: true });
 

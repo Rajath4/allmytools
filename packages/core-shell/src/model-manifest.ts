@@ -20,43 +20,14 @@ export interface ModelManifestEntry {
  * with the exact verified SHA-256 digest and byte size of each ONNX artifact.
  */
 export const MODEL_MANIFEST: Record<string, ModelManifestEntry> = {
-  "ormbg-q8": {
-    "id": "ormbg-q8",
-    "fileName": "ormbg-q8.onnx",
-    "localUrl": "/models/ormbg-q8.onnx",
-    "r2Url": "https://models.allmytools.app/models/ormbg-q8.onnx",
-    "sha256": "905f6c0d4e10d64e9ee54216ab2ae0f6ee01f5ee017dadedaba120c4eb854714",
-    "sizeBytes": 44315136,
-    "quantization": "INT8 (q8)",
-    "license": "Apache-2.0",
-    "inputShape": [
-      1,
-      3,
-      1024,
-      1024
-    ],
-    "normalization": {
-      "mean": [
-        0.5,
-        0.5,
-        0.5
-      ],
-      "std": [
-        0.5,
-        0.5,
-        0.5
-      ],
-      "applySigmoid": false
-    }
-  },
   "birefnet-lite-fp16": {
     "id": "birefnet-lite-fp16",
     "fileName": "birefnet-lite-fp16.onnx",
     "localUrl": "/models/birefnet-lite-fp16.onnx",
     "r2Url": "https://models.allmytools.app/models/birefnet-lite-fp16.onnx",
-    "sha256": "OPTIONAL_R2_MODEL",
-    "sizeBytes": 91000000,
-    "quantization": "FP16 (2K HD)",
+    "sha256": "2290313b335cfdb867eefac47b46aa2b225793fc3deb4da8dbc86e71e9cff2d7",
+    "sizeBytes": 123210389,
+    "quantization": "FP16 (WebGPU HD)",
     "license": "MIT",
     "inputShape": [
       1,
@@ -76,6 +47,35 @@ export const MODEL_MANIFEST: Record<string, ModelManifestEntry> = {
         0.225
       ],
       "applySigmoid": true
+    }
+  },
+  "ormbg-q8": {
+    "id": "ormbg-q8",
+    "fileName": "ormbg-q8.onnx",
+    "localUrl": "/models/ormbg-q8.onnx",
+    "r2Url": "https://models.allmytools.app/models/ormbg-q8.onnx",
+    "sha256": "905f6c0d4e10d64e9ee54216ab2ae0f6ee01f5ee017dadedaba120c4eb854714",
+    "sizeBytes": 44315136,
+    "quantization": "INT8 (WASM Fast)",
+    "license": "Apache-2.0",
+    "inputShape": [
+      1,
+      3,
+      1024,
+      1024
+    ],
+    "normalization": {
+      "mean": [
+        0,
+        0,
+        0
+      ],
+      "std": [
+        1,
+        1,
+        1
+      ],
+      "applySigmoid": false
     }
   }
 };

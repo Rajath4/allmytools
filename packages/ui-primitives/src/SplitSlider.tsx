@@ -7,6 +7,7 @@ export interface SplitSliderProps {
   afterLabel?: string;
   initialPosition?: number;
   backgroundStyle?: string;
+  backdropClass?: string;
   aspectRatio?: string;
   alt?: string;
 }
@@ -18,6 +19,7 @@ export function SplitSlider({
   afterLabel = 'Cutout',
   initialPosition = 50,
   backgroundStyle,
+  backdropClass = 'bg-checkerboard',
   aspectRatio = '4 / 3',
   alt = 'Before and after comparison',
 }: SplitSliderProps) {
@@ -64,8 +66,10 @@ export function SplitSlider({
           // ignore
         }
       }}
-      class="relative w-full cursor-ew-resize select-none overflow-hidden rounded-xl border border-slate-200 bg-checkerboard touch-none focus-visible:outline-2 focus-visible:outline-teal-600 dark:border-slate-700"
-      style={{ aspectRatio, maxHeight: '62vh' }}
+      class={`relative w-full cursor-ew-resize select-none overflow-hidden rounded-xl border border-slate-200 touch-none focus-visible:outline-2 focus-visible:outline-teal-600 dark:border-slate-700 ${
+        backgroundStyle ? '' : backdropClass
+      }`}
+      style={{ aspectRatio, maxHeight: '64vh' }}
     >
       {/* After (right full layer) */}
       <div

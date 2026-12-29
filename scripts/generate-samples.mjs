@@ -18,8 +18,13 @@ const { createCanvas } = (() => {
   }
 })();
 
-// 1. Create a crisp, realistic high-contrast sample portrait PNG/JPG for AI BG Remover testing
+// 1. Keep photographic sample-portrait.jpg if present unless --force is passed
 function generateSamplePortrait() {
+  const dest = path.join(SAMPLES_DIR, 'sample-portrait.jpg');
+  if (fs.existsSync(dest) && !process.argv.includes('--force')) {
+    console.log(`[generate-samples] Keeping existing photographic sample-portrait.jpg`);
+    return;
+  }
   const width = 960;
   const height = 1120;
   const canvas = createCanvas(width, height);

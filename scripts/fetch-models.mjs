@@ -11,15 +11,29 @@ const MODEL_MANIFEST_TS = path.join(ROOT, 'packages/core-shell/src/model-manifes
 
 const MODELS = [
   {
+    id: 'birefnet-lite-fp16',
+    fileName: 'birefnet-lite-fp16.onnx',
+    // MIT-licensed BiRefNet_lite rebuilt specifically for WebGPU (<= 7 storage buffers, zero int64, FP16 weights + FP32 IO)
+    sourceUrl: 'https://huggingface.co/wonfy/BiRefNet_lite-ONNX-webgpu/resolve/main/onnx/model_fp16.onnx',
+    fallbackUrl: 'https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/main/onnx/model_fp16.onnx',
+    quantization: 'FP16 (WebGPU HD)',
+    license: 'MIT',
+    inputShape: [1, 3, 1024, 1024],
+    // Matches BiRefNet_lite preprocessor_config.json (ImageNet mean/std + logit sigmoid)
+    normalization: { mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225], applySigmoid: true },
+  },
+  {
     id: 'ormbg-q8',
     fileName: 'ormbg-q8.onnx',
     sourceUrl: 'https://huggingface.co/onnx-community/ormbg-ONNX/resolve/main/onnx/model_int8.onnx',
     fallbackUrl:
       'https://huggingface.co/onnx-community/ormbg-ONNX/resolve/33d7cc32d4a8c7a9f9e7654bfc775cf015ae61de/onnx/model_int8.onnx',
-    quantization: 'INT8 (q8)',
+    quantization: 'INT8 (WASM Fast)',
     license: 'Apache-2.0',
     inputShape: [1, 3, 1024, 1024],
-    normalization: { mean: [0.5, 0.5, 0.5], std: [0.5, 0.5, 0.5], applySigmoid: false },
+    // CRITICAL: Matches onnx-community/ormbg-ONNX preprocessor_config.json:
+    // do_normalize: false, do_rescale: true (pixels scaled to [0, 1] with NO mean/std shift!)
+    normalization: { mean: [0, 0, 0], std: [1, 1, 1], applySigmoid: false },
   },
 ];
 
@@ -51,7 +65,7 @@ for (const model of MODELS) {
     try {
       await downloadFile(model.sourceUrl, dest);
     } catch (err) {
-      console.warn(`[fetch-models] Primary URL failed (${err.message}), trying pinned fallback...`);
+      console.warn(`[fetch-models] Primary URL failed (${err.message}), trying fallback...`);
       await downloadFile(model.fallbackUrl, dest);
     }
   } else {
@@ -77,20 +91,6 @@ for (const model of MODELS) {
   };
   console.log(`[fetch-models] Verified ${model.id}: ${(sizeBytes / 1024 / 1024).toFixed(2)} MB | sha256=${sha256}`);
 }
-
-// Keep BiRefNet_lite optional HD entry metadata
-entries['birefnet-lite-fp16'] = {
-  id: 'birefnet-lite-fp16',
-  fileName: 'birefnet-lite-fp16.onnx',
-  localUrl: '/models/birefnet-lite-fp16.onnx',
-  r2Url: 'https://models.allmytools.app/models/birefnet-lite-fp16.onnx',
-  sha256: 'OPTIONAL_R2_MODEL',
-  sizeBytes: 91000000,
-  quantization: 'FP16 (2K HD)',
-  license: 'MIT',
-  inputShape: [1, 3, 1024, 1024],
-  normalization: { mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225], applySigmoid: true },
-};
 
 fs.writeFileSync(MANIFEST_JSON, JSON.stringify({ updatedAt: new Date().toISOString(), models: entries }, null, 2));
 

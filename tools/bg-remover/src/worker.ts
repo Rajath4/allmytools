@@ -1,7 +1,8 @@
 import * as ort from 'onnxruntime-web';
 import { MODEL_MANIFEST, computeSafeDimensions } from '@allmytools/core-shell';
-import { loadVerifiedBinary } from '@allmytools/storage-opfs';
+import { loadVerifiedBinary, type VerifiedEngineRecord } from '@allmytools/storage-opfs';
 import { exposeWorkerHandlers } from '@allmytools/worker-bridge';
+import { cleanAlphaNoise, decontaminateForeground, guidedEdgeRefine } from './decontamination';
 
 // Configure self-hosted ORT WASM binaries strictly from same-origin /ort/
 ort.env.wasm.wasmPaths = '/ort/';
@@ -10,25 +11,136 @@ ort.env.wasm.numThreads =
     ? Math.min(4, navigator.hardwareConcurrency || 2)
     : 1;
 ort.env.wasm.simd = true;
+ort.env.logLevel = 'error';
+
+export type BgModelPreference = 'auto' | 'birefnet-lite-fp16' | 'ormbg-q8';
+export type ResolvedModelId = 'birefnet-lite-fp16' | 'ormbg-q8';
 
 interface CachedSession {
-  modelId: string;
+  modelId: ResolvedModelId;
   session: ort.InferenceSession;
   provider: 'webgpu' | 'wasm';
+  verifiedEngine: VerifiedEngineRecord;
+}
+
+interface GpuCapability {
+  supported: boolean;
+  label: string;
 }
 
 let activeSession: CachedSession | null = null;
 let forceWasmFallback = false;
+let cachedGpuCap: GpuCapability | null = null;
+
+/**
+ * Probes for a REAL hardware WebGPU adapter (rejecting software fallback adapters
+ * like SwiftShader / llvmpipe / CPU which are 10x slower than WASM SIMD).
+ */
+async function probeHardwareWebGpu(): Promise<GpuCapability> {
+  if (forceWasmFallback) {
+    return { supported: false, label: 'WASM SIMD' };
+  }
+  if (cachedGpuCap) return cachedGpuCap;
+
+  if (typeof navigator === 'undefined' || !('gpu' in navigator)) {
+    cachedGpuCap = { supported: false, label: 'WASM SIMD' };
+    return cachedGpuCap;
+  }
+
+  try {
+    const gpu = (
+      navigator as Navigator & {
+        gpu: {
+          requestAdapter: (opts?: { powerPreference?: string }) => Promise<{
+            isFallbackAdapter?: boolean;
+            info?: { vendor?: string; architecture?: string; description?: string };
+            requestDevice: () => Promise<{ lost: Promise<{ reason?: string }> }>;
+          } | null>;
+        };
+      }
+    ).gpu;
+
+    const adapter = await gpu.requestAdapter({ powerPreference: 'high-performance' });
+    if (!adapter) {
+      cachedGpuCap = { supported: false, label: 'WASM SIMD' };
+      return cachedGpuCap;
+    }
+
+    const info = adapter.info || {};
+    const combined = `${info.vendor || ''} ${info.architecture || ''} ${info.description || ''}`.toLowerCase();
+    const isSoftware =
+      Boolean(adapter.isFallbackAdapter) ||
+      combined.includes('swiftshader') ||
+      combined.includes('llvmpipe') ||
+      combined.includes('software') ||
+      combined.includes('microsoft basic render') ||
+      combined.includes('subzero');
+
+    if (isSoftware) {
+      cachedGpuCap = { supported: false, label: 'WASM SIMD' };
+      return cachedGpuCap;
+    }
+
+    // Listen to GPU device resets so we recover seamlessly to ORMBG WASM
+    try {
+      const device = await adapter.requestDevice();
+      device.lost.then(() => {
+        forceWasmFallback = true;
+        cachedGpuCap = { supported: false, label: 'WASM SIMD (Recovered)' };
+        activeSession = null;
+      });
+    } catch {
+      cachedGpuCap = { supported: false, label: 'WASM SIMD' };
+      return cachedGpuCap;
+    }
+
+    const vendor = info.vendor ? info.vendor.charAt(0).toUpperCase() + info.vendor.slice(1) : '';
+    const label = vendor ? `WebGPU (${vendor})` : 'WebGPU';
+    cachedGpuCap = { supported: true, label };
+    return cachedGpuCap;
+  } catch {
+    cachedGpuCap = { supported: false, label: 'WASM SIMD' };
+    return cachedGpuCap;
+  }
+}
+
+async function resolveTargetModel(
+  requested: BgModelPreference
+): Promise<{ modelId: ResolvedModelId; provider: 'webgpu' | 'wasm'; gpuLabel: string; fallbackNote?: string }> {
+  const gpu = await probeHardwareWebGpu();
+
+  if (requested === 'ormbg-q8') {
+    // ORMBG q8 uses MaxPool ceil_mode=1 not yet supported by ORT WebGPU EP -> route straight to WASM SIMD
+    return { modelId: 'ormbg-q8', provider: 'wasm', gpuLabel: 'WASM SIMD' };
+  }
+
+  if (gpu.supported) {
+    // Hardware WebGPU available -> run SOTA MIT BiRefNet Lite FP16 (2.2s, razor-sharp hair/fur/spokes!)
+    return { modelId: 'birefnet-lite-fp16', provider: 'webgpu', gpuLabel: gpu.label };
+  }
+
+  // No hardware WebGPU -> BiRefNet 1024x1024 FP16 can exceed 32-bit WASM memory limits;
+  // route cleanly to Apache-2.0 ORMBG q8 (42 MB) on WASM SIMD for guaranteed zero-OOM cutouts.
+  return {
+    modelId: 'ormbg-q8',
+    provider: 'wasm',
+    gpuLabel: 'WASM SIMD',
+    fallbackNote:
+      requested === 'birefnet-lite-fp16'
+        ? 'Hardware WebGPU unavailable in this browser — automatically using ORMBG q8 on WASM SIMD.'
+        : undefined,
+  };
+}
 
 async function ensureSession(
-  modelId: 'ormbg-q8' | 'birefnet-lite-fp16',
+  modelId: ResolvedModelId,
+  provider: 'webgpu' | 'wasm',
   onProgress: (ev: { phase: string; percent: number; message: string; telemetry?: string }) => void
 ): Promise<CachedSession> {
-  if (activeSession && activeSession.modelId === modelId) {
+  if (activeSession && activeSession.modelId === modelId && activeSession.provider === provider) {
     return activeSession;
   }
 
-  // Release previous session before loading another to protect VRAM
   if (activeSession) {
     try {
       await activeSession.session.release();
@@ -39,13 +151,15 @@ async function ensureSession(
   }
 
   const entry = MODEL_MANIFEST[modelId] || MODEL_MANIFEST['ormbg-q8'];
+  const friendlyName = modelId === 'birefnet-lite-fp16' ? 'BiRefNet Lite HD' : 'ORMBG Fast';
+
   onProgress({
     phase: 'model-load',
-    percent: 10,
-    message: `Checking local OPFS cache for ${entry.id}…`,
+    percent: 8,
+    message: `Checking local OPFS cache for ${friendlyName}…`,
   });
 
-  const { bytes, source } = await loadVerifiedBinary({
+  const { bytes, sha256, source } = await loadVerifiedBinary({
     id: entry.id,
     fileName: entry.fileName,
     url: entry.localUrl,
@@ -54,71 +168,48 @@ async function ensureSession(
     expectedSizeBytes: entry.sizeBytes,
     onProgress(loaded, total, stage) {
       if (stage === 'download') {
-        const pct = total > 0 ? Math.min(55, 10 + Math.round((loaded / total) * 45)) : 30;
+        const pct = total > 0 ? Math.min(54, 10 + Math.round((loaded / total) * 44)) : 30;
         const mb = (loaded / 1024 / 1024).toFixed(1);
         const totMb = total > 0 ? ` / ${(total / 1024 / 1024).toFixed(1)} MB` : ' MB';
         onProgress({
           phase: 'download',
           percent: pct,
-          message: `Downloading ${entry.fileName} once (${mb}${totMb})…`,
+          message: `Caching ${friendlyName} locally once (${mb}${totMb})…`,
         });
       } else if (stage === 'verify') {
         onProgress({
           phase: 'verify',
-          percent: 60,
-          message: `Verifying SHA-256 integrity of ${entry.fileName}…`,
+          percent: 58,
+          message: `Verifying SHA-256 checksum of ${entry.fileName}…`,
         });
       }
     },
   });
 
-  // ORMBG q8 uses MaxPool ceil_mode=1 which onnxruntime-web@1.31.1 WebGPU EP does not yet implement;
-  // route ORMBG directly to fast WASM SIMD for zero-error inference, and keep WebGPU primary for BiRefNet 2K.
-  const modelSupportsWebGpu = modelId !== 'ormbg-q8';
-  const hasWebGpu = !forceWasmFallback && modelSupportsWebGpu && typeof navigator !== 'undefined' && 'gpu' in navigator;
-  let provider: 'webgpu' | 'wasm' = hasWebGpu ? 'webgpu' : 'wasm';
-
-  // Listen to WebGPU device loss to fall back seamlessly to WASM SIMD
-  if (hasWebGpu) {
-    try {
-      const adapter = await (navigator as Navigator & { gpu: { requestAdapter: () => Promise<{ requestDevice: () => Promise<{ lost: Promise<{ reason?: string }> }> } | null> } }).gpu.requestAdapter();
-      if (!adapter) {
-        provider = 'wasm';
-      } else {
-        const probeDevice = await adapter.requestDevice();
-        probeDevice.lost.then(() => {
-          forceWasmFallback = true;
-          activeSession = null;
-        });
-      }
-    } catch {
-      provider = 'wasm';
-    }
-  }
-
   onProgress({
     phase: 'init-session',
-    percent: 68,
-    message: `Initializing ${entry.id} (${provider === 'webgpu' ? 'WebGPU' : 'WASM SIMD'})…`,
-    telemetry: `${provider.toUpperCase()} · ${source === 'opfs-cache' ? 'OPFS Cached' : 'Verified'}`,
+    percent: 64,
+    message: `Compiling ${friendlyName} (${provider === 'webgpu' ? 'WebGPU' : 'WASM SIMD'})…`,
+    telemetry: `${provider === 'webgpu' ? 'WebGPU' : 'WASM SIMD'} · ${source === 'opfs-cache' ? 'OPFS Cached' : 'SHA-256 Verified'}`,
   });
 
-  let session: ort.InferenceSession;
-  try {
-    session = await ort.InferenceSession.create(bytes, {
-      executionProviders: provider === 'webgpu' ? ['webgpu', 'wasm'] : ['wasm'],
-      graphOptimizationLevel: 'all',
-    });
-  } catch {
-    provider = 'wasm';
-    forceWasmFallback = true;
-    session = await ort.InferenceSession.create(bytes, {
-      executionProviders: ['wasm'],
-      graphOptimizationLevel: 'all',
-    });
-  }
+  const session = await ort.InferenceSession.create(bytes, {
+    executionProviders: provider === 'webgpu' ? ['webgpu'] : ['wasm'],
+    graphOptimizationLevel: 'all',
+    logSeverityLevel: 3,
+  });
 
-  activeSession = { modelId, session, provider };
+  const verifiedEngine: VerifiedEngineRecord = {
+    id: entry.id,
+    name: entry.fileName,
+    url: entry.localUrl,
+    sha256,
+    sizeBytes: bytes.byteLength,
+    source,
+    verifiedAt: Date.now(),
+  };
+
+  activeSession = { modelId, session, provider, verifiedEngine };
   return activeSession;
 }
 
@@ -131,34 +222,162 @@ function sigmoid(x: number): number {
 export interface RemoveBgPayload {
   imageBytes: ArrayBuffer;
   mimeType: string;
-  modelId: 'ormbg-q8' | 'birefnet-lite-fp16';
+  modelId: BgModelPreference;
   isSafari: boolean;
+  edgeSnap?: boolean;
 }
 
 export interface RemoveBgResult {
   width: number;
   height: number;
   originalRgba: Uint8ClampedArray;
+  decontaminatedRgba: Uint8ClampedArray;
+  rawAlpha: Uint8ClampedArray;
   alpha: Uint8ClampedArray;
   provider: 'webgpu' | 'wasm';
-  modelId: string;
+  gpuLabel: string;
+  modelId: ResolvedModelId;
   elapsedMs: number;
   safariScaled: boolean;
+  fallbackNote?: string;
+  verifiedEngine: VerifiedEngineRecord;
+}
+
+async function runInferencePass(
+  modelId: ResolvedModelId,
+  provider: 'webgpu' | 'wasm',
+  nativeCanvas: OffscreenCanvas,
+  nativeW: number,
+  nativeH: number,
+  onProgress: (ev: { phase: string; percent: number; message: string; telemetry?: string }) => void
+): Promise<{ alpha: Uint8ClampedArray; session: CachedSession }> {
+  const entry = MODEL_MANIFEST[modelId] || MODEL_MANIFEST['ormbg-q8'];
+  const targetSide = entry.inputShape[2] || 1024;
+  const cached = await ensureSession(modelId, provider, onProgress);
+
+  // Direct high-quality resize to targetSide x targetSide matching official preprocessor_config.json
+  // (avoids black-bar letterboxing which previously fooled models into erasing black hair & dark clothing!)
+  const modelCanvas = new OffscreenCanvas(targetSide, targetSide);
+  const modelCtx = modelCanvas.getContext('2d');
+  if (!modelCtx) throw new Error('OffscreenCanvas 2D unavailable.');
+  modelCtx.imageSmoothingEnabled = true;
+  modelCtx.imageSmoothingQuality = 'high';
+  modelCtx.drawImage(nativeCanvas, 0, 0, targetSide, targetSide);
+
+  const modelImg = modelCtx.getImageData(0, 0, targetSide, targetSide).data;
+  const plane = targetSide * targetSide;
+  const inputData = new Float32Array(3 * plane);
+  const [m0, m1, m2] = entry.normalization.mean;
+  const [s0, s1, s2] = entry.normalization.std;
+  const invS0 = 1 / (255 * s0);
+  const invS1 = 1 / (255 * s1);
+  const invS2 = 1 / (255 * s2);
+  const shift0 = m0 / s0;
+  const shift1 = m1 / s1;
+  const shift2 = m2 / s2;
+
+  for (let i = 0; i < plane; i++) {
+    const p = i * 4;
+    inputData[i] = modelImg[p] * invS0 - shift0;
+    inputData[plane + i] = modelImg[p + 1] * invS1 - shift1;
+    inputData[2 * plane + i] = modelImg[p + 2] * invS2 - shift2;
+  }
+
+  const friendlyName = modelId === 'birefnet-lite-fp16' ? 'BiRefNet Lite HD' : 'ORMBG Fast';
+  onProgress({
+    phase: 'infer',
+    percent: 76,
+    message: `Segmenting subject with ${friendlyName} (${provider === 'webgpu' ? 'WebGPU' : 'WASM SIMD'})…`,
+    telemetry: `${provider === 'webgpu' ? 'WebGPU' : 'WASM SIMD'} · ${targetSide}×${targetSide}`,
+  });
+
+  const inputName = cached.session.inputNames[0];
+  const inputTensor = new ort.Tensor('float32', inputData, [1, 3, targetSide, targetSide]);
+  let results: ort.InferenceSession.OnnxValueMapType;
+  try {
+    results = await cached.session.run({ [inputName]: inputTensor });
+  } finally {
+    inputTensor.dispose();
+  }
+
+  const outputName = cached.session.outputNames[0];
+  const outTensor = results[outputName];
+  const rawOut = outTensor.data as Float32Array | Uint8Array;
+  const applySig = entry.normalization.applySigmoid;
+
+  let minV = Infinity;
+  let maxV = -Infinity;
+  for (let i = 0; i < plane; i += 32) {
+    const v = Number(rawOut[i]);
+    if (v < minV) minV = v;
+    if (v > maxV) maxV = v;
+  }
+  const needsSigmoid = applySig || minV < -0.05 || maxV > 1.05;
+
+  const maskCanvas = new OffscreenCanvas(targetSide, targetSide);
+  const maskCtx = maskCanvas.getContext('2d')!;
+  const maskImg = maskCtx.createImageData(targetSide, targetSide);
+
+  for (let i = 0; i < plane; i++) {
+    let val = Number(rawOut[i]);
+    if (needsSigmoid) val = sigmoid(val);
+    val = val < 0 ? 0 : val > 1 ? 1 : val;
+    const byte = Math.round(val * 255);
+    const p = i * 4;
+    maskImg.data[p] = byte;
+    maskImg.data[p + 1] = byte;
+    maskImg.data[p + 2] = byte;
+    maskImg.data[p + 3] = 255;
+  }
+  maskCtx.putImageData(maskImg, 0, 0);
+
+  for (const tensor of Object.values(results)) {
+    try {
+      tensor.dispose();
+    } catch {
+      // ignore
+    }
+  }
+
+  onProgress({
+    phase: 'upsample',
+    percent: 88,
+    message: 'Upsampling alpha matte to full native resolution…',
+  });
+
+  const alphaCanvas = new OffscreenCanvas(nativeW, nativeH);
+  const alphaCtx = alphaCanvas.getContext('2d')!;
+  alphaCtx.imageSmoothingEnabled = true;
+  alphaCtx.imageSmoothingQuality = 'high';
+  alphaCtx.drawImage(maskCanvas, 0, 0, nativeW, nativeH);
+  const upImg = alphaCtx.getImageData(0, 0, nativeW, nativeH).data;
+
+  const rawAlpha = new Uint8ClampedArray(nativeW * nativeH);
+  for (let i = 0; i < rawAlpha.length; i++) {
+    rawAlpha[i] = upImg[i * 4];
+  }
+
+  return { alpha: cleanAlphaNoise(rawAlpha), session: cached };
 }
 
 exposeWorkerHandlers({
+  async probeCapabilities() {
+    const gpu = await probeHardwareWebGpu();
+    return {
+      webgpu: gpu.supported,
+      gpuLabel: gpu.label,
+      recommendedModel: gpu.supported ? ('birefnet-lite-fp16' as const) : ('ormbg-q8' as const),
+    };
+  },
+
   async removeBackground(payload: RemoveBgPayload, ctx): Promise<RemoveBgResult> {
     const t0 = performance.now();
-    const { modelId, isSafari } = payload;
-    const entry = MODEL_MANIFEST[modelId] || MODEL_MANIFEST['ormbg-q8'];
-    const targetSide = entry.inputShape[2] || 1024;
-
-    const cached = await ensureSession(modelId, ctx.report);
+    const { isSafari } = payload;
 
     ctx.report({
       phase: 'decode',
-      percent: 74,
-      message: 'Decoding image with EXIF upright orientation…',
+      percent: 4,
+      message: 'Decoding full-resolution image with EXIF orientation…',
     });
 
     const blob = new Blob([payload.imageBytes], { type: payload.mimeType || 'image/jpeg' });
@@ -167,7 +386,6 @@ exposeWorkerHandlers({
     const nativeW = safeDims.width;
     const nativeH = safeDims.height;
 
-    // Extract native-resolution RGBA pixels
     const nativeCanvas = new OffscreenCanvas(nativeW, nativeH);
     const nativeCtx = nativeCanvas.getContext('2d');
     if (!nativeCtx) {
@@ -176,169 +394,105 @@ exposeWorkerHandlers({
     }
     nativeCtx.drawImage(bitmap, 0, 0, nativeW, nativeH);
     bitmap.close();
-    const originalRgba = nativeCtx.getImageData(0, 0, nativeW, nativeH).data;
+    const originalRgba = new Uint8ClampedArray(nativeCtx.getImageData(0, 0, nativeW, nativeH).data);
 
-    // Aspect-ratio-safe letterboxing onto targetSide x targetSide
-    const fitScale = Math.min(targetSide / nativeW, targetSide / nativeH);
-    const fitW = Math.max(1, Math.round(nativeW * fitScale));
-    const fitH = Math.max(1, Math.round(nativeH * fitScale));
-    const padX = Math.floor((targetSide - fitW) / 2);
-    const padY = Math.floor((targetSide - fitH) / 2);
-
-    const modelCanvas = new OffscreenCanvas(targetSide, targetSide);
-    const modelCtx = modelCanvas.getContext('2d');
-    if (!modelCtx) throw new Error('OffscreenCanvas 2D unavailable for letterbox.');
-    modelCtx.fillStyle = '#000000';
-    modelCtx.fillRect(0, 0, targetSide, targetSide);
-    modelCtx.imageSmoothingEnabled = true;
-    modelCtx.imageSmoothingQuality = 'high';
-    modelCtx.drawImage(nativeCanvas, padX, padY, fitW, fitH);
-
-    const modelImg = modelCtx.getImageData(0, 0, targetSide, targetSide).data;
-    const plane = targetSide * targetSide;
-    const inputData = new Float32Array(3 * plane);
-    const [m0, m1, m2] = entry.normalization.mean;
-    const [s0, s1, s2] = entry.normalization.std;
-
-    for (let i = 0; i < plane; i++) {
-      const p = i * 4;
-      inputData[i] = (modelImg[p] / 255 - m0) / s0;
-      inputData[plane + i] = (modelImg[p + 1] / 255 - m1) / s1;
-      inputData[2 * plane + i] = (modelImg[p + 2] / 255 - m2) / s2;
-    }
-
-    ctx.report({
-      phase: 'infer',
-      percent: 82,
-      message: `Running ${entry.id} inference on ${cached.provider === 'webgpu' ? 'WebGPU' : 'WASM SIMD'}…`,
-      telemetry: `${cached.provider.toUpperCase()} · ${targetSide}×${targetSide}`,
-    });
-
-    const inputName = cached.session.inputNames[0];
-    let activeProvider = cached.provider;
-    let results: ort.InferenceSession.OnnxValueMapType | null = null;
-
-    const runWithSession = async (sess: ort.InferenceSession) => {
-      const inputTensor = new ort.Tensor('float32', inputData, [1, 3, targetSide, targetSide]);
-      try {
-        return await sess.run({ [sess.inputNames[0] || inputName]: inputTensor });
-      } finally {
-        inputTensor.dispose();
-      }
-    };
+    let target = await resolveTargetModel(payload.modelId || 'auto');
+    let rawAlpha: Uint8ClampedArray;
+    let usedSession: CachedSession;
 
     try {
-      results = await runWithSession(cached.session);
-    } catch (runErr) {
-      // Automatic seamless fallback to WASM SIMD if WebGPU kernel fails
-      // (e.g. ORMBG MaxPool ceil_mode not yet supported on WebGPU EP or device lost)
-      if (activeProvider === 'webgpu') {
+      const pass = await runInferencePass(target.modelId, target.provider, nativeCanvas, nativeW, nativeH, ctx.report);
+      rawAlpha = pass.alpha;
+      usedSession = pass.session;
+    } catch (err) {
+      // Seamless WebGPU -> ORMBG WASM recovery if GPU driver fails or runs out of VRAM
+      if (target.provider === 'webgpu') {
+        forceWasmFallback = true;
+        cachedGpuCap = { supported: false, label: 'WASM SIMD (Fallback)' };
+        if (activeSession) {
+          try {
+            await activeSession.session.release();
+          } catch {
+            // ignore
+          }
+          activeSession = null;
+        }
         ctx.report({
           phase: 'fallback',
-          percent: 78,
-          message: `Switching ${entry.id} seamlessly to WASM SIMD fallback…`,
+          percent: 62,
+          message: 'WebGPU unavailable on this image — switching cleanly to ORMBG WASM SIMD…',
           telemetry: 'WASM SIMD · Fallback',
         });
-        try {
-          await cached.session.release();
-        } catch {
-          // ignore
-        }
-        forceWasmFallback = true;
-        activeSession = null;
-        const wasmCached = await ensureSession(modelId, ctx.report);
-        activeProvider = wasmCached.provider;
-        results = await runWithSession(wasmCached.session);
-        // Update outputName lookup below via wasmCached
-        cached.session = wasmCached.session;
-        cached.provider = wasmCached.provider;
+        target = {
+          modelId: 'ormbg-q8',
+          provider: 'wasm',
+          gpuLabel: 'WASM SIMD',
+          fallbackNote: 'Switched automatically to ORMBG WASM SIMD after GPU execution fallback.',
+        };
+        const pass = await runInferencePass('ormbg-q8', 'wasm', nativeCanvas, nativeW, nativeH, ctx.report);
+        rawAlpha = pass.alpha;
+        usedSession = pass.session;
       } else {
-        throw runErr;
+        throw err;
       }
     }
 
+    // Native-resolution Guided Edge Snap (He, Sun, Tang 2013)
     ctx.report({
-      phase: 'upsample',
-      percent: 94,
-      message: 'Upsampling alpha matte to native resolution…',
+      phase: 'refine',
+      percent: 93,
+      message: 'Snapping hair & fur edges to native resolution…',
     });
+    const guidedAlpha = guidedEdgeRefine(originalRgba, rawAlpha, nativeW, nativeH);
+    const activeAlpha = payload.edgeSnap === false ? rawAlpha : guidedAlpha;
 
-    const outputName = cached.session.outputNames[0];
-    const outTensor = results[outputName];
-    const rawOut = outTensor.data as Float32Array | Uint8Array;
-    const applySig = entry.normalization.applySigmoid;
-
-    // Detect if output already lives in [0, 1] or logits outside [0, 1]
-    let minV = Infinity;
-    let maxV = -Infinity;
-    for (let i = 0; i < plane; i += 64) {
-      const v = Number(rawOut[i]);
-      if (v < minV) minV = v;
-      if (v > maxV) maxV = v;
-    }
-    const needsSigmoid = applySig || minV < -0.05 || maxV > 1.05;
-    const normalizeRange = !needsSigmoid && maxV > minV + 0.01 && maxV > 1.05 ? 255 : 1;
-
-    // Paint predicted mask onto targetSide canvas, then un-letterbox & upsample smoothly to nativeW x nativeH
-    const maskCanvas = new OffscreenCanvas(targetSide, targetSide);
-    const maskCtx = maskCanvas.getContext('2d')!;
-    const maskImg = maskCtx.createImageData(targetSide, targetSide);
-
-    for (let i = 0; i < plane; i++) {
-      let val = Number(rawOut[i]);
-      if (needsSigmoid) val = sigmoid(val);
-      else if (normalizeRange === 1 && maxV > minV + 0.01) {
-        val = Math.max(0, Math.min(1, val));
-      } else {
-        val = Math.max(0, Math.min(1, val / 255));
-      }
-      const byte = Math.round(val * 255);
-      const p = i * 4;
-      maskImg.data[p] = byte;
-      maskImg.data[p + 1] = byte;
-      maskImg.data[p + 2] = byte;
-      maskImg.data[p + 3] = 255;
-    }
-    maskCtx.putImageData(maskImg, 0, 0);
-
-    // Deterministic tensor disposal to avoid VRAM spikes on 20-image batches
-    for (const tensor of Object.values(results)) {
-      try {
-        tensor.dispose();
-      } catch {
-        // ignore
-      }
-    }
-
-    const alphaCanvas = new OffscreenCanvas(nativeW, nativeH);
-    const alphaCtx = alphaCanvas.getContext('2d')!;
-    alphaCtx.imageSmoothingEnabled = true;
-    alphaCtx.imageSmoothingQuality = 'high';
-    alphaCtx.drawImage(maskCanvas, padX, padY, fitW, fitH, 0, 0, nativeW, nativeH);
-    const upImg = alphaCtx.getImageData(0, 0, nativeW, nativeH).data;
-
-    const alpha = new Uint8ClampedArray(nativeW * nativeH);
-    for (let i = 0; i < alpha.length; i++) {
-      alpha[i] = upImg[i * 4];
-    }
+    // Fast Multi-Level Foreground Color Decontamination (Germer et al. 2020) off-thread!
+    ctx.report({
+      phase: 'decontaminate',
+      percent: 97,
+      message: 'Unmixing background color spill along edges…',
+    });
+    const decontaminatedRgba = decontaminateForeground(originalRgba, activeAlpha, nativeW, nativeH, 1.0);
 
     const elapsedMs = Math.round(performance.now() - t0);
+    const modelShort = usedSession.modelId === 'birefnet-lite-fp16' ? 'BiRefNet HD' : 'ORMBG q8';
     ctx.report({
       phase: 'done',
       percent: 100,
       message: `Complete in ${(elapsedMs / 1000).toFixed(2)}s`,
-      telemetry: `${cached.provider.toUpperCase()} · ${(elapsedMs / 1000).toFixed(2)}s`,
+      telemetry: `${target.gpuLabel} · ${modelShort} · ${(elapsedMs / 1000).toFixed(2)}s`,
     });
 
     return {
       width: nativeW,
       height: nativeH,
-      originalRgba: new Uint8ClampedArray(originalRgba),
-      alpha,
-      provider: cached.provider,
-      modelId: cached.modelId,
+      originalRgba,
+      decontaminatedRgba,
+      rawAlpha,
+      alpha: new Uint8ClampedArray(activeAlpha),
+      provider: usedSession.provider,
+      gpuLabel: target.gpuLabel,
+      modelId: usedSession.modelId,
       elapsedMs,
       safariScaled: safeDims.scaled,
+      fallbackNote: target.fallbackNote,
+      verifiedEngine: usedSession.verifiedEngine,
     };
+  },
+
+  async recomputeDecontamination(payload: {
+    originalRgba: Uint8ClampedArray;
+    alpha: Uint8ClampedArray;
+    width: number;
+    height: number;
+  }) {
+    const decontaminatedRgba = decontaminateForeground(
+      payload.originalRgba,
+      payload.alpha,
+      payload.width,
+      payload.height,
+      1.0
+    );
+    return { decontaminatedRgba };
   },
 });
