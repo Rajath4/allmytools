@@ -4,6 +4,8 @@ Because the Phase 1 enterprise shell (`apps/web`), design system (`packages/ui-p
 
 Every Phase 2 tool plugs into `tools/<id>/` following `.agents/skills/add-new-tool/SKILL.md`.
 
+**Execution Mode Priority:** First priority for every Phase 2 tool is **100% local browser execution** (`executionMode: 'local'`) to beat every competitor on speed, privacy, and UX. Where a specific feature genuinely needs server-side logic to produce superior output quality that browser compute cannot match (for example, pixel-accurate Office document conversion or multi-GB media/AI models), it may adopt an explicitly disclosed, ephemeral, zero-retention first-party server pipeline (`executionMode: 'hybrid' | 'server'`).
+
 ---
 
 ## Planned Phase 2 Verticals
@@ -26,7 +28,11 @@ Every Phase 2 tool plugs into `tools/<id>/` following `.agents/skills/add-new-to
 - **In-Browser CSV / Parquet SQL Explorer** (`/csv-explorer`, `/parquet-viewer`): Powered by `PapaParse` (MIT) + `DuckDB-WASM` (MIT).
 - **Developer Workbench** (`/json-formatter`, `/regex-tester`, `/jwt-decoder`, `/hash-generator`): Zero-dependency pure-TypeScript tools for JSON/YAML/CSV/SQL formatting, Base64, regex testing, JWT inspection, and Web Crypto hashing.
 
-### 5. Optional Desktop Pro Companion
+### 5. High-Value Hybrid / Server-Assisted Candidates (Only Where Server Logic Truly Adds Value)
+- **Pixel-Faithful Office ↔ PDF Suite** (`/word-to-pdf`, `/excel-to-pdf`, `/ppt-to-pdf`, `/pdf-to-word`): When native LibreOffice / headless layout engines deliver materially higher typography and table fidelity than browser-only parsers, execute in an isolated, ephemeral, zero-retention first-party server container (`executionMode: 'server'` or `'hybrid'`) with explicit pre-upload **Cloud-Assisted · Zero-Retention** disclosure.
+- **Heavy Multi-GB AI & Media Pipelines** (e.g., 4K AI video/image upscaling or long-form transcription exceeding browser WebGPU VRAM): Keep fast local inference as the default (`executionMode: 'hybrid'`) and offer opt-in zero-retention cloud compute only when the user explicitly opts in for workloads beyond device limits.
+
+### 6. Optional Desktop Pro Companion
 - **Tauri Desktop Pro Wrapper:** Reuses the exact `apps/web/dist` UI bundle with native Rust file streaming for multi-GB media and PDF workloads beyond browser RAM ceilings.
 
 ---

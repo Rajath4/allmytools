@@ -4,6 +4,11 @@ description: Core architectural invariants, 4-layer plugin isolation, ToolManife
 
 # Rule 01 — North Star & Modular Plugin Architecture
 
+## Execution Mode Priority (Local-First + Value-Add Server Escape Hatch)
+
+1. **Priority #1 — Local-First (`executionMode: 'local'`, default):** Every tool MUST first be engineered to execute 100% inside the user's browser via WebGPU, WebAssembly, or native Web APIs to deliver the fastest performance, zero network latency, and best UX among all competitors. User file bytes never leave the device.
+2. **Scoped Exception — Value-Add Server-Side (`executionMode: 'hybrid' | 'server'`):** Server-side processing is permitted **only** when browser execution genuinely cannot deliver best-in-class output quality, format fidelity, or memory reliability compared to top-3 competitors (e.g., pixel-accurate Office `DOCX`/`XLSX`/`PPTX` ↔ `PDF` conversion, multi-GB AI/media models beyond browser RAM, or live external lookups). Any server-assisted tool MUST use ephemeral zero-retention first-party APIs, clearly disclose cloud execution in the UI before upload, default to local when a hybrid mode exists, and keep all local-only routes strictly zero-egress.
+
 ## Four Strictly Isolated Layers
 
 Every feature MUST respect this strict 4-layer separation:
@@ -16,17 +21,17 @@ Every feature MUST respect this strict 4-layer separation:
    - Must remain `<= 35 KB` gzipped. **Never** statically import `onnxruntime-web`, `@cantoo/pdf-lib`, `pdfjs-dist`, `@wasm-zoo/qpdf`, `@pdf-lib/fontkit`, or `fflate` at module top-level in any `.tsx` UI file.
    - Communicates with workers via `@allmytools/worker-bridge` (`Transferable` `ArrayBuffer`s) and chains outputs across Astro MPA routes exclusively through `@allmytools/storage-opfs` (`writeHandoff` / `readAndPurgeHandoff` under `/handoff/<uuid>`, 15-min TTL, auto-purged on read).
 3. **Layer 3 — Local Compute Worker (`tools/<id>/src/worker.ts` or `@allmytools/pdf-shared-engine`):**
-   - Executes all AI inference, PDF rewriting, image transcoding, encryption, and ZIP streaming off the main UI thread.
-   - User file bytes NEVER leave Layer 3.
+   - Executes all local AI inference, PDF rewriting, image transcoding, encryption, and ZIP streaming off the main UI thread.
+   - For all `executionMode: 'local'` tools (100% of Phase 1), user file bytes NEVER leave Layer 3.
    - Dispose GPU/WASM tensors deterministically (`tensor.dispose()`) after every item in sequential batches; use `createScratchpad()` (OPFS `FileSystemSyncAccessHandle`) for large merges/ZIPs.
-4. **Layer 4 — Read-Only Static Asset / Model CDN (`https://models.allmytools.app` & same-origin `/models/*`, `/wasm/*`, `/ort/*`):**
-   - Strictly read-only `GET` requests for immutable 1-year TTL binaries with SHA-256 verification before execution.
-   - Zero backend APIs, zero Worker invocations, zero user data, zero query parameters on binary fetches.
+4. **Layer 4 — Static Asset / Model CDN & Optional Ephemeral First-Party Compute API:**
+   - **Read-Only Asset/Model CDN (`https://models.allmytools.app` & same-origin `/models/*`, `/wasm/*`, `/ort/*`):** Strictly read-only `GET` requests for immutable 1-year TTL binaries with SHA-256 verification before execution and zero query parameters.
+   - **Optional Value-Add Server Compute (same-origin `/api/*` or `https://api.allmytools.app`):** Permitted ONLY for tools explicitly declared `executionMode: 'hybrid' | 'server'` where server-side logic truly adds output quality value. Must run over TLS in ephemeral zero-retention compute with immediate cleanup and zero third-party data sharing.
 
 ## Declarative `ToolManifest` Single Source of Truth
 
 Every tool MUST export a declarative `ToolManifest` registered in `packages/core-shell/src/registry.ts` specifying:
-- `id`, verb-first `slug`, `category`, `phase` (`1 | 2`)
+- `id`, verb-first `slug`, `category`, `phase` (`1 | 2`), and `executionMode` (`'local'` default | `'hybrid'` | `'server'`)
 - `acceptsMime`, `acceptsExt`
 - Adaptive guardrails: `maxFileSizeMB` (desktop) & `mobileMaxFileSizeMB` (mobile / `<= 4 GB` RAM)
 - `maxBatchCount`, `requiresCOI` (`true` ONLY when engine requires `SharedArrayBuffer` / COOP+COEP)

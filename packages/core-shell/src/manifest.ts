@@ -1,5 +1,12 @@
 export type ToolCategory = 'image' | 'pdf' | 'media' | 'dev' | 'data';
 
+/**
+ * Priority #1 is always 'local' (100% browser WebGPU/WASM/Web APIs for peak speed & zero uploads).
+ * Use 'hybrid' (local default + opt-in zero-retention cloud) or 'server' (ephemeral first-party API)
+ * ONLY when server-side logic genuinely delivers superior output quality over browser compute.
+ */
+export type ToolExecutionMode = 'local' | 'hybrid' | 'server';
+
 export type LocaleCode = 'en' | 'es' | 'de' | 'fr' | 'pt' | 'hi' | 'ja';
 
 export const SUPPORTED_LOCALES: LocaleCode[] = ['en', 'es', 'de', 'fr', 'pt', 'hi', 'ja'];
@@ -74,6 +81,8 @@ export interface ToolManifest {
   description: string;
   category: ToolCategory;
   phase: 1 | 2;
+  /** Defaults to 'local'. Set 'hybrid' or 'server' only when server compute truly adds output quality value. */
+  executionMode?: ToolExecutionMode;
   acceptsMime: string[];
   acceptsExt: string[];
   maxFileSizeMB: number;

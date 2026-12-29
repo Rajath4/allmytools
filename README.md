@@ -24,7 +24,7 @@ flowchart LR
 
 ### Five Non-Negotiable Principles
 
-1. **Local-First by Default:** Zero file uploads, zero cloud queues, and zero server-side processing costs.
+1. **Local-First Priority (Server-Side Only When It Truly Adds Value):** First priority for every tool is 100% browser-side execution (WebGPU / WebAssembly / Web APIs) for peak speed, zero latency, zero file uploads, and near-zero compute cost. Where a specific feature genuinely requires server-side logic to achieve best-in-class output quality that browser compute cannot match (e.g., pixel-faithful Office document conversion or multi-GB models), an explicitly disclosed, ephemeral, zero-retention first-party server pipeline is permitted without compromising local-only tools.
 2. **Outperform Top 3 Incumbents:** Full-resolution outputs, real local AI segmentation (`ORMBG` + `BiRefNet_lite`), exact Target-KB PDF compression, AES-256 QPDF encryption, and 20-image batch ZIP export with zero paywalls.
 3. **Enterprise Swiss UX:** Instant above-the-fold dropzones, live compute telemetry pills, 60fps interactive canvases, zero-flash Light/Dark themes, `⌘K` Command Palette, and mobile-first 390px touch layouts.
 4. **SEO-First & Performance-Obsessed:** Verb-first root URLs (`/remove-background`, `/compress-pdf-to-200kb`), 100 static pages across 7 languages (`en`, `es`, `de`, `fr`, `pt`, `hi`, `ja`), partitioned XML sitemaps, and 2026-compliant structured data (no deprecated `FAQPage` schema).

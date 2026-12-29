@@ -9,11 +9,19 @@ description: Zero-upload security model, strict SHA-256 CSP, supply-chain verifi
 - **Strict CSP (`apps/web/dist/_headers`):**
   - `default-src 'self'`
   - `script-src 'self' 'sha256-...' 'wasm-unsafe-eval'` — **NEVER** leave `'unsafe-inline'` or `'unsafe-eval'` in production `script-src`. Always run `node scripts/patch-csp-hashes.mjs` post-build.
-  - `connect-src 'self' https://models.allmytools.app blob: data:` — blocks any accidental third-party upload or API call at the browser network layer.
+  - `connect-src 'self' https://models.allmytools.app blob: data:` on all local-first routes (`executionMode: 'local'`, including 100% of Phase 1) — blocks any accidental upload or third-party API call at the browser network layer.
   - `worker-src 'self' blob:`, `img-src 'self' blob: data:`, `font-src 'self'`, `object-src 'none'`, `frame-ancestors 'none'`.
   - Always include `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and restrictive `Permissions-Policy`.
 - **Zero Client Analytics or Beacons:** NEVER add Google Analytics, Meta/ad pixels, Sentry/session replay, Google Fonts CDN, unpkg/jsDelivr CDN scripts, or Cloudflare Web Analytics JS (`static.cloudflareinsights.com`). Monitoring is strictly server-side Cloudflare Edge HTTP Analytics + Search Console/CrUX.
 - **No Global COOP/COEP:** Phase 1 tools run single-threaded WASM or WebGPU so Safari remains 100% compatible without `Cross-Origin-Embedder-Policy`. Apply `COOP: same-origin` + `COEP: require-corp` **strictly per-route** in `_headers` ONLY for Phase 2 multi-threaded WASM routes (e.g., `/convert-video*`) where `manifest.requiresCOI === true`.
+
+## Server-Assisted Tools Governance (`executionMode: 'hybrid' | 'server'`)
+
+Local-first execution is always Priority #1. When a feature genuinely requires server-side logic to deliver superior output quality that browser execution cannot match, it MUST satisfy all four guardrails:
+1. **Earned Justification:** Document why local WebGPU/WASM cannot match top-3 competitor quality, format fidelity, or memory limits.
+2. **Explicit Pre-Upload Transparency (Never Silent Uploads):** Never display `● 0 Bytes Uploaded` or `100% Local` for server-executed work. Show an honest **Cloud-Assisted · Zero-Retention** badge before upload, and when a local engine also exists (`hybrid`), default to local with an explicit opt-in switch for Cloud mode.
+3. **Scoped Per-Route CSP:** Keep `connect-src` locked to `'self'` on every local route. Grant first-party API access (`https://api.allmytools.app` or same-origin `/api/*`) **strictly per-route** in `_headers` for declared `hybrid`/`server` routes only — still `0` third-party origins and `0` analytics/ad beacons.
+4. **Zero-Retention Ephemeral Processing:** Transmit strictly over TLS to isolated stateless compute, never log file payloads/passwords/PII, and purge inputs and outputs immediately upon response (or strict short TTL for async jobs).
 
 ## Supply-Chain Integrity & Privacy Transparency
 

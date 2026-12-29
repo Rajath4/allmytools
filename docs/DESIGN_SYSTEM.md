@@ -22,7 +22,7 @@ The interface blends **Swiss utilitarian clarity** (clean geometric grids, 1px h
 ## 2. Canonical Studio Wireframes (Screens 1–4)
 
 ### Screen 1 — Global Homepage & Command Hub (`/`)
-- **Sticky Top Bar (`46px`):** Brand mark (`allmytools.app`) | Center Command Search button (`Search tools or presets… [⌘K]`) | Live Privacy Shield pill (`● 0 Bytes Uploaded` → opens Privacy Audit Drawer) | Language selector (`EN/ES/DE/FR/PT/HI/JA`) | Light/Dark theme toggle.
+- **Sticky Top Bar (`46px`):** Brand mark (`allmytools.app`) | Center Command Search button (`Search tools or presets… [⌘K]`) | Live Execution Trust pill (`● 0 Bytes Uploaded` on local-first tools → opens Privacy Audit Drawer; explicit `Cloud-Assisted · Zero-Retention` disclosure pill on any approved `hybrid`/`server` route so users always know before a file leaves their device) | Language selector (`EN/ES/DE/FR/PT/HI/JA`) | Light/Dark theme toggle.
 - **Above-the-Fold Hero:** High-contrast headline (`Every file tool you need. Runs 100% on your device.`) + subtitle (`Zero uploads · Zero watermarks · Instant WebGPU & WASM execution`).
 - **Universal Smart Dropzone (`min-h-[276px]` for CLS = 0.00):** Auto-MIME routing (dropping images routes straight to `/remove-background`; dropping 2+ PDFs routes to `/merge-pdf`; dropping 1 PDF offers instant 1-click studio selection) + `Try Sample Image` & `Try Sample PDF`.
 - **Flagship 3-Column Strip + All 10 Utilities Grid + 18 Popular Presets + 4-Metric Engineering KPI Bar + Footer Privacy Verification Bar.**

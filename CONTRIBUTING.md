@@ -48,7 +48,7 @@ pnpm run generate:samples
 
 ## 4. Non-Negotiable Engineering Rules
 
-1. **Zero Egress & Zero Cloud Processing:** Every tool MUST execute locally via WebGPU, WebAssembly, or Web APIs inside an isolated ES Module Web Worker. Never send user bytes, filenames, or analytics beacons over the network.
+1. **Local-First Priority (Server-Side Only When Truly Value-Add):** First priority for every tool MUST be 100% local execution via WebGPU, WebAssembly, or Web APIs inside an isolated ES Module Web Worker to beat competitors on speed and UX. Only declare `executionMode: 'hybrid' | 'server'` when server-side logic genuinely delivers materially better output quality than browser compute can match — and if so, enforce explicit pre-upload **Cloud-Assisted · Zero-Retention** UI disclosure, first-party TLS APIs only, immediate post-response deletion, and scoped per-route CSP (never loosen global zero-egress defaults on local tools). Never add analytics beacons or third-party trackers.
 2. **Strict Licensing Hygiene:**
    - **Core & Phase 1:** 100% **MIT / Apache-2.0**.
    - **Phase 2:** Any LGPL runtime (`libheif-js` LGPL-3.0, `@ffmpeg/ffmpeg` LGPL-2.1) MUST stay dynamically isolated inside its own `tools/<id>/` WASM worker and MUST NOT link GPL codecs (`x264`/`x265`).

@@ -4,9 +4,11 @@
 
 ---
 
-## 1. End-to-End Tech Stack
+## 1. End-to-End Tech Stack & Execution Priority
 
-Every layer is chosen for three non-negotiable constraints: sub-second Core Web Vitals on global mobile connections, $0/month cloud compute & egress fees through 10M users, and 100% permissive MIT / Apache-2.0 commercial licensing in Phase 1.
+**Execution Priority:** Every tool we build prioritizes **100% local browser execution first** (WebGPU / WebAssembly / Web APIs) to deliver the fastest performance, zero network latency, best UX among all competitors, and `$0/month` cloud compute & egress fees through 10M users. If a future feature genuinely requires server-side logic to achieve superior output quality or format fidelity that browser compute cannot match (e.g., high-fidelity Office `DOCX`/`XLSX`/`PPTX` conversion or multi-GB AI/media workloads beyond browser RAM), it may use an explicitly disclosed, ephemeral, zero-retention first-party API (`executionMode: 'hybrid' | 'server'`) without relaxing the zero-egress boundary on local-first tools.
+
+Every core layer is chosen for sub-second Core Web Vitals on global mobile connections, near-zero edge cost, and 100% permissive MIT / Apache-2.0 commercial licensing in Phase 1:
 
 | Layer | Production Choice | Footprint / Cost | License | Rationale |
 | --- | --- | --- | --- | --- |
@@ -42,7 +44,7 @@ flowchart LR
   CDN -.->|"Read-Only GET + SHA-256 verify"| W
 ```
 
-User files enter Layer 2/3 and **never leave the device**. Strict CSP (`connect-src 'self' https://models.allmytools.app blob: data:`) enforces this boundary cryptographically inside the browser.
+For all `executionMode: 'local'` tools (100% of Phase 1), user files enter Layer 2/3 and **never leave the device**, cryptographically enforced by strict CSP (`connect-src 'self' https://models.allmytools.app blob: data:`). When an approved `executionMode: 'hybrid' | 'server'` tool genuinely requires server-side logic for best-in-class output quality, Layer 4 expands strictly per-route to an ephemeral, zero-retention first-party API (`/api/*` or `https://api.allmytools.app`) with explicit pre-upload disclosure in the UI.
 
 ---
 

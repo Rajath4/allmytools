@@ -56,12 +56,15 @@ PLAYWRIGHT_BROWSERS_PATH="$HOME/.cache/ms-playwright" \
 ```
 
 Confirm 100% pass across:
-- `tests/e2e/verify-zero-egress.spec.ts`:
+- `tests/e2e/verify-zero-egress.spec.ts` (all `executionMode: 'local'` routes, including 100% of Phase 1):
   - `0` outbound POST/PUT/PATCH/DELETE requests
   - `0` third-party origins
   - `0` query params on `/models/*`, `/wasm/*`, `/ort/*`
   - `0` `securitypolicyviolation` events
   - `0` uncaught page or console errors
+- For any approved `executionMode: 'hybrid' | 'server'` route:
+  - Verify network egress is strictly scoped to first-party zero-retention API origins (`/api/*` or `https://api.allmytools.app`) with `0` third-party hosts, `0` analytics beacons, and `0` CSP violations
+  - Verify an explicit pre-upload **Cloud-Assisted · Zero-Retention** disclosure is visible (never labeled `0 Bytes Uploaded`) and that `hybrid` tools default to local execution
 - `tests/e2e/full-suite.spec.ts`:
   - All core tools produce valid non-empty downloads
   - Light/Dark zero-flash persistence across reload

@@ -1,8 +1,8 @@
 # Security, Cryptographic Privacy & Licensing — allmytools.app
 
-## 1. Zero-Upload Cryptographic Guarantee
+## 1. Zero-Upload Cryptographic Guarantee (Local-First Priority)
 
-User files (portraits, passports, contracts, bank statements) are processed exclusively inside browser RAM / local OPFS and **never leave the device**. This guarantee is enforced at three independent layers:
+**Local-first execution is always Priority #1.** For every local tool (`executionMode: 'local'`, including **100% of Phase 1**), user files (portraits, passports, contracts, bank statements) are processed exclusively inside browser RAM / local OPFS and **never leave the device**. This guarantee is enforced at three independent layers:
 
 1. **Browser Network Layer (Hardened HTTP CSP in `apps/web/dist/_headers`):**
    - `default-src 'self'`
@@ -20,6 +20,15 @@ User files (portraits, passports, contracts, bank statements) are processed excl
    - Serves `apps/web/dist/` through `scripts/serve-dist.mjs`, enforcing the exact production `dist/_headers` CSP.
    - Processes real images (42.26 MB `ormbg-q8.onnx`) and real PDFs (Target-200KB Compress, AES-256 Protect, AES-256 Unlock, Merge).
    - Fails CI immediately if **1** mutating HTTP request (`POST`/`PUT`/`PATCH`/`DELETE`), **1** third-party origin, **1** query param on model/WASM fetches, **1** `securitypolicyviolation`, or **1** console/page error occurs.
+
+### 1.1 Scoped Server-Side Compute Governance (`hybrid` / `server` Tools)
+
+If a future feature genuinely requires server-side processing to deliver best-in-class output quality that browser execution cannot match (for example, pixel-faithful Office `DOCX`/`XLSX`/`PPTX` ↔ `PDF` conversion or multi-GB AI/video workloads exceeding browser memory limits), server-side logic is permitted strictly under these four invariants:
+
+1. **Earned Value-Add Only:** Local WebGPU/WASM must be evaluated first; server compute is approved only when it demonstrably improves output quality, format fidelity, or reliability over browser execution.
+2. **Honest Pre-Upload Disclosure (Never Silent Uploads):** Server-assisted actions must never show the `● 0 Bytes Uploaded` shield. The UI must display a clear **Cloud-Assisted · Zero-Retention** badge before any upload, and `hybrid` tools must default to local execution with an explicit opt-in toggle for cloud quality.
+3. **Per-Route First-Party CSP Scoping:** Global and local-route CSP remains locked to `connect-src 'self' https://models.allmytools.app blob: data:`. First-party API access (`https://api.allmytools.app` or same-origin `/api/*`) is granted strictly per-route in `_headers` for declared `hybrid`/`server` tools — still `0` third-party origins and `0` client analytics beacons.
+4. **Zero-Retention Ephemeral Execution:** Files travel strictly over TLS into isolated stateless workers/containers, are never written to persistent storage or logs, and are purged immediately after returning the output.
 
 ---
 
