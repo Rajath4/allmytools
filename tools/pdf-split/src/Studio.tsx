@@ -475,7 +475,7 @@ export default function PdfSplitStudio({ initialConfig }: PdfSplitStudioProps) {
                 </p>
               )}
 
-              {bookmarkCuts.length > 0 && (
+              {bookmarkCuts.length > 0 && (mode === 'ranges' || mode === 'visual') && (
                 <button
                   type="button"
                   onClick={applyBookmarkCuts}

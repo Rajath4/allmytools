@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useState } from 'preact/hooks';
 import { RUNTIME_CHECKSUMS, MODEL_MANIFEST, formatBytes } from '@allmytools/core-shell/client';
 import {
   clearAllOpfsCache,
@@ -333,13 +333,13 @@ export function PrivacyAuditPanel({ onClose }: { onClose?: () => void }) {
 }
 
 export function PrivacyAuditDrawer({ open, onClose, embedded = false }: PrivacyAuditDrawerProps) {
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open || embedded) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
   }, [open, embedded, onClose]);
 
   if (embedded) {

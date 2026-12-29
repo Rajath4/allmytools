@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useLayoutEffect, useState } from 'preact/hooks';
 import { ToolIcon, IconClose } from './icons';
 
 export interface UnlockPdfModalProps {
@@ -12,14 +12,28 @@ export interface UnlockPdfModalProps {
 export function UnlockPdfModal({ fileName, error, busy = false, onSubmit, onCancel }: UnlockPdfModalProps) {
   const [password, setPassword] = useState('');
 
+  useLayoutEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !busy) onCancel();
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [busy, onCancel]);
+
   return (
     <div
       class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="unlock-modal-title"
+      onClick={() => {
+        if (!busy) onCancel();
+      }}
     >
-      <div class="w-full max-w-md rounded-xl border border-line-strong bg-surface p-6 shadow-2xl">
+      <div
+        class="w-full max-w-md rounded-xl border border-line-strong bg-surface p-6 shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div class="flex items-start justify-between gap-3">
           <div class="flex items-center gap-2.5">
             <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface-subtle text-ink">

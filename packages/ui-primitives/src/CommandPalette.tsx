@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { CommandPaletteItem } from '@allmytools/core-shell/manifest';
 import { IconSearch, ToolIcon, IconClose } from './icons';
 
@@ -80,6 +80,17 @@ function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, loca
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
+
+  useLayoutEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [onClose]);
 
   const selectItem = (item: CommandPaletteItem) => {
     if (item.id === 'action:privacy') {
