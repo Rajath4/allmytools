@@ -1,0 +1,40 @@
+---
+description: Core architectural invariants, 4-layer plugin isolation, ToolManifest contract, and Phase 2 additive expansion boundary
+---
+
+# Rule 01 — North Star & Modular Plugin Architecture
+
+## Four Strictly Isolated Layers
+
+Every feature MUST respect this strict 4-layer separation:
+
+1. **Layer 1 — Static Shell (`apps/web`, Astro 7.5 SSG):**
+   - Renders complete SEO HTML, headings, breadcrumbs, reference cards, how-to prose, and reserved-height dropzone shells at build time with **0 KB render-blocking external JS**.
+   - Only a `< 0.5 KB` inline `<head>` bootstrapper handles zero-flash theme restoration and early intent capture (`window.__AMT_EARLY__`).
+2. **Layer 2 — Tool UI Island (`tools/<id>/src/Studio.tsx`, Preact + Signals):**
+   - Hydrates lazily via `client:intent` (first drag, drop, paste, click, `⌘K`, `?handoff=`, or `requestIdleCallback`).
+   - Must remain `<= 35 KB` gzipped. **Never** statically import `onnxruntime-web`, `@cantoo/pdf-lib`, `pdfjs-dist`, `@wasm-zoo/qpdf`, `@pdf-lib/fontkit`, or `fflate` at module top-level in any `.tsx` UI file.
+   - Communicates with workers via `@allmytools/worker-bridge` (`Transferable` `ArrayBuffer`s) and chains outputs across Astro MPA routes exclusively through `@allmytools/storage-opfs` (`writeHandoff` / `readAndPurgeHandoff` under `/handoff/<uuid>`, 15-min TTL, auto-purged on read).
+3. **Layer 3 — Local Compute Worker (`tools/<id>/src/worker.ts` or `@allmytools/pdf-shared-engine`):**
+   - Executes all AI inference, PDF rewriting, image transcoding, encryption, and ZIP streaming off the main UI thread.
+   - User file bytes NEVER leave Layer 3.
+   - Dispose GPU/WASM tensors deterministically (`tensor.dispose()`) after every item in sequential batches; use `createScratchpad()` (OPFS `FileSystemSyncAccessHandle`) for large merges/ZIPs.
+4. **Layer 4 — Read-Only Static Asset / Model CDN (`https://models.allmytools.app` & same-origin `/models/*`, `/wasm/*`, `/ort/*`):**
+   - Strictly read-only `GET` requests for immutable 1-year TTL binaries with SHA-256 verification before execution.
+   - Zero backend APIs, zero Worker invocations, zero user data, zero query parameters on binary fetches.
+
+## Declarative `ToolManifest` Single Source of Truth
+
+Every tool MUST export a declarative `ToolManifest` registered in `packages/core-shell/src/registry.ts` specifying:
+- `id`, verb-first `slug`, `category`, `phase` (`1 | 2`)
+- `acceptsMime`, `acceptsExt`
+- Adaptive guardrails: `maxFileSizeMB` (desktop) & `mobileMaxFileSizeMB` (mobile / `<= 4 GB` RAM)
+- `maxBatchCount`, `requiresCOI` (`true` ONLY when engine requires `SharedArrayBuffer` / COOP+COEP)
+- `sampleAssetUrl` + `sampleAssetName` for instant 1-click "Try Sample" onboarding
+- `engines[]` with `url`, `localUrl`, `sha256`, `sizeBytes`
+- `chainTargets[]` for zero-copy "Continue with..." handoffs
+- `seo` + optional `presets[]`
+
+## Phase 2 Additive Expansion Rule
+
+The enterprise shell, design system, Worker RPC bridge, OPFS cache/handoff, SEO generator, i18n router, and CSP boundary are complete. New utilities MUST be added strictly as self-contained packages under `tools/<id>/` and registered via `ToolRegistry` + `ToolStudioRouter` without re-architecting the core shell.

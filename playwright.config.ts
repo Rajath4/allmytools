@@ -25,7 +25,7 @@ export default defineConfig({
     },
   },
   webServer: {
-    command: '/Users/rajath/.nvm/versions/node/v24.24.0/bin/node scripts/serve-dist.mjs',
+    command: `"${process.execPath}" scripts/serve-dist.mjs`,
     url: 'http://127.0.0.1:4322/',
     reuseExistingServer: true,
     timeout: 15_000,
