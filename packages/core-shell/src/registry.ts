@@ -60,7 +60,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       howToSteps: [
         { title: 'Drop, paste, or try a real photo', body: 'Accepts JPG, PNG, WebP, AVIF, and BMP up to 50 MB desktop (25 MB mobile) with automatic EXIF upright handling.' },
         { title: 'BiRefNet WebGPU AI + Matting Engine', body: 'Runs MIT BiRefNet Lite HD on hardware WebGPU (~2s) or Apache-2.0 ORMBG q8 on WASM SIMD, followed by native-resolution guided edge snap and multi-level color decontamination.' },
-        { title: 'Style, refine & export full HD', body: 'Inspect edges on dark/light/green QA backdrops, refine with Erase/Restore/Magic Edge brushes, add gradients, bokeh blur, shadows or sticker outlines, and export or copy PNG.' },
+        { title: 'Style, refine & export full HD', body: 'Inspect edges on light, dark, and chroma backdrops, refine with Erase, Restore, and Edge-Aware brushes, apply Quick Styles, shadows, or outlines, and download or copy PNG (⌘C).' },
       ],
       edgeCases: [
         { title: 'Zero color spill around hair & fur', body: 'Multi-level foreground estimation locally solves C = αF + (1−α)B across multi-colored backgrounds, eliminating pink, green, or gray edge halos.' },

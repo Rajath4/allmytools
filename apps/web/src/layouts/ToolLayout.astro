@@ -2,6 +2,7 @@
 import ShellLayout from './ShellLayout.astro';
 import ToolStudioRouter from '../components/ToolStudioRouter';
 import {
+  TOOL_REGISTRY,
   getPresetBySlug,
   getPresetsForTool,
   getToolBySlug,
@@ -59,16 +60,45 @@ const {
 const hubPath = tool.category === 'image' ? '/image-tools' : '/pdf-tools';
 const hubName = tool.category === 'image' ? 'Image Tools' : 'PDF Tools';
 
-const lateralTools = tool.chainTargets
+const chainTools = tool.chainTargets
   .map((s) => getToolBySlug(s))
-  .filter((t): t is ToolManifest => Boolean(t))
-  .slice(0, 4);
+  .filter((t): t is ToolManifest => Boolean(t));
+
+// Ensure balanced 4-card Related Tools grid (starts with direct chain targets, fills from complementary core tools)
+const lateralTools = [
+  ...chainTools,
+  ...TOOL_REGISTRY.filter(
+    (t) => t.id !== tool.id && !chainTools.some((c) => c.id === t.id)
+  ),
+].slice(0, 4);
 
 const presetLinks = relatedPresetSlugs?.length
   ? relatedPresetSlugs.map((s) => getPresetBySlug(s)).filter(Boolean).slice(0, 4)
   : getPresetsForTool(tool.id);
 
 const useBalancedSplit = presetLinks.length > 0 && presetLinks.length <= 4 && lateralTools.length >= 2;
+const bgPreloadImage =
+  tool.id === 'bg-remover'
+    ? initialConfig?.cropPreset === 'amazon'
+      ? '/samples/specimen-product-before.webp'
+      : '/samples/specimen-portrait-before.webp'
+    : undefined;
+
+const bgBenchmarkCard: PresetReferenceCard | undefined =
+  !referenceCard && tool.id === 'bg-remover'
+    ? {
+        title: 'Local Browser Engine vs. Cloud Cutout Services',
+        subtitle: 'Objective technical specifications — no artificial resolution limits or credit paywalls',
+        rows: [
+          { label: 'Output Resolution', value: 'Full Native (4K+)', note: 'No 500px preview paywall or downscaled free tier' },
+          { label: 'File Upload & Privacy', value: '0 B Uploaded', note: 'WebGPU / WASM executes strictly inside browser memory' },
+          { label: 'Bulk Batch Export', value: 'Up to 50 / .ZIP', note: 'Consistent styling across batches with zero credit cost' },
+          { label: 'Export Metadata', value: 'Clean RGBA / EXIF', note: 'Zero watermarks or AI-generated platform flags' },
+        ],
+      }
+    : undefined;
+
+const effectiveReferenceCard = referenceCard || bgBenchmarkCard;
 ---
 
 <ShellLayout
@@ -79,6 +109,7 @@ const useBalancedSplit = presetLinks.length > 0 && presetLinks.length <= 4 && la
   hreflangAlternates={hreflangAlternates}
   jsonLd={jsonLd}
   ogImage={ogImage || (tool.id === 'bg-remover' ? '/og-remove-bg.jpg' : '/og-card.jpg')}
+  preloadImage={bgPreloadImage}
 >
   <div class="mx-auto max-w-7xl px-4 pt-6 pb-10 sm:px-6">
     <!-- Breadcrumbs -->
@@ -115,15 +146,15 @@ const useBalancedSplit = presetLinks.length > 0 && presetLinks.length <= 4 && la
       <ToolStudioRouter client:intent toolId={tool.id} initialConfig={initialConfig || tool.defaultConfig} />
     </section>
 
-    <!-- Below-the-fold Task Reference Table (Programmatic SEO presets) -->
-    {referenceCard && (
+    <!-- Below-the-fold Task Reference / Benchmark Specification Table -->
+    {effectiveReferenceCard && (
       <section class="mt-12 rounded-xl border border-line bg-surface p-6">
-        <h2 class="text-base font-semibold tracking-tight text-ink">{referenceCard.title}</h2>
-        <p class="mt-0.5 text-xs text-ink-muted">{referenceCard.subtitle}</p>
+        <h2 class="text-base font-semibold tracking-tight text-ink">{effectiveReferenceCard.title}</h2>
+        <p class="mt-0.5 text-xs text-ink-muted">{effectiveReferenceCard.subtitle}</p>
         <div class="mt-4 overflow-x-auto rounded-lg border border-line">
           <table class="w-full text-left text-xs">
             <tbody class="divide-y divide-line">
-              {referenceCard.rows.map((row) => (
+              {effectiveReferenceCard.rows.map((row) => (
                 <tr>
                   <th class="w-1/3 bg-surface-subtle px-4 py-3 font-semibold text-ink">{row.label}</th>
                   <td class="w-1/4 px-4 py-3 font-mono font-semibold text-accent-text tabular-nums">{row.value}</td>

@@ -169,9 +169,10 @@ export function Dropzone({
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            class="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl bg-action px-6 py-2.5 text-sm font-semibold text-action-ink transition-colors duration-100 hover:bg-action-hover active:scale-[0.99]"
+            class="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl bg-action px-6 py-2.5 text-sm font-semibold text-action-ink shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_2px_6px_rgba(0,0,0,0.14)] transition-all duration-100 hover:bg-action-hover active:scale-[0.99]"
           >
-            {ctaLabel}
+            <IconUpload size={15} />
+            <span>{ctaLabel}</span>
           </button>
 
           {sampleUrl && (

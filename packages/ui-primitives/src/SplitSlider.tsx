@@ -1,4 +1,4 @@
-import { useState, useRef } from 'preact/hooks';
+import { useState, useRef, useEffect } from 'preact/hooks';
 
 export interface SplitSliderProps {
   beforeUrl: string;
@@ -13,6 +13,7 @@ export interface SplitSliderProps {
   imageAspectRatio?: number;
   fit?: 'stage' | 'cover';
   borderless?: boolean;
+  priority?: boolean;
   alt?: string;
   testId?: string;
 }
@@ -29,19 +30,50 @@ export function SplitSlider({
   imageAspectRatio,
   fit = 'stage',
   borderless = false,
+  priority = false,
   alt = 'Before and after comparison',
   testId = 'split-slider',
 }: SplitSliderProps) {
   const stageRef = useRef<HTMLDivElement>(null);
+  const beforeLayerRef = useRef<HTMLDivElement>(null);
+  const beamRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState(initialPosition);
+  const posRef = useRef(initialPosition);
   const draggingRef = useRef(false);
+  const rafRef = useRef<number | null>(null);
 
-  const updateFromClientX = (clientX: number) => {
+  const applyPosDirect = (next: number) => {
+    const clamped = Math.max(2, Math.min(98, next));
+    posRef.current = clamped;
+    if (beforeLayerRef.current) {
+      beforeLayerRef.current.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+    }
+    if (beamRef.current) {
+      beamRef.current.style.left = `${clamped}%`;
+    }
+  };
+
+  useEffect(() => {
+    posRef.current = pos;
+    applyPosDirect(pos);
+  }, [pos]);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const scheduleFromClientX = (clientX: number) => {
     const el = stageRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const pct = ((clientX - rect.left) / Math.max(1, rect.width)) * 100;
-    setPos(Math.max(2, Math.min(98, pct)));
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = null;
+      applyPosDirect(pct);
+    });
   };
 
   const interactiveProps = {
@@ -60,14 +92,15 @@ export function SplitSlider({
     onPointerDown: (e: PointerEvent) => {
       draggingRef.current = true;
       (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-      updateFromClientX(e.clientX);
+      scheduleFromClientX(e.clientX);
     },
     onPointerMove: (e: PointerEvent) => {
       if (!draggingRef.current) return;
-      updateFromClientX(e.clientX);
+      scheduleFromClientX(e.clientX);
     },
     onPointerUp: (e: PointerEvent) => {
       draggingRef.current = false;
+      setPos(Math.round(posRef.current));
       try {
         (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
       } catch {
@@ -76,26 +109,30 @@ export function SplitSlider({
     },
   };
 
+  const imgFetchProps = priority ? ({ fetchPriority: 'high', decoding: 'async' } as Record<string, string>) : { decoding: 'async' };
+
   const renderSliderInternals = (imgClass: string) => (
     <>
       {/* After (full right layer) */}
       <div
-        class="absolute inset-0 flex items-center justify-center"
+        class="absolute inset-0 flex items-center justify-center transition-[background-color] duration-150"
         style={backgroundStyle ? { background: backgroundStyle } : undefined}
       >
-        <img src={afterUrl} alt={`${alt} — after`} class={`pointer-events-none ${imgClass}`} draggable={false} />
+        <img src={afterUrl} alt={`${alt} — after`} class={`pointer-events-none ${imgClass}`} draggable={false} {...imgFetchProps} />
       </div>
 
-      {/* Before (clipped left layer) */}
+      {/* Before (clipped left layer — mutated directly in rAF during drag for 120fps INP) */}
       <div
+        ref={beforeLayerRef}
         class="absolute inset-0 flex items-center justify-center overflow-hidden"
         style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
       >
-        <img src={beforeUrl} alt={`${alt} — before`} class={`pointer-events-none ${imgClass}`} draggable={false} />
+        <img src={beforeUrl} alt={`${alt} — before`} class={`pointer-events-none ${imgClass}`} draggable={false} {...imgFetchProps} />
       </div>
 
       {/* Precision Signal Vermilion hairline & draggable grip */}
       <div
+        ref={beamRef}
         class="pointer-events-none absolute top-0 bottom-0 z-10 w-0.5 bg-accent"
         style={{ left: `${pos}%`, transform: 'translateX(-50%)' }}
       >
@@ -132,12 +169,11 @@ export function SplitSlider({
   }
 
   // Stage mode: centers the exact photo aspect-ratio canvas inside a matte optical studio well
-  // so checkerboard & split beam hug the actual image bounds with zero lopsided pillarboxes.
   if (imageAspectRatio && Number.isFinite(imageAspectRatio) && imageAspectRatio > 0) {
     const isWiderThanStage = imageAspectRatio > 4 / 3;
     return (
       <div
-        class={`flex w-full items-center justify-center overflow-hidden rounded-xl border border-line bg-surface-subtle p-3 sm:p-4`}
+        class="flex w-full items-center justify-center overflow-hidden rounded-xl border border-line bg-surface-subtle p-3 sm:p-4"
         style={{ aspectRatio, maxHeight: '64vh' }}
       >
         <div
@@ -159,7 +195,6 @@ export function SplitSlider({
     );
   }
 
-  // Fallback stage when aspect ratio is unknown
   return (
     <div
       {...interactiveProps}

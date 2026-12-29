@@ -92,6 +92,15 @@ const EXTRA_SAMPLES = [
   { label: 'Pet', ariaLabel: 'Try Sample Pet', url: '/samples/sample-pet.jpg', name: 'sample-pet.jpg' },
 ];
 
+const SPECIMEN_BACKDROPS = [
+  { id: 'alpha', label: 'Transparent checkerboard', cls: 'bg-checkerboard', bg: undefined },
+  { id: 'white', label: 'Pure white (#FFFFFF)', cls: 'bg-white', bg: '#ffffff' },
+  { id: 'carbon', label: 'Carbon dark (#141413)', cls: 'bg-[#141413]', bg: '#141413' },
+  { id: 'studio', label: 'Studio gray (#E8E8E3)', cls: 'bg-[#e8e8e3]', bg: '#e8e8e3' },
+] as const;
+
+type SpecimenBackdropId = (typeof SPECIMEN_BACKDROPS)[number]['id'];
+type QuickStyleId = 'cutout' | 'white' | 'ecommerce' | 'headshot' | 'sticker';
 const SPECIMENS = {
   portrait: {
     label: 'Portrait',
@@ -107,7 +116,7 @@ const SPECIMENS = {
     afterUrl: '/samples/specimen-product-after.webp',
     sampleUrl: '/samples/sample-product.jpg',
     sampleName: 'sample-product.jpg',
-    caption: 'Crisp studio contour isolation',
+    caption: 'Studio contour isolation',
   },
 } as const;
 
@@ -351,7 +360,12 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
   const [specimenKey, setSpecimenKey] = useState<'portrait' | 'product'>(
     initCrop === 'amazon' ? 'product' : 'portrait'
   );
-  const [telemetryLabel, setTelemetryLabel] = useState('Detecting GPU / WASM…');
+  const [specimenBackdrop, setSpecimenBackdrop] = useState<SpecimenBackdropId>(
+    initSolid === '#ffffff' && initBgTab === 'color' ? 'white' : 'alpha'
+  );
+  const [telemetryLabel, setTelemetryLabel] = useState(() =>
+    detectDeviceProfile().supportsWebGPU ? 'WebGPU Ready' : 'Local Engine Ready'
+  );
 
   // AI Engine & Refinement controls
   const [modelPref, setModelPref] = useState<BgModelPreference>('auto');
@@ -422,7 +436,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
       .call<{ webgpu: boolean; gpuLabel: string; recommendedModel: ResolvedModelId }>('probeCapabilities', {})
       .then((cap) => {
         setTelemetryLabel(
-          cap.webgpu ? `${cap.gpuLabel} · BiRefNet Ready` : 'WASM SIMD · ORMBG Ready'
+          cap.webgpu ? `${cap.gpuLabel} · BiRefNet Ready` : 'Local Engine · ORMBG Ready'
         );
         // Zero-network silent pre-warm if model is already cached in OPFS (instant ~2s first cutout)
         window.setTimeout(() => {
@@ -432,7 +446,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
               if (warm.warmed && warm.verifiedEngine) {
                 recordVerifiedEngine(warm.verifiedEngine);
                 const label = warm.modelId === 'birefnet-lite-fp16' ? 'BiRefNet Warm' : 'ORMBG Warm';
-                setTelemetryLabel(`${cap.webgpu ? cap.gpuLabel : 'WASM SIMD'} · ${label}`);
+                setTelemetryLabel(`${cap.webgpu ? cap.gpuLabel : 'Local Engine'} · ${label}`);
               }
             })
             .catch(() => {});
@@ -440,7 +454,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
       })
       .catch(() => {
         const profile = detectDeviceProfile();
-        setTelemetryLabel(profile.supportsWebGPU ? 'WebGPU · BiRefNet Ready' : 'WASM SIMD · ORMBG Ready');
+        setTelemetryLabel(profile.supportsWebGPU ? 'WebGPU Ready' : 'Local Engine Ready');
       });
 
     // Handle early dropped files before hydration finished
@@ -464,6 +478,24 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
       rpcRef.current?.terminate();
     };
   }, []);
+
+  // Active-studio clipboard paste (⌘V -> instant cutout -> ⌘C copy PNG without touching Finder)
+  useEffect(() => {
+    if (!activeItem) return;
+    const onPaste = (e: ClipboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+      const files = Array.from(e.clipboardData?.files || []).filter(
+        (f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|avif|bmp)$/i.test(f.name)
+      );
+      if (files.length > 0) {
+        e.preventDefault();
+        processFiles(files);
+      }
+    };
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+  }, [activeItem, items.length, maxBatchCount, modelPref]);
 
   // Power-user keyboard shortcuts (E, R, M, G, [, ], Cmd+Z, Cmd+Shift+Z, Cmd+C)
   useEffect(() => {
@@ -918,7 +950,53 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
     setError(null);
   };
 
+  const applyQuickStyle = (style: QuickStyleId) => {
+    if (style === 'cutout') {
+      setBgTab('transparent');
+      setShadowPreset('none');
+      setOutlineEnabled(false);
+      setCropPreset('original');
+      setFormat('png');
+    } else if (style === 'white') {
+      setBgTab('color');
+      setSolidColor('#ffffff');
+      setShadowPreset('none');
+      setOutlineEnabled(false);
+      setCropPreset('original');
+      setFormat('jpg');
+    } else if (style === 'ecommerce') {
+      setBgTab('color');
+      setSolidColor('#ffffff');
+      setShadowPreset('contact');
+      setOutlineEnabled(false);
+      setCropPreset('amazon');
+      setPaddingPct(12);
+      setFormat('webp');
+      setViewMode('cutout');
+    } else if (style === 'headshot') {
+      setBgTab('color');
+      setSolidColor('#e8e8e3');
+      setShadowPreset('none');
+      setOutlineEnabled(false);
+      setCropPreset('linkedin');
+      setPaddingPct(12);
+      setFormat('jpg');
+      setViewMode('cutout');
+    } else if (style === 'sticker') {
+      setBgTab('transparent');
+      setOutlineEnabled(true);
+      setOutlineSize(10);
+      setOutlineColor('#ffffff');
+      setShadowPreset('soft');
+      setCropPreset('auto-trim');
+      setPaddingPct(6);
+      setFormat('png');
+      setViewMode('cutout');
+    }
+  };
+
   const activeSpecimen = SPECIMENS[specimenKey];
+  const activeSpecBg = SPECIMEN_BACKDROPS.find((b) => b.id === specimenBackdrop) || SPECIMEN_BACKDROPS[0];
 
   return (
     <div class="space-y-4">
@@ -998,10 +1076,13 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                 testId="specimen-slider"
                 fit="cover"
                 borderless
+                priority
                 beforeUrl={activeSpecimen.beforeUrl}
                 afterUrl={activeSpecimen.afterUrl}
                 beforeLabel="Original"
-                afterLabel="Cutout"
+                afterLabel={activeSpecBg.id === 'alpha' ? 'Cutout' : 'Preview'}
+                backgroundStyle={activeSpecBg.bg}
+                backdropClass={activeSpecBg.bg ? '' : 'bg-checkerboard'}
                 initialPosition={52}
                 aspectRatio="4 / 3"
                 alt={`${activeSpecimen.label} cutout preview`}
@@ -1009,7 +1090,23 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-[11px]">
-              <span class="truncate text-ink-muted">{activeSpecimen.caption}</span>
+              <div class="flex items-center gap-1.5" title="Test real cutout edge fidelity against different backgrounds">
+                <span class="font-mono text-[10px] font-medium text-ink-muted uppercase">Bg</span>
+                {SPECIMEN_BACKDROPS.map((bd) => (
+                  <button
+                    key={bd.id}
+                    type="button"
+                    aria-label={bd.label}
+                    title={bd.label}
+                    onClick={() => setSpecimenBackdrop(bd.id)}
+                    class={`h-4 w-4 cursor-pointer rounded-full border transition ${bd.cls} ${
+                      specimenBackdrop === bd.id
+                        ? 'ring-2 ring-accent ring-offset-1 ring-offset-surface'
+                        : 'border-line-strong'
+                    }`}
+                  />
+                ))}
+              </div>
               <TelemetryPill label={telemetryLabel} tone={progress ? 'compute' : 'ready'} />
             </div>
           </div>
@@ -1324,6 +1421,33 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
 
             {/* Right Inspector Panel (4/12) */}
             <aside class="shadow-workbench flex h-fit flex-col rounded-xl border border-line bg-surface p-4 lg:sticky lg:top-16 lg:col-span-4">
+              {/* 1-Click Intent Quick Styles */}
+              <div class="mb-3.5 border-b border-line pb-3.5">
+                <p class="mb-2 font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
+                  Quick Styles
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                  {(
+                    [
+                      ['cutout', 'Cutout'],
+                      ['white', 'White'],
+                      ['ecommerce', 'E-Commerce'],
+                      ['headshot', 'Headshot'],
+                      ['sticker', 'Sticker'],
+                    ] as const
+                  ).map(([id, label]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => applyQuickStyle(id)}
+                      class="min-h-[28px] cursor-pointer rounded-md border border-line bg-surface-subtle px-2.5 py-1 text-[11px] font-medium text-ink-2 transition-colors duration-100 hover:border-accent hover:text-accent-text"
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               {/* Background Fill Controls */}
               <div>
                 <p class="mb-2 font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
