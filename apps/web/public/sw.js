@@ -28,12 +28,13 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Immutable assets: cache-first
+  // Immutable shell & WASM assets: cache-first
+  // Note: Large ONNX weights (/models/*) are cached exclusively in OPFS with SHA-256 verification
+  // by @allmytools/storage-opfs so we never double-store 118 MB models in CacheStorage + OPFS.
   if (
     url.pathname.startsWith('/_astro/') ||
     url.pathname.startsWith('/wasm/') ||
     url.pathname.startsWith('/ort/') ||
-    url.pathname.startsWith('/models/') ||
     url.pathname.startsWith('/icons/')
   ) {
     event.respondWith(

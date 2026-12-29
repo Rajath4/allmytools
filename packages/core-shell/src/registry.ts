@@ -77,6 +77,14 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       { slug: 'remove-background-passport', defaultConfig: { background: '#ffffff', cropPreset: 'passport-us' }, seoKey: 'preset.bg_passport' },
       { slug: 'remove-background-amazon', defaultConfig: { background: '#ffffff', cropPreset: 'amazon' }, seoKey: 'preset.bg_amazon' },
       { slug: 'remove-background-linkedin', defaultConfig: { background: '#e2e8f0', cropPreset: 'linkedin' }, seoKey: 'preset.bg_linkedin' },
+      { slug: 'transparent-background-maker', defaultConfig: { background: 'transparent', cropPreset: 'auto-trim', paddingPct: 4, format: 'png' }, seoKey: 'preset.bg_transparent' },
+      { slug: 'blur-photo-background', defaultConfig: { bgTab: 'blur', blurAmount: 18, format: 'jpg' }, seoKey: 'preset.bg_blur' },
+      { slug: 'change-photo-background', defaultConfig: { bgTab: 'gradient', gradientId: 'sky', gradientAngle: 135, format: 'png' }, seoKey: 'preset.bg_change' },
+      { slug: 'add-outline-to-image', defaultConfig: { background: 'transparent', outlineEnabled: true, outlineSize: 12, outlineColor: '#ffffff', shadowPreset: 'soft', format: 'png' }, seoKey: 'preset.bg_outline' },
+      { slug: 'remove-background-shopify', defaultConfig: { background: '#ffffff', cropPreset: 'amazon', paddingPct: 12, shadowPreset: 'contact', format: 'webp' }, seoKey: 'preset.bg_shopify' },
+      { slug: 'remove-background-youtube-thumbnail', defaultConfig: { bgTab: 'gradient', gradientId: 'indigo', outlineEnabled: true, outlineSize: 10, shadowPreset: 'elevated', cropPreset: 'youtube', format: 'png' }, seoKey: 'preset.bg_youtube' },
+      { slug: 'remove-background-instagram', defaultConfig: { bgTab: 'gradient', gradientId: 'sunset', cropPreset: 'instagram', shadowPreset: 'soft', format: 'png' }, seoKey: 'preset.bg_instagram' },
+      { slug: 'remove-background-black', defaultConfig: { background: '#0f172a', format: 'jpg' }, seoKey: 'preset.bg_black' },
     ],
   },
   {
@@ -550,7 +558,7 @@ export const HUB_DEFINITIONS: HubDefinition[] = [
     title: 'Free Local AI Image Tools — No Upload | allmytools.app',
     h1: 'AI Image Studio — Full Native HD, Zero Uploads',
     metaDescription:
-      'Remove backgrounds in full HD with WebGPU ORMBG AI, foreground hair decontamination, non-destructive brushes, e-commerce/passport presets, and Image-to-PDF conversion.',
+      'Remove backgrounds in full HD with WebGPU BiRefNet AI, multi-level hair decontamination, bokeh blur, sticker outlines, e-commerce/passport presets, and Image-to-PDF conversion.',
     category: 'image',
     toolIds: ['bg-remover', 'jpg-to-pdf', 'pdf-to-jpg'],
   },

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { RUNTIME_CHECKSUMS, MODEL_MANIFEST, formatBytes } from '@allmytools/core-shell';
+import { RUNTIME_CHECKSUMS, MODEL_MANIFEST, formatBytes } from '@allmytools/core-shell/client';
 import {
   clearAllOpfsCache,
   getVerifiedEngines,

@@ -17,6 +17,7 @@ export interface Props {
   locale?: LocaleCode;
   hreflangAlternates?: Array<{ hreflang: string; href: string }>;
   jsonLd?: Record<string, unknown>;
+  ogImage?: string;
 }
 
 const {
@@ -26,9 +27,11 @@ const {
   locale = 'en',
   hreflangAlternates = [],
   jsonLd,
+  ogImage = '/og-card.jpg',
 } = Astro.props;
 
 const canonical = buildCanonicalUrl(canonicalPath);
+const ogImageUrl = buildCanonicalUrl(ogImage);
 const meta = LOCALE_META[locale] || LOCALE_META.en;
 const t = I18N_STRINGS[locale] || I18N_STRINGS.en;
 const langPrefix = locale === 'en' ? '' : locale;
@@ -46,15 +49,21 @@ const homeHref = langPrefix ? `/${langPrefix}` : '/';
     {hreflangAlternates.map((alt) => (
       <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
     ))}
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#0d9488" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
 

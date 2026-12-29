@@ -1,5 +1,5 @@
 import * as ort from 'onnxruntime-web';
-import { MODEL_MANIFEST, computeSafeDimensions } from '@allmytools/core-shell';
+import { MODEL_MANIFEST, computeSafeDimensions } from '@allmytools/core-shell/client';
 import { loadVerifiedBinary, type VerifiedEngineRecord } from '@allmytools/storage-opfs';
 import { exposeWorkerHandlers } from '@allmytools/worker-bridge';
 import { cleanAlphaNoise, decontaminateForeground, guidedEdgeRefine } from './decontamination';
@@ -368,6 +368,35 @@ exposeWorkerHandlers({
       gpuLabel: gpu.label,
       recommendedModel: gpu.supported ? ('birefnet-lite-fp16' as const) : ('ormbg-q8' as const),
     };
+  },
+
+  /**
+   * Zero-network silent pre-warm: ONLY compiles the ONNX WebGPU/WASM session if
+   * the model is ALREADY cached in local OPFS. Never triggers a network download.
+   */
+  async warmIfCached() {
+    if (activeSession) {
+      return { warmed: true, modelId: activeSession.modelId, verifiedEngine: activeSession.verifiedEngine };
+    }
+    try {
+      if (typeof navigator === 'undefined' || !navigator.storage?.getDirectory) return { warmed: false };
+      const target = await resolveTargetModel('auto');
+      const entry = MODEL_MANIFEST[target.modelId];
+      if (!entry) return { warmed: false };
+
+      const root = await navigator.storage.getDirectory();
+      const dir = await root.getDirectoryHandle('amt-models', { create: false }).catch(() => null);
+      if (!dir) return { warmed: false };
+      const fh = await dir.getFileHandle(entry.fileName, { create: false }).catch(() => null);
+      if (!fh) return { warmed: false };
+      const file = await fh.getFile();
+      if (file.size < 1_000_000) return { warmed: false };
+
+      const session = await ensureSession(target.modelId, target.provider, () => {});
+      return { warmed: true, modelId: session.modelId, verifiedEngine: session.verifiedEngine };
+    } catch {
+      return { warmed: false };
+    }
   },
 
   async removeBackground(payload: RemoveBgPayload, ctx): Promise<RemoveBgResult> {

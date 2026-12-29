@@ -16,12 +16,12 @@ import {
 } from '@allmytools/core-shell';
 
 describe('ToolRegistry & SEO Blueprint Compliance', () => {
-  it('ships exactly 33 canonical English routes (3 hubs + 10 tools + 18 presets + 2 trust)', () => {
+  it('ships exactly 41 canonical English routes (3 hubs + 10 tools + 26 presets + 2 trust)', () => {
     expect(HUB_DEFINITIONS).toHaveLength(3);
     expect(TOOL_REGISTRY).toHaveLength(10);
-    expect(PRESET_DEFINITIONS).toHaveLength(18);
+    expect(PRESET_DEFINITIONS).toHaveLength(26);
     expect(TRUST_PAGES).toHaveLength(2);
-    expect(getAllCanonicalEnglishRoutes()).toHaveLength(33);
+    expect(getAllCanonicalEnglishRoutes()).toHaveLength(41);
   });
 
   it('ships 66 localized routes across 6 global markets', () => {
@@ -98,7 +98,7 @@ describe('ToolRegistry & SEO Blueprint Compliance', () => {
   it('indexes all routes into Command Palette with zero orphan tools', () => {
     const index = buildCommandPaletteIndex();
     expect(index.filter((i) => i.group === 'Tools')).toHaveLength(10);
-    expect(index.filter((i) => i.group === 'Presets')).toHaveLength(18);
+    expect(index.filter((i) => i.group === 'Presets')).toHaveLength(26);
     expect(index.filter((i) => i.group === 'Hubs')).toHaveLength(3);
     expect(index.filter((i) => i.group === 'Trust')).toHaveLength(2);
   });

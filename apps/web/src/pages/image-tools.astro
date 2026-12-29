@@ -17,11 +17,14 @@ const jsonLd = buildHubItemListJsonLd({
     { name: 'Home', url: '/' },
     { name: 'Image Tools', url: '/image-tools' },
   ],
-  items: tools.map((t) => ({ name: t.name, url: `/${t.slug}`, description: t.description })),
+  items: [
+    ...tools.map((t) => ({ name: t.name, url: `/${t.slug}`, description: t.description })),
+    ...presets.map((p) => ({ name: p.label, url: `/${p.slug}`, description: p.seo.metaDescription })),
+  ],
 });
 ---
 
-<ShellLayout title={hub.title} description={hub.metaDescription} canonicalPath={hub.path} jsonLd={jsonLd}>
+<ShellLayout title={hub.title} description={hub.metaDescription} canonicalPath={hub.path} jsonLd={jsonLd} ogImage="/og-remove-bg.jpg">
   <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
     <nav aria-label="Breadcrumb" class="mb-3 text-xs text-slate-600 dark:text-slate-400">
       <a href="/" class="hover:text-teal-700">allmytools.app</a> / <span class="font-medium text-slate-900 dark:text-slate-100">Image Tools</span>
@@ -43,11 +46,24 @@ const jsonLd = buildHubItemListJsonLd({
     </div>
 
     <section class="mt-12">
-      <h2 class="mb-3 text-sm font-bold tracking-wide text-slate-900 uppercase dark:text-slate-100">E-Commerce & Portrait Presets</h2>
-      <div class="flex flex-wrap gap-2">
+      <h2 class="mb-4 text-sm font-bold tracking-wide text-slate-900 uppercase dark:text-slate-100">
+        Specialized AI Background Remover Studios ({presets.length} Instant Presets)
+      </h2>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {presets.map((p) => (
-          <a href={`/${p.slug}`} class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-teal-500 hover:text-teal-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
-            {p.label}
+          <a
+            href={`/${p.slug}`}
+            class="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 transition hover:border-teal-500 hover:shadow-xs dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-teal-400"
+          >
+            <div>
+              <span class="inline-block rounded bg-teal-50 px-2 py-0.5 text-[10px] font-bold text-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
+                {p.seo.badge}
+              </span>
+              <h3 class="mt-2 text-sm font-bold text-slate-900 group-hover:text-teal-700 dark:text-slate-100 dark:group-hover:text-teal-400">
+                {p.label}
+              </h3>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{p.seo.lead}</p>
+            </div>
           </a>
         ))}
       </div>

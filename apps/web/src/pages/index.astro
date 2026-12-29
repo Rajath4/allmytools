@@ -16,13 +16,15 @@ const jsonLd = buildWebSiteJsonLd(
 const flagship = [
   {
     title: 'AI Background Remover',
-    badge: 'WebGPU ORMBG + Brush Refine',
-    desc: 'Full native HD cutouts with zero 500px paywalls, hair color decontamination, solid/blur/custom backgrounds, and 20-image batch ZIP.',
+    badge: 'BiRefNet WebGPU + Magic Brush',
+    desc: 'Full native HD cutouts with zero 500px paywalls, multi-level hair decontamination, bokeh blur, sticker outlines, shadows, and 20-image batch ZIP.',
     href: '/remove-background',
     sublinks: [
+      { label: 'Transparent PNG', href: '/transparent-background-maker' },
+      { label: 'Blur BG', href: '/blur-photo-background' },
+      { label: 'Sticker Outline', href: '/add-outline-to-image' },
       { label: 'Amazon 2000px', href: '/remove-background-amazon' },
       { label: 'Passport 2×2"', href: '/remove-background-passport' },
-      { label: 'Pure White BG', href: '/remove-background-white' },
     ],
   },
   {

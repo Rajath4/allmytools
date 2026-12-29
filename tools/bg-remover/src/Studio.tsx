@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { formatBytes, detectDeviceProfile, getAdaptiveMaxFileSizeMB } from '@allmytools/core-shell';
+import { formatBytes, detectDeviceProfile, getAdaptiveMaxFileSizeMB, getToolLiteById } from '@allmytools/core-shell/client';
 import { readAndPurgeHandoff, recordVerifiedEngine } from '@allmytools/storage-opfs';
 import { WorkerRpcClient } from '@allmytools/worker-bridge';
 import {
@@ -17,13 +17,14 @@ import {
   IconUndo,
   IconRedo,
 } from '@allmytools/ui-primitives';
-import { bgRemoverManifest } from '../manifest';
 import {
   blendDecontaminatedRgba,
   generateOutlineMask,
   guidedEdgeRefine,
   refineAlphaMatte,
 } from './decontamination';
+
+const bgRemoverLite = getToolLiteById('bg-remover')!;
 import { CROP_PRESETS, detectSubjectBounds, computePresetPlacement, type CropPresetId } from './preset-crop';
 import { BrushCanvas, type BrushMode } from './BrushCanvas';
 import type { BgModelPreference, RemoveBgResult, ResolvedModelId } from './worker';
@@ -108,6 +109,9 @@ interface ComposeOptions {
   cropPreset: CropPresetId;
   paddingPct: number;
   ignoreCrop?: boolean;
+  previewMaxSide?: number;
+  outlineCache?: { key: string; mask: Uint8ClampedArray } | null;
+  onOutlineComputed?: (key: string, mask: Uint8ClampedArray) => void;
 }
 
 function hexToRgb(hex: string): [number, number, number] {
@@ -137,7 +141,22 @@ function composeOutputCanvas(item: ProcessedItem, opts: ComposeOptions): HTMLCan
     : CROP_PRESETS.find((c) => c.id === opts.cropPreset) || CROP_PRESETS[0];
   const bounds =
     spec.id === 'original' ? { x: 0, y: 0, width, height } : detectSubjectBounds(refinedAlpha, width, height);
-  const placement = computePresetPlacement(width, height, bounds, spec, opts.paddingPct);
+  const fullPlacement = computePresetPlacement(width, height, bounds, spec, opts.paddingPct);
+  const previewScale =
+    opts.previewMaxSide && Math.max(fullPlacement.canvasW, fullPlacement.canvasH) > opts.previewMaxSide
+      ? opts.previewMaxSide / Math.max(fullPlacement.canvasW, fullPlacement.canvasH)
+      : 1;
+  const placement =
+    previewScale < 1
+      ? {
+          canvasW: Math.max(1, Math.round(fullPlacement.canvasW * previewScale)),
+          canvasH: Math.max(1, Math.round(fullPlacement.canvasH * previewScale)),
+          dx: fullPlacement.dx * previewScale,
+          dy: fullPlacement.dy * previewScale,
+          dw: fullPlacement.dw * previewScale,
+          dh: fullPlacement.dh * previewScale,
+        }
+      : fullPlacement;
 
   const out = document.createElement('canvas');
   out.width = placement.canvasW;
@@ -168,9 +187,10 @@ function composeOutputCanvas(item: ProcessedItem, opts: ComposeOptions): HTMLCan
     origCanvas
       .getContext('2d')!
       .putImageData(new ImageData(originalRgba as unknown as Uint8ClampedArray<ArrayBuffer>, width, height), 0, 0);
-    const pad = Math.ceil(opts.blurAmount * 1.5);
+    const scaledBlur = Math.max(1, opts.blurAmount * previewScale);
+    const pad = Math.ceil(scaledBlur * 1.5);
     ctx.save();
-    ctx.filter = `blur(${opts.blurAmount}px)`;
+    ctx.filter = `blur(${scaledBlur}px)`;
     ctx.drawImage(origCanvas, placement.dx - pad, placement.dy - pad, placement.dw + pad * 2, placement.dh + pad * 2);
     ctx.restore();
   } else if (opts.bgTab === 'custom' && opts.customBgImg) {
@@ -188,8 +208,9 @@ function composeOutputCanvas(item: ProcessedItem, opts: ComposeOptions): HTMLCan
       by = (out.height - bh) / 2;
     }
     ctx.save();
-    if (opts.customBgBlur > 0) ctx.filter = `blur(${opts.customBgBlur}px)`;
-    const pad = opts.customBgBlur > 0 ? Math.ceil(opts.customBgBlur * 1.5) : 0;
+    const scaledBgBlur = opts.customBgBlur * previewScale;
+    if (scaledBgBlur > 0) ctx.filter = `blur(${scaledBgBlur}px)`;
+    const pad = scaledBgBlur > 0 ? Math.ceil(scaledBgBlur * 1.5) : 0;
     ctx.drawImage(opts.customBgImg, bx - pad, by - pad, bw + pad * 2, bh + pad * 2);
     ctx.restore();
   }
@@ -215,10 +236,17 @@ function composeOutputCanvas(item: ProcessedItem, opts: ComposeOptions): HTMLCan
     ctx.restore();
   }
 
-  // 3. Die-Cut Sticker Outline (Exact O(N) Euclidean Distance Transform)
+  // 3. Die-Cut Sticker Outline (Exact O(N) Euclidean Distance Transform, memo-cached by alpha + thickness)
   if (opts.outlineEnabled && opts.outlineSize > 0) {
     const scaledThickness = Math.max(1.5, (opts.outlineSize * Math.max(width, height)) / 900);
-    const outlineMask = generateOutlineMask(refinedAlpha, width, height, scaledThickness);
+    const cacheKey = `${item.id}:${item.historyIdx}:${opts.choke}:${opts.feather}:${opts.outlineSize}`;
+    let outlineMask: Uint8ClampedArray;
+    if (opts.outlineCache && opts.outlineCache.key === cacheKey) {
+      outlineMask = opts.outlineCache.mask;
+    } else {
+      outlineMask = generateOutlineMask(refinedAlpha, width, height, scaledThickness);
+      opts.onOutlineComputed?.(cacheKey, outlineMask);
+    }
     const [or, og, ob] = hexToRgb(opts.outlineColor);
     const outlineRgba = new Uint8ClampedArray(width * height * 4);
     for (let i = 0; i < outlineMask.length; i++) {
@@ -267,12 +295,37 @@ function composeOutputCanvas(item: ProcessedItem, opts: ComposeOptions): HTMLCan
 export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps) {
   const rpcRef = useRef<WorkerRpcClient | null>(null);
   const customBgInputRef = useRef<HTMLInputElement>(null);
+  const outlineCacheRef = useRef<{ key: string; mask: Uint8ClampedArray } | null>(null);
+  const prevSplitUrlRef = useRef<string | null>(null);
+  const prevCutoutUrlRef = useRef<string | null>(null);
 
   const initBgRaw = (initialConfig?.background as string) || 'transparent';
-  const initBgTab: BgTab = initBgRaw.startsWith('#') ? 'color' : 'transparent';
+  const initBgTabCfg = initialConfig?.bgTab as BgTab | undefined;
+  const initBgTab: BgTab =
+    initBgTabCfg && ['transparent', 'color', 'gradient', 'blur', 'custom'].includes(initBgTabCfg)
+      ? initBgTabCfg
+      : initBgRaw.startsWith('#')
+        ? 'color'
+        : 'transparent';
   const initSolid = initBgRaw.startsWith('#') ? initBgRaw : '#ffffff';
+  const initGradientId = (initialConfig?.gradientId as string) || 'sky';
+  const initGradientAngle = typeof initialConfig?.gradientAngle === 'number' ? initialConfig.gradientAngle : 135;
+  const initBlurAmount = typeof initialConfig?.blurAmount === 'number' ? initialConfig.blurAmount : 14;
+  const initShadowPreset = ((initialConfig?.shadowPreset as ShadowPreset) || 'none') as ShadowPreset;
+  const initShadowOpacity = typeof initialConfig?.shadowOpacity === 'number' ? initialConfig.shadowOpacity : 0.32;
+  const initShadowBlur = typeof initialConfig?.shadowBlur === 'number' ? initialConfig.shadowBlur : 22;
+  const initOutlineEnabled = Boolean(initialConfig?.outlineEnabled);
+  const initOutlineSize = typeof initialConfig?.outlineSize === 'number' ? initialConfig.outlineSize : 10;
+  const initOutlineColor = (initialConfig?.outlineColor as string) || '#ffffff';
   const initCrop = (initialConfig?.cropPreset as CropPresetId) || 'original';
+  const initPaddingPct = typeof initialConfig?.paddingPct === 'number' ? initialConfig.paddingPct : 15;
   const initFmt = ((initialConfig?.format as string) || 'png') as 'png' | 'webp' | 'jpg';
+
+  const hasPresetLock =
+    initBgTab !== 'transparent' ||
+    initCrop !== 'original' ||
+    initOutlineEnabled ||
+    initShadowPreset !== 'none';
 
   const [items, setItems] = useState<ProcessedItem[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -291,29 +344,32 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
   // Background Studio controls
   const [bgTab, setBgTab] = useState<BgTab>(initBgTab);
   const [solidColor, setSolidColor] = useState(initSolid);
-  const [gradientId, setGradientId] = useState('sky');
-  const [gradientAngle, setGradientAngle] = useState(135);
-  const [blurAmount, setBlurAmount] = useState(14);
+  const [gradientId, setGradientId] = useState(initGradientId);
+  const [gradientAngle, setGradientAngle] = useState(initGradientAngle);
+  const [blurAmount, setBlurAmount] = useState(initBlurAmount);
   const [customBgImg, setCustomBgImg] = useState<HTMLImageElement | null>(null);
   const [customBgBlur, setCustomBgBlur] = useState(0);
 
   // Creative Effects controls (Shadows & Sticker Outline)
-  const [shadowPreset, setShadowPreset] = useState<ShadowPreset>('none');
-  const [shadowOpacity, setShadowOpacity] = useState(0.32);
-  const [shadowBlur, setShadowBlur] = useState(22);
-  const [outlineEnabled, setOutlineEnabled] = useState(false);
-  const [outlineSize, setOutlineSize] = useState(10);
-  const [outlineColor, setOutlineColor] = useState('#ffffff');
+  const [shadowPreset, setShadowPreset] = useState<ShadowPreset>(initShadowPreset);
+  const [shadowOpacity, setShadowOpacity] = useState(initShadowOpacity);
+  const [shadowBlur, setShadowBlur] = useState(initShadowBlur);
+  const [outlineEnabled, setOutlineEnabled] = useState(initOutlineEnabled);
+  const [outlineSize, setOutlineSize] = useState(initOutlineSize);
+  const [outlineColor, setOutlineColor] = useState(initOutlineColor);
 
   // Crop & Export controls
   const [cropPreset, setCropPreset] = useState<CropPresetId>(initCrop);
-  const [paddingPct, setPaddingPct] = useState(15);
+  const [paddingPct, setPaddingPct] = useState(initPaddingPct);
   const [format, setFormat] = useState<'png' | 'webp' | 'jpg'>(initFmt);
   const [exportQuality, setExportQuality] = useState(94);
   const [copiedFeedback, setCopiedFeedback] = useState(false);
 
   // Viewport & Brush Studio controls
-  const [viewMode, setViewMode] = useState<'split' | 'cutout' | 'brush'>(initCrop !== 'original' ? 'cutout' : 'split');
+  const [viewMode, setViewMode] = useState<'split' | 'cutout' | 'brush'>(
+    initCrop !== 'original' || initOutlineEnabled || initShadowPreset !== 'none' ? 'cutout' : 'split'
+  );
+  const [holdingOriginal, setHoldingOriginal] = useState(false);
   const [qaBackdrop, setQaBackdrop] = useState<QaBackdrop>('checker-light');
   const [brushMode, setBrushMode] = useState<BrushMode>('erase');
   const [brushSize, setBrushSize] = useState(28);
@@ -330,7 +386,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
   const [outputDims, setOutputDims] = useState<{ w: number; h: number } | null>(null);
 
   const activeItem = useMemo(() => items.find((i) => i.id === activeId) || items[0] || null, [items, activeId]);
-  const maxSizeMB = useMemo(() => getAdaptiveMaxFileSizeMB(bgRemoverManifest), []);
+  const maxSizeMB = useMemo(() => getAdaptiveMaxFileSizeMB(bgRemoverLite as never), []);
 
   const ensureRpc = () => {
     if (!rpcRef.current) {
@@ -349,6 +405,19 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
         setTelemetryLabel(
           cap.webgpu ? `${cap.gpuLabel} · BiRefNet HD Ready` : 'WASM SIMD · ORMBG Fast Ready'
         );
+        // Zero-network silent pre-warm if model is already cached in OPFS (instant ~2s first cutout)
+        window.setTimeout(() => {
+          rpc
+            .call<{ warmed: boolean; modelId?: ResolvedModelId; verifiedEngine?: RemoveBgResult['verifiedEngine'] }>('warmIfCached', {})
+            .then((warm) => {
+              if (warm.warmed && warm.verifiedEngine) {
+                recordVerifiedEngine(warm.verifiedEngine);
+                const label = warm.modelId === 'birefnet-lite-fp16' ? 'BiRefNet HD Warm' : 'ORMBG Warm';
+                setTelemetryLabel(`${cap.webgpu ? cap.gpuLabel : 'WASM SIMD'} · ${label}`);
+              }
+            })
+            .catch(() => {});
+        }, 350);
       })
       .catch(() => {
         const profile = detectDeviceProfile();
@@ -370,6 +439,10 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
     }
 
     return () => {
+      if (prevSplitUrlRef.current) URL.revokeObjectURL(prevSplitUrlRef.current);
+      if (prevCutoutUrlRef.current && prevCutoutUrlRef.current !== prevSplitUrlRef.current) {
+        URL.revokeObjectURL(prevCutoutUrlRef.current);
+      }
       rpcRef.current?.terminate();
     };
   }, []);
@@ -434,9 +507,13 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
     outlineColor,
     cropPreset,
     paddingPct,
+    outlineCache: outlineCacheRef.current,
+    onOutlineComputed: (key, mask) => {
+      outlineCacheRef.current = { key, mask };
+    },
   };
 
-  // Re-compose preview ObjectURLs cleanly whenever active item or studio controls change
+  // Re-compose 60fps preview ObjectURLs cleanly with zero flicker (old URL revoked only after swap)
   useEffect(() => {
     if (!activeItem) {
       setSplitAfterUrl(null);
@@ -446,32 +523,53 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
     }
 
     let cancelled = false;
-    const urlsToRevoke: string[] = [];
 
     const timer = window.setTimeout(() => {
       if (cancelled) return;
-      // Full composed output (with exact crop preset)
-      const cutoutCanvas = composeOutputCanvas(activeItem, composeOpts);
-      setOutputDims({ w: cutoutCanvas.width, h: cutoutCanvas.height });
+      // Compute true full-resolution output dimensions accurately for the Download CTA label
+      const spec = CROP_PRESETS.find((c) => c.id === cropPreset) || CROP_PRESETS[0];
+      const refinedForDims =
+        choke !== 0 || feather > 0 ? refineAlphaMatte(activeItem.alpha, activeItem.width, activeItem.height, choke, feather) : activeItem.alpha;
+      const boundsForDims =
+        spec.id === 'original'
+          ? { x: 0, y: 0, width: activeItem.width, height: activeItem.height }
+          : detectSubjectBounds(refinedForDims, activeItem.width, activeItem.height);
+      const exactPlacement = computePresetPlacement(activeItem.width, activeItem.height, boundsForDims, spec, paddingPct);
+      setOutputDims({ w: exactPlacement.canvasW, h: exactPlacement.canvasH });
+
+      // Interactive Retina preview capped at 1100px for 60fps slider responsiveness;
+      // Download / Copy / ZIP always compose at 100% full native resolution!
+      const cutoutCanvas = composeOutputCanvas(activeItem, { ...composeOpts, previewMaxSide: 1100 });
 
       cutoutCanvas.toBlob((blob) => {
         if (!blob || cancelled) return;
         const u = URL.createObjectURL(blob);
-        urlsToRevoke.push(u);
+        const oldCutout = prevCutoutUrlRef.current;
+        const oldSplit = prevSplitUrlRef.current;
+        prevCutoutUrlRef.current = u;
         setCutoutPreviewUrl(u);
         if (cropPreset === 'original') {
+          prevSplitUrlRef.current = u;
           setSplitAfterUrl(u);
+          if (oldSplit && oldSplit !== oldCutout) URL.revokeObjectURL(oldSplit);
+        }
+        if (oldCutout && oldCutout !== u && (cropPreset === 'original' || oldCutout !== prevSplitUrlRef.current)) {
+          URL.revokeObjectURL(oldCutout);
         }
       }, 'image/png');
 
       // When a crop preset is active, keep Split Slider 100% pixel-aligned with original!
       if (cropPreset !== 'original') {
-        const alignedCanvas = composeOutputCanvas(activeItem, { ...composeOpts, ignoreCrop: true });
+        const alignedCanvas = composeOutputCanvas(activeItem, { ...composeOpts, ignoreCrop: true, previewMaxSide: 1100 });
         alignedCanvas.toBlob((blob) => {
           if (!blob || cancelled) return;
           const u = URL.createObjectURL(blob);
-          urlsToRevoke.push(u);
+          const oldSplit = prevSplitUrlRef.current;
+          prevSplitUrlRef.current = u;
           setSplitAfterUrl(u);
+          if (oldSplit && oldSplit !== u && oldSplit !== prevCutoutUrlRef.current) {
+            URL.revokeObjectURL(oldSplit);
+          }
         }, 'image/png');
       }
     }, 16);
@@ -479,7 +577,6 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
-      for (const u of urlsToRevoke) URL.revokeObjectURL(u);
     };
   }, [
     activeItem,
@@ -579,7 +676,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
   const processFiles = async (incoming: File[], overrideModel?: BgModelPreference) => {
     setError(null);
     const chosenModel = overrideModel || modelPref;
-    const batch = incoming.slice(0, bgRemoverManifest.maxBatchCount);
+    const batch = incoming.slice(0, bgRemoverLite.maxBatchCount);
 
     for (let i = 0; i < batch.length; i++) {
       try {
@@ -770,7 +867,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
       const g = STUDIO_GRADIENTS.find((s) => s.id === gradientId) || STUDIO_GRADIENTS[0];
       return { backgroundStyle: `linear-gradient(${gradientAngle}deg, ${g.stops[0]}, ${g.stops[1]})`, backdropClass: '' };
     }
-    if (bgTab === 'blur' || bgTab === 'custom') return { backgroundStyle: '#0f172a', backdropClass: '' };
+    if (bgTab === 'blur' || bgTab === 'custom') return { backgroundStyle: undefined, backdropClass: 'bg-slate-100 dark:bg-slate-900' };
 
     switch (qaBackdrop) {
       case 'checker-dark':
@@ -816,13 +913,11 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
             maxFileSizeMB={maxSizeMB}
             maxBatchCount={20}
             badgeText={
-              bgTab === 'color' && solidColor === '#ffffff'
-                ? 'PURE #FFFFFF STUDIO'
-                : cropPreset !== 'original'
-                  ? `PRESET: ${cropPreset.toUpperCase()}`
-                  : hwWebGpu === false
-                    ? 'FULL NATIVE HD · ORMBG WASM'
-                    : 'FULL NATIVE HD · BIREFNET WEBGPU'
+              hasPresetLock
+                ? undefined
+                : hwWebGpu === false
+                  ? 'FULL NATIVE HD · ORMBG WASM'
+                  : 'FULL NATIVE HD · BIREFNET WEBGPU'
             }
             title="Drop up to 20 images here — or paste Ctrl+V"
             subtitle="JPG, PNG, WebP, AVIF, BMP · Zero uploads · Multi-level hair decontamination + Magic Edge Brush"
@@ -935,6 +1030,20 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                       }}
                     />
                   </label>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      for (const it of items) URL.revokeObjectURL(it.originalUrl);
+                      setItems([]);
+                      setActiveId(null);
+                      setError(null);
+                    }}
+                    title="Clear workspace and start over with new images"
+                    class="cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:border-rose-400 hover:text-rose-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                  >
+                    New
+                  </button>
                 </div>
               </div>
 
@@ -965,13 +1074,23 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                   }}
                 >
                   <img
-                    src={cutoutPreviewUrl}
-                    alt="Final cutout preview"
+                    src={holdingOriginal ? activeItem.originalUrl : cutoutPreviewUrl}
+                    alt={holdingOriginal ? 'Original photo comparison' : 'Final cutout preview'}
                     class={`max-h-full max-w-full object-contain ${
                       bgTab !== 'transparent' ? 'rounded-md shadow-md ring-1 ring-slate-900/10 dark:ring-white/10' : 'h-full w-full'
                     }`}
                     draggable={false}
                   />
+                  <button
+                    type="button"
+                    onPointerDown={() => setHoldingOriginal(true)}
+                    onPointerUp={() => setHoldingOriginal(false)}
+                    onPointerLeave={() => setHoldingOriginal(false)}
+                    onPointerCancel={() => setHoldingOriginal(false)}
+                    class="absolute top-3 left-3 cursor-pointer rounded-md bg-slate-900/75 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-xs select-none transition hover:bg-slate-900"
+                  >
+                    {holdingOriginal ? 'Showing Original' : 'Hold to Compare'}
+                  </button>
                   {outputDims && (
                     <span class="pointer-events-none absolute top-3 right-3 rounded-md bg-slate-900/75 px-2 py-0.5 text-[11px] font-semibold text-white tabular-nums backdrop-blur-xs">
                       {outputDims.w} × {outputDims.h} px
@@ -1335,6 +1454,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                 <CollapsibleSection
                   title="Shadow & Sticker Outline"
                   badge={shadowPreset !== 'none' || outlineEnabled ? 'Active' : undefined}
+                  defaultOpen={initOutlineEnabled || initShadowPreset !== 'none'}
                 >
                   <div class="space-y-3">
                     <div>
@@ -1664,7 +1784,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
               </div>
             )}
 
-            <ChainBar sourceTool="bg-remover" targetSlugs={bgRemoverManifest.chainTargets} getFiles={getExportFilesForChain} />
+            <ChainBar sourceTool="bg-remover" targetSlugs={bgRemoverLite.chainTargets} getFiles={getExportFilesForChain} />
           </div>
         </div>
       )}

@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { getToolBySlug } from '@allmytools/core-shell';
+import { getToolLiteBySlug } from '@allmytools/core-shell/client';
 import { chainToTool } from '@allmytools/storage-opfs';
 import { IconArrowRight, ToolIcon } from './icons';
 
@@ -30,7 +30,7 @@ export function ChainBar({ sourceTool, targetSlugs, getFiles, label = 'Continue 
     <div class="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/80 px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-900/60">
       <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">{label}</span>
       {targetSlugs.map((slug) => {
-        const target = getToolBySlug(slug);
+        const target = getToolLiteBySlug(slug);
         if (!target) return null;
         return (
           <button

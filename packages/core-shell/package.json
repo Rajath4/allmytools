@@ -10,7 +10,8 @@
     "./seo": "./src/seo.ts",
     "./device-guards": "./src/device-guards.ts",
     "./model-manifest": "./src/model-manifest.ts",
-    "./runtime-checksums": "./src/runtime-checksums.ts"
+    "./runtime-checksums": "./src/runtime-checksums.ts",
+    "./client": "./src/client.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"

@@ -424,6 +424,342 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       },
     },
   },
+  {
+    slug: 'transparent-background-maker',
+    parentToolId: 'bg-remover',
+    label: 'Transparent Background Maker',
+    shortLabel: 'Transparent PNG',
+    defaultConfig: { model: 'auto', background: 'transparent', cropPreset: 'auto-trim', paddingPct: 4, decontamination: true, format: 'png' },
+    seoKey: 'preset.bg_transparent',
+    relatedPresets: ['remove-background-hd-free', 'add-outline-to-image', 'remove-background-white', 'change-photo-background'],
+    seo: {
+      title: 'Transparent Background Maker Free — Local | allmytools.app',
+      h1: 'Transparent Background Maker (Auto-Trim PNG) — Zero Uploads',
+      metaDescription:
+        'Make any image background 100% transparent PNG and automatically trim empty margins directly in your browser. BiRefNet WebGPU AI, full native HD, zero watermarks.',
+      badge: 'AUTO-TRIM · TRANSPARENT PNG',
+      lead: 'Removes cluttered backdrops cleanly into true 32-bit RGBA PNG and automatically trims empty transparent borders for logos, stickers, slides, and UI mockups.',
+      howToTitle: 'Make a transparent auto-trimmed PNG locally',
+      howToSteps: [
+        { title: 'Drop logos, products, or portraits', body: 'Supports JPG, PNG, WebP, AVIF, and BMP up to 50 MB desktop. Zero bytes leave your device.' },
+        { title: 'BiRefNet AI + Auto-Trim Bounds', body: 'Extracts a razor-sharp alpha matte with multi-level color decontamination and tightly crops away dead space with adjustable 0–35% padding.' },
+        { title: 'Download or Copy PNG directly', body: 'Export lossless transparent PNG (or compact WebP) or hit Copy (⌘C) to paste straight into Figma, Canva, Keynote, or PowerPoint.' },
+      ],
+      edgeCasesTitle: 'Transparent PNG engineering details',
+      edgeCases: [
+        { title: 'Zero dark fringe in Figma & CSS', body: 'Multi-level foreground estimation also cleans RGB values under 0%-alpha boundary pixels so bilinear browser scaling never bleeds dark edges.' },
+        { title: 'QA backdrop inspection', body: 'Toggle Light Checker, Dark Checker, Pure Black, Pure White, or Chroma Green dots above the canvas to verify transparency before downloading.' },
+      ],
+      qa: [
+        { q: 'Does Auto-Trim keep my full subject resolution?', a: 'Yes—Auto-Trim crops empty outer transparent pixels without downscaling a single pixel of your subject.' },
+        { q: 'Can I paste the transparent cutout straight into Keynote or Figma?', a: 'Yes! Click Copy (or press ⌘C) to copy a full-resolution transparent PNG directly to your clipboard.' },
+      ],
+      referenceCard: {
+        title: 'Transparent PNG Output Spec',
+        subtitle: 'Pre-tuned for design systems, slides & web assets',
+        rows: [
+          { label: 'Color Channels', value: '32-bit RGBA PNG', note: 'True continuous 0–255 alpha matte' },
+          { label: 'Margin Framing', value: 'Auto-Trim (4% pad)', note: 'Removes dead transparent whitespace' },
+          { label: 'Clipboard Support', value: '1-Click Copy PNG', note: 'Paste into Figma, Slack, Keynote' },
+          { label: 'Resolution Cap', value: 'None (Full HD)', note: 'Zero 500px paywall or watermark' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'blur-photo-background',
+    parentToolId: 'bg-remover',
+    label: 'Blur Photo Background (Bokeh)',
+    shortLabel: 'Blur BG',
+    defaultConfig: { model: 'auto', bgTab: 'blur', blurAmount: 18, decontamination: true, format: 'jpg', cropPreset: 'original' },
+    seoKey: 'preset.bg_blur',
+    relatedPresets: ['remove-background-linkedin', 'change-photo-background', 'remove-background-instagram', 'remove-background-hd-free'],
+    seo: {
+      title: 'Blur Photo Background Free Online — Local | allmytools.app',
+      h1: 'Blur Photo Background with DSLR Bokeh Depth — Zero Uploads',
+      metaDescription:
+        'Add natural DSLR optical bokeh blur behind portraits, pets, and products while keeping your subject razor-sharp. 100% browser WebGPU AI with adjustable blur radius.',
+      badge: 'MODE: OPTICAL BOKEH BLUR',
+      lead: 'Turn cluttered rooms and busy streets into shallow depth-of-field DSLR portraits—keeping hair and shoulders crisp while smoothly softening the background.',
+      howToTitle: 'Blur any photo background in seconds',
+      howToSteps: [
+        { title: 'Add your portrait or product photo', body: 'Processes entirely in local browser GPU/WASM memory—ideal for private family and team photos.' },
+        { title: 'AI subject isolation + Bokeh blur', body: 'BiRefNet separates foreground hair and edges cleanly, then applies edge-padded optical Gaussian blur (18px default) solely to the background layer.' },
+        { title: 'Dial blur depth & download HD', body: 'Adjust blur strength live from subtle 4px lens softness up to creamy 36px studio bokeh and export full-res JPG, PNG, or WebP.' },
+      ],
+      edgeCasesTitle: 'DSLR bokeh realism tips',
+      edgeCases: [
+        { title: 'Zero edge halo bleed', body: 'Because the background canvas is pre-padded before blurring and foreground edges are color-decontaminated, blurred backgrounds never pull dark smudges inward at image borders.' },
+        { title: 'Fine hair & glasses precision', body: 'Switch to Brush Refine with Magic Edge or [R] Restore to fine-tune eyeglasses frames or stray hair strands at up to 400% zoom.' },
+      ],
+      qa: [
+        { q: 'Does background blur soften my face or subject?', a: 'Never. Only the separated background layer is blurred; your foreground pixels stay 100% native-resolution sharp.' },
+        { q: 'Can I adjust how strong the blur is?', a: 'Yes—drag the Optical Bokeh Blur slider in the right inspector from 4px to 36px in real time.' },
+      ],
+      referenceCard: {
+        title: 'Optical Bokeh Blur Settings',
+        subtitle: 'Simulated shallow depth-of-field defaults',
+        rows: [
+          { label: 'Default Blur Radius', value: '18 px (4–36 px)', note: 'Adjustable live at 60 fps' },
+          { label: 'Subject Sharpness', value: '100% Native', note: 'Zero softening on face/product' },
+          { label: 'Border Bleed Guard', value: 'Auto-Padded', note: 'Clean full-bleed corners' },
+          { label: 'Privacy Guarantee', value: '0 Bytes Uploaded', note: 'Runs on local WebGPU / WASM' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'change-photo-background',
+    parentToolId: 'bg-remover',
+    label: 'Change Photo Background',
+    shortLabel: 'Change BG',
+    defaultConfig: { model: 'auto', bgTab: 'gradient', gradientId: 'sky', gradientAngle: 135, decontamination: true, format: 'png', cropPreset: 'original' },
+    seoKey: 'preset.bg_change',
+    relatedPresets: ['blur-photo-background', 'remove-background-white', 'remove-background-black', 'remove-background-instagram'],
+    seo: {
+      title: 'Change Photo Background Free — No Upload | allmytools.app',
+      h1: 'Change Photo Background (Colors, Gradients & Photos) — Local',
+      metaDescription:
+        'Replace any photo background with studio gradients, custom solid colors, or your own backdrop image in full HD. Halo-free hair matting, drop shadows, zero uploads.',
+      badge: 'STUDIO BACKGROUND REPLACER',
+      lead: 'Swap boring or messy backgrounds for curated studio gradients, custom hex colors, or your own office/travel photos with natural color-decontaminated edges.',
+      howToTitle: 'Replace a photo background locally',
+      howToSteps: [
+        { title: 'Drop your subject photo', body: 'AI isolates people, pets, cars, or products locally at full resolution with zero uploads.' },
+        { title: 'Pick gradient, color, or custom photo', body: 'Starts with Soft Sky Studio Gradient—switch to any curated gradient + angle, custom hex color picker, or upload a replacement photo with optional depth blur.' },
+        { title: 'Add realistic shadow & export', body: 'Enable Soft or Ground Contact shadow inside Shadow & Sticker Outline so your subject sits naturally in its new scene.' },
+      ],
+      edgeCasesTitle: 'Natural compositing secrets',
+      edgeCases: [
+        { title: 'Eliminating old backdrop color spill', body: 'Multi-level foreground estimation removes green, blue, or warm-wall tint from semi-transparent hair so the subject matches its new backdrop seamlessly.' },
+        { title: 'Custom backdrop depth blur', body: 'When uploading a replacement photo, use the BG Depth Blur slider (0–24px) to match camera focal depth.' },
+      ],
+      qa: [
+        { q: 'Can I upload my own background image?', a: 'Yes—click the Photo tab in Background Studio to pick any local image and auto-fit it cleanly behind your subject.' },
+        { q: 'Can I batch-apply one new background to 20 photos?', a: 'Yes! Drop up to 20 images, pick your background once, and click Download All (.ZIP).' },
+      ],
+      referenceCard: {
+        title: 'Background Studio Capabilities',
+        subtitle: 'All creative modes unlocked free with zero paywalls',
+        rows: [
+          { label: 'Studio Gradients', value: '6 Presets + 0–360°', note: 'Sky, Mint, Peach, Midnight, Pearl, Obsidian' },
+          { label: 'Custom Solid Colors', value: 'Full Hex Picker', note: 'Plus instant studio swatches' },
+          { label: 'Custom Photo BG', value: 'Cover + Depth Blur', note: 'Local-only backdrop compositing' },
+          { label: 'Lighting Match', value: 'Soft / Ground Shadow', note: 'Anchors subjects naturally' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'add-outline-to-image',
+    parentToolId: 'bg-remover',
+    label: 'Add White Outline & Sticker Border',
+    shortLabel: 'Sticker Outline',
+    defaultConfig: { model: 'auto', background: 'transparent', outlineEnabled: true, outlineSize: 12, outlineColor: '#ffffff', shadowPreset: 'soft', decontamination: true, format: 'png', cropPreset: 'original' },
+    seoKey: 'preset.bg_outline',
+    relatedPresets: ['remove-background-youtube-thumbnail', 'transparent-background-maker', 'remove-background-instagram', 'remove-background-hd-free'],
+    seo: {
+      title: 'Add White Outline to Image Free — Local | allmytools.app',
+      h1: 'Add White Outline to Image & Make Die-Cut Stickers — Local',
+      metaDescription:
+        'Remove backgrounds and add crisp, smooth white or colored sticker outlines around people, pets, and products. Exact round Euclidean borders + drop shadow, zero uploads.',
+      badge: 'DIE-CUT STICKER OUTLINE',
+      lead: 'Instantly cut out any subject and wrap it in a mathematically round, anti-aliased die-cut border—built for vinyl stickers, YouTube thumbnails, and social promos.',
+      howToTitle: 'Create an outlined sticker or thumbnail cutout',
+      howToSteps: [
+        { title: 'Drop your portrait, pet, or logo', body: 'BiRefNet WebGPU removes the background cleanly without chopping hair curls or fine edges.' },
+        { title: 'Auto-applied smooth white outline', body: 'Generates a round 12px white die-cut contour plus subtle soft shadow using an exact Euclidean Distance Transform—zero jagged corners.' },
+        { title: 'Customize color & thickness', body: 'Slide thickness from 2px to 28px, pick white, black, yellow, or any custom hex border color, and download transparent PNG or Copy (⌘C).' },
+      ],
+      edgeCasesTitle: 'Why our outlines look cleaner than box-blur tools',
+      edgeCases: [
+        { title: 'True Euclidean round corners', body: 'Instead of boxy dilation or fuzzy drop-shadow hacks, our O(N) Float64 Euclidean Distance Transform traces a crisp, evenly weighted circular contour around every curve.' },
+        { title: 'Transparent or print-ready export', body: 'Export directly as transparent PNG for Cricut/vinyl sticker sheets or add a gradient backdrop for thumbnails.' },
+      ],
+      qa: [
+        { q: 'Can I change the outline color from white to neon yellow or black?', a: 'Yes—use the quick color swatches or full hex color picker inside Shadow & Sticker Outline.' },
+        { q: 'Does it work for Cricut and die-cut sticker printing?', a: 'Yes! Export as full-resolution transparent PNG (and optionally enable Auto-Trim Tight) for clean print-then-cut bleed margins.' },
+      ],
+      referenceCard: {
+        title: 'Die-Cut Outline Specifications',
+        subtitle: 'Exact vector-smooth contour geometry',
+        rows: [
+          { label: 'Contour Algorithm', value: 'Exact 2D EDT (O(N))', note: 'Perfectly round anti-aliased corners' },
+          { label: 'Thickness Range', value: '2 px – 28 px', note: 'Scales cleanly to full HD output' },
+          { label: 'Default Style', value: '12px #FFFFFF + Soft', note: 'Editable color & shadow live' },
+          { label: 'Export Formats', value: 'PNG / WebP / Copy', note: 'Full native resolution, zero cap' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'remove-background-shopify',
+    parentToolId: 'bg-remover',
+    label: 'Shopify Product Photo Studio',
+    shortLabel: 'Shopify WebP',
+    defaultConfig: { model: 'auto', background: '#ffffff', cropPreset: 'amazon', paddingPct: 12, shadowPreset: 'contact', shadowOpacity: 0.24, shadowBlur: 18, decontamination: true, format: 'webp' },
+    seoKey: 'preset.bg_shopify',
+    relatedPresets: ['remove-background-amazon', 'remove-background-white', 'remove-background-black', 'transparent-background-maker'],
+    seo: {
+      title: 'Shopify Product Background Remover Free | allmytools.app',
+      h1: 'Shopify & Etsy Product Background Remover (WebP + Shadow)',
+      metaDescription:
+        'Prep Shopify, Etsy, and WooCommerce product photos locally: pure #FFFFFF background, 2000×2000 square framing, realistic ground contact shadow, and fast WebP export.',
+      badge: 'SHOPIFY 2000×2000 · WEBP + SHADOW',
+      lead: 'Built for high-converting e-commerce storefronts: auto-centered 2000×2000 pure white square, realistic studio floor shadow, and lightweight WebP for instant store LCP.',
+      howToTitle: 'Batch-prep Shopify product listings locally',
+      howToSteps: [
+        { title: 'Drop up to 20 SKU photos at once', body: 'Processes locally on your GPU with zero per-image credit fees or cloud upload waits.' },
+        { title: 'Auto-frame + Ground Contact Shadow', body: 'Centers each product at 88% fill on 2000×2000 #FFFFFF and adds a soft elliptical floor shadow so products look grounded instead of floating.' },
+        { title: 'Export storefront-ready WebP ZIP', body: 'Exports crisp 94% WebP files (typically 40–65% lighter than PNG/JPG) or switch to JPG/PNG in one click.' },
+      ],
+      edgeCasesTitle: 'Storefront conversion & CWV tips',
+      edgeCases: [
+        { title: 'White products on white backdrops', body: 'BiRefNet preserves white sneaker soles, ceramic mugs, and frosted bottles cleanly without eating away light product contours.' },
+        { title: 'Faster Shopify collection pages', body: 'Modern WebP keeps 2000×2000 Retina zoom sharpness while slashing collection-grid transfer weight.' },
+      ],
+      qa: [
+        { q: 'Does Shopify support WebP uploads?', a: 'Yes—Shopify, WooCommerce, Etsy, and Webflow all natively support high-resolution WebP product imagery.' },
+        { q: 'Can I turn off the ground shadow for strict Amazon compliance?', a: 'Yes, toggle Studio Shadow to None in one click—or visit /remove-background-amazon for pure shadowless #FFFFFF JPGs.' },
+      ],
+      referenceCard: {
+        title: 'Shopify & Etsy Storefront Spec',
+        subtitle: 'Tuned for high-converting product cards & fast LCP',
+        rows: [
+          { label: 'Square Canvas', value: '2000 × 2000 px', note: 'Crisp Retina hover-zoom support' },
+          { label: 'Studio Grounding', value: 'Contact Floor Shadow', note: 'Subtle 24% realistic drop shadow' },
+          { label: 'Default Format', value: 'WebP (94% Quality)', note: '40–65% smaller than PNG/JPG' },
+          { label: 'Batch Throughput', value: '20 SKUs / ZIP', note: 'Unlimited free local processing' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'remove-background-youtube-thumbnail',
+    parentToolId: 'bg-remover',
+    label: 'YouTube Thumbnail Cutout Maker',
+    shortLabel: 'YouTube 16:9',
+    defaultConfig: { model: 'auto', bgTab: 'gradient', gradientId: 'indigo', outlineEnabled: true, outlineSize: 10, outlineColor: '#ffffff', shadowPreset: 'elevated', cropPreset: 'youtube', paddingPct: 10, decontamination: true, format: 'png' },
+    seoKey: 'preset.bg_youtube',
+    relatedPresets: ['add-outline-to-image', 'remove-background-instagram', 'change-photo-background', 'transparent-background-maker'],
+    seo: {
+      title: 'YouTube Thumbnail Cutout & Outline Free | allmytools.app',
+      h1: 'YouTube Thumbnail Background Remover & White Outline (1280×720)',
+      metaDescription:
+        'Cut out reaction faces and products for YouTube thumbnails with instant white outlines, floating drop shadows, and 1280×720 16:9 framing. 100% free local WebGPU AI.',
+      badge: 'YOUTUBE 1280×720 · OUTLINE',
+      lead: 'One-click creator workflow: isolates expressive faces and hair cleanly, adds a punchy white sticker outline + float shadow, and frames to 1280×720 (16:9).',
+      howToTitle: 'Make punchy YouTube thumbnail cutouts',
+      howToSteps: [
+        { title: 'Drop your studio or webcam frame', body: 'Handles messy rooms, curly hair, and gaming headsets locally with zero cloud waiting.' },
+        { title: 'Auto 1280×720 + White Outline', body: 'Applies a crisp 10px white outline, elevated drop shadow, and high-contrast Midnight Indigo gradient (or switch to Transparent PNG to layer in Photoshop/Premiere).' },
+        { title: 'Copy or Download HD PNG', body: 'Click Copy (⌘C) to drop the outlined cutout straight into your thumbnail editor, or download full 1280×720 PNG.' },
+      ],
+      edgeCasesTitle: 'High-CTR thumbnail tips',
+      edgeCases: [
+        { title: 'Exporting transparent for Photoshop/Canva', body: 'Click the Alpha tab in Background Studio while keeping the White Outline ON to export an outlined subject with zero background.' },
+        { title: 'Exact YouTube upload spec', body: '1280×720 px matches YouTube Studio’s official 16:9 HD thumbnail guideline while staying well under the 2 MB limit.' },
+      ],
+      qa: [
+        { q: 'Can I keep the white outline on a transparent background?', a: 'Yes! Simply click Alpha in Background Studio—your white die-cut outline and drop shadow export cleanly over transparency.' },
+        { q: 'Is there any watermark on creator thumbnails?', a: 'Never. 100% clean, unrestricted full-resolution exports.' },
+      ],
+      referenceCard: {
+        title: 'YouTube Thumbnail Studio Specs',
+        subtitle: 'Official 16:9 creator dimensions & outline styling',
+        rows: [
+          { label: 'Canvas Dimensions', value: '1280 × 720 px (16:9)', note: 'Official YouTube HD standard' },
+          { label: 'Creator Pop Styling', value: '10px #FFFFFF + Float', note: 'High visibility at mobile feed size' },
+          { label: 'Backdrop Default', value: 'Midnight Gradient', note: '1-click switch to Alpha or Custom BG' },
+          { label: 'Fast Workflow', value: 'Copy PNG (⌘C)', note: 'Paste directly into Figma/Photoshop' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'remove-background-instagram',
+    parentToolId: 'bg-remover',
+    label: 'Instagram Photo Background Remover',
+    shortLabel: 'Instagram 1:1',
+    defaultConfig: { model: 'auto', bgTab: 'gradient', gradientId: 'sunset', cropPreset: 'instagram', paddingPct: 12, shadowPreset: 'soft', decontamination: true, format: 'png' },
+    seoKey: 'preset.bg_instagram',
+    relatedPresets: ['change-photo-background', 'blur-photo-background', 'add-outline-to-image', 'remove-background-youtube-thumbnail'],
+    seo: {
+      title: 'Instagram Photo Background Remover Free | allmytools.app',
+      h1: 'Instagram Photo Background Remover (1080×1080 Studio)',
+      metaDescription:
+        'Remove and replace backgrounds for Instagram posts and carousels at exact 1080×1080 resolution with warm studio gradients and soft shadows. Free local WebGPU AI.',
+      badge: 'INSTAGRAM 1080×1080 · 1:1',
+      lead: 'Turn everyday product shots, outfits, and portraits into cohesive 1080×1080 Instagram feed graphics with studio gradients, soft drop shadows, and zero watermarks.',
+      howToTitle: 'Style Instagram cutouts in 3 clicks',
+      howToSteps: [
+        { title: 'Drop photos from phone or desktop', body: 'Auto-EXIF orientation fixes rotated mobile shots automatically inside your browser.' },
+        { title: 'Auto 1080×1080 + Studio Gradient', body: 'Centers your cutout on an Instagram-ready 1080×1080 square with Warm Peach gradient and soft studio shadow.' },
+        { title: 'Customize & export crisp PNG/JPG', body: 'Swap gradients, adjust angle or padding, or upload a branded texture before exporting.' },
+      ],
+      edgeCasesTitle: 'Instagram visual polish notes',
+      edgeCases: [
+        { title: 'Carousel consistency', body: 'Drop up to 20 images in one batch so every carousel slide shares identical gradient lighting, padding, and shadow depth.' },
+        { title: 'Stories & Reels stickers', body: 'Switch Background Studio to Alpha + Die-Cut Outline to export crisp transparent stickers for Instagram Stories.' },
+      ],
+      qa: [
+        { q: 'Why 1080×1080 pixels?', a: '1080px is Instagram’s native high-resolution width—exporting exact 1080×1080 prevents harsh server-side re-compression.' },
+        { q: 'Does it work on iPhone Safari?', a: 'Yes! Adaptive mobile RAM guards and Safari 16 MP safe mode run smoothly directly on mobile browsers.' },
+      ],
+      referenceCard: {
+        title: 'Instagram Feed Cutout Specs',
+        subtitle: 'Native social resolution with zero re-compression loss',
+        rows: [
+          { label: 'Feed Resolution', value: '1080 × 1080 px (1:1)', note: 'Native Instagram HD width' },
+          { label: 'Default Styling', value: 'Warm Peach + Soft Shadow', note: '6 studio gradients + custom color' },
+          { label: 'Carousel Batching', value: 'Up to 20 slides / ZIP', note: 'Uniform framing across slides' },
+          { label: 'Mobile EXIF Fix', value: 'Automatic Upright', note: 'No sideways phone photos' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'remove-background-black',
+    parentToolId: 'bg-remover',
+    label: 'Black Background Maker',
+    shortLabel: 'Black BG',
+    defaultConfig: { model: 'auto', background: '#0f172a', decontamination: true, format: 'jpg', cropPreset: 'original' },
+    seoKey: 'preset.bg_black',
+    relatedPresets: ['remove-background-white', 'change-photo-background', 'remove-background-hd-free', 'remove-background-shopify'],
+    seo: {
+      title: 'Black Background Maker Free — No Upload | allmytools.app',
+      h1: 'Make Image Background Black & Dark Studio — Zero Halos',
+      metaDescription:
+        'Replace bright or cluttered photo backgrounds with sleek obsidian black in full HD. Multi-level color decontamination eliminates white halos around dark hair and products.',
+      badge: 'BG: LUXURY DARK STUDIO',
+      lead: 'The ultimate test of background removal: drop portraits, watches, sneakers, or tech gear onto dramatic obsidian black with zero white edge halos.',
+      howToTitle: 'Put any subject on a dramatic black background',
+      howToSteps: [
+        { title: 'Drop your portrait or product photo', body: 'Even white-on-white shots and fine curly hair segment cleanly on-device via BiRefNet WebGPU.' },
+        { title: 'Multi-level halo decontamination', body: 'Unmixes bright original wall colors out of translucent hair and edge pixels before compositing onto sleek obsidian (#0F172A or pure #000000).' },
+        { title: 'Fine-tune & export full HD', body: 'Switch between deep obsidian slate or pure #000000 via the Color picker and export crisp full-res JPG, PNG, or WebP.' },
+      ],
+      edgeCasesTitle: 'Why dark backgrounds expose weak AI tools',
+      edgeCases: [
+        { title: 'Zero gray halo around hair', body: 'Standard removers leave bright gray fringes when moving a subject from a light room onto black. Multi-level foreground estimation removes that light spill mathematically.' },
+        { title: 'Luxury jewelry, watches & tech', body: 'Dark backdrops create editorial contrast for dark-mode landing pages, Lookbooks, and luxury product photography.' },
+      ],
+      qa: [
+        { q: 'Can I pick pure #000000 black instead of obsidian slate?', a: 'Yes—click the hex color picker right inside Background Studio and select #000000 (or any deep charcoal tone).' },
+        { q: 'Will dark hair disappear into a black background?', a: 'No! BiRefNet preserves individual hair highlights and natural rim light while removing the bright background cleanly.' },
+      ],
+      referenceCard: {
+        title: 'Dark Studio Composite Spec',
+        subtitle: 'Engineered for zero bright fringes on dark backdrops',
+        rows: [
+          { label: 'Default Backdrop', value: '#0F172A (or #000000)', note: '1-click custom hex picker' },
+          { label: 'Halo Elimination', value: '100% Decontamination', note: 'Germer multi-level unmixing' },
+          { label: 'Ideal Subjects', value: 'Portraits, Watches, Tech', note: 'Dark-mode UI & luxury listings' },
+          { label: 'Output Quality', value: 'Full Native HD', note: 'Zero uploads, zero watermarks' },
+        ],
+      },
+    },
+  },
 
   // --- PDF Conversion (4) ---
   {

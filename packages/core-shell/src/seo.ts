@@ -57,6 +57,8 @@ export function buildWebApplicationJsonLd(opts: {
   url: string;
   breadcrumbs: Array<{ name: string; url: string }>;
   locale?: string;
+  featureList?: string[];
+  screenshot?: string;
 }): Record<string, unknown> {
   const canonical = buildCanonicalUrl(opts.url);
   return {
@@ -72,6 +74,8 @@ export function buildWebApplicationJsonLd(opts: {
         browserRequirements: 'Requires JavaScript and WebAssembly. WebGPU optional for hardware acceleration.',
         inLanguage: opts.locale || 'en',
         isAccessibleForFree: true,
+        ...(opts.featureList?.length ? { featureList: opts.featureList } : {}),
+        ...(opts.screenshot ? { screenshot: buildCanonicalUrl(opts.screenshot) } : {}),
         offers: {
           '@type': 'Offer',
           price: '0',

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { buildCommandPaletteIndex, type CommandPaletteItem } from '@allmytools/core-shell';
+import type { CommandPaletteItem } from '@allmytools/core-shell/manifest';
 import { IconSearch, ToolIcon, IconClose } from './icons';
+
+let cachedIndexBuilder: ((localePrefix?: string) => CommandPaletteItem[]) | null = null;
 
 export interface CommandPaletteProps {
   open: boolean;
@@ -18,10 +20,27 @@ export function CommandPalette(props: CommandPaletteProps) {
 function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, localePrefix = '' }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [activeIdx, setActiveIdx] = useState(0);
+  const [baseItems, setBaseItems] = useState<CommandPaletteItem[]>(() =>
+    cachedIndexBuilder ? cachedIndexBuilder(localePrefix) : []
+  );
   const inputRef = useRef<HTMLInputElement>(null);
 
+  useEffect(() => {
+    if (cachedIndexBuilder) {
+      setBaseItems(cachedIndexBuilder(localePrefix));
+      return;
+    }
+    let alive = true;
+    import('@allmytools/core-shell').then((mod) => {
+      cachedIndexBuilder = mod.buildCommandPaletteIndex;
+      if (alive) setBaseItems(mod.buildCommandPaletteIndex(localePrefix));
+    });
+    return () => {
+      alive = false;
+    };
+  }, [localePrefix]);
+
   const items = useMemo(() => {
-    const base = buildCommandPaletteIndex(localePrefix);
     const actions: CommandPaletteItem[] = [
       {
         id: 'action:privacy',
@@ -42,8 +61,8 @@ function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, loca
         icon: 'sparkles',
       },
     ];
-    return [...base, ...actions];
-  }, [localePrefix]);
+    return [...baseItems, ...actions];
+  }, [baseItems]);
 
   const filterItems = (rawQuery: string) => {
     const q = rawQuery.trim().toLowerCase();

@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'preact/hooks';
-import { formatBytes } from '@allmytools/core-shell';
+import { formatBytes } from '@allmytools/core-shell/client';
 import { IconUpload, IconSparklesFallback } from './dropzone-helpers';
 
 export interface DropzoneProps {
