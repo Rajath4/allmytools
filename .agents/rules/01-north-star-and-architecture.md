@@ -45,6 +45,13 @@ Every tool MUST export a declarative `ToolManifest` registered in `packages/core
 
 The enterprise shell, design system, Worker RPC bridge, OPFS cache/handoff, SEO generator, i18n router, and CSP boundary are complete. New utilities MUST be added strictly as self-contained packages under `tools/<id>/` and registered via `ToolRegistry` + `ToolStudioRouter` without re-architecting the core shell.
 
+## Dead Code & Obsolete Implementation Hygiene
+
+Keep the codebase lean, single-path, and free of rot as implementations evolve:
+- **Delete on Change & Discovery:** Whenever an algorithm, model, UI flow, route, or helper is replaced—or whenever unreachable, unused, or unwanted code is discovered—immediately delete the obsolete files, functions, exports, types, state fields, branches, stale assets, and unused npm dependencies in the same task.
+- **No Commented-Out Legacy Blocks:** Never keep commented-out code, "just in case" parallel implementations, or unused feature flags; Git history is the archive.
+- **Clean Up All References:** Update manifests, `package.json` exports, CI scripts, tests, and docs when removing dead code, then verify zero broken imports or regressions via build + unit/E2E tests.
+
 ## Git Auto-Commit Rule
 
 Automatically commit changes as soon as each implementation, fix, or doc/rule update is completed and verified (build/tests passing for the changed scope). Always check `git status --short`, stage only scoped files (never stray temp files, secrets, or ignored binaries), and write a clear Conventional Commit message (`feat(...)`, `fix(...)`, `docs(...)`, `refactor(...)`, `chore(...)`) so completed work is never left uncommitted.

@@ -43,7 +43,6 @@ interface ProcessedItem {
   decontaminatedRgba: Uint8ClampedArray;
   rawAlpha: Uint8ClampedArray;
   guidedAlpha: Uint8ClampedArray;
-  baseAlpha: Uint8ClampedArray;
   alpha: Uint8ClampedArray;
   history: Uint8ClampedArray[];
   historyIdx: number;
@@ -655,7 +654,6 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
       decontaminatedRgba: res.decontaminatedRgba,
       rawAlpha: res.rawAlpha,
       guidedAlpha: guided,
-      baseAlpha: new Uint8ClampedArray(chosenAlpha),
       alpha: chosenAlpha,
       history: [new Uint8ClampedArray(chosenAlpha)],
       historyIdx: 0,

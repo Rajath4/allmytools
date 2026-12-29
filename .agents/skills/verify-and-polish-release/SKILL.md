@@ -83,7 +83,13 @@ Inspect all captured screenshots directly with `read_file`:
 
 If ANY visual, alignment, contrast, or UX flaw appears, fix it, re-run Steps 2–5, and re-inspect the refreshed screenshots until spotless.
 
-## 6. Auto-Commit Completed Implementation
+## 6. Dead Code & Obsolete Implementation Sweep
+
+Before committing, inspect your diff and touched modules for any dead or superseded code left behind by implementation changes:
+- Delete unused imports, unreferenced functions/types/exports, dead state fields, unreachable branches, commented-out blocks, superseded implementations, and stale public assets.
+- Verify no obsolete dependencies remain in `package.json` and that build + Vitest + Playwright checks remain 100% green after cleanup.
+
+## 7. Auto-Commit Completed Implementation
 
 Once Steps 2–5 pass with zero failures:
 1. Run `git status --short` and verify no untracked temp files, test artifacts, or secrets are present.

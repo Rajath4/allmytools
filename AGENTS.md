@@ -31,8 +31,8 @@ Every PR/build MUST pass `node scripts/check-budgets.mjs` and Playwright zero-eg
 - **Node.js:** `>= 22.23.4` (`.nvmrc` pinned to `24`; Astro 7.5 + Vite 8 + Rolldown require Node 22.23.4+)
 - **Package Manager:** `pnpm@10` + Turborepo (`pnpm-workspace.yaml`: `apps/*`, `packages/*`, `tools/*`)
 - **Layout:**
-  - `apps/web/` — Astro 7.5 static shell, `client:intent` directive, 33 canonical EN routes + 66 localized i18n routes (`es, de, fr, pt, hi, ja`), partitioned XML sitemaps, PWA (`sw.js`, `manifest.webmanifest`), Cloudflare `wrangler.jsonc`
-  - `packages/core-shell/` — `ToolManifest`, `ToolRegistry`, 18 presets, SEO/JSON-LD builders, device/Safari guards, verified checksum manifests
+  - `apps/web/` — Astro 7.5 static shell, `client:intent` directive, 41 canonical EN routes + 66 localized i18n routes (`es, de, fr, pt, hi, ja`), partitioned XML sitemaps, PWA (`sw.js`, `manifest.webmanifest`), Cloudflare `wrangler.jsonc`
+  - `packages/core-shell/` — `ToolManifest`, `ToolRegistry`, 26 presets, lean `@allmytools/core-shell/client` runtime export, SEO/JSON-LD builders, device/Safari guards, verified checksum manifests
   - `packages/storage-opfs/` — `crypto.subtle` SHA-256 verifier, permanent OPFS model cache, `FileSystemSyncAccessHandle` scratchpad, transient `/handoff/<uuid>` cross-route tool chaining
   - `packages/worker-bridge/` — Typed Worker RPC + Transferable `ArrayBuffer` + progress + cancellation + structured errors
   - `packages/ui-primitives/` — `Dropzone`, `SplitSlider`, `CollapsibleSection`, `CommandPalette`, `PrivacyAuditDrawer`, `UnlockPdfModal`, `ChainBar`, `TelemetryPill`, `ProgressBanner`
@@ -53,7 +53,8 @@ Every PR/build MUST pass `node scripts/check-budgets.mjs` and Playwright zero-eg
 4. **Hardened SHA-256 CSP:** `scripts/patch-csp-hashes.mjs` locks exact SHA-256 hashes of inline scripts into `apps/web/dist/_headers` (no `'unsafe-inline'` in `script-src`). Never introduce dynamic inline scripts or `eval`/`new Function`. Always verify E2E via `scripts/serve-dist.mjs`, which enforces `dist/_headers`.
 5. **Preact 11 Modal State Reset:** Mount modal inner components conditionally (`if (!open) return null; return <Dialog />`) rather than clearing input state in `useEffect([open])`, avoiding mount-time typing race conditions.
 6. **Build & Test Environment Flags:** Set `ASTRO_TELEMETRY_DISABLED=1` when building in sandboxed environments; if `/Users/<user>/Library/Caches/ms-playwright` is non-writable, set `PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright`.
-7. **Auto-Commit After Every Completed Implementation:** Immediately after each feature, tool, bug fix, refactor, or doc/rule update is complete and verified (relevant build/checks/tests green), automatically inspect `git status --short`, stage only the scoped files (never temp artifacts, secrets, or ignored binaries), and create a concise Conventional Commit (`feat(...)`, `fix(...)`, `docs(...)`, `chore(...)`). Never leave completed, verified work uncommitted at the end of a task.
+7. **Zero Dead Code & Obsolete Implementation Hygiene:** Whenever an implementation changes, a feature is superseded, or dead/unwanted code is spotted anywhere in scope, proactively remove unused files, functions, exports, state fields, fallback branches, stale assets, commented-out code, and unused dependencies in the same change—never leave legacy or unreachable code lingering. Verify zero dangling imports or regressions via build and tests.
+8. **Auto-Commit After Every Completed Implementation:** Immediately after each feature, tool, bug fix, refactor, or doc/rule update is complete and verified (relevant build/checks/tests green), automatically inspect `git status --short`, stage only the scoped files (never temp artifacts, secrets, or ignored binaries), and create a concise Conventional Commit (`feat(...)`, `fix(...)`, `docs(...)`, `chore(...)`). Never leave completed, verified work uncommitted at the end of a task.
 
 ## 6. Deep Reference Map
 
