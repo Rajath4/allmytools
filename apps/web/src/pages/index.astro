@@ -1,11 +1,13 @@
 ---
 import ShellLayout from '../layouts/ShellLayout.astro';
 import UniversalDropzoneIsland from '../components/UniversalDropzoneIsland';
+import { ToolIcon } from '@allmytools/ui-primitives';
 import {
   PRESET_DEFINITIONS,
   TOOL_REGISTRY,
   buildWebSiteJsonLd,
   getHomeHreflangAlternates,
+  type ToolManifest,
 } from '@allmytools/core-shell';
 import { I18N_STRINGS } from '../i18n/dictionaries';
 
@@ -13,6 +15,8 @@ const t = I18N_STRINGS.en;
 const jsonLd = buildWebSiteJsonLd(
   TOOL_REGISTRY.map((tool) => ({ name: tool.name, url: `/${tool.slug}` }))
 );
+const byId = new Map<string, ToolManifest>(TOOL_REGISTRY.map((tool) => [tool.id, tool]));
+
 const workspaces = [
   {
     title: 'AI Background Remover',
@@ -33,33 +37,73 @@ const workspaces = [
     sublinks: [
       { label: 'Split PDF', href: '/split-pdf' },
       { label: 'Rotate PDF', href: '/rotate-pdf' },
-      { label: 'Delete Pages', href: '/delete-pdf-pages' },
+      { label: 'Crop Margins', href: '/crop-pdf' },
     ],
   },
   {
-    title: 'Compress & Protect PDF',
-    spec: 'Target KB · AES-256 R=6',
-    desc: 'Hit exact 50KB–1MB portal limits with binary-search image optimization while preserving vector text, plus PDF 2.0 AES-256 encryption.',
+    title: 'Compress PDF',
+    spec: 'Target KB · Visual QA',
+    desc: 'Hit exact 50KB–1MB portal limits with binary-search image optimization while preserving vector text and live before/after inspection.',
     href: '/compress-pdf',
     sublinks: [
       { label: 'Under 200KB', href: '/compress-pdf-to-200kb' },
-      { label: 'Protect AES-256', href: '/protect-pdf' },
-      { label: 'Unlock PDF', href: '/unlock-pdf' },
+      { label: 'Under 100KB', href: '/compress-pdf-to-100kb' },
+      { label: 'Repair PDF', href: '/repair-pdf' },
     ],
   },
+  {
+    title: 'Sign PDF',
+    spec: 'Draw · Type · Scan',
+    desc: 'Place ink, typed, or scanned signatures with automatic paper cleanup, date stamps, initials, and multi-page repeat.',
+    href: '/sign-pdf',
+    sublinks: [
+      { label: 'Edit & Forms', href: '/edit-pdf' },
+      { label: 'Watermark', href: '/watermark-pdf' },
+      { label: 'Page Numbers', href: '/add-page-numbers' },
+    ],
+  },
+  {
+    title: 'Edit & Annotate PDF',
+    spec: 'Text · Whiteout · Forms',
+    desc: 'Add text, cover typos, highlight, draw, insert shapes, and fill AcroForm fields directly on the page canvas.',
+    href: '/edit-pdf',
+    sublinks: [
+      { label: 'Sign PDF', href: '/sign-pdf' },
+      { label: 'Redact PDF', href: '/redact-pdf' },
+      { label: 'Compare PDF', href: '/compare-pdf' },
+    ],
+  },
+  {
+    title: 'Protect & Redact PDF',
+    spec: 'AES-256 · Pixel Burn',
+    desc: 'Encrypt with PDF 2.0 AES-256 R=6, unlock owner-restricted files, and permanently burn PII with local detection.',
+    href: '/protect-pdf',
+    sublinks: [
+      { label: 'Unlock PDF', href: '/unlock-pdf' },
+      { label: 'Redact PDF', href: '/redact-pdf' },
+      { label: 'Flatten Forms', href: '/flatten-pdf' },
+    ],
+  },
+];
+
+const toolSections: Array<{ title: string; toolIds: string[] }> = [
+  { title: 'Image', toolIds: ['bg-remover', 'jpg-to-pdf', 'pdf-to-jpg'] },
+  { title: 'Organize', toolIds: ['pdf-merge', 'pdf-split', 'pdf-organize', 'pdf-crop'] },
+  { title: 'Optimize', toolIds: ['pdf-compress', 'pdf-repair'] },
+  { title: 'Edit, Sign & Review', toolIds: ['pdf-edit', 'pdf-sign', 'pdf-watermark', 'pdf-redact', 'pdf-compare', 'pdf-to-markdown'] },
+  { title: 'Security', toolIds: ['pdf-protect', 'pdf-unlock'] },
 ];
 ---
 
 <ShellLayout
   title="allmytools.app — Local-First Image & PDF Utilities"
-  description="Local-first browser utilities. Remove image backgrounds with WebGPU AI and merge, split, compress, encrypt & watermark PDFs with zero uploads."
+  description="Local-first browser utilities. Remove image backgrounds, merge, compress, sign, edit, redact, compare, and encrypt PDFs with zero uploads."
   canonicalPath="/"
   hreflangAlternates={getHomeHreflangAlternates()}
   jsonLd={jsonLd}
 >
   <div class="mx-auto max-w-7xl px-4 pt-7 pb-10 sm:px-6 sm:pt-10">
-    <!-- Zero-Clutter Hero: straight to H1 + Dropzone above the fold -->
-    <section class="mx-auto max-w-3xl text-center">
+    <section class="mx-auto max-w-4xl text-center">
       <h1 class="text-3xl font-bold tracking-[-0.03em] text-ink sm:text-[44px] sm:leading-[1.08]">
         {t.heroTitle}
       </h1>
@@ -68,7 +112,6 @@ const workspaces = [
       </p>
     </section>
 
-    <!-- Centerpiece Universal Dropzone (Fixed min-height prevents CLS) -->
     <section class="mx-auto mt-6 max-w-4xl sm:mt-8" aria-label="Universal file dropzone">
       <UniversalDropzoneIsland
         client:intent
@@ -80,7 +123,6 @@ const workspaces = [
       />
     </section>
 
-    <!-- Primary Workspaces (3-Column Architectural Grid) -->
     <section class="mt-12">
       <div class="mb-4 flex items-center justify-between border-b border-line pb-2.5">
         <h2 class="font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
@@ -92,7 +134,7 @@ const workspaces = [
         </div>
       </div>
 
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {workspaces.map((card) => (
           <article class="flex flex-col justify-between rounded-xl border border-line bg-surface p-5 transition-colors duration-100 hover:border-line-strong">
             <div>
@@ -120,35 +162,41 @@ const workspaces = [
       </div>
     </section>
 
-    <!-- All Tools Directory -->
-    <section class="mt-12">
-      <div class="mb-4 border-b border-line pb-2.5">
+    <section class="mt-12 space-y-8">
+      <div class="border-b border-line pb-2.5">
         <h2 class="font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
           All Tools
         </h2>
       </div>
-      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        {TOOL_REGISTRY.map((tool) => (
-          <a
-            href={`/${tool.slug}`}
-            class="group flex flex-col justify-between rounded-xl border border-line bg-surface p-4 transition-colors duration-100 hover:border-accent"
-          >
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
-                  {tool.category}
-                </span>
-                <span class="text-xs text-ink-muted transition-transform duration-100 group-hover:translate-x-0.5 group-hover:text-accent-text">→</span>
-              </div>
-              <h3 class="mt-2 text-sm font-semibold text-ink">{tool.name}</h3>
-              <p class="mt-1 text-[11px] leading-snug text-ink-2">{tool.tagline}</p>
+      {toolSections.map((section) => {
+        const tools = section.toolIds.map((id) => byId.get(id)).filter((tool): tool is ToolManifest => Boolean(tool));
+        return (
+          <div>
+            <h3 class="mb-3 text-sm font-semibold tracking-tight text-ink">{section.title}</h3>
+            <div class={`grid grid-cols-1 gap-3 sm:grid-cols-2 ${tools.length >= 4 ? 'lg:grid-cols-4' : tools.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'}`}>
+              {tools.map((tool) => (
+                <a
+                  href={`/${tool.slug}`}
+                  class="group flex flex-col justify-between rounded-xl border border-line bg-surface p-4 transition-colors duration-100 hover:border-accent"
+                >
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface-subtle text-ink group-hover:border-accent/40 group-hover:text-accent-text">
+                        <ToolIcon name={tool.icon} size={16} />
+                      </span>
+                      <span class="text-xs text-ink-muted transition-transform duration-100 group-hover:translate-x-0.5 group-hover:text-accent-text">→</span>
+                    </div>
+                    <h4 class="mt-2.5 text-sm font-semibold text-ink">{tool.name}</h4>
+                    <p class="mt-1 text-[11px] leading-snug text-ink-2">{tool.tagline}</p>
+                  </div>
+                </a>
+              ))}
             </div>
-          </a>
-        ))}
-      </div>
+          </div>
+        );
+      })}
     </section>
 
-    <!-- High-Intent Task Presets -->
     <section class="mt-12">
       <div class="mb-3.5 border-b border-line pb-2.5">
         <h2 class="font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">

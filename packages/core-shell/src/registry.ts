@@ -49,13 +49,13 @@ export const TOOL_REGISTRY: ToolManifest[] = [
         kind: 'onnx',
       },
     ],
-    chainTargets: ['jpg-to-pdf'],
+    chainTargets: ['jpg-to-pdf', 'pdf-to-jpg'],
     defaultConfig: { model: 'auto', background: 'transparent', decontamination: true, format: 'png', cropPreset: 'original' },
     seo: {
       title: 'Remove Background Free HD — No Upload | allmytools.app',
       h1: 'AI Background Remover',
       metaDescription:
-        'Remove image backgrounds in full native HD directly inside your browser via WebGPU BiRefNet AI. Multi-level hair decontamination, Magic Edge Brush, shadows, outlines & batch ZIP.',
+        'Remove image backgrounds in full native HD directly inside your browser via WebGPU BiRefNet AI. Multi-level hair decontamination, Edge-Aware Brush, shadows, outlines & batch ZIP.',
       highlights: ['BiRefNet WebGPU Hair & Fur Matting', 'Multi-Level Color Decontamination', 'Edge-Aware Brush, Shadows & Outlines', 'Full Native Resolution · 50-Image Batch'],
       howToSteps: [
         { title: 'Drop, paste, or try a real photo', body: 'Accepts JPG, PNG, WebP, AVIF, and BMP up to 50 MB desktop (25 MB mobile) with automatic EXIF upright handling.' },
@@ -714,7 +714,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
     sampleAssetName: 'sample-document.pdf',
     icon: 'markdown',
     engines: [],
-    chainTargets: [],
+    chainTargets: ['pdf-to-jpg', 'compress-pdf', 'edit-pdf'],
     seo: {
       title: 'PDF to Markdown & Text Free — LLM Ready | allmytools.app',
       h1: 'Convert PDF to Markdown & Text',
@@ -757,7 +757,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
     sampleAssetName: 'sample-document.pdf',
     icon: 'compare',
     engines: [],
-    chainTargets: [],
+    chainTargets: ['merge-pdf', 'edit-pdf', 'compress-pdf'],
     seo: {
       title: 'Compare PDF Side-by-Side & Diff Free | allmytools.app',
       h1: 'Compare PDF Documents',
@@ -843,9 +843,9 @@ export const HUB_DEFINITIONS: HubDefinition[] = [
     path: '/',
     name: 'Home',
     title: 'allmytools.app — Free Local-First AI & PDF Tools',
-    h1: 'Every file tool you need. Runs 100% on your device.',
+    h1: 'Image and PDF tools that stay on your device.',
     metaDescription:
-      'Enterprise-grade local-first browser utilities. Remove image backgrounds with WebGPU AI and merge, split, compress, encrypt & watermark PDFs with zero uploads.',
+      'Local-first browser utilities. Remove image backgrounds, merge, compress, sign, edit, redact, compare, and encrypt PDFs with zero uploads.',
     toolIds: TOOL_REGISTRY.map((t) => t.id),
   },
   {
@@ -866,7 +866,7 @@ export const HUB_DEFINITIONS: HubDefinition[] = [
     path: '/image-tools',
     name: 'Image Tools',
     title: 'Free Local AI Image Tools — No Upload | allmytools.app',
-    h1: 'AI Image Studio — Full Native HD, Zero Uploads',
+    h1: 'AI Image Studio — Native Resolution, Zero Uploads',
     metaDescription:
       'Remove backgrounds in full HD with WebGPU BiRefNet AI, multi-level hair decontamination, bokeh blur, sticker outlines, e-commerce/passport presets, and Image-to-PDF conversion.',
     category: 'image',

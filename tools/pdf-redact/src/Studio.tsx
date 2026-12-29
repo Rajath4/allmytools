@@ -41,6 +41,7 @@ export default function PdfRedactStudio(_props: PdfRedactStudioProps) {
   const [activePage, setActivePage] = useState(1);
   const [pageUrl, setPageUrl] = useState<string | null>(null);
   const [textPages, setTextPages] = useState<ExtractedTextPage[]>([]);
+  const [textIndexReady, setTextIndexReady] = useState(false);
 
   const [boxes, setBoxes] = useState<RedactionBox[]>([]);
   const [draft, setDraft] = useState<{ startX: number; startY: number; currX: number; currY: number } | null>(null);
@@ -85,6 +86,8 @@ export default function PdfRedactStudio(_props: PdfRedactStudioProps) {
     setBoxes([]);
     setOutputBytes(null);
     setVerificationMsg(null);
+    setTextPages([]);
+    setTextIndexReady(false);
     setProgress({ percent: 20, message: `Indexing ${f.name} locally for PII & redaction…` });
     try {
       const { loadPdfResilient, extractPdfTextPages } = await import('@allmytools/pdf-shared-engine');
@@ -106,9 +109,11 @@ export default function PdfRedactStudio(_props: PdfRedactStudioProps) {
       ]);
       setPageUrl(url);
       setTextPages(pages);
+      setTextIndexReady(true);
       setProgress(null);
     } catch (err) {
       setProgress(null);
+      setTextIndexReady(false);
       const msg = err instanceof Error ? err.message : String(err);
       if (msg.includes('PDF_ENCRYPTED')) return setPendingLocked({ file: f });
       if (msg.includes('WRONG_PASSWORD')) return setPendingLocked({ file: f, error: 'Incorrect password.' });
@@ -117,7 +122,7 @@ export default function PdfRedactStudio(_props: PdfRedactStudioProps) {
   };
 
   const runPiiScan = async (categories: Array<'email' | 'phone' | 'ssn' | 'card' | 'ip'>, customTerm?: string) => {
-    if (!textPages.length) return;
+    if (!textIndexReady) return;
     setError(null);
     const { detectPiiMatches } = await import('@allmytools/pdf-shared-engine');
     const found = detectPiiMatches(textPages, { categories, customQuery: customTerm });
@@ -223,6 +228,7 @@ export default function PdfRedactStudio(_props: PdfRedactStudioProps) {
     setBytes(null);
     setPageUrl(null);
     setTextPages([]);
+    setTextIndexReady(false);
     setBoxes([]);
     setOutputBytes(null);
     setVerificationMsg(null);
@@ -352,11 +358,11 @@ export default function PdfRedactStudio(_props: PdfRedactStudioProps) {
                   1-Click Local PII Auto-Detector
                 </p>
                 <div class="flex flex-wrap gap-1.5 text-xs">
-                  <button type="button" onClick={() => runPiiScan(['email'])} class="cursor-pointer rounded-lg border border-line bg-surface-subtle px-2.5 py-1.5 font-medium text-ink-2 hover:border-accent hover:text-accent-text">Emails</button>
-                  <button type="button" onClick={() => runPiiScan(['phone'])} class="cursor-pointer rounded-lg border border-line bg-surface-subtle px-2.5 py-1.5 font-medium text-ink-2 hover:border-accent hover:text-accent-text">Phones</button>
-                  <button type="button" onClick={() => runPiiScan(['ssn'])} class="cursor-pointer rounded-lg border border-line bg-surface-subtle px-2.5 py-1.5 font-medium text-ink-2 hover:border-accent hover:text-accent-text">SSNs</button>
-                  <button type="button" onClick={() => runPiiScan(['card'])} class="cursor-pointer rounded-lg border border-line bg-surface-subtle px-2.5 py-1.5 font-medium text-ink-2 hover:border-accent hover:text-accent-text">Cards</button>
-                  <button type="button" onClick={() => runPiiScan(['email', 'phone', 'ssn', 'card', 'ip'])} class="cursor-pointer rounded-lg border border-accent bg-accent-soft px-2.5 py-1.5 font-semibold text-accent-text">Scan All PII</button>
+                  <button type="button" disabled={!textIndexReady} onClick={() => runPiiScan(['email'])} class="min-h-10 cursor-pointer rounded-lg border border-line bg-surface-subtle px-2.5 py-1.5 font-medium text-ink-2 hover:border-accent hover:text-accent-text disabled:opacity-50">Emails</button>
+                  <button type="button" disabled={!textIndexReady} onClick={() => runPiiScan(['phone'])} class="min-h-10 cursor-pointer rounded-lg border border-line bg-surface-subtle px-2.5 py-1.5 font-medium text-ink-2 hover:border-accent hover:text-accent-text disabled:opacity-50">Phones</button>
+                  <button type="button" disabled={!textIndexReady} onClick={() => runPiiScan(['ssn'])} class="min-h-10 cursor-pointer rounded-lg border border-line bg-surface-subtle px-2.5 py-1.5 font-medium text-ink-2 hover:border-accent hover:text-accent-text disabled:opacity-50">SSNs</button>
+                  <button type="button" disabled={!textIndexReady} onClick={() => runPiiScan(['card'])} class="min-h-10 cursor-pointer rounded-lg border border-line bg-surface-subtle px-2.5 py-1.5 font-medium text-ink-2 hover:border-accent hover:text-accent-text disabled:opacity-50">Cards</button>
+                  <button type="button" disabled={!textIndexReady} onClick={() => runPiiScan(['email', 'phone', 'ssn', 'card', 'ip'])} class="min-h-10 cursor-pointer rounded-lg border border-accent bg-accent-soft px-2.5 py-1.5 font-semibold text-accent-text disabled:opacity-50">Scan All PII</button>
                 </div>
               </div>
 
@@ -373,11 +379,12 @@ export default function PdfRedactStudio(_props: PdfRedactStudioProps) {
                     type="text"
                     value={searchQuery}
                     onInput={(e) => setSearchQuery(e.currentTarget.value)}
-                    placeholder="Word, name, account number…"
+                    placeholder={textIndexReady ? 'Word, name, account number…' : 'Indexing document text…'}
+                    disabled={!textIndexReady}
                     data-testid="redact-search-input"
-                    class="w-full rounded-lg border border-line-strong bg-canvas px-2.5 py-1.5 text-xs text-ink focus:border-accent focus:outline-none"
+                    class="min-h-10 w-full rounded-lg border border-line-strong bg-canvas px-2.5 py-1.5 text-xs text-ink focus:border-accent focus:outline-none disabled:opacity-50"
                   />
-                  <button type="submit" data-testid="redact-mark-btn" class="shrink-0 cursor-pointer rounded-lg border border-line-strong bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-ink hover:border-accent">Mark</button>
+                  <button type="submit" disabled={!textIndexReady} data-testid="redact-mark-btn" class="min-h-10 shrink-0 cursor-pointer rounded-lg border border-line-strong bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-ink hover:border-accent disabled:opacity-50">Mark</button>
                 </div>
               </form>
 

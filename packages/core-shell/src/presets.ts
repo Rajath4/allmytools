@@ -217,23 +217,23 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
   {
     slug: 'remove-background-hd-free',
     parentToolId: 'bg-remover',
-    label: 'Remove Background HD Free',
-    shortLabel: 'HD Free',
+    label: 'Native Resolution Cutout',
+    shortLabel: 'Native HD',
     defaultConfig: { model: 'auto', decontamination: true, format: 'png', cropPreset: 'original' },
     seoKey: 'preset.bg_hd',
     relatedPresets: ['remove-background-white', 'remove-background-amazon', 'remove-background-passport', 'remove-background-linkedin'],
     seo: {
-      title: 'Remove Background HD Free — No Cap | allmytools.app',
-      h1: 'Free Full-Resolution HD Background Remover — Zero Uploads',
+      title: 'Remove Background Native HD — No Upload | allmytools.app',
+      h1: 'Native-Resolution Background Remover',
       metaDescription:
         'Remove image backgrounds at full native HD resolution with no 500px paywall, no credits, and zero uploads. WebGPU BiRefNet Lite HD + ORMBG q8 + multi-level hair decontamination.',
-      badge: 'FULL NATIVE HD · NO PAYWALL',
+      badge: 'FULL NATIVE HD · LOCAL EXPORT',
       lead: 'Zero 500px preview caps. Export crisp full-resolution transparent PNGs with multi-level hair decontamination powered by local BiRefNet WebGPU AI.',
       howToTitle: 'Remove backgrounds in full HD locally',
       howToSteps: [
         { title: 'Drop up to 20 images', body: 'Supports JPG, PNG, WebP, AVIF, and BMP. Images stay 100% on your device.' },
         { title: 'BiRefNet WebGPU AI + Hair Matting', body: 'Runs MIT BiRefNet Lite HD on hardware WebGPU (or Apache-2.0 ORMBG q8 on WASM SIMD), upsampling to native resolution with guided edge snap and multi-level color decontamination.' },
-        { title: 'Brush refine & export HD', body: 'Touch up strands with non-destructive Erase/Restore/Magic Edge brushes and export full-resolution PNG, WebP, clipboard copy, or a batch ZIP.' },
+        { title: 'Brush refine & export HD', body: 'Touch up strands with non-destructive Erase/Restore/Edge-Aware brushes and export full-resolution PNG, WebP, clipboard copy, or a batch ZIP.' },
       ],
       edgeCasesTitle: 'Outperforming credit-based HD tools',
       edgeCases: [
@@ -490,7 +490,7 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       edgeCasesTitle: 'DSLR bokeh realism tips',
       edgeCases: [
         { title: 'Zero edge halo bleed', body: 'Because the background canvas is pre-padded before blurring and foreground edges are color-decontaminated, blurred backgrounds never pull dark smudges inward at image borders.' },
-        { title: 'Fine hair & glasses precision', body: 'Switch to Brush Refine with Magic Edge or [R] Restore to fine-tune eyeglasses frames or stray hair strands at up to 400% zoom.' },
+        { title: 'Fine hair & glasses precision', body: 'Switch to Brush Refine with Edge-Aware or [R] Restore to fine-tune eyeglasses frames or stray hair strands at up to 400% zoom.' },
       ],
       qa: [
         { q: 'Does background blur soften my face or subject?', a: 'Never. Only the separated background layer is blurred; your foreground pixels stay 100% native-resolution sharp.' },
@@ -560,11 +560,11 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
     relatedPresets: ['remove-background-youtube-thumbnail', 'transparent-background-maker', 'remove-background-instagram', 'remove-background-hd-free'],
     seo: {
       title: 'Add White Outline to Image Free — Local | allmytools.app',
-      h1: 'Add White Outline to Image & Make Die-Cut Stickers — Local',
+      h1: 'Add White Outline to Image',
       metaDescription:
         'Remove backgrounds and add crisp, smooth white or colored sticker outlines around people, pets, and products. Exact round Euclidean borders + drop shadow, zero uploads.',
-      badge: 'DIE-CUT STICKER OUTLINE',
-      lead: 'Instantly cut out any subject and wrap it in a mathematically round, anti-aliased die-cut border—built for vinyl stickers, YouTube thumbnails, and social promos.',
+      badge: 'OUTLINE · STICKER BORDER',
+      lead: 'Instantly cut out any subject and wrap it in a mathematically round, anti-aliased outline—built for vinyl stickers, YouTube thumbnails, and social promos.',
       howToTitle: 'Create an outlined sticker or thumbnail cutout',
       howToSteps: [
         { title: 'Drop your portrait, pet, or logo', body: 'BiRefNet WebGPU removes the background cleanly without chopping hair curls or fine edges.' },

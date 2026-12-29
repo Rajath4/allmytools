@@ -64,13 +64,15 @@ const chainTools = tool.chainTargets
   .map((s) => getToolBySlug(s))
   .filter((t): t is ToolManifest => Boolean(t));
 
-// Ensure balanced 4-card Related Tools grid (starts with direct chain targets, fills from complementary core tools)
-const lateralTools = [
-  ...chainTools,
-  ...TOOL_REGISTRY.filter(
-    (t) => t.id !== tool.id && !chainTools.some((c) => c.id === t.id)
-  ),
-].slice(0, 4);
+const sameCategoryTools = TOOL_REGISTRY.filter(
+  (t) => t.category === tool.category && t.id !== tool.id && !chainTools.some((c) => c.id === t.id)
+);
+const otherCategoryTools = TOOL_REGISTRY.filter(
+  (t) => t.category !== tool.category && t.id !== tool.id && !chainTools.some((c) => c.id === t.id)
+);
+
+// Balanced 4-card Related Tools grid: chain targets first, then same-category studios.
+const lateralTools = [...chainTools, ...sameCategoryTools, ...otherCategoryTools].slice(0, 4);
 
 const presetLinks = relatedPresetSlugs?.length
   ? relatedPresetSlugs.map((s) => getPresetBySlug(s)).filter(Boolean).slice(0, 4)

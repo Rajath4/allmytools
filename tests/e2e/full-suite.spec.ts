@@ -217,6 +217,7 @@ test.describe('allmytools.app — Full End-to-End Enterprise Suite & Visual Capt
     await page.goto('/redact-pdf', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: /Try Sample Report/i }).click();
     await expect(page.getByTestId('redact-search-input')).toBeVisible({ timeout: 25_000 });
+    await expect(page.getByTestId('redact-mark-btn')).toBeEnabled({ timeout: 25_000 });
     await page.getByTestId('redact-search-input').fill('Executive');
     await page.getByTestId('redact-mark-btn').click();
     await expect(page.getByTestId('redact-download-btn')).toBeEnabled({ timeout: 10_000 });

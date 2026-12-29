@@ -10,6 +10,7 @@ export interface UniversalDropzoneIslandProps {
   samplePdfLabel: string;
   langPrefix?: string;
   pdfOnly?: boolean;
+  imageOnly?: boolean;
 }
 
 const SINGLE_PDF_DESTS = [
@@ -42,6 +43,7 @@ export default function UniversalDropzoneIsland({
   samplePdfLabel,
   langPrefix = '',
   pdfOnly = false,
+  imageOnly = false,
 }: UniversalDropzoneIslandProps) {
   const [error, setError] = useState<string | null>(null);
   const [routingMsg, setRoutingMsg] = useState<string | null>(null);
@@ -62,6 +64,11 @@ export default function UniversalDropzoneIsland({
           setRoutingMsg('Opening Background Remover…');
           await chainToTool('remove-background', files, 'home', langPrefix);
         }
+        return;
+      }
+      if (allPdfs && imageOnly) {
+        setRoutingMsg('Opening PDF to Image…');
+        await chainToTool('pdf-to-jpg', files, 'image-tools', langPrefix);
         return;
       }
       if (allPdfs && files.length === 2) {
@@ -107,7 +114,7 @@ export default function UniversalDropzoneIsland({
                 setRoutingMsg(`Opening ${dest.label}…`);
                 await chainToTool(dest.slug, pendingPdfs, pdfOnly ? 'pdf-tools' : 'home', langPrefix);
               }}
-              class="min-h-[38px] cursor-pointer rounded-lg border border-line-strong bg-surface-subtle px-3.5 py-2 text-xs font-semibold text-ink transition-colors duration-100 hover:border-accent hover:text-accent-text"
+              class="min-h-10 cursor-pointer rounded-lg border border-line-strong bg-surface-subtle px-3.5 py-2 text-xs font-semibold text-ink transition-colors duration-100 hover:border-accent hover:text-accent-text"
             >
               {dest.label}
             </button>
@@ -137,7 +144,7 @@ export default function UniversalDropzoneIsland({
                 setRoutingMsg(`Opening ${dest.label}…`);
                 await chainToTool(dest.slug, [single], pdfOnly ? 'pdf-tools' : 'home', langPrefix);
               }}
-              class="min-h-[36px] cursor-pointer rounded-lg border border-line-strong bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-ink transition-colors duration-100 hover:border-accent hover:text-accent-text"
+              class="min-h-10 cursor-pointer rounded-lg border border-line-strong bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-ink transition-colors duration-100 hover:border-accent hover:text-accent-text"
             >
               {dest.label}
             </button>
@@ -172,7 +179,7 @@ export default function UniversalDropzoneIsland({
         secondarySampleName={pdfOnly ? undefined : 'sample-document.pdf'}
         onFiles={handleFiles}
         onError={setError}
-        testId={pdfOnly ? 'pdf-hub-dropzone' : 'universal-dropzone'}
+        testId={pdfOnly ? 'pdf-hub-dropzone' : imageOnly ? 'image-hub-dropzone' : 'universal-dropzone'}
       />
     </div>
   );

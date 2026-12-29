@@ -52,6 +52,14 @@ export function Dropzone({
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragActive, setDragActive] = useState(false);
   const [loadingSample, setLoadingSample] = useState(false);
+  const [pasteKey, setPasteKey] = useState('Ctrl+V');
+
+  useEffect(() => {
+    const apple = /Mac|iPhone|iPad|iPod/.test(navigator.platform) || /Mac OS X/.test(navigator.userAgent);
+    if (apple) setPasteKey('⌘V');
+  }, []);
+
+  const displayTitle = title.replace(/Ctrl\+V/g, pasteKey);
 
   const validateAndEmit = (incoming: FileList | File[]) => {
     const arr = Array.from(incoming);
@@ -108,7 +116,7 @@ export function Dropzone({
 
   return (
     <>
-      <WindowDropOverlay onFiles={validateAndEmit} label={title} />
+      <WindowDropOverlay onFiles={validateAndEmit} label={displayTitle} />
       <div
         data-testid={testId}
         onDragOver={(e) => {
@@ -161,7 +169,7 @@ export function Dropzone({
         </div>
 
         <p class="max-w-lg text-base font-semibold tracking-tight text-ink sm:text-lg">
-          {title}
+          {displayTitle}
         </p>
         <p class="mt-1.5 max-w-md text-xs leading-relaxed text-ink-2 sm:text-[13px]">{subtitle}</p>
 

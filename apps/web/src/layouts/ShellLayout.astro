@@ -195,20 +195,50 @@ const homeHref = langPrefix ? `/${langPrefix}` : '/';
           </div>
         </div>
 
-        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 text-[11px] text-ink-muted">
-          <div class="flex flex-wrap gap-x-4 gap-y-1.5">
-            <a href="/remove-background" class="hover:text-ink">Remove Background</a>
-            <a href="/merge-pdf" class="hover:text-ink">Merge PDF</a>
-            <a href="/split-pdf" class="hover:text-ink">Split PDF</a>
-            <a href="/compress-pdf" class="hover:text-ink">Compress PDF</a>
-            <a href="/organize-pdf" class="hover:text-ink">Organize PDF</a>
-            <a href="/pdf-to-jpg" class="hover:text-ink">PDF to Image</a>
-            <a href="/jpg-to-pdf" class="hover:text-ink">Image to PDF</a>
-            <a href="/protect-pdf" class="hover:text-ink">Protect PDF</a>
-            <a href="/unlock-pdf" class="hover:text-ink">Unlock PDF</a>
-            <a href="/watermark-pdf" class="hover:text-ink">Watermark PDF</a>
-            <a href="/add-page-numbers" class="hover:text-ink">Page Numbers</a>
+        <div class="mt-6 grid gap-6 text-[11px] text-ink-muted sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <p class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-ink uppercase">Image</p>
+            <div class="flex flex-col gap-1.5">
+              <a href="/remove-background" class="hover:text-ink">Remove Background</a>
+              <a href="/jpg-to-pdf" class="hover:text-ink">Image to PDF</a>
+              <a href="/pdf-to-jpg" class="hover:text-ink">PDF to Image</a>
+            </div>
           </div>
+          <div>
+            <p class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-ink uppercase">Organize</p>
+            <div class="flex flex-col gap-1.5">
+              <a href="/merge-pdf" class="hover:text-ink">Merge PDF</a>
+              <a href="/split-pdf" class="hover:text-ink">Split PDF</a>
+              <a href="/organize-pdf" class="hover:text-ink">Organize PDF</a>
+              <a href="/crop-pdf" class="hover:text-ink">Crop PDF</a>
+              <a href="/compress-pdf" class="hover:text-ink">Compress PDF</a>
+              <a href="/repair-pdf" class="hover:text-ink">Repair PDF</a>
+            </div>
+          </div>
+          <div>
+            <p class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-ink uppercase">Edit &amp; Review</p>
+            <div class="flex flex-col gap-1.5">
+              <a href="/edit-pdf" class="hover:text-ink">Edit PDF</a>
+              <a href="/sign-pdf" class="hover:text-ink">Sign PDF</a>
+              <a href="/watermark-pdf" class="hover:text-ink">Watermark PDF</a>
+              <a href="/add-page-numbers" class="hover:text-ink">Page Numbers</a>
+              <a href="/redact-pdf" class="hover:text-ink">Redact PDF</a>
+              <a href="/compare-pdf" class="hover:text-ink">Compare PDF</a>
+              <a href="/pdf-to-markdown" class="hover:text-ink">PDF to Markdown</a>
+            </div>
+          </div>
+          <div>
+            <p class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-ink uppercase">Security</p>
+            <div class="flex flex-col gap-1.5">
+              <a href="/protect-pdf" class="hover:text-ink">Protect PDF</a>
+              <a href="/unlock-pdf" class="hover:text-ink">Unlock PDF</a>
+              <a href="/pdf-tools" class="hover:text-ink">All PDF Tools</a>
+              <a href="/image-tools" class="hover:text-ink">All Image Tools</a>
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-[11px] text-ink-muted">
+          <p>17 local studios · Files stay in the browser</p>
           <span class="font-mono tabular-nums">© 2026 allmytools.app</span>
         </div>
       </div>

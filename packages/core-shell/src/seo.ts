@@ -38,7 +38,7 @@ export function buildWebSiteJsonLd(itemList: Array<{ name: string; url: string }
       },
       {
         '@type': 'ItemList',
-        name: 'allmytools.app Phase 1 Local-First Tools',
+        name: 'allmytools.app Local Image & PDF Tools',
         numberOfItems: itemList.length,
         itemListElement: itemList.map((item, idx) => ({
           '@type': 'ListItem',

@@ -61,7 +61,7 @@ test.describe('Zero-Upload Cryptographic Egress & Strict CSP Verification', () =
 
     // 1. Homepage check
     await page.goto('/', { waitUntil: 'networkidle' });
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Runs 100% on your device');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('stay on your device');
 
     // 2. Real Target-200KB PDF Compression (1.08 MB -> <= 200 KB)
     await page.goto('/compress-pdf-to-200kb', { waitUntil: 'networkidle' });
