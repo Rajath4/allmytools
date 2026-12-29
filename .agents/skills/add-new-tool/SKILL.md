@@ -72,3 +72,4 @@ Run the `verify-and-polish-release` skill:
 1. Build with Node 24 (`ASTRO_TELEMETRY_DISABLED=1`), patch CSP hashes, and pass `scripts/check-budgets.mjs` (confirm new UI island chunk `<= 35 KB gz`, CSS `<= 14 KB gz`, HTML `<= 18 KB gz`).
 2. Pass `vitest run`.
 3. Pass Playwright `verify-zero-egress.spec.ts` & `full-suite.spec.ts` (0 uploads on local tools; scoped first-party zero-retention API + explicit UI disclosure on approved `hybrid`/`server` tools; 0 third-party calls, 0 CSP violations, 0 console errors), and visually inspect desktop (Light/Dark) + mobile 390px screenshots.
+4. **Auto-Commit:** Once all checks pass, inspect `git status --short`, stage the scoped files, and create a Conventional Commit (`feat(<id>): ...`) automatically before finishing.

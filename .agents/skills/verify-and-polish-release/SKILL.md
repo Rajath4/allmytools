@@ -82,3 +82,9 @@ Inspect all captured screenshots directly with `read_file`:
 - Mobile 390px viewport (verify thumb-zone CTAs, crisp spacing, no double badges, no overflow)
 
 If ANY visual, alignment, contrast, or UX flaw appears, fix it, re-run Steps 2–5, and re-inspect the refreshed screenshots until spotless.
+
+## 6. Auto-Commit Completed Implementation
+
+Once Steps 2–5 pass with zero failures:
+1. Run `git status --short` and verify no untracked temp files, test artifacts, or secrets are present.
+2. Stage only the scoped files and create a clear Conventional Commit (`feat(...)`, `fix(...)`, `docs(...)`, `refactor(...)`, `chore(...)`) automatically so every completed implementation is cleanly recorded in Git history.

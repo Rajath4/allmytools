@@ -75,3 +75,4 @@ Before opening or merging a PR, verify every item below passes locally:
 - [ ] `pnpm run test:e2e` passes Playwright Chromium zero-egress & studio verification against `scripts/serve-dist.mjs` (0 uploads, 0 third-party hosts, 0 query strings on `/models/*` `/wasm/*` `/ort/*`, 0 CSP violations, 0 console/page errors).
 - [ ] Visually verified in **Desktop Light**, **Desktop Dark**, and **Mobile 390px** viewports (no horizontal overflow, 44×44px touch targets, clear contrast, no clipped badges/controls).
 - [ ] Updated `docs/` or `AGENTS.md` if you introduced a new invariant, package, or tool family.
+- [ ] **Auto-Committed:** Every completed, verified implementation is staged cleanly (no temp files or secrets) and committed with a Conventional Commit message (`feat(...)`, `fix(...)`, `docs(...)`, `chore(...)`).

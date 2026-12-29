@@ -53,6 +53,7 @@ Every PR/build MUST pass `node scripts/check-budgets.mjs` and Playwright zero-eg
 4. **Hardened SHA-256 CSP:** `scripts/patch-csp-hashes.mjs` locks exact SHA-256 hashes of inline scripts into `apps/web/dist/_headers` (no `'unsafe-inline'` in `script-src`). Never introduce dynamic inline scripts or `eval`/`new Function`. Always verify E2E via `scripts/serve-dist.mjs`, which enforces `dist/_headers`.
 5. **Preact 11 Modal State Reset:** Mount modal inner components conditionally (`if (!open) return null; return <Dialog />`) rather than clearing input state in `useEffect([open])`, avoiding mount-time typing race conditions.
 6. **Build & Test Environment Flags:** Set `ASTRO_TELEMETRY_DISABLED=1` when building in sandboxed environments; if `/Users/<user>/Library/Caches/ms-playwright` is non-writable, set `PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright`.
+7. **Auto-Commit After Every Completed Implementation:** Immediately after each feature, tool, bug fix, refactor, or doc/rule update is complete and verified (relevant build/checks/tests green), automatically inspect `git status --short`, stage only the scoped files (never temp artifacts, secrets, or ignored binaries), and create a concise Conventional Commit (`feat(...)`, `fix(...)`, `docs(...)`, `chore(...)`). Never leave completed, verified work uncommitted at the end of a task.
 
 ## 6. Deep Reference Map
 

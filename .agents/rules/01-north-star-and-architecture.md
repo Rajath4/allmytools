@@ -44,3 +44,7 @@ Every tool MUST export a declarative `ToolManifest` registered in `packages/core
 ## Phase 2 Additive Expansion Rule
 
 The enterprise shell, design system, Worker RPC bridge, OPFS cache/handoff, SEO generator, i18n router, and CSP boundary are complete. New utilities MUST be added strictly as self-contained packages under `tools/<id>/` and registered via `ToolRegistry` + `ToolStudioRouter` without re-architecting the core shell.
+
+## Git Auto-Commit Rule
+
+Automatically commit changes as soon as each implementation, fix, or doc/rule update is completed and verified (build/tests passing for the changed scope). Always check `git status --short`, stage only scoped files (never stray temp files, secrets, or ignored binaries), and write a clear Conventional Commit message (`feat(...)`, `fix(...)`, `docs(...)`, `refactor(...)`, `chore(...)`) so completed work is never left uncommitted.
