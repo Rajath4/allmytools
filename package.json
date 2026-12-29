@@ -10,6 +10,8 @@
   "scripts": {
     "dev": "pnpm --filter @allmytools/web dev",
     "build": "node scripts/copy-runtime-assets.mjs && pnpm --filter @allmytools/web build && node scripts/patch-csp-hashes.mjs",
+    "deploy": "pnpm run build && pnpm run check:budgets && pnpm --filter @allmytools/web deploy",
+    "deploy:dry-run": "pnpm --filter @allmytools/web deploy:dry-run",
     "preview": "node scripts/serve-dist.mjs",
     "copy:assets": "node scripts/copy-runtime-assets.mjs",
     "fetch:models": "node scripts/fetch-models.mjs",

@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -126,3 +127,45 @@ jobs:
           name: playwright-test-results
           path: test-results/
           retention-days: 7
+
+  deploy-cloudflare:
+    name: Deploy to Cloudflare Workers (Static Assets)
+    needs: [build-budgets-unit, e2e-zero-egress]
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js (.nvmrc)
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Prepare runtime assets and fixtures
+        run: |
+          pnpm run copy:assets
+          pnpm run generate:samples
+
+      - name: Build static site and patch SHA-256 CSP hashes
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: pnpm run build
+
+      - name: Enforce production budgets before deploy
+        run: pnpm run check:budgets
+
+      - name: Deploy to Cloudflare Workers Static Assets
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: apps/web
+          packageManager: pnpm

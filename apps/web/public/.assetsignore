@@ -1,0 +1,8 @@
+# Exclude files exceeding Cloudflare Workers Static Assets 25 MiB per-file limit.
+# These immutable artifacts are served from Cloudflare R2 (https://models.allmytools.app)
+# with Cache-Control: public, max-age=31536000, immutable ($0 egress).
+# Local dev and Playwright E2E continue serving them from apps/web/dist/.
+models/*.onnx
+ort/ort-wasm-simd-threaded.jsep.wasm
+ort/ort-wasm-simd-threaded.asyncify.wasm
+_astro/ort-wasm-simd-threaded.*.wasm
