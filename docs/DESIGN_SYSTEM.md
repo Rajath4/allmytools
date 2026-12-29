@@ -1,62 +1,86 @@
-# Design System & UI Wireframes — allmytools.app
+# Design System & Product Architecture — allmytools.app
 
-## 1. Visual Identity & Design Tokens
-
-The interface blends **Swiss utilitarian clarity** (clean geometric grids, 1px hairline borders, high-contrast typography, zero ad clutter) with **futuristic local-compute cues** (live compute telemetry pills, 60fps split-slider canvases, and cryptographic zero-upload proof).
-
-| Token | Light Mode (Default) | Dark Mode (`.dark`) | Purpose |
-| --- | --- | --- | --- |
-| Canvas Background | `#FFFFFF` | `#0B0F19` | Primary page background |
-| Elevated Panel | `#F8FAFC` | `#111827` | Studio drawers, cards, table headers |
-| Hairline Border | `#E2E8F0` | `#1E293B` | Crisp 1px structural dividers |
-| Primary Ink | `#0F172A` (17.9:1 AAA) | `#F8FAFC` (17.7:1 AAA) | Headlines, primary labels |
-| Secondary Ink | `#334155` (>10:1 AAA) | `#CBD5E1` (>11:1 AAA) | Body copy, subtitles |
-| Functional Teal | `#0D9488` | `#14B8A6` | Local readiness, Privacy Shield, primary CTAs, split-slider handle |
-| Functional Indigo | `#4F46E5` | `#6366F1` | Active GPU/WASM compute progress & re-run actions |
-
-- **Zero-Flash Theme Restoration:** An inline `< 0.5 KB` `<head>` script reads `localStorage.getItem('amt-theme')` + `prefers-color-scheme` synchronously before first paint.
-- **Tabular Numerals:** Apply `tabular-nums` on every file size, KB delta, DPI selector, pass counter, percentage, and SHA-256 checksum.
+> **Identity:** **Monolith & Signal** — Swiss-industrial optical precision. Matte calibrated neutrals so user photos and documents stay color-accurate, deep Carbon primary triggers, one disciplined Signal Vermilion instrumentation accent, and zero decorative clutter.
 
 ---
 
-## 2. Canonical Studio Wireframes (Screens 1–4)
+## 1. Color Ergonomics & Research Basis
 
-### Screen 1 — Global Homepage & Command Hub (`/`)
-- **Sticky Top Bar (`46px`):** Brand mark (`allmytools.app`) | Center Command Search button (`Search tools or presets… [⌘K]`) | Live Execution Trust pill (`● 0 Bytes Uploaded` on local-first tools → opens Privacy Audit Drawer; explicit `Cloud-Assisted · Zero-Retention` disclosure pill on any approved `hybrid`/`server` route so users always know before a file leaves their device) | Language selector (`EN/ES/DE/FR/PT/HI/JA`) | Light/Dark theme toggle.
-- **Above-the-Fold Hero:** High-contrast headline (`Every file tool you need. Runs 100% on your device.`) + subtitle (`Zero uploads · Zero watermarks · Instant WebGPU & WASM execution`).
-- **Universal Smart Dropzone (`min-h-[276px]` for CLS = 0.00):** Auto-MIME routing (dropping images routes straight to `/remove-background`; dropping 2+ PDFs routes to `/merge-pdf`; dropping 1 PDF offers instant 1-click studio selection) + `Try Sample Image` & `Try Sample PDF`.
-- **Flagship 3-Column Strip + All 10 Utilities Grid + 18 Popular Presets + 4-Metric Engineering KPI Bar + Footer Privacy Verification Bar.**
+1. **Optical Neutral Canvas (Simultaneous Contrast Protection):**
+   Blue-tinted UI grays (like default Tailwind `slate` or `#0B0F19`) bias human white-balance perception during photo cutouts and print proofing. `allmytools.app` uses near-achromatic architectural paper (`#FAFAF9` / `#FFFFFF`) in Light Mode and matte carbon graphite (`#0C0C0B` / `#141413`) in Dark Mode so >94% of the viewport stays chromatically silent.
+2. **Anti-Halation Dark Mode:**
+   Pure `#FFFFFF` text on `#000000` creates retinal bloom during sustained work. Primary dark-mode ink is capped at softened alabaster `#F2F2EE` on `#0C0C0B` (`17.44:1` WCAG AAA).
+3. **Functional Accent Scarcity (`<= 5%` visual field):**
+   - **Carbon Monochrome (`--amt-action`)** owns primary executable CTAs (`Select Files`, `Download PNG`, `Merge & Download PDF`) at `17:1+` contrast.
+   - **Signal Vermilion (`--amt-accent`: `#C83E14` light / `#F26336` dark)** is reserved exclusively for active precision controls: `:focus-visible` outlines, drag-active dropzone beams, split-slider hairlines, active option borders, range thumbs, and progress fills.
+   - **Verified Local Emerald (`--amt-verified`: `#157A3C` light / `#34D399` dark)** is reserved strictly for hardware-LED local verification (`0 B Uploaded`), SHA-256 passes, and compression savings.
+   - **Advisory Amber (`--amt-warn`)** and **Destructive Crimson (`--amt-danger`)** remain strictly semantic.
 
-### Screen 2 — AI Background Remover Studio (`/remove-background`)
-- **Sub-Header Telemetry Bar:** File dimensions + live compute pill (`WASM SIMD · ormbg-q8` / `WebGPU`).
-- **Left/Center Workspace (`lg:col-span-8` ~66%):** Toggle between 60fps **Before / After Split-Slider** (checkerboard alpha backdrop + draggable Teal handle) and **Brush Refine** canvas with floating bottom toolbar (`[E] Erase | [R] Restore | [M] Mask | Size 4–120px | Zoom | Undo/Redo/Reset`).
-- **Right Inspector (`lg:col-span-4` ~33%, Progressive Disclosure):**
-  - Always visible: Background Fill swatches (`Alpha`, `White`, `Dark`, `Studio`, `Blur`, `+ Image`) + primary CTA (`Download PNG (Free HD)`).
-  - Collapsible Pro Accordions: `AI Model Quality` (ORMBG q8 vs BiRefNet 2K), `Edge Refinement` (Foreground Color Decontamination, Choke, Feather, Brush Feather), `Smart Preset & Auto-Crop` (Original, Amazon 2000×2000, US/EU Passport, LinkedIn 800×800, Padding), `Export Format` (PNG / WebP / JPG).
-- **Bottom Batch Queue & Chaining:** 20-image filmstrip + `Download All (.ZIP)` + zero-copy `Continue with: Image to PDF`.
-
-### Screen 3 — Core PDF Studio (`/merge-pdf`, `/compress-pdf`, `/organize-pdf`, `/split-pdf`)
-- **Top Action Toolbar:** `+ Add PDFs / Images | Sort A–Z | + Blank Page | Rotate All 90° | Select Odd | Select Even`.
-- **Left Visual Page Grid (`lg:col-span-8`):** Virtualized `pdfjs-dist` thumbnails with drag-and-drop reorder, hover controls (Rotate 90°, Delete), and direct image-file dropping as PDF pages.
-- **Right Output Pipeline Drawer (`lg:col-span-4`):** Live Estimated Size delta (`1.1 MB → ~976 KB`, bookmarks kept) + primary Teal CTA + collapsible `Compression` & `Security & Structure` (Keep `/Outlines`, Strip Info + XMP, Optional AES-256 Lock).
-
-### Screen 4 — Programmatic SEO Preset (`/compress-pdf-to-200kb`) & Mobile 390px Layout
-- **Desktop Preset:** Breadcrumbs → Preset Badge (`TARGET: <= 200 KB`) → H1 → Above-the-fold dropzone pre-locked to 200KB → Bespoke Reference Table (`200KB Visa & ATS Portal Standards`) → 3-Step Local Guide → Edge Cases & Q&A → Related Presets & Related Tools mesh.
-- **Mobile 390px:** Compact 46px header (`0 B` pill + search icon + lang + theme), single-column stacked workspace, thumb-zone primary CTA, zero horizontal overflow (`scrollWidth <= innerWidth`).
+| Token | Light Mode (Daylight Studio) | Dark Mode (Precision Obsidian) | Verified Contrast | Purpose |
+| --- | --- | --- | --- | --- |
+| `--amt-canvas` | `#FAFAF9` | `#0C0C0B` | Base | Primary page ground |
+| `--amt-surface` | `#FFFFFF` | `#141413` | L1 lift | Dropzone, studio workspaces, inspector cards, dialogs |
+| `--amt-surface-subtle` | `#F3F3F0` | `#1C1C1A` | L2 inset | Segmented tracks, table headers, hover wells |
+| `--amt-surface-muted` | `#E8E8E3` | `#262623` | L3 inset | Pressed neutral states, neutral tags |
+| `--amt-border` | `#E4E4DF` | `#282825` | 1px | Hairline structural dividers |
+| `--amt-border-strong` | `#CECEC7` | `#3B3B36` | 1px | Input fields & hover boundaries |
+| `--amt-ink` | `#111110` | `#F2F2EE` | 18.1:1 / 17.4:1 AAA | Headlines, primary labels |
+| `--amt-ink-2` | `#4A4A46` | `#B3B3AC` | 8.9:1 / 8.7:1 AAA | Body prose, control labels |
+| `--amt-ink-muted` | `#666660` | `#8B8B84` | 5.8:1 / 5.4:1 AA+ | Metadata, captions, inactive tabs |
+| `--amt-action` | `#141413` (ink `#FAFAF9`) | `#F2F2EE` (ink `#111110`) | 18.1:1 / 17.4:1 AAA | Primary executable actions |
+| `--amt-accent` | `#C83E14` (ink `#FFFFFF`) | `#F26336` (ink `#111110`) | 5.05:1 / 5.95:1 AA+ | Focus ring, slider line, active states, progress |
+| `--amt-verified` | `#157A3C` | `#34D399` | 5.41:1 / 9.59:1 | Zero-upload LED, verified checksums, KB saved |
 
 ---
 
-## 3. Keyboard Shortcut Map & WCAG 2.2 AA/AAA
+## 2. Typography, Geometry & Motion
+
+- **Zero-Latency System Sans + Optical Alternates:** Precision system stack with `font-feature-settings: "cv02", "cv03", "cv04", "cv11"`, tight negative display tracking (`-0.03em` on H1), and `font-mono tabular-nums` strictly on measurements (bytes, px, DPI, KB deltas, percentages, shortcuts, SHA-256).
+- **Architectural Radius Scale:** `rounded-xl` (`12px`) for main studio containers/dropzone, `rounded-lg` (`8px`) for buttons, inputs, and cards, `rounded-md` (`6px`) for tabs, chips, and compact controls.
+- **Hardware-Snappy Motion:** `120ms cubic-bezier(0.2, 0, 0, 1)` transitions with full `@media (prefers-reduced-motion: reduce)` handling.
+- **Zero-Flash Theme Restoration:** Inline `< 0.5 KB` `<head>` script resolves `localStorage.getItem('amt-theme')` + `prefers-color-scheme` synchronously before first paint.
+
+---
+
+## 3. Canonical Screen Architecture
+
+### Screen 1 — Global Homepage & Universal Router (`/`)
+- **Sticky Top Bar (`48px`):** Swappable Brand Mark (`allmytools.app`) | Center `⌘K` Command Search | Live Status Pill (`● 0 B Uploaded` → Privacy Audit Drawer) | Language Selector (`EN/ES/DE/FR/PT/HI/JA`) | Light/Dark Toggle.
+- **Zero-Clutter Hero:** Crisp H1 + 1-line functional subtitle (zero decorative badges stacked above H1) placing the **Universal Smart Dropzone** (`min-h-[276px]`, optical drafting-dot backdrop) immediately above the fold.
+- **Primary Workspaces (3-Column) + All Tools Directory (10 Utilities) + Popular Presets** — zero internal engineering vanity strips, zero "Phase 1" labels.
+- **Compact Architectural Footer:** Brand statement + `Privacy Audit`, `Privacy Architecture`, `Offline Mode` + crawlable tool links.
+
+### Screen 2 — Unified Studio Anatomy (All 10 Utilities)
+- **Unified `<StudioHeader>`:** Left shows active file telemetry (`filename · dims/pages · size`) or concise pre-drop specs; right shows `<TelemetryPill>` + consistent 1-click **`Reset`** trigger whenever files are loaded.
+- **Pre-Drop Workbench:** Fixed-height `<Dropzone>` (`CLS = 0.00`) with primary Carbon CTA (`Select Images` / `Select PDF`) and 1-click local `"Try Sample ..."` loader. Never duplicates preset header badges.
+- **Active Workspace:** `lg:col-span-8` interactive canvas / virtualized page grid paired with `lg:col-span-4` inspector (or centered `max-w-xl` card for Protect/Unlock), unlocked pro controls inside `<CollapsibleSection>`, accessible `<ProgressBanner>`, `<AlertBanner>`, and post-completion `<ChainBar>` (`Continue in:`).
+
+### Screen 3 — Programmatic SEO Presets & Mobile 390px
+- **Desktop Preset (`/compress-pdf-to-200kb`, `/remove-background-amazon`, etc.):** Breadcrumbs → single Preset Spec tag → H1 → pre-locked studio → Bespoke Specification Table → 3-Step Guide → Edge Cases & Q&A → Related Presets & Tools mesh.
+- **Mobile 390px:** Compact 48px bar (`● 0 B` + search icon + lang + theme), single-column stacked workspace, `>= 40px` touch targets, always-tappable card controls (never hidden behind hover-only CSS), `scrollWidth <= innerWidth`.
+
+---
+
+## 4. Brand Icon Swap Architecture
+
+Until the final custom app icon is locked, the placeholder architectural monogram lives strictly in 3 synced files:
+1. `apps/web/public/icons/icon.svg`
+2. `packages/ui-primitives/src/BrandMark.tsx`
+3. `apps/web/src/layouts/ShellLayout.astro` (inline header `<svg>`)
+
+---
+
+## 5. Keyboard Shortcut Map & WCAG 2.2 AA/AAA
 
 | Shortcut | Action |
 | --- | --- |
 | `⌘K` / `Ctrl+K` | Open global Command Palette |
 | `Esc` | Close Command Palette, Privacy Audit Drawer, or Unlock Modal |
-| `Ctrl+V` / `⌘V` | Paste clipboard images or PDFs into active dropzone |
-| `E` / `R` / `M` | Switch to Erase brush / Restore brush / Mask Overlay in BG Remover |
+| `⌘V` / `Ctrl+V` | Paste clipboard images or PDFs into active dropzone |
+| `E` / `R` / `M` / `G` | Erase / Restore / Mask Overlay / Original Ghost in Background Remover |
 | `[` / `]` | Decrease / increase brush size (`4–120px`) |
+| `Space + Drag` | Pan zoomed canvas |
 | `←` / `→` | Adjust Before/After Split-Slider when focused |
 | `Shift+Click` | Range multi-select pages in Organize PDF |
 | `⌘Z` / `⌘Shift+Z` | Undo / Redo alpha matte or PDF page edits |
-
-- **Accessibility:** 7:1 AAA primary ink contrast in Light & Dark modes, `2px solid #0D9488` `:focus-visible` rings, `aria-live="polite"` worker status announcements, `role="dialog"` + `aria-modal="true"` on overlays, and `@media (prefers-reduced-motion: reduce)` handling.
+| `⌘C` | Copy full-resolution PNG cutout to clipboard |

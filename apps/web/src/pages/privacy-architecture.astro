@@ -7,31 +7,31 @@ const page = TRUST_PAGES.find((p) => p.slug === 'privacy-architecture')!;
 ---
 
 <ShellLayout title={page.title} description={page.metaDescription} canonicalPath={page.path}>
-  <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 space-y-8">
+  <div class="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6">
     <div>
-      <nav aria-label="Breadcrumb" class="mb-3 text-xs text-slate-600 dark:text-slate-400">
-        <a href="/" class="hover:text-teal-700">allmytools.app</a> / <span class="font-medium text-slate-900 dark:text-slate-100">Privacy Architecture</span>
+      <nav aria-label="Breadcrumb" class="mb-3 text-xs text-ink-muted">
+        <a href="/" class="hover:text-ink">allmytools.app</a> / <span class="font-medium text-ink">Privacy Architecture</span>
       </nav>
-      <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50">{page.h1}</h1>
-      <p class="mt-2 max-w-3xl text-sm text-slate-600 dark:text-slate-300">{page.metaDescription}</p>
+      <h1 class="text-3xl font-bold tracking-[-0.025em] text-ink">{page.h1}</h1>
+      <p class="mt-2 max-w-3xl text-sm text-ink-2">{page.metaDescription}</p>
     </div>
 
     <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-      <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
-        <h2 class="text-sm font-bold text-slate-900 dark:text-slate-50">Strict CSP Enforcement</h2>
-        <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-          HTTP Content-Security-Policy restricts connections strictly to <code class="font-mono text-[11px]">'self'</code>, <code class="font-mono text-[11px]">models.allmytools.app</code>, <code class="font-mono text-[11px]">blob:</code>, and <code class="font-mono text-[11px]">data:</code>. Zero third-party analytics or ad pixels exist.
+      <div class="rounded-xl border border-line bg-surface p-5">
+        <h2 class="text-sm font-semibold text-ink">Strict CSP Enforcement</h2>
+        <p class="mt-1.5 text-xs leading-relaxed text-ink-2">
+          HTTP Content-Security-Policy restricts connections strictly to <code class="font-mono text-[11px] text-ink">'self'</code>, <code class="font-mono text-[11px] text-ink">models.allmytools.app</code>, <code class="font-mono text-[11px] text-ink">blob:</code>, and <code class="font-mono text-[11px] text-ink">data:</code>. Zero third-party analytics or ad pixels exist.
         </p>
       </div>
-      <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
-        <h2 class="text-sm font-bold text-slate-900 dark:text-slate-50">SHA-256 Binary Verification</h2>
-        <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-          Every fetched ONNX model and WASM runtime binary is hashed via <code class="font-mono text-[11px]">crypto.subtle.digest('SHA-256')</code> against build-time checksums before execution.
+      <div class="rounded-xl border border-line bg-surface p-5">
+        <h2 class="text-sm font-semibold text-ink">SHA-256 Binary Verification</h2>
+        <p class="mt-1.5 text-xs leading-relaxed text-ink-2">
+          Every fetched ONNX model and WASM runtime binary is hashed via <code class="font-mono text-[11px] text-ink">crypto.subtle.digest('SHA-256')</code> against build-time checksums before execution.
         </p>
       </div>
-      <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
-        <h2 class="text-sm font-bold text-slate-900 dark:text-slate-50">Zero-Egress CI Gate</h2>
-        <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+      <div class="rounded-xl border border-line bg-surface p-5">
+        <h2 class="text-sm font-semibold text-ink">Zero-Egress CI Gate</h2>
+        <p class="mt-1.5 text-xs leading-relaxed text-ink-2">
           Automated Playwright checks process real images and PDFs while intercepting every network packet—failing immediately if any outbound upload or third-party origin fires.
         </p>
       </div>

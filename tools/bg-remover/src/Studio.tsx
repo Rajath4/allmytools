@@ -6,7 +6,8 @@ import {
   Dropzone,
   SplitSlider,
   CollapsibleSection,
-  TelemetryPill,
+  StudioHeader,
+  AlertBanner,
   ProgressBanner,
   ChainBar,
   triggerBlobDownload,
@@ -76,10 +77,10 @@ const STUDIO_GRADIENTS: GradientSpec[] = [
 
 const SOLID_SWATCHES = [
   { hex: '#ffffff', label: 'White' },
-  { hex: '#0f172a', label: 'Obsidian' },
-  { hex: '#e2e8f0', label: 'Studio' },
-  { hex: '#fef3c7', label: 'Cream' },
-  { hex: '#0d9488', label: 'Teal' },
+  { hex: '#141413', label: 'Carbon' },
+  { hex: '#e8e8e3', label: 'Studio Gray' },
+  { hex: '#f5efe6', label: 'Warm Paper' },
+  { hex: '#c83e14', label: 'Vermilion' },
 ];
 
 const EXTRA_SAMPLES = [
@@ -320,18 +321,11 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
   const initPaddingPct = typeof initialConfig?.paddingPct === 'number' ? initialConfig.paddingPct : 15;
   const initFmt = ((initialConfig?.format as string) || 'png') as 'png' | 'webp' | 'jpg';
 
-  const hasPresetLock =
-    initBgTab !== 'transparent' ||
-    initCrop !== 'original' ||
-    initOutlineEnabled ||
-    initShadowPreset !== 'none';
-
   const [items, setItems] = useState<ProcessedItem[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [progress, setProgress] = useState<{ percent: number; message: string; telemetry?: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [telemetryLabel, setTelemetryLabel] = useState('Detecting GPU / WASM…');
-  const [hwWebGpu, setHwWebGpu] = useState<boolean | null>(null);
 
   // AI Engine & Refinement controls
   const [modelPref, setModelPref] = useState<BgModelPreference>('auto');
@@ -400,9 +394,8 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
     rpc
       .call<{ webgpu: boolean; gpuLabel: string; recommendedModel: ResolvedModelId }>('probeCapabilities', {})
       .then((cap) => {
-        setHwWebGpu(cap.webgpu);
         setTelemetryLabel(
-          cap.webgpu ? `${cap.gpuLabel} · BiRefNet HD Ready` : 'WASM SIMD · ORMBG Fast Ready'
+          cap.webgpu ? `${cap.gpuLabel} · BiRefNet Ready` : 'WASM SIMD · ORMBG Ready'
         );
         // Zero-network silent pre-warm if model is already cached in OPFS (instant ~2s first cutout)
         window.setTimeout(() => {
@@ -411,7 +404,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
             .then((warm) => {
               if (warm.warmed && warm.verifiedEngine) {
                 recordVerifiedEngine(warm.verifiedEngine);
-                const label = warm.modelId === 'birefnet-lite-fp16' ? 'BiRefNet HD Warm' : 'ORMBG Warm';
+                const label = warm.modelId === 'birefnet-lite-fp16' ? 'BiRefNet Warm' : 'ORMBG Warm';
                 setTelemetryLabel(`${cap.webgpu ? cap.gpuLabel : 'WASM SIMD'} · ${label}`);
               }
             })
@@ -420,8 +413,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
       })
       .catch(() => {
         const profile = detectDeviceProfile();
-        setHwWebGpu(profile.supportsWebGPU);
-        setTelemetryLabel(profile.supportsWebGPU ? 'WebGPU · BiRefNet HD Ready' : 'WASM SIMD · ORMBG Ready');
+        setTelemetryLabel(profile.supportsWebGPU ? 'WebGPU · BiRefNet Ready' : 'WASM SIMD · ORMBG Ready');
       });
 
     // Handle early dropped files before hydration finished
@@ -865,7 +857,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
       const g = STUDIO_GRADIENTS.find((s) => s.id === gradientId) || STUDIO_GRADIENTS[0];
       return { backgroundStyle: `linear-gradient(${gradientAngle}deg, ${g.stops[0]}, ${g.stops[1]})`, backdropClass: '' };
     }
-    if (bgTab === 'blur' || bgTab === 'custom') return { backgroundStyle: undefined, backdropClass: 'bg-slate-100 dark:bg-slate-900' };
+    if (bgTab === 'blur' || bgTab === 'custom') return { backgroundStyle: undefined, backdropClass: 'bg-surface-subtle' };
 
     switch (qaBackdrop) {
       case 'checker-dark':
@@ -881,27 +873,28 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
     }
   }, [bgTab, solidColor, gradientId, gradientAngle, qaBackdrop]);
 
+  const handleResetWorkspace = () => {
+    for (const it of items) URL.revokeObjectURL(it.originalUrl);
+    setItems([]);
+    setActiveId(null);
+    setError(null);
+  };
+
   return (
     <div class="space-y-4">
-      {/* Sub-header live WebGPU / WASM compute telemetry bar */}
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-medium text-slate-600 tabular-nums dark:text-slate-400">
-          {activeItem
+      <StudioHeader
+        meta={
+          activeItem
             ? `${activeItem.file.name} · ${activeItem.width}×${activeItem.height}px (${formatBytes(activeItem.file.size)})`
-            : 'Free full-resolution HD · BiRefNet WebGPU + ORMBG · Zero credits'}
-        </span>
-        <TelemetryPill label={telemetryLabel} tone={progress ? 'compute' : 'ready'} />
-      </div>
+            : 'Native resolution · Hair decontamination · Local WebGPU / WASM'
+        }
+        telemetryLabel={telemetryLabel}
+        telemetryTone={progress ? 'compute' : 'ready'}
+        onReset={activeItem ? handleResetWorkspace : undefined}
+      />
 
       {progress && <ProgressBanner percent={progress.percent} message={progress.message} telemetry={progress.telemetry} />}
-      {error && (
-        <div
-          role="alert"
-          class="rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200"
-        >
-          {error}
-        </div>
-      )}
+      {error && <AlertBanner tone="error">{error}</AlertBanner>}
 
       {!activeItem ? (
         <div class="space-y-3">
@@ -910,16 +903,9 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
             multiple
             maxFileSizeMB={maxSizeMB}
             maxBatchCount={20}
-            badgeText={
-              hasPresetLock
-                ? undefined
-                : hwWebGpu === false
-                  ? 'FULL NATIVE HD · ORMBG WASM'
-                  : 'FULL NATIVE HD · BIREFNET WEBGPU'
-            }
-            title="Drop up to 20 images here — or paste Ctrl+V"
-            subtitle="JPG, PNG, WebP, AVIF, BMP · Zero uploads · Multi-level hair decontamination + Magic Edge Brush"
-            ctaLabel="Choose Images Locally"
+            title="Drop up to 20 images here, or paste (Ctrl+V)"
+            subtitle="JPG, PNG, WebP, AVIF, BMP · Native resolution with edge-aware refinement"
+            ctaLabel="Select Images"
             sampleLabel="Try Sample Portrait"
             sampleUrl="/samples/sample-portrait.jpg"
             sampleName="sample-portrait.jpg"
@@ -928,14 +914,14 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
           />
 
           {/* 1-click real photo sample gallery for instant quality verification */}
-          <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-600 dark:text-slate-400">
-            <span class="font-medium">Or test on real photos:</span>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-ink-muted">
+            <span class="font-medium">Sample assets:</span>
             {EXTRA_SAMPLES.map((s) => (
               <button
                 key={s.url}
                 type="button"
                 onClick={() => handleLoadSampleUrl(s.url, s.name)}
-                class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:border-teal-500 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-400"
+                class="inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink-2 transition-colors duration-100 hover:border-accent hover:text-ink"
               >
                 <img src={s.url} alt="" class="h-4 w-4 rounded-xs object-cover" loading="lazy" />
                 {s.label}
@@ -946,24 +932,22 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
       ) : (
         <div class="space-y-4">
           {activeItem.safariScaled && (
-            <div class="rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
-              Safari 16 MP Safe Mode: Image was automatically scaled to {activeItem.width}×{activeItem.height}px to avoid iOS canvas memory limits.
-            </div>
+            <AlertBanner tone="warn">
+              Safari 16 MP guard: Image scaled to {activeItem.width}×{activeItem.height}px to stay within iOS canvas memory limits.
+            </AlertBanner>
           )}
 
           {activeItem.fallbackNote && (
-            <div class="rounded-lg border border-indigo-200 bg-indigo-50/70 px-3.5 py-2 text-xs text-indigo-900 dark:border-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-200">
-              {activeItem.fallbackNote}
-            </div>
+            <AlertBanner tone="info">{activeItem.fallbackNote}</AlertBanner>
           )}
 
-          {/* Two-panel Pro Studio: 66% Interactive Canvas / 34% Inspector */}
+          {/* Two-panel Studio: 66% Interactive Canvas / 34% Inspector */}
           <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
             {/* Left/Center Canvas (8/12) */}
             <div class="space-y-3 lg:col-span-8">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 {/* View mode switcher */}
-                <div class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs font-medium dark:border-slate-700 dark:bg-slate-800">
+                <div class="inline-flex rounded-lg border border-line bg-surface-subtle p-0.5 text-xs font-medium">
                   {[
                     { id: 'split', label: 'Before / After' },
                     { id: 'cutout', label: 'Cutout' },
@@ -973,10 +957,10 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                       key={tab.id}
                       type="button"
                       onClick={() => setViewMode(tab.id as 'split' | 'cutout' | 'brush')}
-                      class={`cursor-pointer rounded-md px-3 py-1 transition ${
+                      class={`min-h-[30px] cursor-pointer rounded-md px-3 py-1 transition-colors duration-100 ${
                         viewMode === tab.id
-                          ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-900 dark:text-white'
-                          : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                          ? 'bg-surface text-ink shadow-xs'
+                          : 'text-ink-muted hover:text-ink'
                       }`}
                     >
                       {tab.label}
@@ -988,15 +972,15 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                 <div class="flex flex-wrap items-center gap-2">
                   {bgTab === 'transparent' && (
                     <div
-                      class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 dark:border-slate-700 dark:bg-slate-900"
+                      class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1.5"
                       title="Preview backdrop (does not affect transparent PNG export)"
                     >
-                      <span class="mr-1 text-[10px] font-semibold text-slate-500 uppercase">QA</span>
+                      <span class="font-mono text-[10px] font-semibold text-ink-muted uppercase">Backdrop</span>
                       {[
                         { id: 'checker-light', label: 'Light checkerboard', cls: 'bg-checkerboard' },
                         { id: 'checker-dark', label: 'Dark checkerboard', cls: 'bg-checkerboard-dark' },
-                        { id: 'black', label: 'Pure black QA backdrop', cls: 'bg-black' },
-                        { id: 'white', label: 'Pure white QA backdrop', cls: 'bg-white' },
+                        { id: 'black', label: 'Pure black backdrop', cls: 'bg-black' },
+                        { id: 'white', label: 'Pure white backdrop', cls: 'bg-white' },
                         { id: 'green', label: 'Chroma green edge check', cls: 'bg-green-500' },
                       ].map((bd) => (
                         <button
@@ -1007,15 +991,15 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                           onClick={() => setQaBackdrop(bd.id as QaBackdrop)}
                           class={`h-4 w-4 cursor-pointer rounded-full border ${bd.cls} ${
                             qaBackdrop === bd.id
-                              ? 'ring-2 ring-teal-500 ring-offset-1 dark:ring-offset-slate-900'
-                              : 'border-slate-300 dark:border-slate-600'
+                              ? 'ring-2 ring-accent ring-offset-1 ring-offset-surface'
+                              : 'border-line-strong'
                           }`}
                         />
                       ))}
                     </div>
                   )}
 
-                  <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                  <label class="inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-2.5 py-1 text-xs font-medium text-ink transition-colors duration-100 hover:border-ink/40">
                     + Add ({items.length}/20)
                     <input
                       type="file"
@@ -1028,20 +1012,6 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                       }}
                     />
                   </label>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      for (const it of items) URL.revokeObjectURL(it.originalUrl);
-                      setItems([]);
-                      setActiveId(null);
-                      setError(null);
-                    }}
-                    title="Clear workspace and start over with new images"
-                    class="cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:border-rose-400 hover:text-rose-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                  >
-                    New
-                  </button>
                 </div>
               </div>
 
@@ -1051,19 +1021,19 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                   beforeUrl={activeItem.originalUrl}
                   afterUrl={splitAfterUrl}
                   beforeLabel="Original"
-                  afterLabel={bgTab === 'transparent' ? 'Alpha HD' : bgTab === 'blur' ? 'Bokeh Blur' : 'Cutout HD'}
+                  afterLabel={bgTab === 'transparent' ? 'Alpha' : bgTab === 'blur' ? 'Blur' : 'Cutout'}
                   backgroundStyle={qaPreviewProps.backgroundStyle}
                   backdropClass={qaPreviewProps.backdropClass || 'bg-checkerboard'}
                 />
               ) : viewMode === 'cutout' && cutoutPreviewUrl ? (
                 <div
                   data-testid="cutout-preview"
-                  class={`relative flex w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 ${
+                  class={`relative flex w-full items-center justify-center overflow-hidden rounded-xl border border-line ${
                     bgTab === 'transparent'
                       ? qaPreviewProps.backgroundStyle
                         ? ''
                         : qaPreviewProps.backdropClass
-                      : 'bg-slate-100/90 p-3 dark:bg-slate-950'
+                      : 'bg-surface-subtle p-3'
                   }`}
                   style={{
                     aspectRatio: '4 / 3',
@@ -1075,7 +1045,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                     src={holdingOriginal ? activeItem.originalUrl : cutoutPreviewUrl}
                     alt={holdingOriginal ? 'Original photo comparison' : 'Final cutout preview'}
                     class={`max-h-full max-w-full object-contain ${
-                      bgTab !== 'transparent' ? 'rounded-md shadow-md ring-1 ring-slate-900/10 dark:ring-white/10' : 'h-full w-full'
+                      bgTab !== 'transparent' ? 'rounded-md shadow-md ring-1 ring-black/10 dark:ring-white/10' : 'h-full w-full'
                     }`}
                     draggable={false}
                   />
@@ -1085,12 +1055,12 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                     onPointerUp={() => setHoldingOriginal(false)}
                     onPointerLeave={() => setHoldingOriginal(false)}
                     onPointerCancel={() => setHoldingOriginal(false)}
-                    class="absolute top-3 left-3 cursor-pointer rounded-md bg-slate-900/75 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-xs select-none transition hover:bg-slate-900"
+                    class="absolute top-3 left-3 cursor-pointer rounded-md bg-black/75 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-xs select-none transition hover:bg-black"
                   >
                     {holdingOriginal ? 'Showing Original' : 'Hold to Compare'}
                   </button>
                   {outputDims && (
-                    <span class="pointer-events-none absolute top-3 right-3 rounded-md bg-slate-900/75 px-2 py-0.5 text-[11px] font-semibold text-white tabular-nums backdrop-blur-xs">
+                    <span class="pointer-events-none absolute top-3 right-3 rounded-md bg-black/75 px-2 py-0.5 font-mono text-[11px] font-medium text-white tabular-nums backdrop-blur-xs">
                       {outputDims.w} × {outputDims.h} px
                     </span>
                   )}
@@ -1116,8 +1086,8 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                 />
               )}
 
-              {/* Floating Pro Brush & Refinement Toolbar */}
-              <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+              {/* Floating Brush & Refinement Toolbar */}
+              <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-surface px-3 py-2">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
@@ -1125,10 +1095,10 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                       setViewMode('brush');
                       setBrushMode('erase');
                     }}
-                    class={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+                    class={`min-h-[30px] cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold transition-colors duration-100 ${
                       viewMode === 'brush' && brushMode === 'erase'
-                        ? 'bg-rose-600 text-white'
-                        : 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200'
+                        ? 'bg-danger text-white'
+                        : 'border border-line text-ink-2 hover:border-line-strong hover:text-ink'
                     }`}
                   >
                     [E] Erase
@@ -1139,28 +1109,28 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                       setViewMode('brush');
                       setBrushMode('restore');
                     }}
-                    class={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+                    class={`min-h-[30px] cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold transition-colors duration-100 ${
                       viewMode === 'brush' && brushMode === 'restore'
-                        ? 'bg-teal-600 text-white'
-                        : 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200'
+                        ? 'bg-verified text-white'
+                        : 'border border-line text-ink-2 hover:border-line-strong hover:text-ink'
                     }`}
                   >
                     [R] Restore
                   </button>
                   <button
                     type="button"
-                    title="Color-aware smart brush: targets only pixels matching the color under your cursor"
+                    title="Color-aware brush: targets pixels matching the color under your cursor"
                     onClick={() => {
                       setViewMode('brush');
                       setSmartEdgeBrush((v) => !v);
                     }}
-                    class={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+                    class={`min-h-[30px] cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold transition-colors duration-100 ${
                       smartEdgeBrush
-                        ? 'bg-amber-500 text-slate-950'
-                        : 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200'
+                        ? 'border border-accent bg-accent-soft text-accent-text'
+                        : 'border border-line text-ink-2 hover:border-line-strong hover:text-ink'
                     }`}
                   >
-                    Magic Edge
+                    Edge-Aware
                   </button>
                   <button
                     type="button"
@@ -1170,10 +1140,10 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                       setShowMaskOverlay(false);
                       setShowOriginalGhost((v) => !v);
                     }}
-                    class={`cursor-pointer rounded-md px-2 py-1 text-xs font-semibold transition ${
+                    class={`min-h-[30px] cursor-pointer rounded-md px-2 py-1 text-xs font-semibold transition-colors duration-100 ${
                       showOriginalGhost && !showMaskOverlay
-                        ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
-                        : 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200'
+                        ? 'bg-action text-action-ink'
+                        : 'border border-line text-ink-2 hover:border-line-strong hover:text-ink'
                     }`}
                   >
                     [G] Ghost
@@ -1185,17 +1155,17 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                       setViewMode('brush');
                       setShowMaskOverlay((v) => !v);
                     }}
-                    class={`cursor-pointer rounded-md px-2 py-1 text-xs font-semibold transition ${
+                    class={`min-h-[30px] cursor-pointer rounded-md px-2 py-1 text-xs font-semibold transition-colors duration-100 ${
                       showMaskOverlay
-                        ? 'bg-indigo-600 text-white'
-                        : 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200'
+                        ? 'bg-accent text-accent-ink'
+                        : 'border border-line text-ink-2 hover:border-line-strong hover:text-ink'
                     }`}
                   >
                     [M] Mask
                   </button>
                 </div>
 
-                <div class="flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-300">
+                <div class="flex items-center gap-2 text-[11px] text-ink-2">
                   <label class="flex items-center gap-1.5">
                     <span>Size</span>
                     <input
@@ -1204,16 +1174,16 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                       max={120}
                       value={brushSize}
                       onInput={(e) => setBrushSize(Number(e.currentTarget.value))}
-                      class="w-16 accent-teal-600"
+                      class="w-16 accent-accent"
                     />
-                    <span class="w-6 tabular-nums">{brushSize}</span>
+                    <span class="w-6 font-mono tabular-nums">{brushSize}</span>
                   </label>
                   <label class="hidden items-center gap-1 sm:flex">
                     <select
                       aria-label="Canvas Zoom"
                       value={zoom}
                       onChange={(e) => setZoom(Number(e.currentTarget.value))}
-                      class="rounded border border-slate-200 bg-transparent px-1 py-0.5 text-[11px] tabular-nums dark:border-slate-700"
+                      class="rounded border border-line bg-surface-subtle px-1.5 py-0.5 font-mono text-[11px] text-ink tabular-nums"
                     >
                       <option value={50}>50%</option>
                       <option value={100}>100%</option>
@@ -1231,7 +1201,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                     onClick={handleUndo}
                     disabled={activeItem.historyIdx <= 0}
                     aria-label="Undo"
-                    class="cursor-pointer rounded p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-35 dark:text-slate-300 dark:hover:bg-slate-800"
+                    class="cursor-pointer rounded p-1.5 text-ink-2 hover:bg-surface-subtle hover:text-ink disabled:opacity-35"
                   >
                     <IconUndo size={15} />
                   </button>
@@ -1240,16 +1210,16 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                     onClick={handleRedo}
                     disabled={activeItem.historyIdx >= activeItem.history.length - 1}
                     aria-label="Redo"
-                    class="cursor-pointer rounded p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-35 dark:text-slate-300 dark:hover:bg-slate-800"
+                    class="cursor-pointer rounded p-1.5 text-ink-2 hover:bg-surface-subtle hover:text-ink disabled:opacity-35"
                   >
                     <IconRedo size={15} />
                   </button>
                   <button
                     type="button"
                     onClick={handleResetMask}
-                    title="Reset mask to AI output"
+                    title="Reset mask to model output"
                     aria-label="Reset mask"
-                    class="cursor-pointer rounded p-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                    class="cursor-pointer rounded p-1.5 text-ink-2 hover:bg-surface-subtle hover:text-ink"
                   >
                     <IconRotate size={15} />
                   </button>
@@ -1258,18 +1228,18 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
             </div>
 
             {/* Right Inspector Panel (4/12) */}
-            <aside class="flex flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-xs lg:col-span-4 dark:border-slate-800 dark:bg-slate-900">
-              {/* Primary 1-Click Background Studio */}
+            <aside class="flex h-fit flex-col rounded-xl border border-line bg-surface p-4 lg:col-span-4">
+              {/* Background Fill Controls */}
               <div>
-                <p class="mb-2 text-xs font-semibold tracking-wide text-slate-700 uppercase dark:text-slate-300">
-                  Background Studio
+                <p class="mb-2 font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
+                  Background
                 </p>
-                <div class="grid grid-cols-5 gap-1 rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-[11px] font-semibold dark:border-slate-700 dark:bg-slate-800">
+                <div class="flex items-center gap-0.5 rounded-lg border border-line bg-surface-subtle p-0.5 text-[11px] font-medium">
                   {(
                     [
                       ['transparent', 'Alpha'],
                       ['color', 'Color'],
-                      ['gradient', 'Grad'],
+                      ['gradient', 'Gradient'],
                       ['blur', 'Blur'],
                       ['custom', 'Photo'],
                     ] as const
@@ -1281,10 +1251,10 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                         if (id === 'custom' && !customBgImg) customBgInputRef.current?.click();
                         else setBgTab(id);
                       }}
-                      class={`cursor-pointer rounded-md py-1 transition ${
+                      class={`min-h-[28px] flex-1 cursor-pointer rounded-md px-1.5 py-1 whitespace-nowrap transition-colors duration-100 ${
                         bgTab === id
-                          ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-900 dark:text-white'
-                          : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                          ? 'bg-surface font-semibold text-ink shadow-xs'
+                          : 'text-ink-muted hover:text-ink'
                       }`}
                     >
                       {label}
@@ -1292,10 +1262,9 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                   ))}
                 </div>
 
-                {/* Quick visual swatches per tab */}
                 {bgTab === 'transparent' && (
-                  <p class="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
-                    True 32-bit RGBA alpha transparency. Switch QA dots above the canvas to inspect edges on light, dark, or green.
+                  <p class="mt-2 text-[11px] text-ink-muted">
+                    32-bit RGBA alpha transparency. Use the backdrop controls above the canvas to inspect edges.
                   </p>
                 )}
 
@@ -1308,15 +1277,15 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                           type="button"
                           title={sw.label}
                           onClick={() => setSolidColor(sw.hex)}
-                          class={`h-7 w-7 cursor-pointer rounded-lg border transition ${
+                          class={`h-7 w-7 cursor-pointer rounded-md border transition ${
                             solidColor.toLowerCase() === sw.hex
-                              ? 'ring-2 ring-teal-600 ring-offset-1 dark:ring-offset-slate-900'
-                              : 'border-slate-300 dark:border-slate-600'
+                              ? 'ring-2 ring-accent ring-offset-1 ring-offset-surface'
+                              : 'border-line-strong'
                           }`}
                           style={{ backgroundColor: sw.hex }}
                         />
                       ))}
-                      <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-700 dark:border-slate-700 dark:text-slate-200">
+                      <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-line-strong px-2 py-1 text-[11px] font-medium text-ink">
                         <input
                           type="color"
                           value={solidColor}
@@ -1339,8 +1308,8 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                           onClick={() => setGradientId(g.id)}
                           class={`flex cursor-pointer flex-col items-center gap-1 rounded-lg border p-1 text-[10px] font-medium ${
                             gradientId === g.id
-                              ? 'border-teal-600 bg-teal-50/50 text-teal-900 dark:border-teal-400 dark:bg-teal-950/40 dark:text-teal-200'
-                              : 'border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300'
+                              ? 'border-accent bg-accent-soft text-accent-text'
+                              : 'border-line text-ink-2 hover:border-line-strong'
                           }`}
                         >
                           <span class="h-5 w-full rounded" style={{ background: g.css }} />
@@ -1348,7 +1317,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                         </button>
                       ))}
                     </div>
-                    <label class="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
+                    <label class="flex items-center justify-between gap-2 text-xs text-ink-2">
                       <span>Angle</span>
                       <input
                         type="range"
@@ -1356,25 +1325,25 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                         max={360}
                         value={gradientAngle}
                         onInput={(e) => setGradientAngle(Number(e.currentTarget.value))}
-                        class="w-28 accent-teal-600"
+                        class="w-28 accent-accent"
                       />
-                      <span class="w-9 text-right tabular-nums">{gradientAngle}°</span>
+                      <span class="w-9 text-right font-mono tabular-nums">{gradientAngle}°</span>
                     </label>
                   </div>
                 )}
 
                 {bgTab === 'blur' && (
-                  <label class="mt-2.5 flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
-                    <span>Optical Bokeh Blur</span>
+                  <label class="mt-2.5 flex items-center justify-between gap-2 text-xs text-ink-2">
+                    <span>Blur Radius</span>
                     <input
                       type="range"
                       min={4}
                       max={36}
                       value={blurAmount}
                       onInput={(e) => setBlurAmount(Number(e.currentTarget.value))}
-                      class="w-28 accent-teal-600"
+                      class="w-28 accent-accent"
                     />
-                    <span class="w-8 text-right tabular-nums">{blurAmount}px</span>
+                    <span class="w-8 text-right font-mono tabular-nums">{blurAmount}px</span>
                   </label>
                 )}
 
@@ -1383,22 +1352,22 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                     <button
                       type="button"
                       onClick={() => customBgInputRef.current?.click()}
-                      class="w-full cursor-pointer rounded-lg border border-dashed border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:border-teal-500 dark:border-slate-700 dark:text-slate-200"
+                      class="min-h-[36px] w-full cursor-pointer rounded-lg border border-dashed border-line-strong px-3 py-2 text-xs font-semibold text-ink hover:border-accent"
                     >
-                      {customBgImg ? 'Replace Background Image' : 'Choose Background Photo Locally'}
+                      {customBgImg ? 'Replace Background Image' : 'Select Background Image'}
                     </button>
                     {customBgImg && (
-                      <label class="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
-                        <span>BG Depth Blur</span>
+                      <label class="flex items-center justify-between gap-2 text-xs text-ink-2">
+                        <span>Background Blur</span>
                         <input
                           type="range"
                           min={0}
                           max={24}
                           value={customBgBlur}
                           onInput={(e) => setCustomBgBlur(Number(e.currentTarget.value))}
-                          class="w-24 accent-teal-600"
+                          class="w-24 accent-accent"
                         />
-                        <span class="w-8 text-right tabular-nums">{customBgBlur}px</span>
+                        <span class="w-8 text-right font-mono tabular-nums">{customBgBlur}px</span>
                       </label>
                     )}
                   </div>
@@ -1429,10 +1398,10 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                   type="button"
                   onClick={handleDownloadActive}
                   data-testid="bg-download-btn"
-                  class="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-teal-600 px-3.5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-teal-700 active:scale-[0.99] dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
+                  class="flex min-h-[42px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg bg-action px-3.5 py-2.5 text-sm font-semibold text-action-ink transition-colors duration-100 hover:bg-action-hover active:scale-[0.99]"
                 >
                   <IconDownload size={16} />
-                  <span>
+                  <span class="tabular-nums">
                     Download {format.toUpperCase()}
                     {outputDims ? ` (${outputDims.w}×${outputDims.h})` : ''}
                   </span>
@@ -1441,22 +1410,22 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                   type="button"
                   onClick={handleCopyPng}
                   title="Copy full-resolution PNG to clipboard (⌘C)"
-                  class="cursor-pointer rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-xs font-semibold text-slate-700 transition hover:border-teal-500 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                  class="min-h-[42px] cursor-pointer rounded-lg border border-line-strong bg-surface-subtle px-3 py-2.5 text-xs font-semibold text-ink transition-colors duration-100 hover:border-ink/40"
                 >
-                  {copiedFeedback ? '✓ Copied' : 'Copy'}
+                  {copiedFeedback ? 'Copied' : 'Copy'}
                 </button>
               </div>
 
-              {/* Collapsible Pro Inspector Accordions (100% Unlocked) */}
+              {/* Collapsible Inspector Accordions */}
               <div class="mt-4">
                 <CollapsibleSection
-                  title="Shadow & Sticker Outline"
+                  title="Shadow & Outline"
                   badge={shadowPreset !== 'none' || outlineEnabled ? 'Active' : undefined}
                   defaultOpen={initOutlineEnabled || initShadowPreset !== 'none'}
                 >
                   <div class="space-y-3">
                     <div>
-                      <p class="mb-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-400">Studio Shadow</p>
+                      <p class="mb-1.5 text-[11px] font-medium text-ink-muted">Shadow</p>
                       <div class="grid grid-cols-4 gap-1 text-[11px]">
                         {(
                           [
@@ -1470,10 +1439,10 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                             key={id}
                             type="button"
                             onClick={() => setShadowPreset(id)}
-                            class={`cursor-pointer rounded-lg border py-1 font-medium ${
+                            class={`min-h-[30px] cursor-pointer rounded-md border py-1 font-medium ${
                               shadowPreset === id
-                                ? 'border-teal-600 bg-teal-50 text-teal-900 dark:border-teal-400 dark:bg-teal-950/40 dark:text-teal-200'
-                                : 'border-slate-200 text-slate-700 dark:border-slate-700 dark:text-slate-300'
+                                ? 'border-accent bg-accent-soft text-accent-text'
+                                : 'border-line text-ink-2 hover:border-line-strong'
                             }`}
                           >
                             {label}
@@ -1484,67 +1453,67 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
 
                     {shadowPreset !== 'none' && (
                       <div class="space-y-2">
-                        <label class="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
-                          <span>Shadow Opacity</span>
+                        <label class="flex items-center justify-between gap-2 text-xs text-ink-2">
+                          <span>Opacity</span>
                           <input
                             type="range"
                             min={10}
                             max={80}
                             value={Math.round(shadowOpacity * 100)}
                             onInput={(e) => setShadowOpacity(Number(e.currentTarget.value) / 100)}
-                            class="w-24 accent-teal-600"
+                            class="w-24 accent-accent"
                           />
-                          <span class="w-8 text-right tabular-nums">{Math.round(shadowOpacity * 100)}%</span>
+                          <span class="w-8 text-right font-mono tabular-nums">{Math.round(shadowOpacity * 100)}%</span>
                         </label>
-                        <label class="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
-                          <span>Shadow Softness</span>
+                        <label class="flex items-center justify-between gap-2 text-xs text-ink-2">
+                          <span>Blur</span>
                           <input
                             type="range"
                             min={4}
                             max={50}
                             value={shadowBlur}
                             onInput={(e) => setShadowBlur(Number(e.currentTarget.value))}
-                            class="w-24 accent-teal-600"
+                            class="w-24 accent-accent"
                           />
-                          <span class="w-8 text-right tabular-nums">{shadowBlur}px</span>
+                          <span class="w-8 text-right font-mono tabular-nums">{shadowBlur}px</span>
                         </label>
                       </div>
                     )}
 
-                    <div class="border-t border-slate-100 pt-2.5 dark:border-slate-800">
-                      <label class="flex cursor-pointer items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
-                        <span>Die-Cut Sticker Outline</span>
+                    <div class="border-t border-line pt-2.5">
+                      <label class="flex cursor-pointer items-center justify-between text-xs font-medium text-ink-2">
+                        <span>Outline</span>
                         <input
                           type="checkbox"
                           checked={outlineEnabled}
                           onChange={(e) => setOutlineEnabled(e.currentTarget.checked)}
-                          class="h-4 w-4 accent-teal-600"
+                          class="h-4 w-4 accent-accent"
                         />
                       </label>
                       {outlineEnabled && (
                         <div class="mt-2 space-y-2">
-                          <label class="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
-                            <span>Thickness</span>
+                          <label class="flex items-center justify-between gap-2 text-xs text-ink-2">
+                            <span>Width</span>
                             <input
                               type="range"
                               min={2}
                               max={28}
                               value={outlineSize}
                               onInput={(e) => setOutlineSize(Number(e.currentTarget.value))}
-                              class="w-24 accent-teal-600"
+                              class="w-24 accent-accent"
                             />
-                            <span class="w-8 text-right tabular-nums">{outlineSize}px</span>
+                            <span class="w-8 text-right font-mono tabular-nums">{outlineSize}px</span>
                           </label>
-                          <div class="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
-                            <span>Outline Color</span>
+                          <div class="flex items-center justify-between text-xs text-ink-2">
+                            <span>Color</span>
                             <div class="flex items-center gap-1.5">
-                              {['#ffffff', '#0f172a', '#0d9488', '#facc15'].map((c) => (
+                              {['#ffffff', '#141413', '#c83e14', '#facc15'].map((c) => (
                                 <button
                                   key={c}
                                   type="button"
                                   onClick={() => setOutlineColor(c)}
                                   class={`h-5 w-5 cursor-pointer rounded border ${
-                                    outlineColor.toLowerCase() === c ? 'ring-2 ring-teal-600' : 'border-slate-300'
+                                    outlineColor.toLowerCase() === c ? 'ring-2 ring-accent' : 'border-line-strong'
                                   }`}
                                   style={{ backgroundColor: c }}
                                 />
@@ -1564,10 +1533,10 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                 </CollapsibleSection>
 
                 <CollapsibleSection
-                  title="Edge Matting & Decontamination"
+                  title="Edge Refinement"
                   badge={decontamStrength > 0 ? `${Math.round(decontamStrength * 100)}%` : 'Raw'}
                 >
-                  <label class="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
+                  <label class="flex items-center justify-between gap-2 text-xs text-ink-2">
                     <span>Color Decontamination</span>
                     <input
                       type="range"
@@ -1575,32 +1544,32 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                       max={100}
                       value={Math.round(decontamStrength * 100)}
                       onInput={(e) => setDecontamStrength(Number(e.currentTarget.value) / 100)}
-                      class="w-24 accent-teal-600"
+                      class="w-24 accent-accent"
                     />
-                    <span class="w-8 text-right tabular-nums">{Math.round(decontamStrength * 100)}%</span>
+                    <span class="w-8 text-right font-mono tabular-nums">{Math.round(decontamStrength * 100)}%</span>
                   </label>
-                  <label class="flex cursor-pointer items-center justify-between text-xs text-slate-700 dark:text-slate-300">
-                    <span>Native-Res Guided Edge Snap</span>
+                  <label class="flex cursor-pointer items-center justify-between text-xs text-ink-2">
+                    <span>Guided Edge Snap</span>
                     <input
                       type="checkbox"
                       checked={edgeSnap}
                       onChange={(e) => handleToggleEdgeSnap(e.currentTarget.checked)}
-                      class="h-4 w-4 accent-teal-600"
+                      class="h-4 w-4 accent-accent"
                     />
                   </label>
-                  <label class="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
-                    <span>Edge Choke / Expand</span>
+                  <label class="flex items-center justify-between gap-2 text-xs text-ink-2">
+                    <span>Choke / Expand</span>
                     <input
                       type="range"
                       min={-10}
                       max={10}
                       value={choke}
                       onInput={(e) => setChoke(Number(e.currentTarget.value))}
-                      class="w-24 accent-teal-600"
+                      class="w-24 accent-accent"
                     />
-                    <span class="w-8 text-right tabular-nums">{choke}</span>
+                    <span class="w-8 text-right font-mono tabular-nums">{choke}</span>
                   </label>
-                  <label class="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
+                  <label class="flex items-center justify-between gap-2 text-xs text-ink-2">
                     <span>Edge Feather</span>
                     <input
                       type="range"
@@ -1608,11 +1577,11 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                       max={6}
                       value={feather}
                       onInput={(e) => setFeather(Number(e.currentTarget.value))}
-                      class="w-24 accent-teal-600"
+                      class="w-24 accent-accent"
                     />
-                    <span class="w-8 text-right tabular-nums">{feather}px</span>
+                    <span class="w-8 text-right font-mono tabular-nums">{feather}px</span>
                   </label>
-                  <label class="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
+                  <label class="flex items-center justify-between gap-2 text-xs text-ink-2">
                     <span>Brush Softness</span>
                     <input
                       type="range"
@@ -1620,13 +1589,13 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                       max={90}
                       value={Math.round(brushFeather * 100)}
                       onInput={(e) => setBrushFeather(Number(e.currentTarget.value) / 100)}
-                      class="w-24 accent-teal-600"
+                      class="w-24 accent-accent"
                     />
-                    <span class="w-8 text-right tabular-nums">{Math.round(brushFeather * 100)}%</span>
+                    <span class="w-8 text-right font-mono tabular-nums">{Math.round(brushFeather * 100)}%</span>
                   </label>
                 </CollapsibleSection>
 
-                <CollapsibleSection title="Smart Preset & Auto-Crop" badge={cropPreset !== 'original' ? cropPreset : undefined}>
+                <CollapsibleSection title="Canvas & Crop" badge={cropPreset !== 'original' ? cropPreset : undefined}>
                   <div class="grid grid-cols-1 gap-1.5">
                     {CROP_PRESETS.map((p) => (
                       <button
@@ -1640,36 +1609,36 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                             setSolidColor(p.defaultBg);
                           }
                         }}
-                        class={`flex cursor-pointer items-center justify-between rounded-lg border px-2.5 py-1.5 text-xs ${
+                        class={`flex min-h-[34px] cursor-pointer items-center justify-between rounded-lg border px-2.5 py-1.5 text-xs ${
                           cropPreset === p.id
-                            ? 'border-teal-600 bg-teal-50/70 font-semibold text-teal-900 dark:border-teal-400 dark:bg-teal-950/40 dark:text-teal-200'
-                            : 'border-slate-200 text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:text-slate-300'
+                            ? 'border-accent bg-accent-soft font-semibold text-accent-text'
+                            : 'border-line text-ink-2 hover:border-line-strong hover:text-ink'
                         }`}
                       >
                         <span>{p.label}</span>
-                        <span class="text-[10px] text-slate-500">{p.note}</span>
+                        <span class="font-mono text-[10px] text-ink-muted">{p.note}</span>
                       </button>
                     ))}
                   </div>
                   {cropPreset !== 'original' && (
-                    <label class="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
-                      <span>Padding / Headroom</span>
+                    <label class="flex items-center justify-between gap-2 text-xs text-ink-2">
+                      <span>Padding</span>
                       <input
                         type="range"
                         min={0}
                         max={35}
                         value={paddingPct}
                         onInput={(e) => setPaddingPct(Number(e.currentTarget.value))}
-                        class="w-24 accent-teal-600"
+                        class="w-24 accent-accent"
                       />
-                      <span class="w-8 text-right tabular-nums">{paddingPct}%</span>
+                      <span class="w-8 text-right font-mono tabular-nums">{paddingPct}%</span>
                     </label>
                   )}
                 </CollapsibleSection>
 
                 <CollapsibleSection
-                  title="AI Engine"
-                  badge={activeItem.modelId === 'birefnet-lite-fp16' ? 'BiRefNet HD' : 'ORMBG q8'}
+                  title="Segmentation Model"
+                  badge={activeItem.modelId === 'birefnet-lite-fp16' ? 'BiRefNet' : 'ORMBG'}
                 >
                   <div class="grid grid-cols-1 gap-1.5 text-xs">
                     {(
@@ -1677,17 +1646,17 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                         {
                           id: 'auto',
                           title: 'Auto (Recommended)',
-                          desc: 'BiRefNet Lite HD on WebGPU · ORMBG on CPU/WASM',
+                          desc: 'BiRefNet Lite on WebGPU · ORMBG on CPU/WASM',
                         },
                         {
                           id: 'birefnet-lite-fp16',
-                          title: 'BiRefNet Lite HD (MIT · 118 MB)',
-                          desc: 'Best hair, fur, spokes & complex edges (WebGPU)',
+                          title: 'BiRefNet Lite (118 MB)',
+                          desc: 'Highest fidelity for hair, fur, and intricate contours',
                         },
                         {
                           id: 'ormbg-q8',
-                          title: 'ORMBG Fast (Apache-2.0 · 42 MB)',
-                          desc: 'Universal low-RAM WASM SIMD engine',
+                          title: 'ORMBG Quantized (42 MB)',
+                          desc: 'Fast low-memory WASM SIMD segmentation',
                         },
                       ] as const
                     ).map((opt) => (
@@ -1695,30 +1664,30 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                         key={opt.id}
                         type="button"
                         onClick={() => handleRerunActiveModel(opt.id)}
-                        class={`cursor-pointer rounded-lg border p-2 text-left transition ${
+                        class={`cursor-pointer rounded-lg border p-2 text-left transition-colors duration-100 ${
                           modelPref === opt.id
-                            ? 'border-indigo-600 bg-indigo-50/70 dark:border-indigo-400 dark:bg-indigo-950/40'
-                            : 'border-slate-200 hover:border-slate-300 dark:border-slate-700'
+                            ? 'border-accent bg-accent-soft'
+                            : 'border-line hover:border-line-strong'
                         }`}
                       >
-                        <p class="font-semibold text-slate-900 dark:text-slate-100">{opt.title}</p>
-                        <p class="text-[10px] text-slate-500 dark:text-slate-400">{opt.desc}</p>
+                        <p class="font-semibold text-ink">{opt.title}</p>
+                        <p class="text-[10px] text-ink-muted">{opt.desc}</p>
                       </button>
                     ))}
                   </div>
                 </CollapsibleSection>
 
                 <CollapsibleSection title="Export Format" badge={format.toUpperCase()}>
-                  <div class="grid grid-cols-3 gap-2 text-xs">
+                  <div class="grid grid-cols-3 gap-1.5 text-xs">
                     {(['png', 'webp', 'jpg'] as const).map((fmt) => (
                       <button
                         key={fmt}
                         type="button"
                         onClick={() => setFormat(fmt)}
-                        class={`cursor-pointer rounded-lg border py-1.5 font-semibold uppercase ${
+                        class={`min-h-[34px] cursor-pointer rounded-lg border py-1.5 font-mono font-semibold uppercase ${
                           format === fmt
-                            ? 'border-teal-600 bg-teal-50 text-teal-900 dark:border-teal-400 dark:bg-teal-950/40 dark:text-teal-200'
-                            : 'border-slate-200 text-slate-700 dark:border-slate-700 dark:text-slate-300'
+                            ? 'border-accent bg-accent-soft text-accent-text'
+                            : 'border-line text-ink-2 hover:border-line-strong'
                         }`}
                       >
                         {fmt}
@@ -1726,7 +1695,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                     ))}
                   </div>
                   {format !== 'png' && (
-                    <label class="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
+                    <label class="flex items-center justify-between gap-2 text-xs text-ink-2">
                       <span>Quality</span>
                       <input
                         type="range"
@@ -1734,9 +1703,9 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                         max={100}
                         value={exportQuality}
                         onInput={(e) => setExportQuality(Number(e.currentTarget.value))}
-                        class="w-24 accent-teal-600"
+                        class="w-24 accent-accent"
                       />
-                      <span class="w-8 text-right tabular-nums">{exportQuality}%</span>
+                      <span class="w-8 text-right font-mono tabular-nums">{exportQuality}%</span>
                     </label>
                   )}
                 </CollapsibleSection>
@@ -1747,7 +1716,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
           {/* Bottom Batch Queue Filmstrip + Zero-Copy OPFS Chaining */}
           <div class="space-y-3">
             {items.length > 1 && (
-              <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface p-3">
                 <div class="flex items-center gap-2 overflow-x-auto pb-1">
                   {items.map((it) => (
                     <div key={it.id} class="relative shrink-0">
@@ -1755,7 +1724,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                         type="button"
                         onClick={() => setActiveId(it.id)}
                         class={`h-14 w-14 cursor-pointer overflow-hidden rounded-lg border-2 ${
-                          it.id === activeItem.id ? 'border-teal-600' : 'border-slate-200 dark:border-slate-700'
+                          it.id === activeItem.id ? 'border-accent' : 'border-line'
                         }`}
                       >
                         <img src={it.originalUrl} alt={it.file.name} class="h-full w-full object-cover" />
@@ -1764,7 +1733,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                         type="button"
                         aria-label={`Remove ${it.file.name}`}
                         onClick={() => handleRemoveItem(it.id)}
-                        class="absolute -top-1.5 -right-1.5 flex h-4 w-4 cursor-pointer items-center justify-center rounded-full bg-slate-900 text-[10px] font-bold text-white hover:bg-rose-600"
+                        class="absolute -top-1.5 -right-1.5 flex h-4 w-4 cursor-pointer items-center justify-center rounded-full bg-action text-[10px] font-bold text-action-ink hover:bg-danger hover:text-white"
                       >
                         ×
                       </button>
@@ -1775,7 +1744,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                   type="button"
                   disabled={zipping}
                   onClick={handleDownloadZip}
-                  class="cursor-pointer rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900"
+                  class="min-h-[38px] cursor-pointer rounded-lg bg-action px-3.5 py-2 text-xs font-semibold text-action-ink hover:bg-action-hover"
                 >
                   {zipping ? 'Packing ZIP…' : `Download All (${items.length}) .ZIP`}
                 </button>

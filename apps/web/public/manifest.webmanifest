@@ -1,11 +1,11 @@
 {
-  "name": "allmytools.app — Local-First AI & PDF Utilities",
+  "name": "allmytools.app — Local Image & PDF Utilities",
   "short_name": "allmytools",
-  "description": "100% local-first AI background removal and enterprise PDF suite. Zero uploads, zero watermarks, offline-ready.",
+  "description": "Local-first AI background removal and PDF suite running entirely in your browser. Zero uploads, offline-ready.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b0f19",
-  "theme_color": "#0d9488",
+  "background_color": "#0c0c0b",
+  "theme_color": "#141413",
   "icons": [
     {
       "src": "/icons/icon.svg",

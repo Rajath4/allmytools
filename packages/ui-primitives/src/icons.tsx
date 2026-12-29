@@ -11,29 +11,26 @@ const base = (size = 18, cls = '') => ({
   viewBox: '0 0 24 24',
   fill: 'none',
   stroke: 'currentColor',
-  'stroke-width': 1.85,
+  'stroke-width': 1.75,
   'stroke-linecap': 'round' as const,
   'stroke-linejoin': 'round' as const,
   class: cls,
   'aria-hidden': true,
 });
 
-export function BrandMark({ size = 22 }: { size?: number }): JSX.Element {
-  return (
-    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" aria-hidden="true">
-      <rect width="28" height="28" rx="7" fill="currentColor" class="text-teal-600 dark:text-teal-500" />
-      <path d="M8.5 18.5L13 8.5h2l4.5 10" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-      <circle cx="14" cy="15.5" r="2" fill="#99f6e4" />
-    </svg>
-  );
-}
-
 export function ToolIcon({ name, size = 18, class: cls = '' }: { name: string; size?: number; class?: string }): JSX.Element {
   switch (name) {
+    case 'cutout':
     case 'sparkles':
+      // Precision subject-isolation crop frame (replaces generic AI sparkles)
       return (
         <svg {...base(size, cls)}>
-          <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
+          <path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9" />
+          <path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9" />
+          <path d="M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15" />
+          <path d="M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15" />
+          <circle cx="12" cy="10" r="2.25" />
+          <path d="M8.5 16.5c.7-1.9 2-2.8 3.5-2.8s2.8.9 3.5 2.8" />
         </svg>
       );
     case 'merge':

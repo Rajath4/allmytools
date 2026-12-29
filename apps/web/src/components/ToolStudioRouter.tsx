@@ -44,7 +44,7 @@ export default function ToolStudioRouter({ toolId, initialConfig }: ToolStudioRo
 
   if (err) {
     return (
-      <div class="rounded-xl border border-rose-300 bg-rose-50 p-4 text-xs text-rose-800 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200">
+      <div role="alert" class="rounded-lg border border-danger/30 bg-danger-soft p-4 text-xs font-medium text-danger-text">
         {err}
       </div>
     );
@@ -53,26 +53,26 @@ export default function ToolStudioRouter({ toolId, initialConfig }: ToolStudioRo
   if (!Comp) {
     return (
       <div class="space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-          <span>Zero-upload local browser workspace</span>
-          <span class="inline-flex items-center gap-1.5 rounded-full border border-teal-600/20 bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-teal-800 dark:border-teal-500/30 dark:bg-teal-950/60 dark:text-teal-300">
-            <span class="h-1.5 w-1.5 rounded-full bg-teal-500" />
-            Ready Locally
+        <div class="flex items-center justify-between gap-2 border-b border-line pb-3 text-xs text-ink-muted">
+          <span>Local browser workspace</span>
+          <span class="inline-flex items-center gap-1.5 rounded-md border border-verified/25 bg-verified-soft px-2.5 py-1 font-mono text-[11px] font-medium text-verified-text">
+            <span class="h-1.5 w-1.5 rounded-full bg-verified" />
+            Local · Ready
           </span>
         </div>
-        <div class="flex min-h-[256px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-teal-600/40 bg-slate-50/75 p-6 text-center sm:min-h-[276px] sm:p-8 dark:border-teal-500/35 dark:bg-slate-900/60">
-          <div class="mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-teal-600 shadow-xs dark:border-slate-700 dark:bg-slate-800 dark:text-teal-400">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="bg-workbench-grid flex min-h-[256px] flex-col items-center justify-center rounded-xl border border-dashed border-line-strong bg-surface p-6 text-center sm:min-h-[276px] sm:p-8">
+          <div class="mb-3.5 flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-surface-subtle text-ink">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="17 8 12 3 7 8" />
               <line x1="12" y1="3" x2="12" y2="15" />
             </svg>
           </div>
-          <p class="text-base font-semibold text-slate-900 sm:text-lg dark:text-slate-100">
-            Drop files here — or click to choose locally
+          <p class="text-base font-semibold tracking-tight text-ink sm:text-[17px]">
+            Drop files here, or paste (Ctrl+V)
           </p>
-          <p class="mt-1 max-w-md text-xs text-slate-600 dark:text-slate-400">
-            100% browser-side WebGPU & WASM execution · 0 bytes uploaded
+          <p class="mt-1.5 max-w-md text-xs text-ink-2">
+            Processed locally in your browser. Zero uploads.
           </p>
         </div>
       </div>

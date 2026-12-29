@@ -15,7 +15,7 @@ export interface ToolLiteMeta {
 }
 
 export const TOOL_LITE_LIST: ToolLiteMeta[] = [
-  { id: 'bg-remover', slug: 'remove-background', name: 'AI Background Remover', shortName: 'Remove BG', icon: 'sparkles', maxFileSizeMB: 50, mobileMaxFileSizeMB: 25, maxBatchCount: 20, chainTargets: ['jpg-to-pdf'] },
+  { id: 'bg-remover', slug: 'remove-background', name: 'AI Background Remover', shortName: 'Remove Background', icon: 'cutout', maxFileSizeMB: 50, mobileMaxFileSizeMB: 25, maxBatchCount: 20, chainTargets: ['jpg-to-pdf'] },
   { id: 'pdf-merge', slug: 'merge-pdf', name: 'Merge PDF', shortName: 'Merge PDF', icon: 'merge', maxFileSizeMB: 250, mobileMaxFileSizeMB: 80, maxBatchCount: 50, chainTargets: ['compress-pdf', 'protect-pdf', 'watermark-pdf', 'split-pdf'] },
   { id: 'pdf-split', slug: 'split-pdf', name: 'Split PDF', shortName: 'Split PDF', icon: 'split', maxFileSizeMB: 250, mobileMaxFileSizeMB: 80, maxBatchCount: 1, chainTargets: ['compress-pdf', 'merge-pdf', 'protect-pdf', 'pdf-to-jpg'] },
   { id: 'pdf-compress', slug: 'compress-pdf', name: 'Compress PDF', shortName: 'Compress PDF', icon: 'compress', maxFileSizeMB: 250, mobileMaxFileSizeMB: 80, maxBatchCount: 1, chainTargets: ['protect-pdf', 'watermark-pdf', 'merge-pdf', 'split-pdf'] },

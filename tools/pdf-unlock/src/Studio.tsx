@@ -3,7 +3,8 @@ import { formatBytes, getAdaptiveMaxFileSizeMB } from '@allmytools/core-shell';
 import { readAndPurgeHandoff } from '@allmytools/storage-opfs';
 import {
   Dropzone,
-  TelemetryPill,
+  StudioHeader,
+  AlertBanner,
   ProgressBanner,
   ChainBar,
   triggerBlobDownload,
@@ -51,26 +52,36 @@ export default function PdfUnlockStudio() {
     }
   };
 
+  const handleReset = () => {
+    setFile(null);
+    setOutputBytes(null);
+    setPassword('');
+    setError(null);
+  };
+
   return (
     <div class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-medium text-slate-600 dark:text-slate-400">
-          {file ? `${file.name} · ${formatBytes(file.size)}` : 'Local bank statement decryption · Auto malformed XRef repair'}
-        </span>
-        <TelemetryPill label={progress ? 'Decrypting locally…' : 'QPDF 12.4.4 · In-RAM Decrypt'} tone={progress ? 'compute' : 'ready'} />
-      </div>
+      <StudioHeader
+        meta={
+          file
+            ? `${file.name} · ${formatBytes(file.size)}`
+            : 'In-memory PDF decryption · Automatic malformed XRef repair'
+        }
+        telemetryLabel={progress ? 'Local · Decrypting' : 'Local · QPDF In-Memory'}
+        telemetryTone={progress ? 'compute' : 'ready'}
+        onReset={file ? handleReset : undefined}
+      />
 
       {progress && <ProgressBanner percent={progress.percent} message={progress.message} />}
-      {error && <div role="alert" class="rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200">{error}</div>}
+      {error && <AlertBanner tone="error">{error}</AlertBanner>}
 
       {!file ? (
         <Dropzone
           accept="application/pdf"
           maxFileSizeMB={maxSizeMB}
-          badgeText="ZERO BANK DATA UPLOADS"
           title="Drop a password-protected PDF to unlock"
-          subtitle="Decrypts user-owned statements strictly in local RAM with automatic XRef table repair"
-          ctaLabel="Choose Locked PDF"
+          subtitle="Decrypts user-owned documents strictly in local memory with automatic XRef repair."
+          ctaLabel="Select Protected PDF"
           sampleLabel="Try Locked Sample (pass: demo)"
           sampleUrl="/samples/sample-locked.pdf"
           sampleName="sample-locked.pdf"
@@ -78,24 +89,21 @@ export default function PdfUnlockStudio() {
           onError={setError}
         />
       ) : (
-        <form onSubmit={handleUnlock} class="mx-auto max-w-xl space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-          <div class="flex items-center justify-between">
-            <div>
-              <p class="text-sm font-semibold text-slate-900 dark:text-slate-50">{file.name}</p>
-              <p class="text-xs text-slate-500 tabular-nums">{formatBytes(file.size)}</p>
-            </div>
-            <button type="button" onClick={() => { setFile(null); setOutputBytes(null); setPassword(''); }} class="cursor-pointer text-xs text-slate-500 hover:underline">Change</button>
+        <form onSubmit={handleUnlock} class="mx-auto max-w-xl space-y-4 rounded-xl border border-line bg-surface p-6">
+          <div class="border-b border-line pb-3">
+            <p class="text-sm font-semibold text-ink">{file.name}</p>
+            <p class="font-mono text-xs text-ink-muted tabular-nums">{formatBytes(file.size)}</p>
           </div>
 
           <div>
-            <label class="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">Document Password</label>
+            <label class="mb-1 block text-xs font-semibold text-ink-2">Document Password</label>
             <input
               type="password"
               value={password}
               onInput={(e) => setPassword(e.currentTarget.value)}
               placeholder={file.name === 'sample-locked.pdf' ? 'Enter "demo"' : 'Enter valid user or owner password'}
               data-testid="unlock-password-input"
-              class="w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2.5 text-sm focus:border-teal-600 focus:outline-none dark:border-slate-700"
+              class="w-full rounded-lg border border-line-strong bg-canvas px-3 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
             />
           </div>
 
@@ -103,16 +111,16 @@ export default function PdfUnlockStudio() {
             type="submit"
             disabled={!password || Boolean(progress)}
             data-testid="unlock-submit-btn"
-            class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-3 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-50 dark:bg-teal-500 dark:text-slate-950"
+            class="flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-action px-4 py-2.5 text-sm font-semibold text-action-ink transition-colors duration-100 hover:bg-action-hover disabled:opacity-50"
           >
             <IconDownload size={16} />
             Unlock & Download PDF
           </button>
 
           {outputBytes && (
-            <div class="rounded-xl border border-teal-200 bg-teal-50/70 p-3 text-xs text-teal-900 dark:border-teal-800 dark:bg-teal-950/40 dark:text-teal-200">
-              ✓ Unlocked cleanly ({formatBytes(outputBytes.byteLength)}). Continue directly below without re-uploading.
-            </div>
+            <AlertBanner tone="success">
+              Unlocked cleanly ({formatBytes(outputBytes.byteLength)}). Continue directly in another tool below.
+            </AlertBanner>
           )}
         </form>
       )}

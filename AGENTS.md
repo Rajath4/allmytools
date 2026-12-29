@@ -35,7 +35,7 @@ Every PR/build MUST pass `node scripts/check-budgets.mjs` and Playwright zero-eg
   - `packages/core-shell/` — `ToolManifest`, `ToolRegistry`, 26 presets, lean `@allmytools/core-shell/client` runtime export, SEO/JSON-LD builders, device/Safari guards, verified checksum manifests
   - `packages/storage-opfs/` — `crypto.subtle` SHA-256 verifier, permanent OPFS model cache, `FileSystemSyncAccessHandle` scratchpad, transient `/handoff/<uuid>` cross-route tool chaining
   - `packages/worker-bridge/` — Typed Worker RPC + Transferable `ArrayBuffer` + progress + cancellation + structured errors
-  - `packages/ui-primitives/` — `Dropzone`, `SplitSlider`, `CollapsibleSection`, `CommandPalette`, `PrivacyAuditDrawer`, `UnlockPdfModal`, `ChainBar`, `TelemetryPill`, `ProgressBanner`
+  - `packages/ui-primitives/` — `BrandMark`, `StudioHeader`, `AlertBanner`, `Dropzone`, `SplitSlider`, `CollapsibleSection`, `CommandPalette`, `PrivacyAuditDrawer`, `UnlockPdfModal`, `ChainBar`, `TelemetryPill`, `ProgressBanner`
   - `tools/*/` — Isolated plug-and-play tool packages (`bg-remover`, `pdf-shared-engine`, and 9 PDF studios)
   - `scripts/` — `copy-runtime-assets.mjs`, `fetch-models.mjs`, `generate-samples.mjs`, `patch-csp-hashes.mjs`, `serve-dist.mjs`, `check-budgets.mjs`, `sync-r2-models.mjs`
   - `tests/unit/` (Vitest) & `tests/e2e/` (Playwright Chromium against strict `_headers` server)
@@ -59,5 +59,5 @@ Every PR/build MUST pass `node scripts/check-budgets.mjs` and Playwright zero-eg
 ## 6. Deep Reference Map
 
 - **Modular Rules:** `.agents/rules/01-north-star-and-architecture.md`, `02-security-privacy-and-licensing.md`, `03-ux-design-system-and-a11y.md`, `04-seo-i18n-and-performance.md`, plus scoped `tools/AGENTS.md` and `apps/web/AGENTS.md`.
-- **On-Demand Skills:** `.agents/skills/add-new-tool/SKILL.md`, `add-seo-preset/SKILL.md`, `verify-and-polish-release/SKILL.md`, `manage-models-and-r2/SKILL.md`.
+- **On-Demand Skills:** `.agents/skills/design-identity-and-ui-craft/SKILL.md`, `add-new-tool/SKILL.md`, `add-seo-preset/SKILL.md`, `verify-and-polish-release/SKILL.md`, `manage-models-and-r2/SKILL.md`.
 - **Documentation:** `docs/ARCHITECTURE.md`, `docs/DESIGN_SYSTEM.md`, `docs/SEO_AND_I18N.md`, `docs/SECURITY_AND_PRIVACY.md`, `docs/PHASE2_ROADMAP.md`.

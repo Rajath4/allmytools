@@ -3,7 +3,8 @@ import { formatBytes, getAdaptiveMaxFileSizeMB } from '@allmytools/core-shell';
 import { readAndPurgeHandoff } from '@allmytools/storage-opfs';
 import {
   Dropzone,
-  TelemetryPill,
+  StudioHeader,
+  AlertBanner,
   ProgressBanner,
   ChainBar,
   UnlockPdfModal,
@@ -122,26 +123,40 @@ export default function PdfToJpgStudio({ initialConfig }: PdfToJpgStudioProps) {
     }
   };
 
+  const handleReset = () => {
+    poolRef.current?.dispose();
+    poolRef.current = null;
+    setFile(null);
+    setPageCount(0);
+    setThumbs({});
+    setSelected(new Set());
+    setExportedFiles([]);
+    setError(null);
+  };
+
   return (
     <div class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-medium text-slate-600 dark:text-slate-400">
-          {file ? `${file.name} · ${selected.size}/${pageCount} page(s) selected · ${formatBytes(file.size)}` : 'Exact 72 / 150 / 300 DPI · JPG, PNG & WebP · Off-thread ZIP'}
-        </span>
-        <TelemetryPill label={progress ? 'Rendering pages…' : `pdfjs-dist 6.5 · ${dpi} DPI`} tone={progress ? 'compute' : 'ready'} />
-      </div>
+      <StudioHeader
+        meta={
+          file
+            ? `${file.name} · ${selected.size}/${pageCount} page(s) selected · ${formatBytes(file.size)}`
+            : 'Exact 72 / 150 / 300 DPI · JPG, PNG & WebP · Local ZIP export'
+        }
+        telemetryLabel={progress ? 'Local · Rendering' : `Local · ${dpi} DPI`}
+        telemetryTone={progress ? 'compute' : 'ready'}
+        onReset={file ? handleReset : undefined}
+      />
 
       {progress && <ProgressBanner percent={progress.percent} message={progress.message} />}
-      {error && <div role="alert" class="rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200">{error}</div>}
+      {error && <AlertBanner tone="error">{error}</AlertBanner>}
 
       {!file ? (
         <Dropzone
           accept="application/pdf"
           maxFileSizeMB={maxSizeMB}
-          badgeText={`FORMAT: ${format.toUpperCase()} · ${dpi} DPI`}
-          title="Drop a PDF to convert to images — or paste Ctrl+V"
-          subtitle="Render crisp vector pages off-thread into JPG, lossless PNG, or compact WebP"
-          ctaLabel="Choose PDF Locally"
+          title="Drop a PDF to convert to images, or paste (Ctrl+V)"
+          subtitle="Render vector PDF pages off-thread into JPG, lossless PNG, or compact WebP."
+          ctaLabel="Select PDF"
           sampleLabel="Try Sample Report"
           sampleUrl="/samples/sample-document.pdf"
           sampleName="sample-document.pdf"
@@ -158,33 +173,33 @@ export default function PdfToJpgStudio({ initialConfig }: PdfToJpgStudioProps) {
                   key={p}
                   type="button"
                   onClick={() => togglePage(p)}
-                  class={`flex cursor-pointer flex-col rounded-xl border bg-white p-2 text-left transition dark:bg-slate-900 ${
-                    isSel ? 'border-teal-600 ring-2 ring-teal-500/20' : 'border-slate-200 opacity-60 hover:opacity-100 dark:border-slate-800'
+                  class={`flex cursor-pointer flex-col rounded-xl border bg-surface p-2 text-left transition-colors duration-100 ${
+                    isSel ? 'border-accent ring-2 ring-accent/20' : 'border-line opacity-60 hover:opacity-100'
                   }`}
                 >
-                  <div class="flex aspect-[3/4] items-center justify-center overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800">
-                    {thumbs[p] ? <img src={thumbs[p]} alt={`Page ${p}`} class="max-h-full max-w-full object-contain" /> : <span class="text-xs text-slate-400">p.{p}</span>}
+                  <div class="flex aspect-[3/4] items-center justify-center overflow-hidden rounded-lg bg-surface-subtle">
+                    {thumbs[p] ? <img src={thumbs[p]} alt={`Page ${p}`} class="max-h-full max-w-full object-contain" /> : <span class="font-mono text-xs text-ink-muted">p.{p}</span>}
                   </div>
-                  <span class="mt-1.5 flex items-center justify-between text-[11px] font-semibold tabular-nums text-slate-700 dark:text-slate-300">
+                  <span class="mt-1.5 flex items-center justify-between font-mono text-[11px] font-semibold text-ink-2 tabular-nums">
                     <span>Page {p}</span>
-                    {isSel && <span class="text-teal-600 dark:text-teal-400">✓</span>}
+                    {isSel && <span class="text-accent-text">●</span>}
                   </span>
                 </button>
               );
             })}
           </div>
 
-          <aside class="h-fit space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs lg:col-span-4 dark:border-slate-800 dark:bg-slate-900">
+          <aside class="h-fit space-y-4 rounded-xl border border-line bg-surface p-4 lg:col-span-4">
             <div>
-              <p class="mb-2 text-xs font-semibold tracking-wide text-slate-700 uppercase dark:text-slate-300">Output Format</p>
+              <p class="mb-2 font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">Output Format</p>
               <div class="grid grid-cols-3 gap-1.5 text-xs">
                 {(['jpeg', 'png', 'webp'] as const).map((f) => (
                   <button
                     key={f}
                     type="button"
                     onClick={() => setFormat(f)}
-                    class={`cursor-pointer rounded-lg border py-1.5 font-semibold uppercase ${
-                      format === f ? 'border-teal-600 bg-teal-50 text-teal-900 dark:border-teal-400 dark:bg-teal-950/40 dark:text-teal-200' : 'border-slate-200 dark:border-slate-700'
+                    class={`min-h-[34px] cursor-pointer rounded-lg border py-1.5 font-mono font-semibold uppercase ${
+                      format === f ? 'border-accent bg-accent-soft text-accent-text' : 'border-line text-ink-2 hover:border-line-strong'
                     }`}
                   >
                     {f === 'jpeg' ? 'JPG' : f}
@@ -194,15 +209,15 @@ export default function PdfToJpgStudio({ initialConfig }: PdfToJpgStudioProps) {
             </div>
 
             <div>
-              <p class="mb-2 text-xs font-semibold tracking-wide text-slate-700 uppercase dark:text-slate-300">Render DPI</p>
+              <p class="mb-2 font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">Resolution</p>
               <div class="grid grid-cols-3 gap-1.5 text-xs">
                 {[72, 150, 300].map((d) => (
                   <button
                     key={d}
                     type="button"
                     onClick={() => setDpi(d)}
-                    class={`cursor-pointer rounded-lg border py-1.5 font-semibold tabular-nums ${
-                      dpi === d ? 'border-teal-600 bg-teal-50 text-teal-900 dark:border-teal-400 dark:bg-teal-950/40 dark:text-teal-200' : 'border-slate-200 dark:border-slate-700'
+                    class={`min-h-[34px] cursor-pointer rounded-lg border py-1.5 font-mono font-semibold tabular-nums ${
+                      dpi === d ? 'border-accent bg-accent-soft text-accent-text' : 'border-line text-ink-2 hover:border-line-strong'
                     }`}
                   >
                     {d} DPI
@@ -212,10 +227,10 @@ export default function PdfToJpgStudio({ initialConfig }: PdfToJpgStudioProps) {
             </div>
 
             {format !== 'png' && (
-              <label class="flex items-center justify-between gap-2 text-xs text-slate-700 dark:text-slate-300">
+              <label class="flex items-center justify-between gap-2 text-xs text-ink-2">
                 <span>Quality</span>
-                <input type="range" min={50} max={100} value={Math.round(quality * 100)} onInput={(e) => setQuality(Number(e.currentTarget.value) / 100)} class="w-28 accent-teal-600" />
-                <span class="w-9 text-right tabular-nums">{Math.round(quality * 100)}%</span>
+                <input type="range" min={50} max={100} value={Math.round(quality * 100)} onInput={(e) => setQuality(Number(e.currentTarget.value) / 100)} class="w-28 accent-accent" />
+                <span class="w-9 text-right font-mono tabular-nums">{Math.round(quality * 100)}%</span>
               </label>
             )}
 
@@ -223,15 +238,15 @@ export default function PdfToJpgStudio({ initialConfig }: PdfToJpgStudioProps) {
               type="button"
               disabled={Boolean(progress) || selected.size === 0}
               onClick={handleExport}
-              class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-3 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-50 dark:bg-teal-500 dark:text-slate-950"
+              class="flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-action px-4 py-2.5 text-sm font-semibold text-action-ink transition-colors duration-100 hover:bg-action-hover disabled:opacity-50"
             >
               <IconDownload size={16} />
               Export {selected.size} {selected.size === 1 ? 'Image' : 'Images (.ZIP)'}
             </button>
 
-            <div class="flex justify-between text-[11px] text-slate-500">
-              <button type="button" onClick={() => setSelected(new Set(Array.from({ length: pageCount }, (_, i) => i + 1)))} class="cursor-pointer hover:underline">Select All</button>
-              <button type="button" onClick={() => setSelected(new Set())} class="cursor-pointer hover:underline">Clear</button>
+            <div class="flex justify-between text-xs text-ink-muted">
+              <button type="button" onClick={() => setSelected(new Set(Array.from({ length: pageCount }, (_, i) => i + 1)))} class="cursor-pointer hover:text-ink hover:underline">Select All</button>
+              <button type="button" onClick={() => setSelected(new Set())} class="cursor-pointer hover:text-ink hover:underline">Clear Selection</button>
             </div>
           </aside>
         </div>

@@ -3,7 +3,8 @@ import { formatBytes, getAdaptiveMaxFileSizeMB } from '@allmytools/core-shell';
 import { readAndPurgeHandoff } from '@allmytools/storage-opfs';
 import {
   Dropzone,
-  TelemetryPill,
+  StudioHeader,
+  AlertBanner,
   ProgressBanner,
   ChainBar,
   UnlockPdfModal,
@@ -166,26 +167,37 @@ export default function PdfSplitStudio() {
     }
   };
 
+  const handleReset = () => {
+    setFile(null);
+    setBytes(null);
+    setThumbs({});
+    setLastPdfBytes(null);
+    setError(null);
+  };
+
   return (
     <div class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-medium text-slate-600 dark:text-slate-400">
-          {file ? `${file.name} · ${pageCount} pages · ${formatBytes(file.size)}` : 'Custom ranges · Every N pages · Split by max MB · Visual scissors'}
-        </span>
-        <TelemetryPill label={progress ? 'Splitting locally…' : 'Local Worker (@cantoo/pdf-lib + fflate)'} tone={progress ? 'compute' : 'ready'} />
-      </div>
+      <StudioHeader
+        meta={
+          file
+            ? `${file.name} · ${pageCount} pages · ${formatBytes(file.size)}`
+            : 'Custom ranges · Every N pages · Max MB chunks · Visual cuts'
+        }
+        telemetryLabel={progress ? 'Local · Splitting' : 'Local · PDF Split Ready'}
+        telemetryTone={progress ? 'compute' : 'ready'}
+        onReset={file ? handleReset : undefined}
+      />
 
       {progress && <ProgressBanner percent={progress.percent} message={progress.message} />}
-      {error && <div role="alert" class="rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200">{error}</div>}
+      {error && <AlertBanner tone="error">{error}</AlertBanner>}
 
       {!file ? (
         <Dropzone
           accept="application/pdf"
           maxFileSizeMB={maxSizeMB}
-          badgeText="RANGE · CHUNK · MAX MB SPLIT"
-          title="Drop a PDF to split — or paste Ctrl+V"
-          subtitle="Extract exact page ranges, split every N pages, or auto-chunk below email MB limits"
-          ctaLabel="Choose PDF Locally"
+          title="Drop a PDF to split, or paste (Ctrl+V)"
+          subtitle="Extract page ranges, split every N pages, or chunk automatically by max MB."
+          ctaLabel="Select PDF"
           sampleLabel="Try Sample Report"
           sampleUrl="/samples/sample-document.pdf"
           sampleName="sample-document.pdf"
@@ -198,21 +210,21 @@ export default function PdfSplitStudio() {
             {Array.from({ length: pageCount }, (_, i) => i + 1).map((p) => {
               const isCut = cutAfterPages.has(p);
               return (
-                <div key={p} class="relative flex flex-col rounded-xl border border-slate-200 bg-white p-2 dark:border-slate-800 dark:bg-slate-900">
-                  <div class="flex aspect-[3/4] items-center justify-center overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800">
-                    {thumbs[p] ? <img src={thumbs[p]} alt={`Page ${p}`} class="max-h-full max-w-full object-contain" /> : <span class="text-[11px] text-slate-400">p.{p}</span>}
+                <div key={p} class="relative flex flex-col rounded-xl border border-line bg-surface p-2">
+                  <div class="flex aspect-[3/4] items-center justify-center overflow-hidden rounded-lg bg-surface-subtle">
+                    {thumbs[p] ? <img src={thumbs[p]} alt={`Page ${p}`} class="max-h-full max-w-full object-contain" /> : <span class="font-mono text-[11px] text-ink-muted">p.{p}</span>}
                   </div>
                   <div class="mt-1.5 flex items-center justify-between">
-                    <span class="text-[11px] font-semibold text-slate-700 tabular-nums dark:text-slate-300">Page {p}</span>
+                    <span class="font-mono text-[11px] font-semibold text-ink-2 tabular-nums">Page {p}</span>
                     {mode === 'visual' && p < pageCount && (
                       <button
                         type="button"
                         onClick={() => toggleCut(p)}
                         class={`cursor-pointer rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                          isCut ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-teal-100 dark:bg-slate-800 dark:text-slate-300'
+                          isCut ? 'bg-accent text-accent-ink' : 'bg-surface-subtle text-ink-2 hover:bg-accent-soft hover:text-accent-text'
                         }`}
                       >
-                        {isCut ? '✂ Cut' : 'Cut after'}
+                        {isCut ? 'Cut' : 'Cut after'}
                       </button>
                     )}
                   </div>
@@ -221,8 +233,8 @@ export default function PdfSplitStudio() {
             })}
           </div>
 
-          <aside class="h-fit space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs lg:col-span-4 dark:border-slate-800 dark:bg-slate-900">
-            <p class="text-xs font-semibold tracking-wide text-slate-700 uppercase dark:text-slate-300">Split Mode</p>
+          <aside class="h-fit space-y-4 rounded-xl border border-line bg-surface p-4 lg:col-span-4">
+            <p class="font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">Split Mode</p>
             <div class="grid grid-cols-2 gap-1.5 text-xs">
               {[
                 { id: 'ranges', label: 'Ranges' },
@@ -234,10 +246,10 @@ export default function PdfSplitStudio() {
                   key={m.id}
                   type="button"
                   onClick={() => setMode(m.id as SplitMode)}
-                  class={`cursor-pointer rounded-lg border py-1.5 font-medium ${
+                  class={`min-h-[34px] cursor-pointer rounded-lg border py-1.5 font-medium transition-colors duration-100 ${
                     mode === m.id
-                      ? 'border-teal-600 bg-teal-50 text-teal-900 dark:border-teal-400 dark:bg-teal-950/40 dark:text-teal-200'
-                      : 'border-slate-200 text-slate-700 dark:border-slate-700 dark:text-slate-300'
+                      ? 'border-accent bg-accent-soft text-accent-text'
+                      : 'border-line text-ink-2 hover:border-line-strong'
                   }`}
                 >
                   {m.label}
@@ -247,35 +259,35 @@ export default function PdfSplitStudio() {
 
             {mode === 'ranges' && (
               <div class="space-y-1">
-                <label class="text-xs font-medium text-slate-700 dark:text-slate-300">Custom ranges</label>
+                <label class="text-xs font-medium text-ink-2">Custom ranges</label>
                 <input
                   type="text"
                   value={rangeText}
                   onInput={(e) => setRangeText(e.currentTarget.value)}
                   placeholder="1-3, 5, 8-end"
-                  class="w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 font-mono text-xs dark:border-slate-700"
+                  class="w-full rounded-lg border border-line-strong bg-canvas px-3 py-2 font-mono text-xs text-ink focus:border-accent focus:outline-none"
                 />
-                <p class="text-[10px] text-slate-500">Comma-separated ranges create separate PDFs bundled into a ZIP.</p>
+                <p class="text-[11px] text-ink-muted">Comma-separated ranges create separate PDFs bundled into a ZIP.</p>
               </div>
             )}
 
             {mode === 'every-n' && (
-              <label class="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
+              <label class="flex items-center justify-between text-xs text-ink-2">
                 <span>Pages per file</span>
-                <input type="number" min={1} max={Math.max(1, pageCount)} value={everyN} onInput={(e) => setEveryN(Number(e.currentTarget.value))} class="w-20 rounded-lg border border-slate-300 bg-transparent px-2 py-1 text-right tabular-nums dark:border-slate-700" />
+                <input type="number" min={1} max={Math.max(1, pageCount)} value={everyN} onInput={(e) => setEveryN(Number(e.currentTarget.value))} class="w-20 rounded-lg border border-line-strong bg-canvas px-2 py-1 text-right font-mono text-ink tabular-nums focus:border-accent focus:outline-none" />
               </label>
             )}
 
             {mode === 'max-mb' && (
-              <label class="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
+              <label class="flex items-center justify-between text-xs text-ink-2">
                 <span>Max chunk size (MB)</span>
-                <input type="number" min={0.2} max={100} step={0.5} value={maxMB} onInput={(e) => setMaxMB(Number(e.currentTarget.value))} class="w-20 rounded-lg border border-slate-300 bg-transparent px-2 py-1 text-right tabular-nums dark:border-slate-700" />
+                <input type="number" min={0.2} max={100} step={0.5} value={maxMB} onInput={(e) => setMaxMB(Number(e.currentTarget.value))} class="w-20 rounded-lg border border-line-strong bg-canvas px-2 py-1 text-right font-mono text-ink tabular-nums focus:border-accent focus:outline-none" />
               </label>
             )}
 
             {mode === 'visual' && (
-              <p class="text-xs text-slate-600 dark:text-slate-400">
-                Click <strong>Cut after</strong> on any page card to insert a split seam ({cutAfterPages.size} cut(s) = {cutAfterPages.size + 1} PDFs).
+              <p class="text-xs text-ink-2">
+                Select <strong>Cut after</strong> on any page card to insert a split point ({cutAfterPages.size} cut(s) = {cutAfterPages.size + 1} PDFs).
               </p>
             )}
 
@@ -283,14 +295,10 @@ export default function PdfSplitStudio() {
               type="button"
               disabled={Boolean(progress)}
               onClick={handleSplit}
-              class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-3 text-sm font-semibold text-white hover:bg-teal-700 dark:bg-teal-500 dark:text-slate-950"
+              class="flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-action px-4 py-2.5 text-sm font-semibold text-action-ink transition-colors duration-100 hover:bg-action-hover disabled:opacity-50"
             >
               <IconDownload size={16} />
               Split & Download
-            </button>
-
-            <button type="button" onClick={() => { setFile(null); setBytes(null); }} class="w-full cursor-pointer text-xs text-slate-500 hover:underline">
-              Choose a different PDF
             </button>
           </aside>
         </div>

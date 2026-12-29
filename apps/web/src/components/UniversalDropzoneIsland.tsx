@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { chainToTool } from '@allmytools/storage-opfs';
-import { Dropzone } from '@allmytools/ui-primitives';
+import { AlertBanner, Dropzone } from '@allmytools/ui-primitives';
 
 export interface UniversalDropzoneIslandProps {
   title: string;
@@ -14,7 +14,7 @@ export interface UniversalDropzoneIslandProps {
 /**
  * Homepage universal smart dropzone with instant auto-MIME routing:
  * - Image files (JPG/PNG/WebP/AVIF/BMP) -> /remove-background via OPFS zero-copy handoff
- * - PDF files -> /merge-pdf (multiple) or /compress-pdf (single PDF chooser)
+ * - PDF files -> /merge-pdf (multiple) or studio selector (single PDF)
  */
 export default function UniversalDropzoneIsland({
   title,
@@ -36,12 +36,12 @@ export default function UniversalDropzoneIsland({
 
     try {
       if (allImages) {
-        setRoutingMsg('Routing to AI Background Remover locally…');
+        setRoutingMsg('Opening Background Remover…');
         await chainToTool('remove-background', files, 'home', langPrefix);
         return;
       }
       if (allPdfs && files.length > 1) {
-        setRoutingMsg('Routing to Merge PDF studio locally…');
+        setRoutingMsg('Opening Merge PDF…');
         await chainToTool('merge-pdf', files, 'home', langPrefix);
         return;
       }
@@ -49,8 +49,7 @@ export default function UniversalDropzoneIsland({
         setPendingPdf(files[0]);
         return;
       }
-      // Mixed PDF + images -> Merge PDF accepts both!
-      setRoutingMsg('Routing mixed batch to Merge PDF studio…');
+      setRoutingMsg('Opening Merge PDF…');
       await chainToTool('merge-pdf', files, 'home', langPrefix);
     } catch (err) {
       setRoutingMsg(null);
@@ -60,19 +59,19 @@ export default function UniversalDropzoneIsland({
 
   if (pendingPdf) {
     return (
-      <div class="rounded-2xl border-2 border-teal-500/60 bg-teal-50/40 p-6 text-center dark:border-teal-500/40 dark:bg-teal-950/20">
-        <p class="text-sm font-semibold text-slate-900 dark:text-slate-50">
-          Ready to open <span class="text-teal-700 dark:text-teal-400">{pendingPdf.name}</span> locally
+      <div class="rounded-xl border border-accent/40 bg-surface p-6 text-center">
+        <p class="text-sm font-semibold text-ink">
+          Open <span class="font-mono text-accent-text">{pendingPdf.name}</span>
         </p>
-        <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Pick a studio — zero bytes leave your browser:</p>
+        <p class="mt-1 text-xs text-ink-muted">Select a workspace — processed locally in your browser.</p>
         <div class="mt-4 flex flex-wrap justify-center gap-2">
           {[
-            { slug: 'compress-pdf', label: 'Compress (Target KB)' },
+            { slug: 'compress-pdf', label: 'Compress PDF' },
             { slug: 'merge-pdf', label: 'Merge / Reorder' },
-            { slug: 'split-pdf', label: 'Split Pages' },
+            { slug: 'split-pdf', label: 'Split PDF' },
             { slug: 'protect-pdf', label: 'Protect AES-256' },
             { slug: 'watermark-pdf', label: 'Watermark & Numbers' },
-            { slug: 'pdf-to-jpg', label: 'Convert to Image' },
+            { slug: 'pdf-to-jpg', label: 'PDF to Image' },
           ].map((dest) => (
             <button
               key={dest.slug}
@@ -81,13 +80,13 @@ export default function UniversalDropzoneIsland({
                 setRoutingMsg(`Opening ${dest.label}…`);
                 await chainToTool(dest.slug, [pendingPdf], 'home', langPrefix);
               }}
-              class="cursor-pointer rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition hover:border-teal-600 hover:bg-teal-50 hover:text-teal-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-teal-400"
+              class="min-h-[38px] cursor-pointer rounded-lg border border-line-strong bg-surface-subtle px-3.5 py-2 text-xs font-semibold text-ink transition-colors duration-100 hover:border-accent hover:text-accent-text"
             >
               {dest.label}
             </button>
           ))}
         </div>
-        <button type="button" onClick={() => setPendingPdf(null)} class="mt-3 cursor-pointer text-[11px] text-slate-500 hover:underline">
+        <button type="button" onClick={() => setPendingPdf(null)} class="mt-3 cursor-pointer text-xs text-ink-muted hover:text-ink hover:underline">
           Cancel
         </button>
       </div>
@@ -95,13 +94,11 @@ export default function UniversalDropzoneIsland({
   }
 
   return (
-    <div class="space-y-2">
+    <div class="space-y-2.5">
       {routingMsg && (
-        <p class="text-center text-xs font-semibold text-teal-700 dark:text-teal-400">{routingMsg}</p>
+        <p class="text-center font-mono text-xs font-medium text-accent-text">{routingMsg}</p>
       )}
-      {error && (
-        <p role="alert" class="text-center text-xs font-medium text-rose-600 dark:text-rose-400">{error}</p>
-      )}
+      {error && <AlertBanner tone="error">{error}</AlertBanner>}
       <Dropzone
         accept="image/jpeg,image/png,image/webp,image/avif,image/bmp,application/pdf"
         multiple

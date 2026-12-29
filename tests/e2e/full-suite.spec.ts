@@ -1,8 +1,9 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { test, expect } from '@playwright/test';
 
-const SHOTS_DIR = '/Users/rajath/.gemini/antigravity/brain/1e7cebce-b6ef-4006-904b-62f4d637f735/scratch/screenshots';
+const SHOTS_DIR = process.env.AMT_SHOTS_DIR || path.join(os.tmpdir(), 'amt-e2e-screenshots');
 fs.mkdirSync(SHOTS_DIR, { recursive: true });
 
 test.describe('allmytools.app — Full End-to-End Enterprise Suite & Visual Capture', () => {

@@ -11,27 +11,27 @@ export function ProgressBanner({ percent, message, telemetry, onCancel }: Progre
     <div
       role="status"
       aria-live="polite"
-      class="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3.5 dark:border-indigo-800/70 dark:bg-indigo-950/40"
+      class="rounded-lg border border-line-strong bg-surface p-3.5"
     >
-      <div class="mb-2 flex items-center justify-between gap-2 text-xs font-medium text-indigo-900 dark:text-indigo-200">
+      <div class="mb-2 flex items-center justify-between gap-2 text-xs font-medium text-ink">
         <span class="truncate">{message}</span>
-        <div class="flex shrink-0 items-center gap-2">
-          {telemetry && <span class="text-[11px] text-indigo-700 tabular-nums dark:text-indigo-300">{telemetry}</span>}
-          <span class="font-semibold tabular-nums">{clamped}%</span>
+        <div class="flex shrink-0 items-center gap-2 font-mono">
+          {telemetry && <span class="text-[11px] text-ink-muted tabular-nums">{telemetry}</span>}
+          <span class="font-semibold text-accent-text tabular-nums">{clamped}%</span>
           {onCancel && (
             <button
               type="button"
               onClick={onCancel}
-              class="cursor-pointer rounded border border-indigo-300 px-1.5 py-0.5 text-[10px] font-semibold hover:bg-indigo-100 dark:border-indigo-700 dark:hover:bg-indigo-900"
+              class="cursor-pointer rounded border border-line-strong px-1.5 py-0.5 font-sans text-[10px] font-semibold text-ink-2 hover:border-ink/40 hover:text-ink"
             >
               Cancel
             </button>
           )}
         </div>
       </div>
-      <div class="h-1.5 w-full overflow-hidden rounded-full bg-indigo-200/80 dark:bg-indigo-900">
+      <div class="h-1 w-full overflow-hidden rounded-full bg-surface-muted">
         <div
-          class="h-full rounded-full bg-indigo-600 transition-all duration-150 dark:bg-indigo-400"
+          class="h-full rounded-full bg-accent transition-all duration-100"
           style={{ width: `${clamped}%` }}
         />
       </div>

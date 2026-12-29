@@ -37,7 +37,11 @@ function collectNetworkRows(): NetworkRow[] {
         // ignore
       }
       const sameOrigin = rowOrigin === origin || rowOrigin === 'https://models.allmytools.app';
-      const isModelOrWasm = /\.(onnx|wasm|mjs)(\?|$)/i.test(e.name) || e.name.includes('/models/') || e.name.includes('/wasm/') || e.name.includes('/ort/');
+      const isModelOrWasm =
+        /\.(onnx|wasm|mjs)(\?|$)/i.test(e.name) ||
+        e.name.includes('/models/') ||
+        e.name.includes('/wasm/') ||
+        e.name.includes('/ort/');
       return {
         url: e.name.startsWith(origin) ? e.name.slice(origin.length) : e.name,
         origin: rowOrigin,
@@ -92,7 +96,6 @@ export function PrivacyAuditPanel({ onClose }: { onClose?: () => void }) {
 
   const runOfflineSelfTest = async () => {
     setOfflineCheck('running');
-    // Verify Web Crypto SHA-256 + Canvas + Worker-less local compute execute with 0 network
     const data = new TextEncoder().encode('allmytools-local-proof-2026');
     await crypto.subtle.digest('SHA-256', data);
     await new Promise((r) => setTimeout(r, 250));
@@ -109,7 +112,6 @@ export function PrivacyAuditPanel({ onClose }: { onClose?: () => void }) {
     }
   };
 
-  // Merge active verified engines + build-time checksum catalog
   const catalogRows = [
     ...Object.values(MODEL_MANIFEST).map((m) => ({
       name: m.fileName,
@@ -129,14 +131,14 @@ export function PrivacyAuditPanel({ onClose }: { onClose?: () => void }) {
 
   return (
     <div class="flex h-full flex-col">
-      <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+      <div class="flex items-center justify-between border-b border-line px-5 py-4">
         <div class="flex items-center gap-2.5">
-          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-400">
-            <IconShield size={17} />
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg border border-verified/25 bg-verified-soft text-verified-text">
+            <IconShield size={16} />
           </div>
           <div>
-            <h2 class="text-sm font-semibold text-slate-900 dark:text-slate-50">Client-Side Privacy Audit</h2>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">Live PerformanceResourceTiming, SHA-256 & OPFS proof</p>
+            <h2 class="text-sm font-semibold text-ink">Privacy Audit</h2>
+            <p class="text-[11px] text-ink-muted">Live browser network telemetry, OPFS storage, and SHA-256 engine verification</p>
           </div>
         </div>
         {onClose && (
@@ -144,98 +146,98 @@ export function PrivacyAuditPanel({ onClose }: { onClose?: () => void }) {
             type="button"
             onClick={onClose}
             aria-label="Close Privacy Audit"
-            class="cursor-pointer rounded-md p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+            class="cursor-pointer rounded-md p-1.5 text-ink-muted hover:bg-surface-subtle hover:text-ink"
           >
             <IconClose size={17} />
           </button>
         )}
       </div>
 
-      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <div class="flex-1 space-y-5 overflow-y-auto p-5">
         {/* Live Zero-Upload KPIs */}
         <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          <div class="rounded-xl border border-teal-200 bg-teal-50/70 p-3 dark:border-teal-800/70 dark:bg-teal-950/40">
-            <p class="text-[10px] font-semibold tracking-wider text-teal-700 uppercase dark:text-teal-400">User Bytes Uploaded</p>
-            <p class="mt-1 text-lg font-bold text-teal-900 tabular-nums dark:text-teal-200">0 B</p>
+          <div class="rounded-lg border border-verified/30 bg-verified-soft p-3">
+            <p class="text-[10px] font-semibold tracking-wider text-verified-text uppercase">Bytes Uploaded</p>
+            <p class="mt-1 font-mono text-lg font-bold text-verified-text tabular-nums">0 B</p>
           </div>
-          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-900">
-            <p class="text-[10px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">Third-Party Calls</p>
-            <p class={`mt-1 text-lg font-bold tabular-nums ${thirdPartyCount === 0 ? 'text-teal-700 dark:text-teal-400' : 'text-rose-600'}`}>
+          <div class="rounded-lg border border-line bg-surface-subtle p-3">
+            <p class="text-[10px] font-semibold tracking-wider text-ink-muted uppercase">Third-Party Calls</p>
+            <p class={`mt-1 font-mono text-lg font-bold tabular-nums ${thirdPartyCount === 0 ? 'text-verified-text' : 'text-danger-text'}`}>
               {thirdPartyCount}
             </p>
           </div>
-          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-900">
-            <p class="text-[10px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">Total Requests</p>
-            <p class="mt-1 text-lg font-bold text-slate-900 tabular-nums dark:text-slate-100">{rows.length}</p>
+          <div class="rounded-lg border border-line bg-surface-subtle p-3">
+            <p class="text-[10px] font-semibold tracking-wider text-ink-muted uppercase">Total Requests</p>
+            <p class="mt-1 font-mono text-lg font-bold text-ink tabular-nums">{rows.length}</p>
           </div>
-          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-900">
-            <p class="text-[10px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">Model / WASM</p>
-            <p class="mt-1 text-lg font-bold text-indigo-700 tabular-nums dark:text-indigo-400">{modelCount}</p>
+          <div class="rounded-lg border border-line bg-surface-subtle p-3">
+            <p class="text-[10px] font-semibold tracking-wider text-ink-muted uppercase">Model / WASM</p>
+            <p class="mt-1 font-mono text-lg font-bold text-accent-text tabular-nums">{modelCount}</p>
           </div>
         </div>
 
-        {/* Offline / Airplane Mode Verifier */}
-        <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/70">
+        {/* Offline Verifier */}
+        <div class="rounded-lg border border-line bg-surface p-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-xs font-semibold text-slate-900 dark:text-slate-100">Airplane Mode & Offline Verifier</h3>
-              <p class="mt-0.5 text-[11px] text-slate-600 dark:text-slate-400">
-                Network: <strong>{online ? 'Online' : 'Offline (Airplane Mode)'}</strong> · Service Worker:{' '}
-                <strong>{swActive ? 'Active & Cached' : 'Registering / Ready'}</strong>
+              <h3 class="text-xs font-semibold text-ink">Offline Execution Verification</h3>
+              <p class="mt-0.5 text-[11px] text-ink-muted">
+                Network: <strong class="text-ink">{online ? 'Online' : 'Offline'}</strong> · Service Worker:{' '}
+                <strong class="text-ink">{swActive ? 'Active' : 'Ready'}</strong>
               </p>
             </div>
             <button
               type="button"
               onClick={runOfflineSelfTest}
-              class="cursor-pointer rounded-lg border border-teal-600/30 bg-teal-50 px-3 py-1.5 text-xs font-semibold text-teal-800 hover:bg-teal-100 dark:border-teal-500/40 dark:bg-teal-950/60 dark:text-teal-300"
+              class="min-h-[34px] cursor-pointer rounded-lg border border-line-strong bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-ink transition-colors duration-100 hover:border-ink/40"
             >
-              {offlineCheck === 'running' ? 'Verifying…' : offlineCheck === 'pass' ? '✓ Local Crypto Verified' : 'Run Local Self-Test'}
+              {offlineCheck === 'running' ? 'Verifying…' : offlineCheck === 'pass' ? 'Local Crypto Verified' : 'Run Self-Test'}
             </button>
           </div>
         </div>
 
         {/* OPFS Cache Storage */}
-        <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/70">
+        <div class="rounded-lg border border-line bg-surface p-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-xs font-semibold text-slate-900 dark:text-slate-100">Local OPFS Storage Cache</h3>
-              <p class="mt-0.5 text-[11px] text-slate-600 tabular-nums dark:text-slate-400">
+              <h3 class="text-xs font-semibold text-ink">Origin-Private File Storage (OPFS)</h3>
+              <p class="mt-0.5 font-mono text-[11px] text-ink-muted tabular-nums">
                 {opfs
-                  ? `${formatBytes(opfs.usageBytes)} used of ${opfs.quotaBytes ? formatBytes(opfs.quotaBytes) : 'browser quota'} · ${opfs.cachedModels.length} cached model(s) · ${opfs.handoffCount} active handoff slot(s)`
-                  : 'Inspecting local origin-private storage…'}
+                  ? `${formatBytes(opfs.usageBytes)} / ${opfs.quotaBytes ? formatBytes(opfs.quotaBytes) : 'browser quota'} · ${opfs.cachedModels.length} model(s) · ${opfs.handoffCount} handoff slot(s)`
+                  : 'Inspecting local storage…'}
               </p>
             </div>
             <button
               type="button"
               disabled={clearing}
               onClick={handleClear}
-              class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-rose-400 hover:text-rose-600 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              class="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-3 py-1.5 text-xs font-medium text-ink-2 transition-colors duration-100 hover:border-danger hover:text-danger-text disabled:opacity-50"
             >
               <IconTrash size={13} />
               {clearing ? 'Clearing…' : 'Clear Cache'}
             </button>
           </div>
           {opfs?.cachedModels.length ? (
-            <ul class="mt-2.5 divide-y divide-slate-100 text-[11px] dark:divide-slate-800">
+            <ul class="mt-2.5 divide-y divide-line text-[11px]">
               {opfs.cachedModels.map((m) => (
-                <li key={m.name} class="flex justify-between py-1.5 font-mono text-slate-700 dark:text-slate-300">
+                <li key={m.name} class="flex justify-between py-1.5 font-mono text-ink-2">
                   <span>{m.name}</span>
                   <span class="tabular-nums">{formatBytes(m.sizeBytes)}</span>
                 </li>
               ))}
             </ul>
           ) : null}
-          {opfs && <p class="mt-2 text-[11px] text-slate-500 dark:text-slate-400">{opfs.evictionRiskNote}</p>}
+          {opfs && <p class="mt-2 text-[11px] text-ink-muted">{opfs.evictionRiskNote}</p>}
         </div>
 
         {/* SHA-256 Binary Verification */}
         <div>
-          <h3 class="mb-2 text-xs font-semibold tracking-wide text-slate-800 uppercase dark:text-slate-200">
-            Active Engine SHA-256 Checksums
+          <h3 class="mb-2 text-[11px] font-semibold tracking-wider text-ink-2 uppercase">
+            Engine SHA-256 Checksums
           </h3>
-          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <div class="overflow-x-auto rounded-lg border border-line">
             <table class="w-full text-left text-[11px]">
-              <thead class="bg-slate-50 text-slate-600 dark:bg-slate-900 dark:text-slate-400">
+              <thead class="bg-surface-subtle text-ink-muted">
                 <tr>
                   <th class="px-3 py-2 font-semibold">Binary</th>
                   <th class="px-3 py-2 font-semibold">Size</th>
@@ -243,22 +245,22 @@ export function PrivacyAuditPanel({ onClose }: { onClose?: () => void }) {
                   <th class="px-3 py-2 font-semibold">Status</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody class="divide-y divide-line">
                 {catalogRows.map((row) => (
-                  <tr key={row.name} class="text-slate-700 dark:text-slate-300">
-                    <td class="px-2.5 py-2 font-mono font-medium whitespace-nowrap">{row.name}</td>
-                    <td class="px-2.5 py-2 whitespace-nowrap tabular-nums">{formatBytes(row.live?.sizeBytes || row.sizeBytes)}</td>
-                    <td class="px-2.5 py-2 font-mono text-[10px] whitespace-nowrap text-slate-500 dark:text-slate-400">
+                  <tr key={row.name} class="text-ink-2">
+                    <td class="whitespace-nowrap px-2.5 py-2 font-mono font-medium text-ink">{row.name}</td>
+                    <td class="whitespace-nowrap px-2.5 py-2 font-mono tabular-nums">{formatBytes(row.live?.sizeBytes || row.sizeBytes)}</td>
+                    <td class="whitespace-nowrap px-2.5 py-2 font-mono text-[10px] text-ink-muted">
                       {(row.live?.sha256 || row.sha256).slice(0, 12)}…
                     </td>
-                    <td class="px-2.5 py-2 whitespace-nowrap">
+                    <td class="whitespace-nowrap px-2.5 py-2">
                       {row.live ? (
-                        <span class="inline-block whitespace-nowrap rounded bg-teal-50 px-1.5 py-0.5 text-[10px] font-semibold text-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
+                        <span class="inline-block whitespace-nowrap rounded bg-verified-soft px-1.5 py-0.5 font-mono text-[10px] font-semibold text-verified-text">
                           {row.live.source === 'opfs-cache' ? 'OPFS Verified' : 'Verified'}
                         </span>
                       ) : (
-                        <span class="inline-block whitespace-nowrap rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-400">
-                          Lazy ({row.license})
+                        <span class="inline-block whitespace-nowrap rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-[10px] font-medium text-ink-muted">
+                          On-demand ({row.license})
                         </span>
                       )}
                     </td>
@@ -272,51 +274,51 @@ export function PrivacyAuditPanel({ onClose }: { onClose?: () => void }) {
         {/* Live PerformanceResourceTiming log */}
         <div>
           <div class="mb-2 flex items-center justify-between">
-            <h3 class="text-xs font-semibold tracking-wide text-slate-800 uppercase dark:text-slate-200">
-              Live Browser Network Log (Read-Only GET)
+            <h3 class="text-[11px] font-semibold tracking-wider text-ink-2 uppercase">
+              Browser Resource Log (Read-Only GET)
             </h3>
             <button
               type="button"
               onClick={refresh}
-              class="cursor-pointer text-[11px] font-semibold text-teal-700 hover:underline dark:text-teal-400"
+              class="cursor-pointer text-[11px] font-semibold text-accent-text hover:underline"
             >
               Refresh
             </button>
           </div>
-          <div class="max-h-60 overflow-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <div class="max-h-60 overflow-auto rounded-lg border border-line">
             <table class="w-full text-left text-[11px]">
-              <thead class="sticky top-0 bg-slate-50 text-slate-600 dark:bg-slate-900 dark:text-slate-400">
+              <thead class="sticky top-0 bg-surface-subtle text-ink-muted">
                 <tr>
                   <th class="px-3 py-2 font-semibold">Resource</th>
                   <th class="px-3 py-2 font-semibold">Type</th>
                   <th class="px-3 py-2 font-semibold">Bytes</th>
-                  <th class="px-3 py-2 font-semibold">Scope</th>
+                  <th class="px-3 py-2 font-semibold">Origin</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody class="divide-y divide-line">
                 {rows.length === 0 && (
                   <tr>
-                    <td colSpan={4} class="px-3 py-4 text-center text-slate-500">
+                    <td colSpan={4} class="px-3 py-4 text-center text-ink-muted">
                       No resource entries recorded yet.
                     </td>
                   </tr>
                 )}
                 {rows.map((r, i) => (
-                  <tr key={`${r.url}-${i}`} class="text-slate-700 dark:text-slate-300">
-                    <td class="max-w-[210px] truncate px-3 py-1.5 font-mono" title={r.url}>
+                  <tr key={`${r.url}-${i}`} class="text-ink-2">
+                    <td class="max-w-[210px] truncate px-3 py-1.5 font-mono text-ink" title={r.url}>
                       {r.url}
                     </td>
-                    <td class="px-3 py-1.5 text-slate-500">{r.initiator}</td>
-                    <td class="px-3 py-1.5 tabular-nums">{formatBytes(r.sizeBytes)}</td>
+                    <td class="px-3 py-1.5 text-ink-muted">{r.initiator}</td>
+                    <td class="px-3 py-1.5 font-mono tabular-nums">{formatBytes(r.sizeBytes)}</td>
                     <td class="px-3 py-1.5">
                       <span
-                        class={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                        class={`rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
                           r.sameOrigin
-                            ? 'bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300'
-                            : 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
+                            ? 'bg-verified-soft text-verified-text'
+                            : 'bg-danger-soft text-danger-text'
                         }`}
                       >
-                        {r.sameOrigin ? 'Same-Origin' : '3rd-Party'}
+                        {r.sameOrigin ? 'First-Party' : '3rd-Party'}
                       </span>
                     </td>
                   </tr>
@@ -342,7 +344,7 @@ export function PrivacyAuditDrawer({ open, onClose, embedded = false }: PrivacyA
 
   if (embedded) {
     return (
-      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950">
+      <div class="overflow-hidden rounded-xl border border-line bg-surface">
         <PrivacyAuditPanel />
       </div>
     );
@@ -351,14 +353,14 @@ export function PrivacyAuditDrawer({ open, onClose, embedded = false }: PrivacyA
   if (!open) return null;
 
   return (
-    <div class="fixed inset-0 z-50 flex justify-end bg-slate-950/55 backdrop-blur-xs" onClick={onClose}>
+    <div class="fixed inset-0 z-50 flex justify-end bg-black/55 backdrop-blur-xs" onClick={onClose}>
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label="Client-Side Privacy Audit Drawer"
+        aria-label="Privacy Audit Drawer"
         data-testid="privacy-audit-drawer"
         onClick={(e) => e.stopPropagation()}
-        class="h-full w-full max-w-2xl border-l border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-950"
+        class="h-full w-full max-w-2xl border-l border-line-strong bg-surface shadow-2xl"
       >
         <PrivacyAuditPanel onClose={onClose} />
       </aside>

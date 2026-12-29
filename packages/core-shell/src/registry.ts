@@ -16,8 +16,8 @@ export const TOOL_REGISTRY: ToolManifest[] = [
     id: 'bg-remover',
     slug: 'remove-background',
     name: 'AI Background Remover',
-    shortName: 'Remove BG',
-    tagline: 'Studio-grade cutouts with BiRefNet WebGPU AI, hair matting & Magic Brush',
+    shortName: 'Remove Background',
+    tagline: 'Native-resolution cutouts with WebGPU BiRefNet, hair matting, and edge brush',
     description:
       'Remove image backgrounds at full native resolution locally via WebGPU BiRefNet Lite HD + ORMBG q8 fallback. Features multi-level hair decontamination, native-res guided edge snap, Magic Edge Brush, drop shadows, sticker outlines, and 20-image batch ZIP.',
     category: 'image',
@@ -30,7 +30,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
     requiresCOI: false,
     sampleAssetUrl: '/samples/sample-portrait.jpg',
     sampleAssetName: 'sample-portrait.jpg',
-    icon: 'sparkles',
+    icon: 'cutout',
     engines: [
       {
         name: 'birefnet-lite-fp16',
@@ -762,7 +762,7 @@ export function buildCommandPaletteIndex(localePrefix = ''): CommandPaletteItem[
       href: h.id === 'home' ? prefix || '/' : h.path,
       group: 'Hubs',
       keywords: [h.id, h.name, h.category || 'all'],
-      icon: h.category === 'image' ? 'sparkles' : 'merge',
+      icon: h.category === 'image' ? 'cutout' : 'merge',
     });
   }
 

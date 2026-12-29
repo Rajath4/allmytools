@@ -15,7 +15,12 @@ Every tool package under `tools/<id>/` is an independent workspace module (`@all
    - Keep `Studio.tsx` purely Preact UI + lightweight helpers from `@allmytools/core-shell`, `@allmytools/ui-primitives`, `@allmytools/storage-opfs`, and `@allmytools/worker-bridge`.
    - Load heavy compute engines (`@allmytools/pdf-shared-engine`, `fflate`, `onnxruntime-web`, etc.) **strictly lazily** via dynamic `await import(...)` on file drop or inside a dedicated ES module Web Worker (`new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })`).
    - Re-export shared heavy libraries from shared engine packages (like `tools/pdf-shared-engine/src/index.ts`) rather than duplicating direct npm dependencies across every tool.
-5. **Resilience & Device Guardrails:**
+5. **Unified Identity, Primitives & Ergonomics (Mandatory):**
+   - Follow `.agents/rules/03-ux-design-system-and-a11y.md` and `.agents/skills/design-identity-and-ui-craft/SKILL.md` strictly: use ONLY semantic design tokens (`bg-surface`, `border-line`, `text-ink`, `bg-action`, `border-accent`, `bg-verified-soft`, etc.) — never raw `slate-*`, `teal-*`, `indigo-*`, or `purple-*` classes, and never AI-slop sparkle icons or marketing fluff.
+   - Start every studio with `<StudioHeader>` (active file telemetry + `<TelemetryPill>` + consistent 1-click `Reset` once files load) and use `<AlertBanner>` for inline warnings/errors.
+   - Use enterprise production labels (`Select PDF`, `Select Images`, `Download PNG`, `Continue in:`) — never expose npm package names (`pdf-lib`, `fflate`, `fontkit`) or freemium hype (`Free HD`, `Zero credits`) in primary workspace UI.
+   - Keep card action controls visible/tappable on mobile touchscreens (`opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100`).
+6. **Resilience & Device Guardrails:**
    - Read adaptive size caps via `getAdaptiveMaxFileSizeMB(manifest)`.
    - Consume early dropped files (`getEarlyDroppedFiles()`) AND `?handoff=<uuid>` (`readAndPurgeHandoff`) inside `useEffect` on mount so homepage auto-routing and cross-route tool chaining work seamlessly.
    - Support 1-click local `"Try Sample"` via `<Dropzone sampleUrl={...} />`.

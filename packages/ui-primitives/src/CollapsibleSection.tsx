@@ -12,24 +12,24 @@ export interface CollapsibleSectionProps {
 export function CollapsibleSection({ title, badge, defaultOpen = false, children }: CollapsibleSectionProps) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div class="border-t border-slate-200 dark:border-slate-800">
+    <div class="border-t border-line">
       <button
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        class="flex w-full cursor-pointer items-center justify-between py-3 text-left text-xs font-semibold tracking-wide text-slate-800 uppercase transition hover:text-teal-700 dark:text-slate-200 dark:hover:text-teal-400"
+        class="flex min-h-[40px] w-full cursor-pointer items-center justify-between py-2.5 text-left text-[11px] font-semibold tracking-wider text-ink-2 uppercase transition-colors duration-100 hover:text-ink"
       >
         <span class="flex items-center gap-2">
           {title}
           {badge && (
-            <span class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium tracking-normal text-slate-600 normal-case dark:bg-slate-800 dark:text-slate-300">
+            <span class="rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-[10px] font-medium tracking-normal text-ink-muted normal-case">
               {badge}
             </span>
           )}
         </span>
-        <IconChevronDown size={15} class={`transition-transform duration-150 ${open ? 'rotate-180' : ''}`} />
+        <IconChevronDown size={15} class={`text-ink-muted transition-transform duration-100 ${open ? 'rotate-180' : ''}`} />
       </button>
-      {open && <div class="pb-4 space-y-3">{children}</div>}
+      {open && <div class="space-y-3 pb-4">{children}</div>}
     </div>
   );
 }

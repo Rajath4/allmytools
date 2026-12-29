@@ -4,7 +4,8 @@ import { readAndPurgeHandoff } from '@allmytools/storage-opfs';
 import {
   Dropzone,
   CollapsibleSection,
-  TelemetryPill,
+  StudioHeader,
+  AlertBanner,
   ProgressBanner,
   ChainBar,
   UnlockPdfModal,
@@ -302,21 +303,29 @@ export default function PdfMergeStudio({ initialConfig }: PdfMergeStudioProps) {
     setDropTargetIdx(null);
   };
 
+  const handleReset = () => {
+    setDocs([]);
+    setPages([]);
+    setBookmarkCount(0);
+    setOutputBytes(null);
+    setError(null);
+  };
+
   return (
     <div class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-medium text-slate-600 dark:text-slate-400">
-          {pages.length ? `${docs.length} source file(s) · ${pages.length} pages · ${bookmarkCount} bookmark(s) detected` : 'Visual page reorder · Bookmark remapping · Images-as-pages'}
-        </span>
-        <TelemetryPill label={progress ? 'Local Worker · Merging' : 'Local Worker (@cantoo/pdf-lib + QPDF)'} tone={progress ? 'compute' : 'ready'} />
-      </div>
+      <StudioHeader
+        meta={
+          pages.length
+            ? `${docs.length} source file(s) · ${pages.length} pages · ${bookmarkCount} bookmark(s) detected`
+            : 'Visual page reorder · Bookmark remapping · Images as pages'
+        }
+        telemetryLabel={progress ? 'Local · Merging' : 'Local · PDF Engine Ready'}
+        telemetryTone={progress ? 'compute' : 'ready'}
+        onReset={pages.length ? handleReset : undefined}
+      />
 
       {progress && <ProgressBanner percent={progress.percent} message={progress.message} />}
-      {error && (
-        <div role="alert" class="rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200">
-          {error}
-        </div>
-      )}
+      {error && <AlertBanner tone="error">{error}</AlertBanner>}
 
       {pages.length === 0 ? (
         <Dropzone
@@ -324,10 +333,9 @@ export default function PdfMergeStudio({ initialConfig }: PdfMergeStudioProps) {
           multiple
           maxFileSizeMB={maxSizeMB}
           maxBatchCount={50}
-          badgeText={initialConfig?.offlineModeHint ? 'OFFLINE PWA READY · BOOKMARK SAFE' : 'PAGE-LEVEL DRAG & DROP'}
-          title="Drop PDFs or images to merge — or paste Ctrl+V"
-          subtitle="Combine up to 50 files with cross-file page reordering, blank pages & /Outlines bookmark remapping"
-          ctaLabel="Choose PDFs Locally"
+          title="Drop PDFs or images to merge, or paste (Ctrl+V)"
+          subtitle="Combine up to 50 files with page-level drag reordering, blank pages, and preserved bookmarks."
+          ctaLabel="Select PDFs"
           sampleLabel="Try Sample Report"
           sampleUrl="/samples/sample-document.pdf"
           sampleName="sample-document.pdf"
@@ -340,11 +348,11 @@ export default function PdfMergeStudio({ initialConfig }: PdfMergeStudioProps) {
       ) : (
         <div class="space-y-4">
           {/* Top Action Toolbar */}
-          <div class="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2">
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              class="cursor-pointer rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-700 dark:bg-teal-500 dark:text-slate-950"
+              class="min-h-[34px] cursor-pointer rounded-lg bg-action px-3 py-1.5 text-xs font-semibold text-action-ink transition-colors duration-100 hover:bg-action-hover"
             >
               + Add PDFs / Images
             </button>
@@ -359,19 +367,19 @@ export default function PdfMergeStudio({ initialConfig }: PdfMergeStudioProps) {
                 e.currentTarget.value = '';
               }}
             />
-            <button type="button" onClick={handleSortAZ} class="cursor-pointer rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
+            <button type="button" onClick={handleSortAZ} class="min-h-[34px] cursor-pointer rounded-lg border border-line bg-surface-subtle px-2.5 py-1.5 text-xs font-medium text-ink-2 hover:border-line-strong hover:text-ink">
               Sort A–Z
             </button>
-            <button type="button" onClick={handleInsertBlank} class="cursor-pointer rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
+            <button type="button" onClick={handleInsertBlank} class="min-h-[34px] cursor-pointer rounded-lg border border-line bg-surface-subtle px-2.5 py-1.5 text-xs font-medium text-ink-2 hover:border-line-strong hover:text-ink">
               + Blank Page
             </button>
-            <button type="button" onClick={handleRotateAll} class="cursor-pointer rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
+            <button type="button" onClick={handleRotateAll} class="min-h-[34px] cursor-pointer rounded-lg border border-line bg-surface-subtle px-2.5 py-1.5 text-xs font-medium text-ink-2 hover:border-line-strong hover:text-ink">
               Rotate All 90°
             </button>
-            <button type="button" onClick={() => handleSelectEvenOdd('odd')} class="cursor-pointer rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
+            <button type="button" onClick={() => handleSelectEvenOdd('odd')} class="min-h-[34px] cursor-pointer rounded-lg border border-line bg-surface-subtle px-2.5 py-1.5 text-xs font-medium text-ink-2 hover:border-line-strong hover:text-ink">
               Select Odd
             </button>
-            <button type="button" onClick={() => handleSelectEvenOdd('even')} class="cursor-pointer rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
+            <button type="button" onClick={() => handleSelectEvenOdd('even')} class="min-h-[34px] cursor-pointer rounded-lg border border-line bg-surface-subtle px-2.5 py-1.5 text-xs font-medium text-ink-2 hover:border-line-strong hover:text-ink">
               Select Even
             </button>
           </div>
@@ -393,17 +401,17 @@ export default function PdfMergeStudio({ initialConfig }: PdfMergeStudioProps) {
                     setDragIdx(null);
                     setDropTargetIdx(null);
                   }}
-                  class={`group relative flex cursor-grab flex-col rounded-xl border bg-white p-2 transition active:cursor-grabbing dark:bg-slate-900 ${
+                  class={`group relative flex cursor-grab flex-col rounded-xl border bg-surface p-2 transition-colors duration-100 active:cursor-grabbing ${
                     dropTargetIdx === idx
-                      ? 'border-teal-500 ring-2 ring-teal-500/30'
+                      ? 'border-accent ring-2 ring-accent/25'
                       : p.selected
-                        ? 'border-indigo-500 ring-2 ring-indigo-500/20'
-                        : 'border-slate-200 hover:border-teal-400 dark:border-slate-800'
+                        ? 'border-accent/80 ring-2 ring-accent/15'
+                        : 'border-line hover:border-line-strong'
                   }`}
                 >
-                  <div class="relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800">
+                  <div class="relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-lg bg-surface-subtle">
                     {p.isBlank ? (
-                      <span class="text-[11px] font-medium text-slate-400">Blank Page</span>
+                      <span class="text-[11px] font-medium text-ink-muted">Blank Page</span>
                     ) : p.thumbUrl ? (
                       <img
                         src={p.thumbUrl}
@@ -413,16 +421,16 @@ export default function PdfMergeStudio({ initialConfig }: PdfMergeStudioProps) {
                         draggable={false}
                       />
                     ) : (
-                      <span class="text-[11px] text-slate-400">Rendering…</span>
+                      <span class="text-[11px] text-ink-muted">Rendering…</span>
                     )}
 
-                    {/* Hover controls */}
-                    <div class="absolute right-1.5 bottom-1.5 flex gap-1 opacity-0 transition group-hover:opacity-100">
+                    {/* Touch-accessible page controls */}
+                    <div class="absolute right-1.5 bottom-1.5 flex gap-1 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100">
                       <button
                         type="button"
                         aria-label="Rotate page 90 degrees"
                         onClick={() => setPages((prev) => prev.map((it) => (it.id === p.id ? { ...it, rotation: (it.rotation + 90) % 360 } : it)))}
-                        class="cursor-pointer rounded bg-slate-900/80 p-1 text-white hover:bg-teal-600"
+                        class="cursor-pointer rounded bg-black/80 p-1.5 text-white hover:bg-accent"
                       >
                         <IconRotate size={13} />
                       </button>
@@ -430,16 +438,16 @@ export default function PdfMergeStudio({ initialConfig }: PdfMergeStudioProps) {
                         type="button"
                         aria-label="Remove page"
                         onClick={() => setPages((prev) => prev.filter((it) => it.id !== p.id))}
-                        class="cursor-pointer rounded bg-slate-900/80 p-1 text-white hover:bg-rose-600"
+                        class="cursor-pointer rounded bg-black/80 p-1.5 text-white hover:bg-danger"
                       >
                         <IconTrash size={13} />
                       </button>
                     </div>
-                    <span class="absolute top-1.5 left-1.5 rounded bg-slate-900/75 px-1.5 py-0.5 text-[10px] font-semibold text-white tabular-nums">
+                    <span class="absolute top-1.5 left-1.5 rounded bg-black/75 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white tabular-nums">
                       {idx + 1}
                     </span>
                   </div>
-                  <p class="mt-1.5 truncate text-[10px] font-medium text-slate-600 dark:text-slate-400" title={p.label}>
+                  <p class="mt-1.5 truncate text-[10px] font-medium text-ink-muted" title={p.label}>
                     {p.label}
                   </p>
                 </div>
@@ -447,15 +455,15 @@ export default function PdfMergeStudio({ initialConfig }: PdfMergeStudioProps) {
             </div>
 
             {/* Right Output Pipeline Drawer (4/12) */}
-            <aside class="h-fit rounded-2xl border border-slate-200 bg-white p-4 shadow-xs lg:col-span-4 dark:border-slate-800 dark:bg-slate-900">
-              <div class="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/70">
-                <p class="text-[10px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
-                  Live Estimated Output
+            <aside class="h-fit rounded-xl border border-line bg-surface p-4 lg:col-span-4">
+              <div class="rounded-lg border border-line bg-surface-subtle p-3">
+                <p class="font-mono text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
+                  Estimated Output
                 </p>
-                <p class="mt-1 text-sm font-bold text-slate-900 tabular-nums dark:text-slate-50">
+                <p class="mt-1 font-mono text-sm font-bold text-ink tabular-nums">
                   {formatBytes(totalInputBytes)} → {outputBytes ? formatBytes(outputBytes.byteLength) : `~${formatBytes(estimatedBytes)}`}
                 </p>
-                <p class="mt-0.5 text-[11px] text-teal-700 dark:text-teal-400">
+                <p class="mt-0.5 text-[11px] font-medium text-verified-text">
                   {pages.length} page(s){keepBookmarks && bookmarkCount > 0 ? ` · ${bookmarkCount} bookmarks kept` : ''}
                 </p>
               </div>
@@ -465,7 +473,7 @@ export default function PdfMergeStudio({ initialConfig }: PdfMergeStudioProps) {
                 disabled={Boolean(progress)}
                 onClick={handleMerge}
                 data-testid="merge-download-btn"
-                class="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-3 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-50 dark:bg-teal-500 dark:text-slate-950"
+                class="mt-4 flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-action px-4 py-2.5 text-sm font-semibold text-action-ink transition-colors duration-100 hover:bg-action-hover disabled:opacity-50"
               >
                 <IconDownload size={16} />
                 Merge & Download PDF
@@ -479,13 +487,13 @@ export default function PdfMergeStudio({ initialConfig }: PdfMergeStudioProps) {
                       { id: 'balanced', label: 'Balanced (~150 DPI)' },
                       { id: 'none', label: 'None (Fastest)' },
                     ].map((opt) => (
-                      <label key={opt.id} class="flex cursor-pointer items-center gap-2 text-slate-700 dark:text-slate-300">
+                      <label key={opt.id} class="flex cursor-pointer items-center gap-2 text-ink-2">
                         <input
                           type="radio"
                           name="merge-comp"
                           checked={compression === opt.id}
                           onChange={() => setCompression(opt.id as typeof compression)}
-                          class="accent-teal-600"
+                          class="accent-accent"
                         />
                         {opt.label}
                       </label>
@@ -493,23 +501,23 @@ export default function PdfMergeStudio({ initialConfig }: PdfMergeStudioProps) {
                   </div>
                 </CollapsibleSection>
 
-                <CollapsibleSection title="Security & Structure" badge={stripMetadata ? 'XMP Scrub ON' : undefined}>
-                  <label class="flex cursor-pointer items-center justify-between text-xs text-slate-700 dark:text-slate-300">
-                    <span>Keep /Outlines Bookmarks</span>
-                    <input type="checkbox" checked={keepBookmarks} onChange={(e) => setKeepBookmarks(e.currentTarget.checked)} class="h-4 w-4 accent-teal-600" />
+                <CollapsibleSection title="Security & Structure" badge={stripMetadata ? 'XMP Scrub' : undefined}>
+                  <label class="flex cursor-pointer items-center justify-between text-xs text-ink-2">
+                    <span>Keep Outline Bookmarks</span>
+                    <input type="checkbox" checked={keepBookmarks} onChange={(e) => setKeepBookmarks(e.currentTarget.checked)} class="h-4 w-4 accent-accent" />
                   </label>
-                  <label class="flex cursor-pointer items-center justify-between text-xs text-slate-700 dark:text-slate-300">
+                  <label class="flex cursor-pointer items-center justify-between text-xs text-ink-2">
                     <span>Strip Info + XMP Metadata</span>
-                    <input type="checkbox" checked={stripMetadata} onChange={(e) => setStripMetadata(e.currentTarget.checked)} class="h-4 w-4 accent-teal-600" />
+                    <input type="checkbox" checked={stripMetadata} onChange={(e) => setStripMetadata(e.currentTarget.checked)} class="h-4 w-4 accent-accent" />
                   </label>
                   <div class="space-y-1 pt-1">
-                    <label class="text-[11px] font-medium text-slate-600 dark:text-slate-400">Optional AES-256 Lock Password</label>
+                    <label class="text-[11px] font-medium text-ink-muted">Optional AES-256 Lock Password</label>
                     <input
                       type="password"
                       value={encryptPassword}
                       onInput={(e) => setEncryptPassword(e.currentTarget.value)}
                       placeholder="Leave empty for unlocked"
-                      class="w-full rounded-lg border border-slate-300 bg-transparent px-2.5 py-1.5 text-xs dark:border-slate-700"
+                      class="w-full rounded-lg border border-line-strong bg-canvas px-2.5 py-1.5 text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
                     />
                   </div>
                 </CollapsibleSection>

@@ -4,7 +4,8 @@ import { readAndPurgeHandoff } from '@allmytools/storage-opfs';
 import {
   Dropzone,
   CollapsibleSection,
-  TelemetryPill,
+  StudioHeader,
+  AlertBanner,
   ProgressBanner,
   ChainBar,
   UnlockPdfModal,
@@ -201,26 +202,38 @@ export default function PdfWatermarkStudio({ initialConfig }: PdfWatermarkStudio
     'bottom-right': 'bottom-3 right-4 text-right',
   };
 
+  const handleReset = () => {
+    setFile(null);
+    setBytes(null);
+    setPageCount(0);
+    setPreviewUrl(null);
+    setOutputBytes(null);
+    setError(null);
+  };
+
   return (
     <div class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-medium text-slate-600 dark:text-slate-400">
-          {file ? `${file.name} · ${pageCount} pages · ${formatBytes(file.size)}` : 'Unicode text (Hindi, Japanese, EU) · PNG Logo · Page X of Y'}
-        </span>
-        <TelemetryPill label={progress ? 'Stamping locally…' : 'fontkit Unicode + Live Preview'} tone={progress ? 'compute' : 'ready'} />
-      </div>
+      <StudioHeader
+        meta={
+          file
+            ? `${file.name} · ${pageCount} pages · ${formatBytes(file.size)}`
+            : 'Unicode text · PNG logo stamps · Page X of Y numbering'
+        }
+        telemetryLabel={progress ? 'Local · Stamping' : 'Local · Unicode Engine'}
+        telemetryTone={progress ? 'compute' : 'ready'}
+        onReset={file ? handleReset : undefined}
+      />
 
       {progress && <ProgressBanner percent={progress.percent} message={progress.message} />}
-      {error && <div role="alert" class="rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200">{error}</div>}
+      {error && <AlertBanner tone="error">{error}</AlertBanner>}
 
       {!file ? (
         <Dropzone
           accept="application/pdf"
           maxFileSizeMB={maxSizeMB}
-          badgeText={numbersEnabled && !watermarkEnabled ? 'PRESET: PAGE X OF Y' : 'UNICODE WATERMARK + PAGE NUMBERS'}
           title="Drop a PDF to watermark or number pages"
-          subtitle="Live page 1 preview · Tiled/centered text or PNG logo · Hindi/Japanese/European Unicode supported"
-          ctaLabel="Choose PDF Locally"
+          subtitle="Live page preview, centered or tiled Unicode text, PNG logos, and Page X of Y numbering."
+          ctaLabel="Select PDF"
           sampleLabel="Try Sample Report"
           sampleUrl="/samples/sample-document.pdf"
           sampleName="sample-document.pdf"
@@ -230,7 +243,7 @@ export default function PdfWatermarkStudio({ initialConfig }: PdfWatermarkStudio
       ) : (
         <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Live Page 1 Visual Placement Preview */}
-          <div class="flex items-center justify-center rounded-2xl border border-slate-200 bg-slate-100 p-6 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900/60">
+          <div class="flex items-center justify-center rounded-xl border border-line bg-surface-subtle p-6 lg:col-span-7">
             <div class="relative w-full max-w-md overflow-hidden rounded-lg bg-white shadow-lg">
               {previewUrl && <img src={previewUrl} alt="Live page 1 preview" class="block w-full" />}
               {watermarkEnabled && !skipCover && wmText.trim() && wmType === 'text' && (
@@ -259,7 +272,7 @@ export default function PdfWatermarkStudio({ initialConfig }: PdfWatermarkStudio
                 </div>
               )}
               {numbersEnabled && !skipCover && (
-                <span class={`pointer-events-none absolute text-[11px] font-medium text-slate-700 ${posCss[numPos]}`}>
+                <span class={`pointer-events-none absolute text-[11px] font-medium text-neutral-700 ${posCss[numPos]}`}>
                   {numFormat.replace(/\{n\}/g, String(startNum)).replace(/\{total\}/g, String(pageCount))}
                 </span>
               )}
@@ -267,67 +280,67 @@ export default function PdfWatermarkStudio({ initialConfig }: PdfWatermarkStudio
           </div>
 
           {/* Right Controls Drawer */}
-          <aside class="h-fit space-y-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+          <aside class="h-fit space-y-2 rounded-xl border border-line bg-surface p-4 lg:col-span-5">
             <CollapsibleSection title="Watermark" badge={watermarkEnabled ? 'ON' : 'OFF'} defaultOpen={watermarkEnabled}>
-              <label class="flex cursor-pointer items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
+              <label class="flex cursor-pointer items-center justify-between text-xs font-medium text-ink-2">
                 <span>Enable Watermark</span>
-                <input type="checkbox" checked={watermarkEnabled} onChange={(e) => setWatermarkEnabled(e.currentTarget.checked)} class="h-4 w-4 accent-teal-600" />
+                <input type="checkbox" checked={watermarkEnabled} onChange={(e) => setWatermarkEnabled(e.currentTarget.checked)} class="h-4 w-4 accent-accent" />
               </label>
               <div class="grid grid-cols-2 gap-1.5 text-xs">
-                <button type="button" onClick={() => setWmType('text')} class={`cursor-pointer rounded-lg border py-1.5 font-medium ${wmType === 'text' ? 'border-teal-600 bg-teal-50 dark:border-teal-400 dark:bg-teal-950/40' : 'border-slate-200 dark:border-slate-700'}`}>Text</button>
-                <button type="button" onClick={() => { setWmType('logo'); logoInputRef.current?.click(); }} class={`cursor-pointer rounded-lg border py-1.5 font-medium ${wmType === 'logo' ? 'border-teal-600 bg-teal-50 dark:border-teal-400 dark:bg-teal-950/40' : 'border-slate-200 dark:border-slate-700'}`}>{logoFile ? logoFile.name.slice(0, 12) : 'PNG Logo'}</button>
+                <button type="button" onClick={() => setWmType('text')} class={`min-h-[34px] cursor-pointer rounded-lg border py-1.5 font-medium ${wmType === 'text' ? 'border-accent bg-accent-soft text-accent-text' : 'border-line text-ink-2 hover:border-line-strong'}`}>Text</button>
+                <button type="button" onClick={() => { setWmType('logo'); logoInputRef.current?.click(); }} class={`min-h-[34px] cursor-pointer rounded-lg border py-1.5 font-medium ${wmType === 'logo' ? 'border-accent bg-accent-soft text-accent-text' : 'border-line text-ink-2 hover:border-line-strong'}`}>{logoFile ? logoFile.name.slice(0, 12) : 'PNG Logo'}</button>
               </div>
               <input ref={logoInputRef} type="file" accept="image/png,image/jpeg" class="sr-only" onChange={(e) => { const f = e.currentTarget.files?.[0]; if (f) setLogoFile(f); }} />
               {wmType === 'text' && (
-                <input type="text" value={wmText} onInput={(e) => setWmText(e.currentTarget.value)} placeholder="CONFIDENTIAL / गोपनीय / 社外秘" class="w-full rounded-lg border border-slate-300 bg-transparent px-3 py-1.5 text-xs dark:border-slate-700" />
+                <input type="text" value={wmText} onInput={(e) => setWmText(e.currentTarget.value)} placeholder="CONFIDENTIAL / गोपनीय / 社外秘" class="w-full rounded-lg border border-line-strong bg-canvas px-3 py-1.5 text-xs text-ink focus:border-accent focus:outline-none" />
               )}
               <div class="grid grid-cols-2 gap-1.5 text-xs">
-                <button type="button" onClick={() => setWmLayout('center')} class={`cursor-pointer rounded-lg border py-1 ${wmLayout === 'center' ? 'border-teal-600 bg-teal-50 dark:bg-teal-950/40' : 'border-slate-200 dark:border-slate-700'}`}>Centered</button>
-                <button type="button" onClick={() => setWmLayout('tiled')} class={`cursor-pointer rounded-lg border py-1 ${wmLayout === 'tiled' ? 'border-teal-600 bg-teal-50 dark:bg-teal-950/40' : 'border-slate-200 dark:border-slate-700'}`}>Tiled</button>
+                <button type="button" onClick={() => setWmLayout('center')} class={`min-h-[32px] cursor-pointer rounded-lg border py-1 ${wmLayout === 'center' ? 'border-accent bg-accent-soft text-accent-text' : 'border-line text-ink-2 hover:border-line-strong'}`}>Centered</button>
+                <button type="button" onClick={() => setWmLayout('tiled')} class={`min-h-[32px] cursor-pointer rounded-lg border py-1 ${wmLayout === 'tiled' ? 'border-accent bg-accent-soft text-accent-text' : 'border-line text-ink-2 hover:border-line-strong'}`}>Tiled</button>
               </div>
-              <label class="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
+              <label class="flex items-center justify-between gap-2 text-xs text-ink-2">
                 <span>Opacity</span>
-                <input type="range" min={5} max={80} value={Math.round(wmOpacity * 100)} onInput={(e) => setWmOpacity(Number(e.currentTarget.value) / 100)} class="w-28 accent-teal-600" />
-                <span class="w-9 text-right tabular-nums">{Math.round(wmOpacity * 100)}%</span>
+                <input type="range" min={5} max={80} value={Math.round(wmOpacity * 100)} onInput={(e) => setWmOpacity(Number(e.currentTarget.value) / 100)} class="w-28 accent-accent" />
+                <span class="w-9 text-right font-mono tabular-nums">{Math.round(wmOpacity * 100)}%</span>
               </label>
-              <label class="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
+              <label class="flex items-center justify-between gap-2 text-xs text-ink-2">
                 <span>Angle</span>
-                <input type="range" min={-90} max={90} value={wmAngle} onInput={(e) => setWmAngle(Number(e.currentTarget.value))} class="w-28 accent-teal-600" />
-                <span class="w-9 text-right tabular-nums">{wmAngle}°</span>
+                <input type="range" min={-90} max={90} value={wmAngle} onInput={(e) => setWmAngle(Number(e.currentTarget.value))} class="w-28 accent-accent" />
+                <span class="w-9 text-right font-mono tabular-nums">{wmAngle}°</span>
               </label>
-              <div class="flex items-center justify-between text-xs">
+              <div class="flex items-center justify-between text-xs text-ink-2">
                 <span>Color & Size</span>
                 <div class="flex items-center gap-2">
                   <input type="color" value={wmColor} onInput={(e) => setWmColor(e.currentTarget.value)} class="h-6 w-8 cursor-pointer rounded border-0" />
-                  <input type="number" min={14} max={96} value={wmSize} onInput={(e) => setWmSize(Number(e.currentTarget.value))} class="w-16 rounded border border-slate-300 bg-transparent px-2 py-0.5 text-right tabular-nums dark:border-slate-700" />
+                  <input type="number" min={14} max={96} value={wmSize} onInput={(e) => setWmSize(Number(e.currentTarget.value))} class="w-16 rounded border border-line-strong bg-canvas px-2 py-0.5 text-right font-mono text-ink tabular-nums focus:border-accent focus:outline-none" />
                 </div>
               </div>
             </CollapsibleSection>
 
             <CollapsibleSection title="Page Numbers" badge={numbersEnabled ? 'ON' : 'OFF'} defaultOpen={numbersEnabled}>
-              <label class="flex cursor-pointer items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
+              <label class="flex cursor-pointer items-center justify-between text-xs font-medium text-ink-2">
                 <span>Enable Page Numbers</span>
-                <input type="checkbox" checked={numbersEnabled} onChange={(e) => setNumbersEnabled(e.currentTarget.checked)} class="h-4 w-4 accent-teal-600" />
+                <input type="checkbox" checked={numbersEnabled} onChange={(e) => setNumbersEnabled(e.currentTarget.checked)} class="h-4 w-4 accent-accent" />
               </label>
-              <select value={numFormat} onChange={(e) => setNumFormat(e.currentTarget.value)} class="w-full rounded-lg border border-slate-300 bg-transparent px-2.5 py-1.5 text-xs dark:border-slate-700">
+              <select value={numFormat} onChange={(e) => setNumFormat(e.currentTarget.value)} class="w-full rounded-lg border border-line-strong bg-canvas px-2.5 py-1.5 text-xs text-ink focus:border-accent focus:outline-none">
                 <option value="Page {n} of {total}">Page X of Y</option>
                 <option value="{n} / {total}">X / Y</option>
                 <option value="{n}">X (Number only)</option>
               </select>
               <div class="grid grid-cols-3 gap-1 text-[10px]">
                 {(['top-left', 'top-center', 'top-right', 'bottom-left', 'bottom-center', 'bottom-right'] as AnchorPos[]).map((p) => (
-                  <button key={p} type="button" onClick={() => setNumPos(p)} class={`cursor-pointer rounded border py-1 capitalize ${numPos === p ? 'border-teal-600 bg-teal-50 font-semibold dark:bg-teal-950/40' : 'border-slate-200 dark:border-slate-700'}`}>
+                  <button key={p} type="button" onClick={() => setNumPos(p)} class={`min-h-[30px] cursor-pointer rounded border py-1 capitalize ${numPos === p ? 'border-accent bg-accent-soft font-semibold text-accent-text' : 'border-line text-ink-2 hover:border-line-strong'}`}>
                     {p.replace('-', ' ')}
                   </button>
                 ))}
               </div>
-              <label class="flex cursor-pointer items-center justify-between text-xs text-slate-700 dark:text-slate-300">
+              <label class="flex cursor-pointer items-center justify-between text-xs text-ink-2">
                 <span>Skip Cover Page (Page 1)</span>
-                <input type="checkbox" checked={skipCover} onChange={(e) => setSkipCover(e.currentTarget.checked)} class="h-4 w-4 accent-teal-600" />
+                <input type="checkbox" checked={skipCover} onChange={(e) => setSkipCover(e.currentTarget.checked)} class="h-4 w-4 accent-accent" />
               </label>
-              <label class="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
+              <label class="flex items-center justify-between text-xs text-ink-2">
                 <span>Starting number</span>
-                <input type="number" min={1} max={9999} value={startNum} onInput={(e) => setStartNum(Number(e.currentTarget.value))} class="w-20 rounded border border-slate-300 bg-transparent px-2 py-0.5 text-right tabular-nums dark:border-slate-700" />
+                <input type="number" min={1} max={9999} value={startNum} onInput={(e) => setStartNum(Number(e.currentTarget.value))} class="w-20 rounded border border-line-strong bg-canvas px-2 py-0.5 text-right font-mono text-ink tabular-nums focus:border-accent focus:outline-none" />
               </label>
             </CollapsibleSection>
 
@@ -335,7 +348,7 @@ export default function PdfWatermarkStudio({ initialConfig }: PdfWatermarkStudio
               type="button"
               disabled={Boolean(progress) || (!watermarkEnabled && !numbersEnabled)}
               onClick={handleApply}
-              class="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-3 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-50 dark:bg-teal-500 dark:text-slate-950"
+              class="mt-3 flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-action px-4 py-2.5 text-sm font-semibold text-action-ink transition-colors duration-100 hover:bg-action-hover disabled:opacity-50"
             >
               <IconDownload size={16} />
               Apply & Download PDF

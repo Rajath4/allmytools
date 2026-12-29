@@ -213,13 +213,13 @@ export function BrushCanvas({
   return (
     <div
       ref={viewportRef}
-      class={`relative flex w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 ${
+      class={`relative flex w-full items-center justify-center overflow-hidden rounded-xl border border-line ${
         showMaskOverlay ? '' : backgroundStyle ? '' : backdropClass
       }`}
       style={{
         aspectRatio: '4 / 3',
         maxHeight: '64vh',
-        background: showMaskOverlay ? '#0f172a' : backgroundStyle,
+        background: showMaskOverlay ? '#141413' : backgroundStyle,
       }}
       onWheel={(e) => {
         if ((e.ctrlKey || e.metaKey) && onZoomChange) {
@@ -306,8 +306,8 @@ export function BrushCanvas({
 
       {cursorPos && !spaceHeld && (
         <div
-          class={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 shadow-[0_0_0_1px_rgba(15,23,42,0.55)] ${
-            mode === 'erase' ? 'border-rose-500 bg-rose-500/10' : 'border-teal-400 bg-teal-400/10'
+          class={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 shadow-[0_0_0_1px_rgba(0,0,0,0.55)] ${
+            mode === 'erase' ? 'border-danger bg-danger/10' : 'border-verified bg-verified/10'
           }`}
           style={{
             left: `${cursorPos.x}px`,
@@ -318,9 +318,9 @@ export function BrushCanvas({
         />
       )}
 
-      <div class="pointer-events-none absolute bottom-2.5 left-2.5 rounded-md bg-slate-900/70 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur-xs">
-        {smartEdge ? 'Magic Edge Brush · ' : ''}
-        {mode === 'erase' ? 'Erasing' : 'Restoring'} · Hold Space to pan
+      <div class="pointer-events-none absolute bottom-2.5 left-2.5 rounded-md bg-black/75 px-2 py-0.5 font-mono text-[10px] font-medium text-white backdrop-blur-xs">
+        {smartEdge ? 'Edge-Aware · ' : ''}
+        {mode === 'erase' ? 'Erase' : 'Restore'} · Space + drag to pan
       </div>
     </div>
   );

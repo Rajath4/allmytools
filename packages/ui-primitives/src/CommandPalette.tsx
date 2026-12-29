@@ -44,8 +44,8 @@ function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, loca
     const actions: CommandPaletteItem[] = [
       {
         id: 'action:privacy',
-        title: 'Open Privacy Audit Drawer',
-        subtitle: 'Inspect live 0-upload network log & SHA-256 checksums',
+        title: 'Privacy Audit',
+        subtitle: 'Inspect live network log, OPFS cache, and SHA-256 digests',
         href: '#privacy-audit',
         group: 'Actions',
         keywords: ['audit', 'privacy', 'network', 'sha256', 'opfs'],
@@ -53,12 +53,12 @@ function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, loca
       },
       {
         id: 'action:theme',
-        title: 'Toggle Light / Dark Theme',
-        subtitle: 'Switch display appearance immediately',
+        title: 'Switch Theme (Light / Dark)',
+        subtitle: 'Toggle Daylight Studio and Precision Obsidian appearance',
         href: '#toggle-theme',
         group: 'Actions',
         keywords: ['dark', 'light', 'theme', 'appearance'],
-        icon: 'sparkles',
+        icon: 'organize',
       },
     ];
     return [...baseItems, ...actions];
@@ -97,7 +97,7 @@ function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, loca
 
   return (
     <div
-      class="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/60 p-4 pt-[12vh] backdrop-blur-xs"
+      class="fixed inset-0 z-50 flex items-start justify-center bg-black/60 p-4 pt-[12vh] backdrop-blur-xs"
       onClick={onClose}
     >
       <div
@@ -106,10 +106,10 @@ function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, loca
         aria-label="Command palette"
         data-testid="command-palette"
         onClick={(e) => e.stopPropagation()}
-        class="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"
+        class="w-full max-w-xl overflow-hidden rounded-xl border border-line-strong bg-surface shadow-2xl"
       >
-        <div class="flex items-center gap-3 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
-          <IconSearch size={18} class="shrink-0 text-slate-400" />
+        <div class="flex items-center gap-3 border-b border-line px-4 py-3">
+          <IconSearch size={17} class="shrink-0 text-ink-muted" />
           <input
             ref={inputRef}
             type="text"
@@ -138,22 +138,22 @@ function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, loca
                 if (chosen) selectItem(chosen);
               }
             }}
-            placeholder="Search tools, presets (e.g. 200kb, amazon, passport), or actions…"
-            class="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none dark:text-slate-100"
+            placeholder="Search tools, presets (200kb, amazon, passport), or actions…"
+            class="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            class="cursor-pointer rounded p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+            class="cursor-pointer rounded p-1 text-ink-muted hover:bg-surface-subtle hover:text-ink"
           >
             <IconClose size={15} />
           </button>
         </div>
 
-        <ul class="max-h-[55vh] overflow-y-auto p-2">
+        <ul class="max-h-[55vh] overflow-y-auto p-1.5">
           {filtered.length === 0 && (
-            <li class="px-4 py-8 text-center text-xs text-slate-500">No matching tools or presets for “{query}”.</li>
+            <li class="px-4 py-8 text-center text-xs text-ink-muted">No matching tools or presets for “{query}”.</li>
           )}
           {filtered.map((item, idx) => (
             <li key={item.id}>
@@ -161,22 +161,28 @@ function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, loca
                 type="button"
                 onMouseEnter={() => setActiveIdx(idx)}
                 onClick={() => selectItem(item)}
-                class={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition ${
+                class={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors duration-75 ${
                   idx === activeIdx
-                    ? 'bg-teal-50 text-teal-900 dark:bg-teal-950/60 dark:text-teal-200'
-                    : 'text-slate-800 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800/60'
+                    ? 'bg-accent-soft text-ink'
+                    : 'text-ink hover:bg-surface-subtle'
                 }`}
               >
                 <div class="flex min-w-0 items-center gap-3">
-                  <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-teal-700 dark:border-slate-700 dark:bg-slate-800 dark:text-teal-400">
+                  <div
+                    class={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md border ${
+                      idx === activeIdx
+                        ? 'border-accent/40 bg-surface text-accent-text'
+                        : 'border-line bg-surface-subtle text-ink-2'
+                    }`}
+                  >
                     <ToolIcon name={item.icon} size={15} />
                   </div>
                   <div class="min-w-0">
                     <p class="truncate text-sm font-medium">{item.title}</p>
-                    <p class="truncate text-[11px] text-slate-500 dark:text-slate-400">{item.subtitle}</p>
+                    <p class="truncate text-[11px] text-ink-muted">{item.subtitle}</p>
                   </div>
                 </div>
-                <span class="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                <span class="shrink-0 rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-[10px] font-medium text-ink-muted">
                   {item.group}
                 </span>
               </button>
@@ -184,9 +190,12 @@ function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, loca
           ))}
         </ul>
 
-        <div class="flex items-center justify-between border-t border-slate-200 bg-slate-50 px-4 py-2 text-[11px] text-slate-500 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400">
-          <span>↑↓ Navigate · Enter Open · Esc Close</span>
-          <span class="font-medium text-teal-700 dark:text-teal-400">0 Bytes Uploaded</span>
+        <div class="flex items-center justify-between border-t border-line bg-surface-subtle px-4 py-2 font-mono text-[10px] text-ink-muted">
+          <span>↑↓ Navigate · ↵ Open · Esc Close</span>
+          <span class="inline-flex items-center gap-1.5 font-medium text-verified-text">
+            <span class="h-1.5 w-1.5 rounded-full bg-verified" />
+            0 B Uploaded
+          </span>
         </div>
       </div>
     </div>

@@ -3,7 +3,8 @@ import { formatBytes, getAdaptiveMaxFileSizeMB } from '@allmytools/core-shell';
 import { readAndPurgeHandoff } from '@allmytools/storage-opfs';
 import {
   Dropzone,
-  TelemetryPill,
+  StudioHeader,
+  AlertBanner,
   ProgressBanner,
   ChainBar,
   UnlockPdfModal,
@@ -30,7 +31,7 @@ interface OrgPage {
   thumbUrl?: string;
 }
 
-export default function PdfOrganizeStudio({ initialConfig }: PdfOrganizeStudioProps) {
+export default function PdfOrganizeStudio({ initialConfig: _initialConfig }: PdfOrganizeStudioProps) {
   const [file, setFile] = useState<File | null>(null);
   const [bytes, setBytes] = useState<Uint8Array | null>(null);
   const [pages, setPages] = useState<OrgPage[]>([]);
@@ -168,26 +169,39 @@ export default function PdfOrganizeStudio({ initialConfig }: PdfOrganizeStudioPr
     }
   };
 
+  const handleReset = () => {
+    setFile(null);
+    setBytes(null);
+    setPages([]);
+    setHistory([]);
+    setHistIdx(-1);
+    setOutputBytes(null);
+    setError(null);
+  };
+
   return (
     <div class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-medium text-slate-600 dark:text-slate-400">
-          {file ? `${file.name} · ${pages.length} pages · ${selectedCount} selected` : 'Shift+Click multi-select · Lossless 90°/180°/270° rotate · Undo/Redo'}
-        </span>
-        <TelemetryPill label={progress ? 'Exporting…' : 'Lossless Page Tree Editor'} tone={progress ? 'compute' : 'ready'} />
-      </div>
+      <StudioHeader
+        meta={
+          file
+            ? `${file.name} · ${pages.length} pages · ${selectedCount} selected`
+            : 'Shift+Click multi-select · Lossless 90°/180°/270° rotation · Undo/Redo'
+        }
+        telemetryLabel={progress ? 'Local · Exporting' : 'Local · Lossless Page Editor'}
+        telemetryTone={progress ? 'compute' : 'ready'}
+        onReset={file ? handleReset : undefined}
+      />
 
       {progress && <ProgressBanner percent={progress.percent} message={progress.message} />}
-      {error && <div role="alert" class="rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200">{error}</div>}
+      {error && <AlertBanner tone="error">{error}</AlertBanner>}
 
       {!file ? (
         <Dropzone
           accept="application/pdf"
           maxFileSizeMB={maxSizeMB}
-          badgeText={initialConfig?.initialMode === 'rotate' ? 'MODE: ROTATE PAGES' : initialConfig?.initialMode === 'delete' ? 'MODE: DELETE PAGES' : 'REORDER · ROTATE · DELETE'}
-          title="Drop a PDF to organize — or paste Ctrl+V"
-          subtitle="Lossless reorder, rotate, duplicate, and bulk delete with full Undo/Redo and bookmark remapping"
-          ctaLabel="Choose PDF Locally"
+          title="Drop a PDF to organize, or paste (Ctrl+V)"
+          subtitle="Lossless page reorder, rotation, duplication, and bulk delete with Undo/Redo and bookmark remapping."
+          ctaLabel="Select PDF"
           sampleLabel="Try Sample Report"
           sampleUrl="/samples/sample-document.pdf"
           sampleName="sample-document.pdf"
@@ -196,31 +210,31 @@ export default function PdfOrganizeStudio({ initialConfig }: PdfOrganizeStudioPr
         />
       ) : (
         <div class="space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-surface px-3 py-2">
             <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" onClick={() => rotateSelected(90)} class="cursor-pointer rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">
+              <button type="button" onClick={() => rotateSelected(90)} class="min-h-[34px] cursor-pointer rounded-lg border border-line bg-surface-subtle px-2.5 py-1.5 text-xs font-medium text-ink-2 hover:border-line-strong hover:text-ink">
                 Rotate 90°
               </button>
-              <button type="button" onClick={() => rotateSelected(180)} class="cursor-pointer rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">
+              <button type="button" onClick={() => rotateSelected(180)} class="min-h-[34px] cursor-pointer rounded-lg border border-line bg-surface-subtle px-2.5 py-1.5 text-xs font-medium text-ink-2 hover:border-line-strong hover:text-ink">
                 180°
               </button>
-              <button type="button" onClick={duplicateSelected} disabled={!selectedCount} class="cursor-pointer rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:hover:bg-slate-800">
+              <button type="button" onClick={duplicateSelected} disabled={!selectedCount} class="min-h-[34px] cursor-pointer rounded-lg border border-line bg-surface-subtle px-2.5 py-1.5 text-xs font-medium text-ink-2 hover:border-line-strong hover:text-ink disabled:opacity-40">
                 Duplicate
               </button>
-              <button type="button" onClick={deleteSelected} disabled={!selectedCount} class="cursor-pointer rounded-lg border border-rose-200 px-2.5 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-50 disabled:opacity-40 dark:border-rose-800 dark:text-rose-300">
+              <button type="button" onClick={deleteSelected} disabled={!selectedCount} class="min-h-[34px] cursor-pointer rounded-lg border border-danger/30 bg-danger-soft px-2.5 py-1.5 text-xs font-medium text-danger-text hover:border-danger disabled:opacity-40">
                 Delete ({selectedCount})
               </button>
-              <button type="button" onClick={() => setPages((p) => p.map((x, i) => ({ ...x, selected: (i + 1) % 2 === 0 })))} class="cursor-pointer rounded-lg border border-slate-200 px-2 py-1.5 text-[11px] font-medium dark:border-slate-700">
+              <button type="button" onClick={() => setPages((p) => p.map((x, i) => ({ ...x, selected: (i + 1) % 2 === 0 })))} class="min-h-[34px] cursor-pointer rounded-lg border border-line px-2 py-1.5 text-[11px] font-medium text-ink-2 hover:border-line-strong hover:text-ink">
                 Even
               </button>
-              <button type="button" onClick={() => setPages((p) => p.map((x, i) => ({ ...x, selected: (i + 1) % 2 === 1 })))} class="cursor-pointer rounded-lg border border-slate-200 px-2 py-1.5 text-[11px] font-medium dark:border-slate-700">
+              <button type="button" onClick={() => setPages((p) => p.map((x, i) => ({ ...x, selected: (i + 1) % 2 === 1 })))} class="min-h-[34px] cursor-pointer rounded-lg border border-line px-2 py-1.5 text-[11px] font-medium text-ink-2 hover:border-line-strong hover:text-ink">
                 Odd
               </button>
             </div>
             <div class="flex items-center gap-1.5">
-              <button type="button" disabled={histIdx <= 0} onClick={() => { setHistIdx(histIdx - 1); setPages(history[histIdx - 1]); }} aria-label="Undo" class="cursor-pointer rounded p-1.5 hover:bg-slate-100 disabled:opacity-35 dark:hover:bg-slate-800"><IconUndo size={15} /></button>
-              <button type="button" disabled={histIdx >= history.length - 1} onClick={() => { setHistIdx(histIdx + 1); setPages(history[histIdx + 1]); }} aria-label="Redo" class="cursor-pointer rounded p-1.5 hover:bg-slate-100 disabled:opacity-35 dark:hover:bg-slate-800"><IconRedo size={15} /></button>
-              <button type="button" onClick={handleExport} class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-teal-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-teal-700 dark:bg-teal-500 dark:text-slate-950">
+              <button type="button" disabled={histIdx <= 0} onClick={() => { setHistIdx(histIdx - 1); setPages(history[histIdx - 1]); }} aria-label="Undo" class="cursor-pointer rounded p-1.5 text-ink-2 hover:bg-surface-subtle hover:text-ink disabled:opacity-35"><IconUndo size={15} /></button>
+              <button type="button" disabled={histIdx >= history.length - 1} onClick={() => { setHistIdx(histIdx + 1); setPages(history[histIdx + 1]); }} aria-label="Redo" class="cursor-pointer rounded p-1.5 text-ink-2 hover:bg-surface-subtle hover:text-ink disabled:opacity-35"><IconRedo size={15} /></button>
+              <button type="button" onClick={handleExport} class="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg bg-action px-3.5 py-1.5 text-xs font-semibold text-action-ink transition-colors duration-100 hover:bg-action-hover">
                 <IconDownload size={14} /> Save PDF
               </button>
             </div>
@@ -242,18 +256,18 @@ export default function PdfOrganizeStudio({ initialConfig }: PdfOrganizeStudioPr
                   setDragIdx(null);
                 }}
                 onClick={(e) => handleSelect(idx, e as unknown as MouseEvent)}
-                class={`group relative cursor-pointer rounded-xl border bg-white p-2 transition dark:bg-slate-900 ${
-                  p.selected ? 'border-teal-600 ring-2 ring-teal-500/25' : 'border-slate-200 hover:border-slate-400 dark:border-slate-800'
+                class={`group relative cursor-pointer rounded-xl border bg-surface p-2 transition-colors duration-100 ${
+                  p.selected ? 'border-accent ring-2 ring-accent/20' : 'border-line hover:border-line-strong'
                 }`}
               >
-                <div class="relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800">
-                  {p.thumbUrl ? <img src={p.thumbUrl} alt={`Page ${idx + 1}`} class="max-h-full max-w-full object-contain" style={{ transform: `rotate(${p.rotation}deg)` }} draggable={false} /> : <span class="text-xs text-slate-400">p.{p.srcIndex + 1}</span>}
-                  <div class="absolute right-1 bottom-1 flex gap-1 opacity-0 transition group-hover:opacity-100" onClick={(e) => e.stopPropagation()}>
-                    <button type="button" onClick={() => commit(pages.map((x) => (x.id === p.id ? { ...x, rotation: (x.rotation + 90) % 360 } : x)))} class="cursor-pointer rounded bg-slate-900/80 p-1 text-white hover:bg-teal-600"><IconRotate size={12} /></button>
-                    <button type="button" onClick={() => commit(pages.filter((x) => x.id !== p.id))} class="cursor-pointer rounded bg-slate-900/80 p-1 text-white hover:bg-rose-600"><IconTrash size={12} /></button>
+                <div class="relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-lg bg-surface-subtle">
+                  {p.thumbUrl ? <img src={p.thumbUrl} alt={`Page ${idx + 1}`} class="max-h-full max-w-full object-contain" style={{ transform: `rotate(${p.rotation}deg)` }} draggable={false} /> : <span class="font-mono text-xs text-ink-muted">p.{p.srcIndex + 1}</span>}
+                  <div class="absolute right-1 bottom-1 flex gap-1 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100" onClick={(e) => e.stopPropagation()}>
+                    <button type="button" aria-label="Rotate page 90 degrees" onClick={() => commit(pages.map((x) => (x.id === p.id ? { ...x, rotation: (x.rotation + 90) % 360 } : x)))} class="cursor-pointer rounded bg-black/80 p-1.5 text-white hover:bg-accent"><IconRotate size={12} /></button>
+                    <button type="button" aria-label="Remove page" onClick={() => commit(pages.filter((x) => x.id !== p.id))} class="cursor-pointer rounded bg-black/80 p-1.5 text-white hover:bg-danger"><IconTrash size={12} /></button>
                   </div>
                 </div>
-                <p class="mt-1.5 flex items-center justify-between text-[10px] font-semibold text-slate-600 tabular-nums dark:text-slate-400">
+                <p class="mt-1.5 flex items-center justify-between font-mono text-[10px] font-semibold text-ink-muted tabular-nums">
                   <span>#{idx + 1}</span>
                   <span>{p.rotation ? `${p.rotation}°` : ''}</span>
                 </p>

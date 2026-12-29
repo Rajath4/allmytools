@@ -41,11 +41,12 @@ tools/<id>/
 ```
 
 ### Mandatory `Studio.tsx` Requirements
+- Follow `.agents/skills/design-identity-and-ui-craft/SKILL.md`: use ONLY semantic design tokens (`bg-surface`, `border-line`, `text-ink`, `bg-action`, `border-accent`, `bg-verified-soft`, etc.), zero `slate-*`/`teal-*`/`indigo-*` classes, zero AI-slop sparkle icons, and enterprise production labels.
 - Accept `{ initialConfig?: Record<string, unknown> }` so Tier-2 SEO presets lock defaults cleanly.
 - Consume early dropped files (`getEarlyDroppedFiles()`) AND OPFS cross-route handoffs (`readAndPurgeHandoff`) inside `useEffect`.
-- Use `<Dropzone>` with `getAdaptiveMaxFileSizeMB(manifest)` and a real local `sampleAssetUrl` in `apps/web/public/samples/`.
-- Keep the default surface 1-click intuitive; place pro controls inside `<CollapsibleSection>` accordions.
-- Display a live `<TelemetryPill>` and accessible `<ProgressBanner>` (`aria-live="polite"`).
+- Render `<StudioHeader>` at the top of every studio with file metadata (or concise pre-drop specs), live `<TelemetryPill>`, and a consistent 1-click `Reset` trigger once files are loaded.
+- Use `<Dropzone>` with `getAdaptiveMaxFileSizeMB(manifest)` and a real local `sampleAssetUrl` in `apps/web/public/samples/` — never duplicate a preset page's header badge inside the dropzone.
+- Keep the default surface 1-click intuitive; place pro controls inside `<CollapsibleSection>` accordions; render `<AlertBanner>` for errors/advisories and accessible `<ProgressBanner>` (`aria-live="polite"`).
 - Render `<ChainBar sourceTool={manifest.id} targetSlugs={manifest.chainTargets} getFiles={...} />` post-completion.
 - Never statically import heavy engines (`onnxruntime-web`, `pdf-lib`, `ffmpeg`, `duckdb`, `tesseract`, `fflate`) in `Studio.tsx` — keep them in `worker.ts` or behind dynamic `await import(...)`.
 

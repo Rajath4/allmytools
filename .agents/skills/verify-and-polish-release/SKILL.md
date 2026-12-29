@@ -76,10 +76,11 @@ Confirm 100% pass across:
 ## 5. Multi-Loop Visual Screenshot Audit
 
 Inspect all captured screenshots directly with `read_file`:
-- Desktop Light & Dark homepage
+- Desktop Light & Dark homepage (verify Monolith & Signal identity: optical-neutral surfaces, zero decorative hero pills above H1, zero internal metrics strip, instant above-the-fold dropzone)
 - Privacy Audit Drawer open over dark backdrop (verify zero table clipping or wrapped status badges)
-- Active tool studio post-processing (e.g., BG Remover Split-Slider + Brush Toolbar, Merge PDF 2-column thumbnail grid, Compress PDF delta card + spec table)
-- Mobile 390px viewport (verify thumb-zone CTAs, crisp spacing, no double badges, no overflow)
+- Active tool studio post-processing (e.g., BG Remover Split-Slider + Brush Toolbar, Merge PDF 2-column thumbnail grid, Compress PDF delta card + spec table, unified `<StudioHeader>` with Reset action)
+- Mobile 390px viewport (verify `>= 40px` touch targets, visible card actions, crisp spacing, no double badges, zero overflow)
+- Verify ZERO raw `slate-*`/`teal-*`/`indigo-*`/`purple-*` AI-slop leakage, zero sparkle icons, and enterprise production labels across touched screens.
 
 If ANY visual, alignment, contrast, or UX flaw appears, fix it, re-run Steps 2–5, and re-inspect the refreshed screenshots until spotless.
 

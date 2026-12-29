@@ -326,7 +326,7 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       ],
       qa: [
         { q: 'Are passport photos stored anywhere?', a: 'Never. Biometric images are processed purely in RAM and discarded the moment you close the tab.' },
-        { q: 'Can I switch between US 2x2" and EU 35x45mm?', a: 'Yes—both presets are available inside Smart Preset & Auto-Crop.' },
+        { q: 'Can I switch between US 2x2" and EU 35x45mm?', a: 'Yes—both presets are available inside Canvas & Crop.' },
       ],
       referenceCard: {
         title: 'Official Passport Dimensions',
@@ -368,7 +368,7 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       ],
       qa: [
         { q: 'Does it work for Shopify and Etsy too?', a: 'Yes—2000×2000 square on #FFFFFF is the gold standard for Shopify, Etsy, eBay, and Walmart listings.' },
-        { q: 'Can I tweak the margin around my product?', a: 'Yes, use the Subject Padding slider in Smart Preset & Auto-Crop.' },
+        { q: 'Can I tweak the margin around my product?', a: 'Yes, use the Padding slider in Canvas & Crop.' },
       ],
       referenceCard: {
         title: 'Amazon Main Image Specs',
@@ -532,7 +532,7 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       edgeCasesTitle: 'Natural compositing secrets',
       edgeCases: [
         { title: 'Eliminating old backdrop color spill', body: 'Multi-level foreground estimation removes green, blue, or warm-wall tint from semi-transparent hair so the subject matches its new backdrop seamlessly.' },
-        { title: 'Custom backdrop depth blur', body: 'When uploading a replacement photo, use the BG Depth Blur slider (0–24px) to match camera focal depth.' },
+        { title: 'Custom backdrop depth blur', body: 'When uploading a replacement photo, use the Background Blur slider (0–24px) to match camera focal depth.' },
       ],
       qa: [
         { q: 'Can I upload my own background image?', a: 'Yes—click the Photo tab in Background Studio to pick any local image and auto-fit it cleanly behind your subject.' },

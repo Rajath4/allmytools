@@ -1,39 +1,110 @@
 ---
-description: Swiss utilitarian enterprise design tokens, studio layouts, progressive disclosure, keyboard map, and WCAG 2.2 AA/AAA standards
+description: Monolith & Signal visual identity, OKLCH optical-neutral color tokens, zero-nonsense value gate, enterprise production labeling, cross-tool studio contract, and WCAG/APCA accessibility
 ---
 
-# Rule 03 — UX Design System, Progressive Disclosure & Accessibility
+# Rule 03 — Visual Identity, Product Behavior, Enterprise Copy & Accessibility
 
-## Visual Language & Color Tokens
+`allmytools.app` MUST look, behave, and read like a **precision Swiss-industrial native instrument** — never a generic AI-generated template, consumer ad site, or freemium SaaS funnel.
 
-Combine **Swiss utilitarian clarity** (razor-sharp typography, 1px hairline borders, zero ad clutter, instant above-the-fold workspaces) with **futuristic local-compute cues** (live telemetry pills, 60fps split-slider canvases, cryptographic zero-upload proof):
+---
 
-- **Light Default:** `#FFFFFF` canvas, `#F8FAFC` subtle panels, `#E2E8F0` hairlines, `#0F172A` primary ink (>17:1 AAA), `#334155` secondary ink (>10:1 AAA).
-- **Zero-Flash Dark Mode (`.dark` class + `data-theme="dark"`):** `#0B0F19` obsidian canvas, `#111827` elevated studio panels, `#1E293B` hairlines, `#F8FAFC` primary ink (>17:1 AAA), `#CBD5E1` secondary ink (>11:1 AAA).
-- **Semantic Accents:**
-  - Functional Teal `#0D9488` (`teal-600` / dark `teal-500`) — local readiness, Privacy Shield, Split-Slider handle, primary local download CTAs.
-  - Functional Indigo `#4F46E5` (`indigo-600` / dark `indigo-500`) — active WebGPU/WASM compute progress, re-run compute actions.
-- **Typography:** Self-hosted / precision system sans (`font-src 'self'`), `tabular-nums` on ALL file sizes, KB deltas, percentages, DPI values, timings, and SHA-256 digests.
+## 1. Signature Identity: "Monolith & Signal" (Anti-AI-Slop Mandate)
 
-## Studio Layout & Progressive Disclosure Rules
+Every surface, component, and tool adheres to four strict visual pillars:
 
-- **Sticky Top Bar (`46px`):** Brand mark | Center `⌘K` Command Search | Live execution trust pill (`● 0 Bytes Uploaded` on local-first routes; explicit `Cloud-Assisted · Zero-Retention` disclosure badge on approved `hybrid`/`server` routes — never misrepresent server uploads as local-only) | Language switcher | Light/Dark theme toggle.
-- **Fixed-Height Dropzone Reservation (`CLS = 0.00`):** Pre-drop workspaces reserve explicit vertical space (`min-h-[256px]` / `sm:min-h-[276px]`) and ALWAYS offer a 1-click **"Try Sample"** CTA backed by local `/samples/*` assets.
-- **Simple by Default, Full Unrestricted Pro Controls Underneath (Zero Shadow Blockers):**
-  - Show only primary 1-click controls and the main full-quality Download CTA directly above the fold on the right inspector panel (`lg:col-span-4`, paired with `lg:col-span-8` ~65% canvas/grid).
-  - Tuck advanced controls (AI model quality tiers, edge choke/feather, smart auto-crop presets, compression tiers, metadata/XMP scrub, AES-256 permissions, export format options) into `<CollapsibleSection>` accordions — every control MUST be 100% unlocked and deliver maximum quality.
-  - **Strictly forbidden:** Locked/grayed-out "Pro" toggles, artificially downscaled exports, watermarks, fake processing delays/queues, daily usage counters, nag modals, or any shadow blockers copied from freemium competitors.
-- **Mobile 390px Touch Layout:** Must maintain `scrollWidth <= innerWidth` (zero horizontal overflow) on every route, stack cleanly into single-column studios, and keep primary CTAs reachable in the thumb zone.
+1. **Optical-Neutral Architectural Surfaces (Zero Hue Cast):**
+   - Users inspect skin tones, product photography, alpha transparency, and print PDFs. Blue-tinted grays (default Tailwind `slate` / `#0B0F19`) distort simultaneous color contrast.
+   - Use **pure calibrated paper/graphite neutrals** exposed via semantic CSS tokens (`bg-canvas`, `bg-surface`, `bg-surface-subtle`, `bg-surface-muted`, `border-line`, `border-line-strong`, `text-ink`, `text-ink-2`, `text-ink-muted`).
+2. **High-Contrast Carbon Primary Triggers + Single Precision Signal Accent:**
+   - **Primary Actions (`bg-action text-action-ink`):** Deep Carbon (`#141413` light) / Soft Alabaster (`#F2F2EE` dark) — `17:1+` contrast, calm authority, zero visual fatigue across long sessions.
+   - **Single Signature Accent (`--amt-accent`, Signal Vermilion `#C83E14` light / `#F26336` dark):** Strictly `<= 5%` of visual area. Reserved exclusively for active instrumentation: `:focus-visible` outlines, drag-active dropzone beam, split-slider precision line & handle, range/checkbox/radio accents, active progress indicator, active mode borders, and brand signal dot.
+3. **Strictly Semantic Hardware Status Colors (Never Decorative):**
+   - **Verified Local Emerald (`--amt-verified`, `#157A3C` light / `#34D399` dark):** Only for live zero-upload LED status (`0 B Uploaded`), cryptographic verification passes, and positive size-reduction deltas.
+   - **Advisory Amber (`--amt-warn`, `#A15C07` light / `#FBBF24` dark):** Only for real technical guardrails (Safari 16 MP safe mode, PDF vector floor, password strength).
+   - **Destructive Crimson (`--amt-danger`, `#BE123C` light / `#FB7185` dark):** Only for delete/erase controls, cache clear confirmation, and error banners.
+4. **Hard Bans (Anti-AI-Slop Checklist):**
+   - **NEVER** use purple, violet, indigo, neon cyan, or multi-stop decorative gradients in UI chrome.
+   - **NEVER** use raw Tailwind `slate-*`, `teal-*`, `indigo-*`, `purple-*`, or `violet-*` classes in layouts, primitives, or studios — always use semantic design tokens (`canvas`, `surface`, `line`, `ink`, `action`, `accent`, `verified`, `warn`, `danger`).
+   - **NEVER** use decorative 4-point "AI sparkles" icons (`✨`) or emojis in buttons, headings, or labels. Use crisp geometric functional icons (`1.75px` stroke).
+   - **NEVER** use pure `#000000` backgrounds or pure `#FFFFFF` text in dark mode (prevents optical halation).
+   - **NEVER** ship decorative floating cards, fake glow blurs, bouncy spring animations, or marketing vanity badges.
 
-## Mandatory Power-User Keyboard Shortcuts
+---
 
-Preserve consistent keyboard shortcuts across studios:
-- `⌘K` / `Ctrl+K` — Open global Command Palette (and `Esc` to close any drawer/modal)
-- `Ctrl+V` / `⌘V` — Paste clipboard images/PDFs directly into any dropzone
-- Canvas tools: `E` (Erase), `R` (Restore), `M` (Mask overlay), `[` / `]` (Brush size), `⌘Z` / `⌘Shift+Z` (Undo / Redo)
-- Grid tools: `Shift+Click` multi-select, `⌘Z` / `⌘Shift+Z` Undo / Redo
+## 2. Verified Color Token Matrix (WCAG AAA/AA+ & APCA Calibrated)
 
-## WCAG 2.2 AA/AAA & CSS Budget
+Defined once in `apps/web/src/styles/global.css` (`:root` + `.dark` + `@theme inline`):
 
-- Maintain >= 7:1 contrast on primary text in both themes, visible `2px solid #0D9488` `:focus-visible` outlines, `aria-live="polite"` on `<ProgressBanner>`, proper `role="dialog"` + `aria-modal="true"` on modals/drawers, and `prefers-reduced-motion` support.
-- Keep `apps/web/src/styles/global.css` compiled output `<= 14 KB` gzipped. Always keep `@source "../../../../packages/ui-primitives/src";` and `@source "../../../../tools";` intact so Tailwind v4 compiles classes from workspace packages.
+| Semantic Token | Tailwind Class Prefix | Light Mode (Daylight Studio) | Dark Mode (Precision Obsidian) | Verified Contrast | Functional Role |
+| --- | --- | --- | --- | --- | --- |
+| `--amt-canvas` | `canvas` | `#FAFAF9` | `#0C0C0B` | Base | Matte optical page ground |
+| `--amt-surface` | `surface` | `#FFFFFF` | `#141413` | L1 lift | Workspaces, dropzones, inspector panels, dialogs |
+| `--amt-surface-subtle` | `surface-subtle` | `#F3F3F0` | `#1C1C1A` | L2 inset | Segmented tracks, table headers, hover wells |
+| `--amt-surface-muted` | `surface-muted` | `#E8E8E3` | `#262623` | L3 inset | Pressed surfaces, subtle tags |
+| `--amt-border` | `line` | `#E4E4DF` | `#282825` | 1px | Hairline structural dividers |
+| `--amt-border-strong` | `line-strong` | `#CECEC7` | `#3B3B36` | 1px | Inputs, interactive hover boundaries |
+| `--amt-ink` | `ink` | `#111110` | `#F2F2EE` | 18.1:1 / 17.4:1 AAA | Headlines, primary labels, active values |
+| `--amt-ink-2` | `ink-2` | `#4A4A46` | `#B3B3AC` | 8.9:1 / 8.7:1 AAA | Body prose, control labels |
+| `--amt-ink-muted` | `ink-muted` | `#666660` | `#8B8B84` | 5.8:1 / 5.4:1 AA+ | Captions, metadata, inactive tabs |
+| `--amt-action` / `action-ink` | `action` | `#141413` / `#FAFAF9` | `#F2F2EE` / `#111110` | 18.1:1 / 17.4:1 AAA | Primary execution CTAs (`Select`, `Download`, `Export`) |
+| `--amt-accent` / `accent-ink` | `accent` | `#C83E14` / `#FFFFFF` | `#F26336` / `#111110` | 5.05:1 / 5.95:1 AA+ | Focus ring, slider beam, active borders, progress |
+| `--amt-accent-soft` / `accent-text` | `accent-soft` / `accent-text` | `#FEF3EE` / `#A8320E` | `#2A1711` / `#FF855E` | 6.16:1 / 6.7:1 | Selected option fill & active preset tag |
+| `--amt-verified` / `verified-soft` | `verified` | `#157A3C` / `#EEFBF3` | `#34D399` / `#0E2419` | 6.12:1 / 9.59:1 | Local `0 B` LED, SHA-256 pass, compression savings |
+| `--amt-warn` / `warn-soft` | `warn` | `#A15C07` / `#FEF9EC` | `#FBBF24` / `#261D0B` | 5.19:1 / 11.0:1 | Hardware guardrails, vector floor, warnings |
+| `--amt-danger` / `danger-soft` | `danger` | `#BE123C` / `#FFF1F2` | `#FB7185` / `#2B1218` | 6.29:1 / 6.85:1 | Destructive actions, errors, erase brush |
+
+---
+
+## 3. Zero-Nonsense Value Gate (Ruthless Clutter Removal)
+
+Before keeping or adding ANY UI element (pill, badge, card, subtitle, banner, metric, divider, or button), it MUST pass at least one of four objective tests:
+1. **Direct User Task Value:** Helps the user load, inspect, configure, refine, verify, or export a file faster.
+2. **Trust / Safety Transparency:** Proves local zero-upload status, discloses cloud execution on `hybrid`/`server` routes, or prevents hardware OOM/data loss.
+3. **Search / Navigation Value:** Genuine SEO structure (H1, breadcrumbs, reference spec table, how-to/edge-case/Q&A prose, zero-orphan links) or instant tool discovery (`⌘K`).
+4. **Performance / Layout Stability:** Reserves fixed vertical height (`CLS = 0.00`).
+
+**If an element passes NONE of these four tests, DELETE IT.**
+- Never show duplicate pills/badges stating the same fact within the same viewport (e.g., no hero pill above H1 repeating the top bar's `0 B Uploaded`; no dropzone pill repeating a preset page's header badge).
+- Never expose internal roadmap/engineering vanity metrics on user-facing pages (no `"Phase 1"`, no `"Astro 7.5 + Preact islands"`, no `"0 KB Render-Blocking JS"`, no `"No AGPL or CC-BY-NC traps"` on the homepage). Technical provenance belongs exclusively in `/privacy-architecture` and the Privacy Audit Drawer.
+
+---
+
+## 4. Enterprise Production Copy & Labeling Standard
+
+All UI copy MUST read like a **calm, authoritative production tool** (think Linear, Figma, Apple Pro Apps, Vercel):
+- **Verb + Object CTAs:** `Select Files`, `Select PDF`, `Select Images`, `Select Protected PDF`, `Download PNG`, `Export PDF`, `Merge & Download PDF`, `Encrypt & Download`, `Unlock & Download`. Never `"Choose Files Locally"` or `"Click here to upload"`.
+- **Zero Freemium / Spam Language in Studios:** Never write `"Free HD"`, `"Zero credits"`, `"No paywalls"`, `"100% Free!"`, or exclamation marks inside active studio controls or telemetry bars.
+- **No Raw Package Names in Primary Telemetry:** Never expose `@cantoo/pdf-lib`, `pdfjs-dist 6.5`, `fflate`, or `fontkit` in user-facing studio headers. Use clear operational states: `Local · Ready`, `WebGPU · BiRefNet Ready`, `Local · QPDF AES-256`, `Local · 150 DPI`, `Local · Target ≤ 200 KB`. (Exact binary names & SHA-256 checksums live in the Privacy Audit Drawer.)
+- **Full, Unabbreviated Production Labels:** Use `Gradient` (not `Grad`), `Background Blur` (not `BG Depth Blur`), `Remove Background` (not `Remove BG`), `Continue in:` (not `Continue with (zero-copy local handoff):`), `Reset` / `Replace` (not `Choose a different PDF`).
+- **Tabular Numerals Everywhere:** Apply `font-mono tabular-nums` or `tabular-nums` to all byte counts, pixel dimensions, page counts, DPI values, percentages, timings, and SHA-256 hashes.
+
+---
+
+## 5. Unified Cross-Tool Product Behavior & Studio Contract
+
+Every tool in `tools/<id>/src/Studio.tsx` MUST implement the identical interaction model:
+
+1. **Sticky Top Shell (`48px`):** Swappable `<BrandMark />` + `allmytools.app` | Center `⌘K` Search trigger | Live Execution Status pill (`● 0 B Uploaded` on local routes; `Cloud-Assisted · Zero-Retention` on approved `hybrid`/`server` routes) | Language selector | Light/Dark theme toggle.
+2. **Unified `<StudioHeader>`:** Every studio starts with `<StudioHeader>` showing active file specs (or concise pre-drop capability line) on the left, and `<TelemetryPill>` + 1-click **`Reset`** action (whenever files are loaded) on the right.
+3. **Fixed-Height Pre-Drop Workbench (`CLS = 0.00`):** `<Dropzone>` reserves `min-h-[256px]` / `sm:min-h-[276px]` with subtle optical drafting-dot backdrop, clipboard paste (`⌘V`/`Ctrl+V`), primary Carbon CTA, and 1-click local `"Try Sample ..."` button. Never duplicate the page's preset badge inside the Dropzone.
+4. **Workspace Architecture:**
+   - Visual/multi-control tools: `lg:grid-cols-12` (`lg:col-span-8` primary canvas/grid + `lg:col-span-4` sticky right inspector).
+   - Single-form security tools (Protect/Unlock): Centered `max-w-xl` / `max-w-2xl` surface card with full keyboard `Enter` submit.
+   - Simple 1-click controls + primary Export CTA always visible above the fold; unlocked advanced parameters tucked cleanly inside `<CollapsibleSection>` accordions.
+5. **Unified Feedback & Chaining:** Use `<ProgressBanner>` (`aria-live="polite"`), `<AlertBanner>` (`role="alert"`), `<UnlockPdfModal>` (for encrypted PDFs), and `<ChainBar>` (`Continue in:`) post-completion.
+6. **Cross-Device Ergonomics (Desktop, Tablet & Mobile 390px):**
+   - Zero horizontal overflow (`scrollWidth <= innerWidth`) on every route at 390px.
+   - Touch targets `>= 40px` (`min-h-10`) on primary actions and toolbar triggers.
+   - **Never hide card actions behind hover-only CSS on touch devices:** use `opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100`.
+7. **Swappable Brand Icon Architecture:** Keep the app icon strictly isolated in `packages/ui-primitives/src/BrandMark.tsx`, `apps/web/src/layouts/ShellLayout.astro`, and `apps/web/public/icons/icon.svg` so the finalized logo swaps across all 107 routes cleanly in one step.
+
+---
+
+## 6. Mandatory Keyboard Map & Accessibility
+
+- `⌘K` / `Ctrl+K` — Global Command Palette (`Esc` closes any modal/drawer/palette)
+- `⌘V` / `Ctrl+V` — Paste clipboard images or PDFs into any active dropzone
+- Canvas tools: `E` (Erase), `R` (Restore), `M` (Mask overlay), `G` (Original ghost), `[` / `]` (Brush size), `Space + Drag` (Pan), `⌘Z` / `⌘Shift+Z` (Undo / Redo), `⌘C` (Copy PNG)
+- Grid tools: `Shift+Click` range multi-select, `⌘Z` / `⌘Shift+Z` Undo / Redo
+- Visible `2px solid var(--amt-accent)` `:focus-visible` outlines, `120ms` crisp hardware transitions, and full `@media (prefers-reduced-motion: reduce)` support.
+- Keep compiled CSS `<= 14 KB` gzipped and preserve `@source "../../../../packages/ui-primitives/src";` and `@source "../../../../tools";` in `apps/web/src/styles/global.css`.
