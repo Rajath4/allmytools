@@ -28,7 +28,7 @@ flowchart LR
 2. **Outperform Top 3 Incumbents:** Full-resolution outputs, real local AI segmentation (`ORMBG` + `BiRefNet_lite`), exact Target-KB PDF compression, AES-256 QPDF encryption, and 20-image batch ZIP export with zero paywalls.
 3. **Enterprise Swiss UX:** Instant above-the-fold dropzones, live compute telemetry pills, 60fps interactive canvases, zero-flash Light/Dark themes, `⌘K` Command Palette, and mobile-first 390px touch layouts.
 4. **SEO-First & Performance-Obsessed:** Verb-first root URLs (`/remove-background`, `/compress-pdf-to-200kb`), 100 static pages across 7 languages (`en`, `es`, `de`, `fr`, `pt`, `hi`, `ja`), partitioned XML sitemaps, and 2026-compliant structured data (no deprecated `FAQPage` schema).
-5. **Zero Friction & Progressive Disclosure:** No watermarks, no login walls, no ads, and no artificial caps — 1-click defaults with pro controls inside collapsible inspector accordions.
+5. **Zero Friction, Best Output Always & Zero Shadow Blockers:** No watermarks, no login walls, no ads, no artificial quality/resolution/capacity reductions, no locked "Pro" toggles, no fake queues, and no shadow blockers — always deliver the highest-quality result to every user, with 1-click defaults and unlocked pro controls inside collapsible inspector accordions.
 
 ---
 

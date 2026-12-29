@@ -61,6 +61,7 @@ pnpm run generate:samples
    - Active tool UI island chunk `<= 35 KB` gzipped (keep heavy WASM/ONNX/PDF libs lazy behind workers or dynamic `import()`)
 5. **Tailwind v4 Workspace Scanning:** Keep `@source "../../../../packages/ui-primitives/src";` and `@source "../../../../tools";` intact in `apps/web/src/styles/global.css`.
 6. **2026 SEO Compliance:** Use `WebApplication` + `BreadcrumbList` on tools/presets and `WebSite` + `SearchAction` + `ItemList` on hubs. **Never emit `FAQPage` JSON-LD** (retired May 7, 2026).
+7. **Always Best Output — Zero Artificial Crippling or Shadow Blockers:** When referencing competitor tools, never copy their freemium capacity limits, output downscaling, locked "Pro" controls, daily quotas, fake wait timers, watermarks, or shadow blockers. Always deliver full-quality unrestricted output; only genuine hardware/RAM safety guards (e.g., mobile OOM or Safari canvas ceilings) are permitted.
 
 ---
 

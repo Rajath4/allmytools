@@ -19,9 +19,10 @@ Combine **Swiss utilitarian clarity** (razor-sharp typography, 1px hairline bord
 
 - **Sticky Top Bar (`46px`):** Brand mark | Center `⌘K` Command Search | Live execution trust pill (`● 0 Bytes Uploaded` on local-first routes; explicit `Cloud-Assisted · Zero-Retention` disclosure badge on approved `hybrid`/`server` routes — never misrepresent server uploads as local-only) | Language switcher | Light/Dark theme toggle.
 - **Fixed-Height Dropzone Reservation (`CLS = 0.00`):** Pre-drop workspaces reserve explicit vertical space (`min-h-[256px]` / `sm:min-h-[276px]`) and ALWAYS offer a 1-click **"Try Sample"** CTA backed by local `/samples/*` assets.
-- **Simple by Default, Pro-Grade Underneath:**
-  - Show only primary 1-click controls and the main Download CTA directly above the fold on the right inspector panel (`lg:col-span-4`, paired with `lg:col-span-8` ~65% canvas/grid).
-  - Tuck advanced controls (AI model quality tiers, edge choke/feather, smart auto-crop presets, compression tiers, metadata/XMP scrub, AES-256 permissions, export format options) into `<CollapsibleSection>` accordions.
+- **Simple by Default, Full Unrestricted Pro Controls Underneath (Zero Shadow Blockers):**
+  - Show only primary 1-click controls and the main full-quality Download CTA directly above the fold on the right inspector panel (`lg:col-span-4`, paired with `lg:col-span-8` ~65% canvas/grid).
+  - Tuck advanced controls (AI model quality tiers, edge choke/feather, smart auto-crop presets, compression tiers, metadata/XMP scrub, AES-256 permissions, export format options) into `<CollapsibleSection>` accordions — every control MUST be 100% unlocked and deliver maximum quality.
+  - **Strictly forbidden:** Locked/grayed-out "Pro" toggles, artificially downscaled exports, watermarks, fake processing delays/queues, daily usage counters, nag modals, or any shadow blockers copied from freemium competitors.
 - **Mobile 390px Touch Layout:** Must maintain `scrollWidth <= innerWidth` (zero horizontal overflow) on every route, stack cleanly into single-column studios, and keep primary CTAs reachable in the thumb zone.
 
 ## Mandatory Power-User Keyboard Shortcuts

@@ -14,7 +14,7 @@ Follow this exact procedure so every new tool matches the Phase 1 enterprise rel
 
 ## 1. Pre-Implementation Gate (Benchmark, Execution Mode & License Audit)
 
-1. **Benchmark top 3 category leaders:** Identify every must-have feature, pro option, and common frustration (paywalls, file caps, watermarks, missing batch export) in the top 3 incumbents and design a demonstrably faster, higher-quality workflow.
+1. **Benchmark top 3 category leaders (Strip Out All Freemium Limits & Shadow Blockers):** Identify every must-have feature, pro option, and common frustration (paywalls, downscaled outputs, file/page caps, daily quotas, fake wait queues, locked controls, watermarks) in the top 3 incumbents. **Never copy any artificial limit, quality reduction, capacity throttle, or shadow blocker** from competitor examples — always ship the full, highest-quality output to every user, keeping limits strictly to real browser/device hardware crash protection.
 2. **Execution Mode Decision Gate (Local-First Priority):**
    - **Priority #1 — `executionMode: 'local'` (default):** Always design for 100% browser-side execution (WebGPU / WASM / Web APIs) first so users get instant zero-latency performance, best-in-class UX, and zero uploads.
    - **Value-Add Exception — `executionMode: 'hybrid' | 'server'`:** Use server-side logic **only** if browser execution genuinely cannot deliver best-in-class output quality, format fidelity, or memory reliability compared to top-3 competitors (e.g., pixel-perfect Office `DOCX`/`XLSX`/`PPTX` ↔ `PDF` conversion or multi-GB AI/media models). Document the value-add rationale in the PR and follow these mandatory guardrails:
