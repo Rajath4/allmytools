@@ -1,15 +1,20 @@
 ---
 import ShellLayout from '../../layouts/ShellLayout.astro';
 import UniversalDropzoneIsland from '../../components/UniversalDropzoneIsland';
+import { ToolIcon } from '@allmytools/ui-primitives';
 import {
+  LOCALE_META,
   LOCALIZED_SLUGS,
   TOOL_REGISTRY,
   buildWebSiteJsonLd,
   getHomeHreflangAlternates,
+  getLocalizedHubPath,
   getLocalizedToolPath,
   type LocaleCode,
+  type ToolManifest,
 } from '@allmytools/core-shell';
 import { I18N_STRINGS } from '../../i18n/dictionaries';
+import { dropzoneBundle } from '../../i18n/dropzone';
 
 export function getStaticPaths() {
   return (Object.keys(LOCALIZED_SLUGS) as Array<Exclude<LocaleCode, 'en'>>).map((lang) => ({
@@ -20,12 +25,38 @@ export function getStaticPaths() {
 
 const { lang } = Astro.props as { lang: Exclude<LocaleCode, 'en'> };
 const t = I18N_STRINGS[lang];
+const meta = LOCALE_META[lang];
+const dropzone = dropzoneBundle(lang);
 const jsonLd = buildWebSiteJsonLd(
   TOOL_REGISTRY.map((tool) => ({
     name: t.toolPrefix[tool.id]?.name || tool.name,
     url: getLocalizedToolPath(tool.slug, lang),
-  }))
+  })),
+  {
+    url: `/${lang}`,
+    searchUrl: `/${lang}`,
+    description: t.homeMetaDescription,
+    listName: t.homeTitle,
+    locale: meta.htmlLang,
+  }
 );
+const byId = new Map<string, ToolManifest>(TOOL_REGISTRY.map((tool) => [tool.id, tool]));
+const toolSections: Array<{ title: string; toolIds: string[] }> = [
+  { title: t.categoryImage, toolIds: ['bg-remover', 'jpg-to-pdf', 'pdf-to-jpg'] },
+  { title: t.footerOrganize, toolIds: ['pdf-merge', 'pdf-split', 'pdf-organize', 'pdf-crop'] },
+  { title: t.sectionOptimize, toolIds: ['pdf-compress', 'pdf-repair'] },
+  { title: t.sectionEdit, toolIds: ['pdf-edit', 'pdf-sign', 'pdf-watermark', 'pdf-redact', 'pdf-compare', 'pdf-to-markdown'] },
+  { title: t.sectionSecurity, toolIds: ['pdf-protect', 'pdf-unlock'] },
+  { title: t.sectionScan, toolIds: ['scan-to-pdf', 'ocr-pdf', 'pdf-forms'] },
+];
+const workspaces: Array<{ id: string; spec: string; subIds: string[] }> = [
+  { id: 'bg-remover', spec: 'WebGPU', subIds: ['jpg-to-pdf', 'pdf-to-jpg'] },
+  { id: 'pdf-merge', spec: 'PDF', subIds: ['pdf-split', 'pdf-organize', 'pdf-crop'] },
+  { id: 'pdf-compress', spec: 'PDF', subIds: ['pdf-repair', 'pdf-to-jpg'] },
+  { id: 'pdf-sign', spec: 'PDF', subIds: ['pdf-edit', 'pdf-watermark', 'pdf-forms'] },
+  { id: 'pdf-edit', spec: 'PDF', subIds: ['pdf-sign', 'pdf-redact', 'pdf-compare'] },
+  { id: 'pdf-protect', spec: 'PDF', subIds: ['pdf-unlock', 'pdf-redact', 'ocr-pdf'] },
+];
 ---
 
 <ShellLayout
@@ -51,24 +82,80 @@ const jsonLd = buildWebSiteJsonLd(
         sampleImageLabel={t.sampleImage}
         samplePdfLabel={t.samplePdf}
         langPrefix={lang}
+        copy={dropzone.copy}
+        labels={dropzone.labels}
       />
     </section>
 
-    <section class="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-      {TOOL_REGISTRY.map((tool) => {
-        const loc = t.toolPrefix[tool.id];
+    <section class="mt-12">
+      <div class="mb-4 flex items-center justify-between border-b border-line pb-2.5">
+        <h2 class="font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
+          {t.primaryWorkspaces}
+        </h2>
+        <div class="flex gap-4 text-xs font-medium">
+          <a href={getLocalizedHubPath('image-tools', lang)} class="text-ink-2 transition-colors hover:text-accent-text">{t.imageToolsLink}</a>
+          <a href={getLocalizedHubPath('pdf-tools', lang)} class="text-ink-2 transition-colors hover:text-accent-text">{t.pdfToolsLink}</a>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {workspaces.map((card) => {
+          const tool = byId.get(card.id)!;
+          const loc = t.toolPrefix[tool.id];
+          const subTools = card.subIds.map((sid) => byId.get(sid)).filter((item): item is ToolManifest => Boolean(item));
+          return (
+            <article class="flex flex-col justify-between rounded-xl border border-line bg-surface p-5 transition-colors duration-100 hover:border-line-strong">
+              <div>
+                <span class="font-mono text-[10px] font-medium tracking-wider text-ink-muted uppercase">{card.spec}</span>
+                <h3 class="mt-2 text-base font-semibold tracking-tight text-ink">
+                  <a href={getLocalizedToolPath(tool.slug, lang)} class="hover:text-accent-text">{loc?.name || tool.name}</a>
+                </h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-ink-2">{loc?.tagline || tool.tagline}</p>
+              </div>
+              <div class="mt-4 flex flex-wrap items-center gap-1.5 border-t border-line pt-3">
+                {subTools.map((sub) => (
+                  <a
+                    href={getLocalizedToolPath(sub.slug, lang)}
+                    class="rounded-md border border-line bg-surface-subtle px-2 py-1 text-[11px] font-medium text-ink-2 transition-colors duration-100 hover:border-accent hover:text-accent-text"
+                  >
+                    {t.toolPrefix[sub.id]?.name || sub.shortName}
+                  </a>
+                ))}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="mt-12 space-y-8">
+      <div class="border-b border-line pb-2.5">
+        <h2 class="font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">{t.allTools}</h2>
+      </div>
+      {toolSections.map((section) => {
+        const tools = section.toolIds.map((id) => byId.get(id)).filter((tool): tool is ToolManifest => Boolean(tool));
         return (
-          <a
-            href={getLocalizedToolPath(tool.slug, lang)}
-            class="group rounded-xl border border-line bg-surface p-4 transition-colors duration-100 hover:border-accent"
-          >
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-[10px] font-semibold tracking-wider text-ink-muted uppercase">{tool.category}</span>
-              <span class="text-xs text-ink-muted transition-transform duration-100 group-hover:translate-x-0.5 group-hover:text-accent-text">→</span>
+          <div>
+            <h3 class="mb-3 text-sm font-semibold tracking-tight text-ink">{section.title}</h3>
+            <div class={`grid grid-cols-1 gap-3 sm:grid-cols-2 ${tools.length >= 4 ? 'lg:grid-cols-4' : tools.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'}`}>
+              {tools.map((tool) => (
+                <a
+                  href={getLocalizedToolPath(tool.slug, lang)}
+                  class="group flex flex-col justify-between rounded-xl border border-line bg-surface p-4 transition-colors duration-100 hover:border-accent"
+                >
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface-subtle text-ink group-hover:border-accent/40 group-hover:text-accent-text">
+                        <ToolIcon name={tool.icon} size={16} />
+                      </span>
+                      <span class="inline-block text-xs text-ink-muted transition-transform duration-100 group-hover:translate-x-0.5 group-hover:text-accent-text rtl:rotate-180 rtl:group-hover:-translate-x-0.5">→</span>
+                    </div>
+                    <h4 class="mt-2.5 text-sm font-semibold text-ink">{t.toolPrefix[tool.id]?.name || tool.name}</h4>
+                    <p class="mt-1 text-[11px] leading-snug text-ink-2">{t.toolPrefix[tool.id]?.tagline || tool.tagline}</p>
+                  </div>
+                </a>
+              ))}
             </div>
-            <h2 class="mt-2 text-sm font-semibold text-ink">{loc?.name || tool.name}</h2>
-            <p class="mt-1 text-[11px] leading-snug text-ink-2">{loc?.tagline || tool.tagline}</p>
-          </a>
+          </div>
         );
       })}
     </section>

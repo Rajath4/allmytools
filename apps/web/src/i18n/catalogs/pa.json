@@ -1,0 +1,211 @@
+{
+  "heroTitle": "ਚਿੱਤਰ ਅਤੇ PDF ਟੂਲ, ਜੋ ਤੁਹਾਡੇ ਡਿਵਾਈਸ ਤੇ ਰਹਿੰਦੇ ਹਨ।",
+  "heroSubtitle": "ਮੂਲ ਰੈਜ਼ੋਲਿਊਸ਼ਨ · ਲੋਕਲ WebGPU ਅਤੇ WASM · ਅੱਪਲੋਡ ਨਹੀਂ",
+  "homeTitle": "ਮੁਫ਼ਤ ਲੋਕਲ ਚਿੱਤਰ ਅਤੇ PDF ਟੂਲ | allmytools.app",
+  "homeMetaDescription": "ਬ੍ਰਾਊਜ਼ਰ ਦੇ ਲੋਕਲ ਟੂਲ। ਬੈਕਗ੍ਰਾਊਂਡ ਹਟਾਓ, PDF ਜੋੜੋ, ਕੰਪ੍ਰੈੱਸ, ਦਸਤਖਤ, ਸੋਧ, ਲੁਕਾਓ, ਤੁਲਨਾ ਅਤੇ ਐਨਕ੍ਰਿਪਟ ਕਰੋ — ਅੱਪਲੋਡ ਤੋਂ ਬਿਨਾਂ।",
+  "searchPlaceholder": "ਟੂਲ ਜਾਂ ਪ੍ਰੀਸੈੱਟ ਖੋਜੋ…",
+  "privacyBadge": "0 ਬਾਈਟ ਅੱਪਲੋਡ",
+  "dropzoneTitle": "ਚਿੱਤਰ ਜਾਂ PDF ਇੱਥੇ ਛੱਡੋ, ਜਾਂ ਪੇਸਟ ਕਰੋ (Ctrl+V)",
+  "dropzoneSub": "ਚਿੱਤਰ ਬੈਕਗ੍ਰਾਊਂਡ ਹਟਾਉਣ ਵਾਲਾ ਖੋਲ੍ਹਦੇ ਹਨ। ਇੱਕ PDF ਕੋਈ ਵੀ ਸਟੂਡੀਓ ਖੋਲ੍ਹਦਾ ਹੈ। ਦੋ ਜਾਂ ਵੱਧ PDF ਜੋੜੇ ਜਾਂ ਤੁਲਨਾ ਕੀਤੇ ਜਾਂਦੇ ਹਨ।",
+  "ctaChoose": "ਫਾਈਲਾਂ ਚੁਣੋ",
+  "sampleImage": "ਨਮੂਨਾ ਚਿੱਤਰ ਅਜ਼ਮਾਓ",
+  "samplePdf": "ਨਮੂਨਾ PDF ਅਜ਼ਮਾਓ",
+  "languageLabel": "ਭਾਸ਼ਾ",
+  "navImageTools": "ਚਿੱਤਰ ਟੂਲ",
+  "navPdfTools": "PDF ਟੂਲ",
+  "footerTagline": "ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਲੋਕਲ ਫਾਈਲ ਪ੍ਰੋਸੈਸਿੰਗ। ਅੱਪਲੋਡ ਨਹੀਂ।",
+  "privacyAudit": "ਪਰਾਈਵੇਸੀ ਆਡਿਟ",
+  "privacyArchitecture": "ਪਰਾਈਵੇਸੀ ਆਰਕੀਟੈਕਚਰ",
+  "offlineMode": "ਆਫਲਾਈਨ ਮੋਡ",
+  "footerImage": "ਚਿੱਤਰ",
+  "footerOrganize": "ਸਜਾਓ",
+  "footerEdit": "ਸੋਧ ਅਤੇ ਸਮੀਖਿਆ",
+  "footerConvert": "ਬਦਲੋ",
+  "footerSecurity": "ਸੁਰੱਖਿਆ",
+  "allPdfTools": "ਸਾਰੇ PDF ਟੂਲ",
+  "allImageTools": "ਸਾਰੇ ਚਿੱਤਰ ਟੂਲ",
+  "studiosStayLocal": "20 ਲੋਕਲ ਸਟੂਡੀਓ · ਫਾਈਲਾਂ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦੀਆਂ ਹਨ",
+  "howToTitle": "{tool} ਲੋਕਲ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ",
+  "edgeCasesTitle": "ਤਕਨੀਕੀ ਵੇਰਵੇ ਅਤੇ ਖਾਸ ਹਾਲਤਾਂ",
+  "faqTitle": "ਅਕਸਰ ਪੁੱਛੇ ਜਾਣ ਵਾਲੇ ਸਵਾਲ",
+  "relatedTools": "ਸੰਬੰਧਿਤ ਟੂਲ",
+  "useCasePresets": "ਵਰਤੋਂ ਪ੍ਰੀਸੈੱਟ",
+  "primaryWorkspaces": "ਮੁੱਖ ਵਰਕਸਪੇਸ",
+  "allTools": "ਸਾਰੇ ਟੂਲ",
+  "quickPresets": "ਤੁਰੰਤ ਪ੍ਰੀਸੈੱਟ",
+  "imageToolsLink": "ਚਿੱਤਰ ਟੂਲ →",
+  "pdfToolsLink": "PDF ਟੂਲ →",
+  "pdfHubTitle": "ਮੁਫ਼ਤ ਆਫਲਾਈਨ PDF ਸੂਟ — ਲੋਕਲ ਟੂਲ | allmytools.app",
+  "pdfHubH1": "ਪੂਰਾ PDF ਸੂਟ — ਲੋਕਲ ਟੂਲ, ਅੱਪਲੋਡ ਨਹੀਂ",
+  "pdfHubDescription": "PDF ਜੋੜੋ, ਵੰਡੋ, ਕੰਪ੍ਰੈੱਸ, OCR, ਸਕੈਨ, ਫਾਰਮ, ਸੋਧ, ਦਸਤਖਤ, ਲੁਕਾਓ, ਤੁਲਨਾ, ਮੁਰੰਮਤ ਅਤੇ ਐਨਕ੍ਰਿਪਟ ਲੋਕਲ ਕਰੋ।",
+  "pdfHubLead": "ਸਜਾਉਣ, ਬਦਲਣ, OCR, ਫਾਰਮ ਅਤੇ ਐਨਕ੍ਰਿਪਸ਼ਨ ਲਈ ਲੋਕਲ PDF ਸਟੂਡੀਓ। ਫਾਈਲਾਂ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦੀਆਂ ਹਨ, ਰੋਜ਼ਾਨਾ ਸੀਮਾ ਨਹੀਂ।",
+  "imageHubTitle": "ਮੁਫ਼ਤ ਲੋਕਲ AI ਚਿੱਤਰ ਟੂਲ — ਅੱਪਲੋਡ ਨਹੀਂ | allmytools.app",
+  "imageHubH1": "AI ਚਿੱਤਰ ਸਟੂਡੀਓ — ਮੂਲ ਰੈਜ਼ੋਲਿਊਸ਼ਨ, ਅੱਪਲੋਡ ਨਹੀਂ",
+  "imageHubDescription": "BiRefNet WebGPU ਨਾਲ ਫੁੱਲ HD ਬੈਕਗ੍ਰਾਊਂਡ ਹਟਾਓ, ਵਾਲ ਮੈਟਿੰਗ, ਬਲਰ, ਸਟਿੱਕਰ ਆਊਟਲਾਈਨ, ਪਾਸਪੋਰਟ ਪ੍ਰੀਸੈੱਟ ਅਤੇ ਚਿੱਤਰ-PDF।",
+  "imageHubLead": "BiRefNet WebGPU ਨਾਲ ਫੁੱਲ HD ਬੈਕਗ੍ਰਾਊਂਡ ਹਟਾਓ, ਵਾਲ ਮੈਟਿੰਗ, ਬਲਰ, ਸਟਿੱਕਰ ਆਊਟਲਾਈਨ, ਪਾਸਪੋਰਟ ਪ੍ਰੀਸੈੱਟ ਅਤੇ ਚਿੱਤਰ-PDF।",
+  "continueIn": "ਇਸ ਵਿੱਚ ਜਾਰੀ ਰੱਖੋ:",
+  "opening": "ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ…",
+  "cancel": "ਰੱਦ ਕਰੋ",
+  "selectPdf": "PDF ਚੁਣੋ",
+  "selectImages": "ਚਿੱਤਰ ਚੁਣੋ",
+  "twoPdfsReady": "2 PDF ਤਿਆਰ",
+  "chooseAction": "ਕਾਰਵਾਈ ਚੁਣੋ — ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ 100% ਲੋਕਲ ਪ੍ਰੋਸੈਸ।",
+  "processedLocally": "ਕੋਈ ਵੀ ਲੋਕਲ PDF ਸਟੂਡੀਓ ਚੁਣੋ — ਡਿਵਾਈਸ ਤੋਂ 0 ਬਾਈਟ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੇ।",
+  "openFile": "ਖੋਲ੍ਹੋ",
+  "selectStudio": "ਸਟੂਡੀਓ ਚੁਣੋ",
+  "mergeIntoOne": "1 PDF ਵਿੱਚ ਜੋੜੋ",
+  "compareSideBySide": "ਨਾਲ-ਨਾਲ ਫਰਕ ਤੁਲਨਾ ਕਰੋ",
+  "batchCompress": "ਦੋਵੇਂ ਕੰਪ੍ਰੈੱਸ ਕਰੋ",
+  "batchEncrypt": "ਦੋਵਾਂ ਨੂੰ AES-256 ਨਾਲ ਐਨਕ੍ਰਿਪਟ ਕਰੋ",
+  "openingBackground": "ਬੈਕਗ੍ਰਾਊਂਡ ਹਟਾਉਣਾ ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ…",
+  "openingImageToPdf": "ਚਿੱਤਰ ਤੋਂ PDF ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ…",
+  "openingPdfToImage": "PDF ਤੋਂ ਚਿੱਤਰ ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ…",
+  "openingMerge": "PDF ਜੋੜਨਾ ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ…",
+  "unableToRoute": "ਫਾਈਲ ਰੂਟ ਨਹੀਂ ਹੋ ਸਕੀ।",
+  "categoryImage": "ਚਿੱਤਰ",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "ਸਜਾਓ ਅਤੇ ਜੋੜੋ",
+  "sectionOptimize": "ਅਨੁਕੂਲ ਅਤੇ ਮੁਰੰਮਤ",
+  "sectionEdit": "ਸੋਧ, ਦਸਤਖਤ, ਲੁਕਾਓ ਅਤੇ ਤੁਲਨਾ",
+  "sectionConvert": "PDF ਤੋਂ ਅਤੇ PDF ਵਿੱਚ ਬਦਲੋ",
+  "sectionScan": "ਸਕੈਨ, OCR ਅਤੇ ਫਾਰਮ",
+  "sectionSecurity": "ਸੁਰੱਖਿਆ ਅਤੇ ਐਨਕ੍ਰਿਪਸ਼ਨ",
+  "toolsCount": "{count} ਟੂਲ",
+  "home": "ਹੋਮ",
+  "stepSelectTitle": "ਫਾਈਲ ਚੁਣੋ ਜਾਂ ਛੱਡੋ",
+  "stepSelectBody": "ਡਿਵਾਈਸ ਤੋਂ ਫਾਈਲ ਖੋਲ੍ਹੋ ਜਾਂ ਕਲਿੱਪਬੋਰਡ ਤੋਂ ਪੇਸਟ ਕਰੋ। ਪ੍ਰੋਸੈਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ, ਅੱਪਲੋਡ ਨਹੀਂ।",
+  "stepProcessTitle": "{tool} ਲੋਕਲ ਚਲਾਓ",
+  "stepProcessBody": "ਸਟੂਡੀਓ WebGPU ਜਾਂ WebAssembly ਨਾਲ ਤੁਹਾਡੇ ਡਿਵਾਈਸ ਤੇ ਫਾਈਲ ਪ੍ਰੋਸੈਸ ਕਰਦਾ ਹੈ। ਐਕਸਪੋਰਟ ਤੋਂ ਪਹਿਲਾਂ ਨਤੀਜਾ ਵੇਖ ਸਕਦੇ ਹੋ।",
+  "stepExportTitle": "ਤਿਆਰ ਫਾਈਲ ਡਾਊਨਲੋਡ ਕਰੋ",
+  "stepExportBody": "ਆਉਟਪੁੱਟ ਡਿਵਾਈਸ ਤੇ ਸੰਭਾਲੋ। ਅਸਲ ਫਾਈਲ ਬ੍ਰਾਊਜ਼ਰ ਨਹੀਂ ਛੱਡਦੀ।",
+  "edgePrivacyTitle": "ਫਾਈਲਾਂ ਇਸ ਡਿਵਾਈਸ ਤੇ ਰਹਿੰਦੀਆਂ ਹਨ",
+  "edgePrivacyBody": "ਸੇਮ-ਓਰਿਜਨ ਪ੍ਰੋਸੈਸਿੰਗ ਦਸਤਾਵੇਜ਼ਾਂ ਨੂੰ ਬ੍ਰਾਊਜ਼ਰ ਮੈਮੋਰੀ ਵਿੱਚ ਰੱਖਦੀ ਹੈ। ਖਾਤਾ, ਵਾਟਰਮਾਰਕ ਜਾਂ ਰੋਜ਼ਾਨਾ ਸੀਮਾ ਨਹੀਂ ਚਾਹੀਦੀ।",
+  "edgeQualityTitle": "ਪੂਰੀ ਆਉਟਪੁੱਟ ਗੁਣਵੱਤਾ",
+  "edgeQualityBody": "ਐਕਸਪੋਰਟ ਮੂਲ ਰੈਜ਼ੋਲਿਊਸ਼ਨ ਅਤੇ ਦਸਤਾਵੇਜ਼ ਸ਼ੁੱਧਤਾ ਰੱਖਦੇ ਹਨ। ਹਾਰਡਵੇਅਰ ਸੀਮਾ ਤਦ ਲੱਗਦੀ ਹੈ ਜਦੋਂ ਬ੍ਰਾਊਜ਼ਰ ਫਾਈਲ ਨਹੀਂ ਰੱਖ ਸਕਦਾ।",
+  "qaFreeQ": "ਕੀ ਇਹ ਟੂਲ ਪੂਰੀ ਗੁਣਵੱਤਾ ਤੇ ਮੁਫ਼ਤ ਹੈ?",
+  "qaFreeA": "ਹਾਂ। ਪ੍ਰੋਸੈਸ ਤੁਹਾਡੇ ਡਿਵਾਈਸ ਤੇ ਚੱਲਦੀ ਹੈ, ਇਸ ਲਈ ਕ੍ਰੈਡਿਟ, ਵਾਟਰਮਾਰਕ ਜਾਂ ਲਾਕ HD ਐਕਸਪੋਰਟ ਨਹੀਂ।",
+  "qaUploadQ": "ਕੀ ਮੇਰੀਆਂ ਫਾਈਲਾਂ ਅੱਪਲੋਡ ਹੁੰਦੀਆਂ ਹਨ?",
+  "qaUploadA": "ਨਹੀਂ। ਲੋਕਲ ਸਟੂਡੀਓ ਹਰ ਬਾਈਟ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰੱਖਦੇ ਹਨ। ਪਰਾਈਵੇਸੀ ਬੈਜ 0 ਬਾਈਟ ਅੱਪਲੋਡ ਤੇ ਰਹਿੰਦਾ ਹੈ।",
+  "qaOfflineQ": "ਕੀ ਇਹ ਆਫਲਾਈਨ ਕੰਮ ਕਰਦਾ ਹੈ?",
+  "qaOfflineA": "ਪਹਿਲੀ ਵਿਜ਼ਿਟ ਤੋਂ ਬਾਅਦ ਇੰਜਣ ਕੈਸ਼ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ ਸਟੂਡੀਓ ਬਿਨਾਂ ਨੈੱਟਵਰਕ ਚੱਲ ਸਕਦਾ ਹੈ।",
+  "toggleTheme": "ਲਾਈਟ/ਡਾਰਕ ਥੀਮ ਬਦਲੋ",
+  "breadcrumbLabel": "ਬ੍ਰੈੱਡਕ੍ਰੰਬ",
+  "primaryNav": "ਮੁੱਖ ਨੈਵੀਗੇਸ਼ਨ",
+  "reset": "ਰੀਸੈੱਟ",
+  "savedPrefix": "ਸੰਭਾਲਿਆ ਗਿਆ",
+  "benchTitle": "ਲੋਕਲ ਬ੍ਰਾਊਜ਼ਰ ਇੰਜਣ ਬਨਾਮ ਕਲਾਊਡ ਸੇਵਾਵਾਂ",
+  "benchSubtitle": "ਸਪਸ਼ਟ ਤਕਨੀਕੀ ਵੇਰਵੇ — ਕੋਈ ਅੱਪਲੋਡ ਨਹੀਂ, ਕੋਈ ਬਣਾਉਟੀ ਸੀਮਾ ਨਹੀਂ",
+  "benchPrivacyLabel": "ਫ਼ਾਈਲ ਅੱਪਲੋਡ ਅਤੇ ਪਰਦੇਦਾਰੀ",
+  "benchPrivacyNote": "WebGPU / WASM ਰਾਹੀਂ ਸਿਰਫ਼ ਬ੍ਰਾਊਜ਼ਰ ਮੈਮੋਰੀ ਵਿੱਚ ਚੱਲਦਾ ਹੈ",
+  "benchLimitsLabel": "ਰੋਜ਼ਾਨਾ ਅਤੇ ਬੈਚ ਸੀਮਾ",
+  "benchLimitsValue": "ਅਸੀਮਤ",
+  "benchLimitsNote": "ਕੋਈ ਰੋਜ਼ਾਨਾ ਕੋਟਾ, ਲਾਜ਼ਮੀ ਲੌਗਇਨ ਜਾਂ ਵਾਟਰਮਾਰਕ ਨਹੀਂ",
+  "benchQualityLabel": "ਆਉਟਪੁੱਟ ਗੁਣਵੱਤਾ",
+  "benchQualityValue": "ਪੂਰਾ ਮੂਲ ਰੈਜ਼ੋਲਿਊਸ਼ਨ",
+  "benchQualityNote": "ਕੋਈ ਪੇਡ ਪ੍ਰੀਵਿਊ ਜਾਂ ਬਣਾਉਟੀ ਕਮੀ ਨਹੀਂ",
+  "benchOfflineLabel": "ਆਫ਼ਲਾਈਨ ਅਤੇ ਟੂਲ ਚੇਨ",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "ਆਫ਼ਲਾਈਨ ਚੱਲਦਾ ਹੈ ਅਤੇ ਸਾਰੇ 20 ਸਟੂਡੀਓ ਵਿੱਚ ਸਿੱਧਾ ਤਬਾਦਲਾ ਦਿੰਦਾ ਹੈ",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "AI ਬੈਕਗ੍ਰਾਊਂਡ ਹਟਾਉਣ ਵਾਲਾ",
+      "tagline": "WebGPU BiRefNet ਨਾਲ ਮੂਲ ਰੈਜ਼ੋਲਿਊਸ਼ਨ ਕੱਟਆਊਟ, ਵਾਲ ਮੈਟਿੰਗ ਅਤੇ ਐਜ ਬ੍ਰਸ਼",
+      "h1": "ਤਸਵੀਰ ਦਾ ਬੈਕਗ੍ਰਾਊਂਡ ਹਟਾਓ"
+    },
+    "pdf-merge": {
+      "name": "PDF ਮਿਲਾਓ",
+      "tagline": "ਪੰਨਿਆਂ ਨੂੰ ਵਿਜ਼ੂਅਲ ਤੌਰ ਤੇ ਤਰਤੀਬ ਅਤੇ ਬੁੱਕਮਾਰਕ ਰੱਖਣਾ",
+      "h1": "PDF ਫਾਈਲਾਂ ਮੁਫ਼ਤ ਮਿਲਾਓ"
+    },
+    "pdf-split": {
+      "name": "PDF ਵੰਡੋ",
+      "tagline": "ਕਸਟਮ ਰੇਂਜ, ਹਰ N ਪੰਨਾ ਜਾਂ MB",
+      "h1": "PDF ਮੁਫ਼ਤ ਔਨਲਾਈਨ ਵੰਡੋ"
+    },
+    "pdf-compress": {
+      "name": "PDF ਕੰਪ੍ਰੈਸ",
+      "tagline": "ਨੁਕਸਾਨ-ਰਹਿਤ QPDF ਅਤੇ ਸਹੀ KB ਟੀਚਾ",
+      "h1": "PDF ਨੂੰ ਸਹੀ KB ਤੇ ਕੰਪ੍ਰੈਸ ਕਰੋ"
+    },
+    "pdf-organize": {
+      "name": "PDF ਵਿਵਸਥਿਤ",
+      "tagline": "ਤਰਤੀਬ, 90° ਘੁਮਾਉਣਾ ਅਤੇ ਪੰਨੇ ਹਟਾਉਣਾ",
+      "h1": "PDF ਪੰਨੇ ਵਿਵਸਥਿਤ ਕਰੋ, ਘੁਮਾਓ ਅਤੇ ਹਟਾਓ"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF ਤੋਂ JPG / PNG",
+      "tagline": "72 / 150 / 300 DPI ਸਹੀ ਰੈਂਡਰ",
+      "h1": "PDF ਨੂੰ JPG, PNG ਅਤੇ WebP ਵਿੱਚ ਬਦਲੋ"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG ਤੋਂ PDF",
+      "tagline": "A4 ਅਤੇ ਆਟੋ-EXIF ਨਾਲ 50 ਤਸਵੀਰਾਂ ਤੱਕ",
+      "h1": "JPG ਅਤੇ PNG ਤਸਵੀਰਾਂ ਨੂੰ PDF ਵਿੱਚ ਬਦਲੋ"
+    },
+    "pdf-protect": {
+      "name": "PDF ਸੁਰੱਖਿਆ AES-256",
+      "tagline": "ਅਸਲ PDF 2.0 ਇਨਕ੍ਰਿਪਸ਼ਨ ਅਤੇ XMP ਸਫਾਈ",
+      "h1": "AES-256 ਪਾਸਵਰਡ ਨਾਲ PDF ਸੁਰੱਖਿਅਤ ਕਰੋ"
+    },
+    "pdf-unlock": {
+      "name": "PDF ਅਨਲੌਕ",
+      "tagline": "RAM ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਲੋਕਲ ਡੀਕ੍ਰਿਪਸ਼ਨ",
+      "h1": "ਪਾਸਵਰਡ ਨਾਲ PDF ਅਨਲੌਕ ਕਰੋ"
+    },
+    "pdf-watermark": {
+      "name": "PDF ਵਾਟਰਮਾਰਕ",
+      "tagline": "ਯੂਨੀਕੋਡ ਟੈਕਸਟ, PNG ਲੋਗੋ ਅਤੇ ਪੰਨਾ ਨੰਬਰ",
+      "h1": "PDF ਵਿੱਚ ਵਾਟਰਮਾਰਕ ਅਤੇ ਪੰਨਾ ਨੰਬਰ ਜੋੜੋ"
+    },
+    "pdf-sign": {
+      "name": "PDF ਦਸਤਖਤ",
+      "tagline": "ਦਸਤਖਤ ਲੋਕਲ ਤੌਰ ਤੇ ਖਿੱਚੋ, ਟਾਈਪ ਜਾਂ ਸਕੈਨ ਕਰੋ",
+      "h1": "PDF ਦਸਤਾਵੇਜ਼ਾਂ ਤੇ ਮੁਫ਼ਤ ਦਸਤਖਤ"
+    },
+    "pdf-edit": {
+      "name": "PDF ਸੋਧ",
+      "tagline": "ਟੈਕਸਟ, ਵਾਈਟਆਊਟ, ਹਾਈਲਾਈਟ ਅਤੇ ਫਾਰਮ",
+      "h1": "PDF ਫਾਈਲਾਂ ਸੋਧੋ ਅਤੇ ਨੋਟ ਕਰੋ"
+    },
+    "pdf-crop": {
+      "name": "PDF ਕ੍ਰੌਪ",
+      "tagline": "ਵਿਜ਼ੂਅਲ ਕ੍ਰੌਪ ਅਤੇ ਆਟੋ ਮਾਰਜਿਨ ਟ੍ਰਿਮ",
+      "h1": "PDF ਪੰਨੇ ਅਤੇ ਮਾਰਜਿਨ ਕ੍ਰੌਪ ਕਰੋ"
+    },
+    "pdf-redact": {
+      "name": "PDF ਲੁਕਾਓ",
+      "tagline": "ਲੋਕਲ ਨਿੱਜੀ ਡਾਟਾ ਪਛਾਣ ਅਤੇ ਸਥਾਈ ਪਿਕਸਲ ਮਿਟਾਉਣਾ",
+      "h1": "PDF ਡਾਟਾ ਸਥਾਈ ਤੌਰ ਤੇ ਲੁਕਾਓ"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF ਤੋਂ Markdown ਅਤੇ ਟੈਕਸਟ",
+      "tagline": "Markdown, TXT, HTML, JSON ਅਤੇ CSV ਟੇਬਲ",
+      "h1": "PDF ਨੂੰ Markdown ਅਤੇ ਟੈਕਸਟ ਵਿੱਚ ਬਦਲੋ"
+    },
+    "pdf-compare": {
+      "name": "PDF ਤੁਲਨਾ",
+      "tagline": "ਪਿਕਸਲ ਵਿਜ਼ੂਅਲ ਫਰਕ ਅਤੇ ਨਾਲ-ਨਾਲ ਟੈਕਸਟ",
+      "h1": "ਦੋ PDF ਫਾਈਲਾਂ ਦੀ ਤੁਲਨਾ"
+    },
+    "pdf-repair": {
+      "name": "PDF ਮੁਰੰਮਤ ਅਤੇ ਫਲੈਟਨ",
+      "tagline": "QPDF ਮੁਰੰਮਤ, ਫਲੈਟਨ ਅਤੇ ਮੈਟਾਡਾਟਾ ਐਡੀਟਰ",
+      "h1": "PDF ਮੁਰੰਮਤ, ਫਲੈਟਨ ਅਤੇ ਜਾਂਚ"
+    },
+    "scan-to-pdf": {
+      "name": "ਸਕੈਨ ਤੋਂ PDF",
+      "tagline": "ਕੈਮਰਾ ਅਤੇ ਫੋਟੋਆਂ ਤੋਂ ਬਹੁ-ਪੰਨਾ PDF",
+      "h1": "ਦਸਤਾਵੇਜ਼ ਸਕੈਨ ਕਰਕੇ PDF"
+    },
+    "pdf-forms": {
+      "name": "PDF ਫਾਰਮ",
+      "tagline": "ਇੰਟਰਐਕਟਿਵ ਫੀਲਡ ਭਰੋ ਜਾਂ ਬਣਾਓ",
+      "h1": "PDF ਫਾਰਮ ਭਰੋ ਅਤੇ ਬਣਾਓ"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "ਸਕੈਨ PDF ਤੋਂ ਖੋਜਣਯੋਗ ਟੈਕਸਟ",
+      "h1": "OCR PDF ਤੋਂ ਚੁਣਨਯੋਗ ਟੈਕਸਟ"
+    }
+  }
+}

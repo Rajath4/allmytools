@@ -3,6 +3,8 @@ import {
   HUB_DEFINITIONS,
   LOCALIZED_SLUGS,
   PRESET_DEFINITIONS,
+  LOCALE_META,
+  SUPPORTED_LOCALES,
   TOOL_REGISTRY,
   TRUST_PAGES,
   buildCommandPaletteIndex,
@@ -12,10 +14,15 @@ import {
   buildWebSiteJsonLd,
   getAllCanonicalEnglishRoutes,
   getHomeHreflangAlternates,
+  getHubHreflangAlternates,
+  getLocaleSwitchPath,
+  getLocalizedHubPath,
   getLocalizedToolPath,
   getToolById,
   getToolHreflangAlternates,
 } from '@allmytools/core-shell';
+import { buildCommandPaletteIndexLite } from '@allmytools/core-shell/client';
+import { I18N_STRINGS } from '../../apps/web/src/i18n/dictionaries';
 
 describe('ToolRegistry & SEO Blueprint Compliance', () => {
   it('ships exactly 55 canonical English routes (3 hubs + 20 tools + 30 presets + 2 trust)', () => {
@@ -26,25 +33,37 @@ describe('ToolRegistry & SEO Blueprint Compliance', () => {
     expect(getAllCanonicalEnglishRoutes()).toHaveLength(55);
   });
 
-  it('ships 126 localized routes across 6 global markets', () => {
+  it('ships localized home, hub, and tool routes across all 55 non-English markets', () => {
     const langs = Object.keys(LOCALIZED_SLUGS);
-    expect(langs).toEqual(['es', 'de', 'fr', 'pt', 'hi', 'ja']);
+    expect(SUPPORTED_LOCALES).toHaveLength(56);
+    expect(langs).toHaveLength(55);
+    expect([...langs].sort()).toEqual([...SUPPORTED_LOCALES.filter((code) => code !== 'en')].sort());
     let count = 0;
     for (const lang of langs) {
       count++; // localized homepage
+      count++; // pdf hub
+      count++; // image hub
+      expect(getLocalizedHubPath('pdf-tools', lang as 'es').startsWith(`/${lang}/`)).toBe(true);
       for (const tool of TOOL_REGISTRY) {
         const localized = getLocalizedToolPath(tool.slug, lang as 'es');
         expect(localized.startsWith(`/${lang}/`)).toBe(true);
         count++;
       }
     }
-    expect(count).toBe(126);
+    expect(count).toBe(55 * 23);
     expect(getLocalizedToolPath('remove-background', 'es')).toBe('/es/quitar-fondo');
     expect(getLocalizedToolPath('remove-background', 'de')).toBe('/de/hintergrund-entfernen');
     expect(getLocalizedToolPath('remove-background', 'fr')).toBe('/fr/supprimer-fond');
     expect(getLocalizedToolPath('remove-background', 'pt')).toBe('/pt/remover-fundo');
-    expect(getLocalizedToolPath('remove-background', 'hi')).toBe('/hi/background-remove');
-    expect(getLocalizedToolPath('remove-background', 'ja')).toBe('/ja/background-remove');
+    expect(getLocalizedToolPath('remove-background', 'hi')).toBe('/hi/background-hataye');
+    expect(getLocalizedToolPath('remove-background', 'ja')).toBe('/ja/haikei-sakujo');
+    expect(getLocalizedToolPath('remove-background', 'zh')).toBe('/zh/yichu-beijing');
+    expect(getLocalizedHubPath('pdf-tools', 'ar')).toBe('/ar/adawat-pdf');
+    expect(getLocalizedToolPath('redact-pdf', 'ro')).toBe('/ro/cenzureaza-pdf');
+    expect(getLocalizedToolPath('redact-pdf', 'ru')).toBe('/ru/skryt-pdf');
+    expect(getLocalizedToolPath('compress-pdf', 'th')).toBe('/th/bip-at-pdf');
+    expect(getLocalizedToolPath('remove-background', 'et')).toBe('/et/eemalda-taust');
+    expect(getLocalizedToolPath('remove-background', 'ka')).toBe('/ka/fonis-washla');
   });
 
   it('keeps every English SEO title <= 60 characters', () => {
@@ -73,16 +92,34 @@ describe('ToolRegistry & SEO Blueprint Compliance', () => {
     }
   });
 
-  it('builds localized tool titles and descriptions within SERP limits', () => {
-    for (const lang of ['es', 'de', 'fr', 'pt', 'hi', 'ja'] as const) {
+  it('keeps every localized home, hub, and tool title & description within strict SERP limits with clean H1s', () => {
+    for (const lang of SUPPORTED_LOCALES) {
+      const cat = I18N_STRINGS[lang];
+      expect(cat, `catalog ${lang}`).toBeDefined();
+      for (const k of ['homeTitle', 'pdfHubTitle', 'imageHubTitle'] as const) {
+        expect(cat[k].length, `${lang}.${k}`).toBeLessThanOrEqual(60);
+      }
+      for (const k of ['homeMetaDescription', 'pdfHubDescription', 'imageHubDescription'] as const) {
+        expect(cat[k].length, `${lang}.${k}`).toBeGreaterThanOrEqual(50);
+        expect(cat[k].length, `${lang}.${k}`).toBeLessThanOrEqual(160);
+      }
+      if (lang === 'en') continue;
       for (const tool of TOOL_REGISTRY) {
-        const title = buildLocalizedToolTitle(tool.name, lang);
-        const description = buildLocalizedToolDescription(tool.seo.h1, tool.tagline, lang);
+        const loc = cat.toolPrefix[tool.id];
+        expect(loc, `${lang}.${tool.id}`).toBeDefined();
+        expect(loc.h1, `${lang}.${tool.id} clean H1`).not.toMatch(/\s[—–-]\s/);
+        const title = buildLocalizedToolTitle(loc.name, lang);
+        const description = buildLocalizedToolDescription(loc.h1, loc.tagline, lang);
+        const minDesc = ['zh', 'zh-tw', 'ja', 'ko'].includes(lang) ? 28 : 45;
         expect(title.length, `${lang} ${tool.slug} title`).toBeLessThanOrEqual(60);
-        expect(description.length, `${lang} ${tool.slug} desc`).toBeGreaterThanOrEqual(50);
+        expect(description.length, `${lang} ${tool.slug} desc`).toBeGreaterThanOrEqual(minDesc);
         expect(description.length, `${lang} ${tool.slug} desc`).toBeLessThanOrEqual(160);
+        expect(description, `${lang} ${tool.slug} no double period`).not.toMatch(/\.\.|。\.|।\./);
       }
     }
+    // Verify Serbian script consistency (100% Cyrillic)
+    expect(I18N_STRINGS.sr.heroTitle).toMatch(/[\u0400-\u04FF]/);
+    expect(I18N_STRINGS.sr.toolPrefix['bg-remover'].name).toMatch(/[\u0400-\u04FF]/);
   });
 
   it('ensures every preset has unique defaults, reference card, edge cases, Q&A, and valid parent tool', () => {
@@ -105,17 +142,40 @@ describe('ToolRegistry & SEO Blueprint Compliance', () => {
     expect(wrangler).toContain('"html_handling": "drop-trailing-slash"');
   });
 
-  it('builds symmetric hreflang alternates including x-default', () => {
+  it('builds Google-compliant ISO 639-1 symmetric hreflang alternates and smart preset locale switching', () => {
     const homeAlts = getHomeHreflangAlternates();
-    expect(homeAlts.map((a) => a.hreflang)).toEqual(['x-default', 'en', 'es', 'de', 'fr', 'pt', 'hi', 'ja']);
+    expect(homeAlts.map((a) => a.hreflang)).toEqual(['x-default', ...SUPPORTED_LOCALES.map((code) => LOCALE_META[code].hreflang)]);
+    for (const alt of homeAlts) {
+      expect(alt.hreflang, `valid ISO 639-1/15924 hreflang ${alt.hreflang}`).toMatch(
+        /^(x-default|[a-z]{2}(-[A-Z][a-z]{3})?(-[A-Z]{2})?)$/
+      );
+    }
     const bgAlts = getToolHreflangAlternates('remove-background');
     expect(bgAlts.find((a) => a.hreflang === 'es')?.href).toBe('https://allmytools.app/es/quitar-fondo');
+    expect(bgAlts.find((a) => a.hreflang === 'zh-Hans')?.href).toBe('https://allmytools.app/zh/yichu-beijing');
+    expect(bgAlts.find((a) => a.hreflang === 'pt')?.href).toBe('https://allmytools.app/pt/remover-fundo');
+    expect(bgAlts.find((a) => a.hreflang === 'tl')?.href).toBe('https://allmytools.app/fil/alisin-background');
     expect(bgAlts.find((a) => a.hreflang === 'x-default')?.href).toBe('https://allmytools.app/remove-background');
+    expect(getHubHreflangAlternates('pdf-tools').find((a) => a.hreflang === 'ar')?.href).toBe('https://allmytools.app/ar/adawat-pdf');
+    expect(getLocaleSwitchPath('/es/quitar-fondo', 'ja')).toBe('/ja/haikei-sakujo');
+    expect(getLocaleSwitchPath('/zh/pdf-gongju', 'en')).toBe('/pdf-tools');
+    expect(getLocaleSwitchPath('/compress-pdf-to-200kb', 'es')).toBe('/es/comprimir-pdf');
+    expect(getLocaleSwitchPath('/remove-background-amazon', 'de')).toBe('/de/hintergrund-entfernen');
   });
 
-  it('emits WebApplication + BreadcrumbList JSON-LD with zero deprecated FAQPage schema', () => {
-    const siteLd = JSON.stringify(buildWebSiteJsonLd([{ name: 'Merge PDF', url: '/merge-pdf' }]));
+  it('emits localized WebSite, WebApplication, and BreadcrumbList JSON-LD with zero deprecated FAQPage schema', () => {
+    const siteLd = JSON.stringify(
+      buildWebSiteJsonLd([{ name: 'Unir PDF', url: '/es/unir-pdf' }], {
+        url: '/es',
+        searchUrl: '/es',
+        locale: 'es',
+        description: I18N_STRINGS.es.homeMetaDescription,
+        listName: I18N_STRINGS.es.homeTitle,
+      })
+    );
     expect(siteLd).toContain('SearchAction');
+    expect(siteLd).toContain('https://allmytools.app/es?q={search_term_string}');
+    expect(siteLd).toContain('"inLanguage":"es"');
     expect(siteLd).not.toContain('FAQPage');
 
     const appLd = JSON.stringify(
@@ -134,11 +194,12 @@ describe('ToolRegistry & SEO Blueprint Compliance', () => {
     expect(appLd).not.toContain('FAQPage');
   });
 
-  it('indexes all routes into Command Palette with zero orphan tools', () => {
-    const index = buildCommandPaletteIndex();
-    expect(index.filter((i) => i.group === 'Tools')).toHaveLength(20);
-    expect(index.filter((i) => i.group === 'Presets')).toHaveLength(30);
-    expect(index.filter((i) => i.group === 'Hubs')).toHaveLength(3);
-    expect(index.filter((i) => i.group === 'Trust')).toHaveLength(2);
+  it('indexes all routes into both full and slim client Command Palette indices with zero orphan tools', () => {
+    for (const index of [buildCommandPaletteIndex(), buildCommandPaletteIndexLite()]) {
+      expect(index.filter((i) => i.group === 'Tools')).toHaveLength(20);
+      expect(index.filter((i) => i.group === 'Presets')).toHaveLength(30);
+      expect(index.filter((i) => i.group === 'Hubs')).toHaveLength(3);
+      expect(index.filter((i) => i.group === 'Trust')).toHaveLength(2);
+    }
   });
 });

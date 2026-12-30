@@ -1,0 +1,211 @@
+{
+  "heroTitle": "ابزارهای تصویر و PDF که روی دستگاه شما می‌مانند.",
+  "heroSubtitle": "وضوح اصلی · WebGPU و WASM محلی · بدون آپلود",
+  "homeTitle": "ابزارهای رایگان محلی تصویر و PDF | allmytools.app",
+  "homeMetaDescription": "ابزارهای محلی مرورگر. پس‌زمینه را حذف کنید، PDF را ادغام، فشرده، امضا، ویرایش، پوشاندن، مقایسه و رمزگذاری کنید بدون آپلود.",
+  "searchPlaceholder": "جستجوی ابزار یا پیش‌تنظیم…",
+  "privacyBadge": "۰ بایت آپلود",
+  "dropzoneTitle": "تصویر یا PDF را اینجا رها کنید یا بچسبانید (Ctrl+V)",
+  "dropzoneSub": "تصویرها حذف پس‌زمینه را باز می‌کنند. یک PDF هر استودیویی را باز می‌کند. دو یا چند PDF ادغام یا مقایسه می‌شوند.",
+  "ctaChoose": "انتخاب فایل‌ها",
+  "sampleImage": "آزمایش تصویر نمونه",
+  "samplePdf": "آزمایش PDF نمونه",
+  "languageLabel": "زبان",
+  "navImageTools": "ابزارهای تصویر",
+  "navPdfTools": "ابزارهای PDF",
+  "footerTagline": "پردازش محلی فایل در مرورگر. بدون آپلود.",
+  "privacyAudit": "ممیزی حریم خصوصی",
+  "privacyArchitecture": "معماری حریم خصوصی",
+  "offlineMode": "حالت آفلاین",
+  "footerImage": "تصویر",
+  "footerOrganize": "سازمان‌دهی",
+  "footerEdit": "ویرایش و بازبینی",
+  "footerConvert": "تبدیل",
+  "footerSecurity": "امنیت",
+  "allPdfTools": "همه ابزارهای PDF",
+  "allImageTools": "همه ابزارهای تصویر",
+  "studiosStayLocal": "۲۰ استودیوی محلی · فایل‌ها در مرورگر می‌مانند",
+  "howToTitle": "{tool} چگونه به‌صورت محلی کار می‌کند",
+  "edgeCasesTitle": "جزئیات فنی و موارد خاص",
+  "faqTitle": "پرسش‌های متداول",
+  "relatedTools": "ابزارهای مرتبط",
+  "useCasePresets": "پیش‌تنظیم‌های کاربردی",
+  "primaryWorkspaces": "فضاهای کاری اصلی",
+  "allTools": "همه ابزارها",
+  "quickPresets": "پیش‌تنظیم‌های سریع",
+  "imageToolsLink": "ابزارهای تصویر ←",
+  "pdfToolsLink": "ابزارهای PDF ←",
+  "pdfHubTitle": "مجموعه PDF آفلاین رایگان — ابزارهای محلی | allmytools.app",
+  "pdfHubH1": "مجموعه کامل PDF — ابزارهای محلی، بدون آپلود",
+  "pdfHubDescription": "PDF را به‌صورت محلی ادغام، تقسیم، فشرده، OCR، اسکن، فرم، ویرایش، امضا، پوشاندن، مقایسه، تعمیر و رمزگذاری کنید.",
+  "pdfHubLead": "استودیوهای PDF محلی برای سازمان‌دهی، تبدیل، OCR، فرم و رمزگذاری. فایل‌ها در مرورگر می‌مانند و سقف روزانه ندارند.",
+  "imageHubTitle": "ابزارهای رایگان محلی تصویر هوش مصنوعی | allmytools.app",
+  "imageHubH1": "استودیوی تصویر هوش مصنوعی — وضوح اصلی، بدون آپلود",
+  "imageHubDescription": "پس‌زمینه را با BiRefNet WebGPU در HD کامل حذف کنید؛ شامل موی سر، محو، حاشیه برچسب، پیش‌تنظیم گذرنامه و تبدیل تصویر به PDF.",
+  "imageHubLead": "پس‌زمینه را با BiRefNet WebGPU در HD کامل حذف کنید؛ شامل موی سر، محو، حاشیه برچسب، پیش‌تنظیم گذرنامه و تبدیل تصویر به PDF.",
+  "continueIn": "ادامه در:",
+  "opening": "در حال باز شدن…",
+  "cancel": "لغو",
+  "selectPdf": "انتخاب PDF",
+  "selectImages": "انتخاب تصویرها",
+  "twoPdfsReady": "۲ PDF آماده است",
+  "chooseAction": "یک اقدام انتخاب کنید — پردازش ۱۰۰٪ محلی در مرورگر.",
+  "processedLocally": "هر استودیوی PDF محلی را انتخاب کنید — ۰ بایت دستگاه را ترک نمی‌کند.",
+  "openFile": "باز کردن",
+  "selectStudio": "انتخاب استودیو",
+  "mergeIntoOne": "ادغام در ۱ PDF",
+  "compareSideBySide": "مقایسه تفاوت‌ها کنار هم",
+  "batchCompress": "فشرده‌سازی هر دو",
+  "batchEncrypt": "رمزگذاری هر دو با AES-256",
+  "openingBackground": "در حال باز کردن حذف پس‌زمینه…",
+  "openingImageToPdf": "در حال باز کردن تصویر به PDF…",
+  "openingPdfToImage": "در حال باز کردن PDF به تصویر…",
+  "openingMerge": "در حال باز کردن ادغام PDF…",
+  "unableToRoute": "مسیریابی فایل ممکن نشد.",
+  "categoryImage": "تصویر",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "سازمان‌دهی و ترکیب",
+  "sectionOptimize": "بهینه‌سازی و تعمیر",
+  "sectionEdit": "ویرایش، امضا، پوشاندن و مقایسه",
+  "sectionConvert": "تبدیل از و به PDF",
+  "sectionScan": "اسکن، OCR و فرم‌ها",
+  "sectionSecurity": "امنیت و رمزگذاری",
+  "toolsCount": "{count} ابزار",
+  "home": "خانه",
+  "stepSelectTitle": "فایل را انتخاب یا رها کنید",
+  "stepSelectBody": "فایل را از دستگاه باز کنید یا از کلیپ‌بورد بچسبانید. پردازش در مرورگر شروع می‌شود و آپلودی نیست.",
+  "stepProcessTitle": "{tool} را به‌صورت محلی اجرا کنید",
+  "stepProcessBody": "استودیو فایل را روی دستگاه شما با WebGPU یا WebAssembly پردازش می‌کند. می‌توانید نتیجه را پیش از خروجی بررسی کنید.",
+  "stepExportTitle": "فایل نهایی را دانلود کنید",
+  "stepExportBody": "خروجی را روی دستگاه ذخیره کنید. فایل اصلی مرورگر را ترک نمی‌کند.",
+  "edgePrivacyTitle": "فایل‌ها روی این دستگاه می‌مانند",
+  "edgePrivacyBody": "پردازش هم‌مبدأ اسناد را در حافظه مرورگر نگه می‌دارد. حساب، واترمارک یا سقف روزانه لازم نیست.",
+  "edgeQualityTitle": "کیفیت کامل خروجی",
+  "edgeQualityBody": "خروجی وضوح اصلی و وفاداری سند را حفظ می‌کند. محدودیت سخت‌افزار فقط وقتی اعمال می‌شود که مرورگر نتواند فایل را نگه دارد.",
+  "qaFreeQ": "آیا این ابزار با کیفیت کامل رایگان است؟",
+  "qaFreeA": "بله. پردازش روی دستگاه شما اجرا می‌شود، بنابراین اعتبار، واترمارک یا خروجی HD قفل‌شده وجود ندارد.",
+  "qaUploadQ": "آیا فایل‌های من آپلود می‌شوند؟",
+  "qaUploadA": "خیر. استودیوهای محلی هر بایت را در مرورگر نگه می‌دارند. نشان حریم خصوصی روی ۰ بایت آپلود می‌ماند.",
+  "qaOfflineQ": "آیا آفلاین کار می‌کند؟",
+  "qaOfflineA": "پس از اینکه بازدید اول موتور را ذخیره کرد، استودیو می‌تواند بدون شبکه اجرا شود.",
+  "toggleTheme": "تغییر پوسته روشن/تیره",
+  "breadcrumbLabel": "مسیر ناوبری",
+  "primaryNav": "ناوبری اصلی",
+  "reset": "بازنشانی",
+  "savedPrefix": "ذخیره شد",
+  "benchTitle": "موتور محلی مرورگر در برابر سرویس‌های ابری",
+  "benchSubtitle": "مشخصات فنی دقیق — بدون آپلود و بدون محدودیت مصنوعی",
+  "benchPrivacyLabel": "آپلود فایل و حریم خصوصی",
+  "benchPrivacyNote": "کاملاً در حافظه مرورگر با WebGPU / WASM اجرا می‌شود",
+  "benchLimitsLabel": "محدودیت روزانه و دسته‌ای",
+  "benchLimitsValue": "نامحدود",
+  "benchLimitsNote": "بدون سهمیه روزانه، ورود اجباری یا واترمارک",
+  "benchQualityLabel": "کیفیت خروجی",
+  "benchQualityValue": "وضوح اصلی کامل",
+  "benchQualityNote": "بدون پیش‌نمایش پولی یا کاهش کیفیت مصنوعی",
+  "benchOfflineLabel": "آفلاین و اتصال ابزارها",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "به‌صورت آفلاین کار می‌کند و میان هر ۲۰ استودیو مستقیم منتقل می‌شود",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "حذف پس‌زمینه هوش مصنوعی",
+      "tagline": "برش با وضوح اصلی از طریق WebGPU BiRefNet، پردازش مو و قلم لبه",
+      "h1": "حذف پس‌زمینه تصویر"
+    },
+    "pdf-merge": {
+      "name": "ادغام PDF",
+      "tagline": "مرتب‌سازی دیداری صفحات و حفظ نشانک‌ها",
+      "h1": "ادغام فایل‌های PDF رایگان"
+    },
+    "pdf-split": {
+      "name": "تقسیم PDF",
+      "tagline": "بازه‌های سفارشی، هر N صفحه یا بر اساس مگابایت",
+      "h1": "تقسیم PDF رایگان آنلاین"
+    },
+    "pdf-compress": {
+      "name": "فشرده‌سازی PDF",
+      "tagline": "فشرده‌سازی بدون افت QPDF و هدف کیلوبایت دقیق",
+      "h1": "فشرده‌سازی PDF به کیلوبایت دقیق"
+    },
+    "pdf-organize": {
+      "name": "سازمان‌دهی PDF",
+      "tagline": "مرتب‌سازی، چرخش ۹۰ درجه و حذف صفحات",
+      "h1": "سازمان‌دهی، چرخش و حذف صفحات PDF"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF به JPG / PNG",
+      "tagline": "رندر دقیق ۷۲ / ۱۵۰ / ۳۰۰ DPI",
+      "h1": "تبدیل PDF به JPG، PNG و WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG به PDF",
+      "tagline": "تا ۵۰ تصویر با A4 و چرخش خودکار EXIF",
+      "h1": "تبدیل تصاویر JPG و PNG به PDF"
+    },
+    "pdf-protect": {
+      "name": "محافظت PDF AES-256",
+      "tagline": "رمزگذاری واقعی PDF 2.0 و پاک‌سازی XMP",
+      "h1": "محافظت PDF با گذرواژه AES-256"
+    },
+    "pdf-unlock": {
+      "name": "باز کردن PDF",
+      "tagline": "رمزگشایی محلی امن در RAM",
+      "h1": "باز کردن PDF با گذرواژه"
+    },
+    "pdf-watermark": {
+      "name": "واترمارک PDF",
+      "tagline": "متن یونیکد، لوگوی PNG و شماره صفحه",
+      "h1": "افزودن واترمارک و شماره صفحه به PDF"
+    },
+    "pdf-sign": {
+      "name": "امضای PDF",
+      "tagline": "امضا را محلی بکشید، بنویسید یا اسکن کنید",
+      "h1": "امضای اسناد PDF رایگان"
+    },
+    "pdf-edit": {
+      "name": "ویرایش PDF",
+      "tagline": "متن، پوشش سفید، هایلایت و فرم",
+      "h1": "ویرایش و حاشیه‌نویسی فایل PDF"
+    },
+    "pdf-crop": {
+      "name": "برش PDF",
+      "tagline": "برش دیداری و پیرایش خودکار حاشیه",
+      "h1": "برش صفحات و حاشیه PDF"
+    },
+    "pdf-redact": {
+      "name": "پوشاندن PDF",
+      "tagline": "تشخیص محلی داده شخصی و حذف برگشت‌ناپذیر پیکسل",
+      "h1": "پوشاندن و پنهان‌سازی دائمی داده در PDF"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF به Markdown و متن",
+      "tagline": "استخراج Markdown، TXT، HTML، JSON و جدول CSV",
+      "h1": "تبدیل PDF به Markdown و متن"
+    },
+    "pdf-compare": {
+      "name": "مقایسه PDF",
+      "tagline": "تفاوت دیداری پیکسل و مقایسه متن کنار هم",
+      "h1": "مقایسه دو فایل PDF"
+    },
+    "pdf-repair": {
+      "name": "تعمیر و تخت‌سازی PDF",
+      "tagline": "تعمیر QPDF، تخت‌سازی و ویرایش فراداده",
+      "h1": "تعمیر، تخت‌سازی و بررسی PDF"
+    },
+    "scan-to-pdf": {
+      "name": "اسکن به PDF",
+      "tagline": "دوربین و عکس به PDF چندصفحه‌ای",
+      "h1": "اسکن اسناد به PDF"
+    },
+    "pdf-forms": {
+      "name": "فرم‌های PDF",
+      "tagline": "پر کردن یا ساخت فیلد تعاملی",
+      "h1": "پر کردن و ساخت فرم PDF"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "PDF اسکن‌شده به متن قابل جستجو",
+      "h1": "OCR PDF به متن قابل انتخاب"
+    }
+  }
+}

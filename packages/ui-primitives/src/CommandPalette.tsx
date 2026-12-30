@@ -1,8 +1,36 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { CommandPaletteItem } from '@allmytools/core-shell/manifest';
+import { buildCommandPaletteIndexLite, type CommandPaletteLiteLabels } from '@allmytools/core-shell/client';
 import { IconSearch, ToolIcon, IconClose } from './icons';
 
-let cachedIndexBuilder: ((localePrefix?: string) => CommandPaletteItem[]) | null = null;
+function readJson<T>(raw: string | undefined, fallback: T): T {
+  if (!raw) return fallback;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+function readPaletteState(localePrefix: string) {
+  const body = typeof document === 'undefined' ? undefined : document.body;
+  const copy = readJson<Record<string, string>>(body?.dataset.amtPalette, {});
+  const paths = readJson<Record<string, string>>(body?.dataset.amtPaths, {});
+  const labels: CommandPaletteLiteLabels = {
+    paths,
+    names: readJson(body?.dataset.amtNames, {}),
+    taglines: readJson(body?.dataset.amtTaglines, {}),
+    hubs: {
+      home: copy.homeHub,
+      pdf: copy.pdfHub,
+      image: copy.imageHub,
+      pdfPath: paths['pdf-tools'],
+      imagePath: paths['image-tools'],
+    },
+    trust: { privacy: copy.privacyPage, offline: copy.offlinePage },
+  };
+  return { copy, labels, localePrefix };
+}
 
 export interface CommandPaletteProps {
   open: boolean;
@@ -21,32 +49,16 @@ export function CommandPalette(props: CommandPaletteProps) {
 function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, localePrefix = '', initialQuery = '' }: CommandPaletteProps) {
   const [query, setQuery] = useState(initialQuery);
   const [activeIdx, setActiveIdx] = useState(0);
-  const [baseItems, setBaseItems] = useState<CommandPaletteItem[]>(() =>
-    cachedIndexBuilder ? cachedIndexBuilder(localePrefix) : []
-  );
+  const palette = useMemo(() => readPaletteState(localePrefix), [localePrefix]);
+  const baseItems = useMemo(() => buildCommandPaletteIndexLite(localePrefix, palette.labels), [localePrefix, palette.labels]);
   const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (cachedIndexBuilder) {
-      setBaseItems(cachedIndexBuilder(localePrefix));
-      return;
-    }
-    let alive = true;
-    import('@allmytools/core-shell').then((mod) => {
-      cachedIndexBuilder = mod.buildCommandPaletteIndex;
-      if (alive) setBaseItems(mod.buildCommandPaletteIndex(localePrefix));
-    });
-    return () => {
-      alive = false;
-    };
-  }, [localePrefix]);
 
   const items = useMemo(() => {
     const actions: CommandPaletteItem[] = [
       {
         id: 'action:privacy',
-        title: 'Privacy Audit',
-        subtitle: 'Inspect live network log, OPFS cache, and SHA-256 digests',
+        title: palette.copy.privacyTitle || 'Privacy Audit',
+        subtitle: palette.copy.privacySub || 'Inspect live network log, OPFS cache, and SHA-256 digests',
         href: '#privacy-audit',
         group: 'Actions',
         keywords: ['audit', 'privacy', 'network', 'sha256', 'opfs'],
@@ -54,8 +66,8 @@ function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, loca
       },
       {
         id: 'action:theme',
-        title: 'Switch Theme (Light / Dark)',
-        subtitle: 'Toggle Daylight Studio and Precision Obsidian appearance',
+        title: palette.copy.themeTitle || 'Switch Theme (Light / Dark)',
+        subtitle: palette.copy.themeSub || 'Toggle Daylight Studio and Precision Obsidian appearance',
         href: '#toggle-theme',
         group: 'Actions',
         keywords: ['dark', 'light', 'theme', 'appearance'],
@@ -63,7 +75,7 @@ function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, loca
       },
     ];
     return [...baseItems, ...actions];
-  }, [baseItems]);
+  }, [baseItems, palette.copy.privacySub, palette.copy.privacyTitle, palette.copy.themeSub, palette.copy.themeTitle]);
 
   const filterItems = (rawQuery: string) => {
     const q = rawQuery.trim().toLowerCase();
@@ -115,7 +127,7 @@ function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, loca
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Command palette"
+        aria-label={palette.copy.placeholder || 'Command palette'}
         data-testid="command-palette"
         onClick={(e) => e.stopPropagation()}
         class="w-full max-w-xl overflow-hidden rounded-xl border border-line-strong bg-surface shadow-2xl"
@@ -150,13 +162,13 @@ function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, loca
                 if (chosen) selectItem(chosen);
               }
             }}
-            placeholder="Search tools, presets (200kb, amazon, passport), or actions…"
+            placeholder={palette.copy.placeholder || 'Search tools, presets (200kb, amazon, passport), or actions…'}
             class="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close search"
+            aria-label={palette.copy.closeSearch || 'Close search'}
             class="cursor-pointer rounded p-1 text-ink-muted hover:bg-surface-subtle hover:text-ink"
           >
             <IconClose size={15} />
@@ -165,7 +177,7 @@ function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, loca
 
         <ul class="max-h-[55vh] overflow-y-auto p-1.5">
           {filtered.length === 0 && (
-            <li class="px-4 py-8 text-center text-xs text-ink-muted">No matching tools or presets for “{query}”.</li>
+            <li class="px-4 py-8 text-center text-xs text-ink-muted">{(palette.copy.noMatches || 'No matching tools or presets for “{q}”.').replace('{q}', query)}</li>
           )}
           {filtered.map((item, idx) => (
             <li key={item.id}>
@@ -173,7 +185,7 @@ function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, loca
                 type="button"
                 onMouseEnter={() => setActiveIdx(idx)}
                 onClick={() => selectItem(item)}
-                class={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors duration-75 ${
+                class={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-start transition-colors duration-75 ${
                   idx === activeIdx
                     ? 'bg-accent-soft text-ink'
                     : 'text-ink hover:bg-surface-subtle'
@@ -195,7 +207,7 @@ function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, loca
                   </div>
                 </div>
                 <span class="shrink-0 rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-[10px] font-medium text-ink-muted">
-                  {item.group}
+                  {item.group === 'Tools' ? (palette.copy.groupTools || item.group) : item.group === 'Presets' ? (palette.copy.groupPresets || item.group) : item.group === 'Hubs' ? (palette.copy.groupHubs || item.group) : item.group === 'Trust' ? (palette.copy.groupTrust || item.group) : item.group === 'Actions' ? (palette.copy.groupActions || item.group) : item.group}
                 </span>
               </button>
             </li>
@@ -203,10 +215,10 @@ function CommandPaletteDialog({ onClose, onOpenPrivacyAudit, onToggleTheme, loca
         </ul>
 
         <div class="flex items-center justify-between border-t border-line bg-surface-subtle px-4 py-2 font-mono text-[10px] text-ink-muted">
-          <span>↑↓ Navigate · ↵ Open · Esc Close</span>
+          <span>{palette.copy.navigateHint || '↑↓ Navigate · ↵ Open · Esc Close'}</span>
           <span class="inline-flex items-center gap-1.5 font-medium text-verified-text">
             <span class="h-1.5 w-1.5 rounded-full bg-verified" />
-            0 B Uploaded
+            {palette.copy.uploaded || '0 B Uploaded'}
           </span>
         </div>
       </div>

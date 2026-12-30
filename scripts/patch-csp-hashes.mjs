@@ -56,6 +56,36 @@ const csp = [
   `frame-ancestors 'none'`,
 ].join('; ');
 
+function loadScanCameraPaths() {
+  const slugPath = path.join(ROOT, 'packages/core-shell/src/localized-slugs.ts');
+  const source = fs.readFileSync(slugPath, 'utf8');
+  const start = source.indexOf('export const LOCALIZED_SLUGS');
+  const assign = source.indexOf('= {', start);
+  let depth = 0;
+  let end = -1;
+  for (let i = assign + 2; i < source.length; i += 1) {
+    if (source[i] === '{') depth += 1;
+    if (source[i] === '}') {
+      depth -= 1;
+      if (depth === 0) {
+        end = i;
+        break;
+      }
+    }
+  }
+  const localizedSlugs = Function(`return ${source.slice(assign + 2, end + 1)}`)();
+  const routes = ['/scan-to-pdf*'];
+  for (const [locale, map] of Object.entries(localizedSlugs)) {
+    const slug = map['scan-to-pdf'];
+    if (slug) routes.push(`/${locale}/${slug}*`);
+  }
+  return routes;
+}
+
+const cameraHeaderBlocks = loadScanCameraPaths()
+  .map((route) => `${route}\n  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()`)
+  .join('\n\n');
+
 const headersContent = `/*
   Content-Security-Policy: ${csp};
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
@@ -118,26 +148,7 @@ const headersContent = `/*
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
 
-/scan-to-pdf*
-  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
-
-/es/escanear-a-pdf*
-  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
-
-/de/scan-zu-pdf*
-  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
-
-/fr/scanner-en-pdf*
-  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
-
-/pt/digitalizar-para-pdf*
-  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
-
-/hi/scan-to-pdf*
-  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
-
-/ja/scan-to-pdf*
-  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
+${cameraHeaderBlocks}
 `;
 
 fs.writeFileSync(HEADERS_OUT, headersContent);

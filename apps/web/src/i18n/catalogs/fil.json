@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Mga tool sa larawan at PDF na nananatili sa device mo.",
+  "heroSubtitle": "Native resolution · Lokal na WebGPU at WASM · Walang upload",
+  "homeTitle": "Libreng lokal na tool sa larawan at PDF | allmytools.app",
+  "homeMetaDescription": "Mga lokal na utility sa browser. Alisin ang background, pagsamahin, i-compress, pirmahan, i-edit, itago, ihambing, at i-encrypt ang PDF nang walang upload.",
+  "searchPlaceholder": "Maghanap ng tool o preset…",
+  "privacyBadge": "0 B na-upload",
+  "dropzoneTitle": "I-drop ang larawan o PDF dito, o i-paste (Ctrl+V)",
+  "dropzoneSub": "Binubuksan ng mga larawan ang Alisin ang Background. Isang PDF ang magbubukas ng anumang studio. Dalawa o higit pang PDF ay pagsasamahin o ihahambing.",
+  "ctaChoose": "Pumili ng File",
+  "sampleImage": "Subukan ang Sample na Larawan",
+  "samplePdf": "Subukan ang Sample na PDF",
+  "languageLabel": "Wika",
+  "navImageTools": "Mga Tool sa Larawan",
+  "navPdfTools": "Mga Tool sa PDF",
+  "footerTagline": "Lokal na pagproseso ng file sa browser. Walang upload.",
+  "privacyAudit": "Audit ng Privacy",
+  "privacyArchitecture": "Arkitektura ng Privacy",
+  "offlineMode": "Mode na Offline",
+  "footerImage": "Larawan",
+  "footerOrganize": "Ayusin",
+  "footerEdit": "I-edit at Suriin",
+  "footerConvert": "I-convert",
+  "footerSecurity": "Seguridad",
+  "allPdfTools": "Lahat ng PDF Tool",
+  "allImageTools": "Lahat ng Tool sa Larawan",
+  "studiosStayLocal": "20 lokal na studio · Nanatili ang mga file sa browser",
+  "howToTitle": "Paano gumagana nang lokal ang {tool}",
+  "edgeCasesTitle": "Teknikal na detalye at espesyal na kaso",
+  "faqTitle": "Mga madalas itanong",
+  "relatedTools": "Mga Kaugnay na Tool",
+  "useCasePresets": "Mga Preset ayon sa Gamit",
+  "primaryWorkspaces": "Pangunahing Workspace",
+  "allTools": "Lahat ng Tool",
+  "quickPresets": "Mabilis na Preset",
+  "imageToolsLink": "Mga Tool sa Larawan →",
+  "pdfToolsLink": "Mga Tool sa PDF →",
+  "pdfHubTitle": "Libreng Offline PDF Suite — Lokal na Tool | allmytools.app",
+  "pdfHubH1": "Kumpletong PDF Suite — Lokal na Tool, Walang Upload",
+  "pdfHubDescription": "Pagsamahin, hatiin, i-compress, i-OCR, i-scan, punan ang form, i-edit, pirmahan, itago, ihambing, ayusin, at i-encrypt ang PDF nang lokal.",
+  "pdfHubLead": "Mga lokal na PDF studio para mag-ayos, mag-convert, OCR, form, at encryption. Nanatili ang mga file sa browser nang walang arawang limit.",
+  "imageHubTitle": "Libreng Lokal na AI Image Tool | allmytools.app",
+  "imageHubH1": "AI Image Studio — Native Resolution, Walang Upload",
+  "imageHubDescription": "Alisin ang background sa full HD gamit ang BiRefNet WebGPU, hair matting, blur, sticker outline, passport preset, at image-to-PDF.",
+  "imageHubLead": "Alisin ang background sa full HD gamit ang BiRefNet WebGPU, hair matting, blur, sticker outline, passport preset, at image-to-PDF.",
+  "continueIn": "Magpatuloy sa:",
+  "opening": "Binubuksan…",
+  "cancel": "Kanselahin",
+  "selectPdf": "Pumili ng PDF",
+  "selectImages": "Pumili ng Larawan",
+  "twoPdfsReady": "Handa na ang 2 PDF",
+  "chooseAction": "Pumili ng aksyon — 100% lokal na pinoproseso sa browser.",
+  "processedLocally": "Pumili ng anumang lokal na PDF studio — 0 byte ang umaalis sa device.",
+  "openFile": "Buksan",
+  "selectStudio": "Pumili ng studio",
+  "mergeIntoOne": "Pagsamahin sa 1 PDF",
+  "compareSideBySide": "Ihambing ang pagkakaiba nang magkatabi",
+  "batchCompress": "I-compress ang pareho",
+  "batchEncrypt": "I-encrypt ang pareho ng AES-256",
+  "openingBackground": "Binubuksan ang Alisin ang Background…",
+  "openingImageToPdf": "Binubuksan ang Larawan papuntang PDF…",
+  "openingPdfToImage": "Binubuksan ang PDF papuntang Larawan…",
+  "openingMerge": "Binubuksan ang Pagsamahin ang PDF…",
+  "unableToRoute": "Hindi ma-ruta ang file.",
+  "categoryImage": "Larawan",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Ayusin at Pagsamahin",
+  "sectionOptimize": "I-optimize at Ayusin",
+  "sectionEdit": "I-edit, Pirmahan, Itago at Ihambing",
+  "sectionConvert": "I-convert Papunta at Mula sa PDF",
+  "sectionScan": "I-scan, OCR at Form",
+  "sectionSecurity": "Seguridad at Encryption",
+  "toolsCount": "{count} tool",
+  "home": "Home",
+  "stepSelectTitle": "Pumili o i-drop ang file",
+  "stepSelectBody": "Buksan ang file mula sa device o i-paste mula sa clipboard. Nagsisimula ang proseso sa browser nang walang upload.",
+  "stepProcessTitle": "Patakbuhin nang lokal ang {tool}",
+  "stepProcessBody": "Pinoproseso ng studio ang file sa device mo gamit ang WebGPU o WebAssembly. Maaari mong suriin ang resulta bago i-export.",
+  "stepExportTitle": "I-download ang tapos na file",
+  "stepExportBody": "I-save ang output sa device. Hindi umaalis sa browser ang orihinal na file.",
+  "edgePrivacyTitle": "Nanatili ang mga file sa device na ito",
+  "edgePrivacyBody": "Pinapanatili ng same-origin processing ang mga dokumento sa memory ng browser. Hindi kailangan ng account, watermark, o arawang limit.",
+  "edgeQualityTitle": "Buong kalidad ng output",
+  "edgeQualityBody": "Pinapanatili ng export ang native resolution at katapatan ng dokumento. Nalalapat lang ang hardware limit kapag hindi kayang hawakan ng browser ang file.",
+  "qaFreeQ": "Libre ba ang tool na ito sa buong kalidad?",
+  "qaFreeA": "Oo. Tumatakbo ang proseso sa device mo, kaya walang credit, watermark, o naka-lock na HD export.",
+  "qaUploadQ": "Ina-upload ba ang mga file ko?",
+  "qaUploadA": "Hindi. Pinapanatili ng mga lokal na studio ang bawat byte sa browser. Nanatili ang privacy badge sa 0 B na-upload.",
+  "qaOfflineQ": "Gumagana ba ito offline?",
+  "qaOfflineA": "Pagkatapos i-cache ng unang pagbisita ang engine, maaaring tumakbo ang studio nang walang network.",
+  "toggleTheme": "Palitan ang maliwanag/madilim na tema",
+  "breadcrumbLabel": "Breadcrumb",
+  "primaryNav": "Pangunahing nabigasyon",
+  "reset": "I-reset",
+  "savedPrefix": "Nai-save",
+  "benchTitle": "Lokal na Browser Engine vs. Cloud Services",
+  "benchSubtitle": "Malinaw na teknikal na detalye — walang upload, walang artipisyal na limit",
+  "benchPrivacyLabel": "Pag-upload at Privacy",
+  "benchPrivacyNote": "Tumatakbo nang buo sa memory ng browser gamit ang WebGPU / WASM",
+  "benchLimitsLabel": "Arawang Limit at Batch",
+  "benchLimitsValue": "Walang limit",
+  "benchLimitsNote": "Walang arawang limit, sapilitang login, o watermark",
+  "benchQualityLabel": "Kalidad ng Output",
+  "benchQualityValue": "Buong Native",
+  "benchQualityNote": "Walang bayad na preview paywall o pilit na pagbaba ng kalidad",
+  "benchOfflineLabel": "Offline at Tool Chain",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Gumagana offline at may direktang handoff sa lahat ng 20 studio",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "Pang-alis ng Background AI",
+      "tagline": "Native-resolution cutout gamit ang WebGPU BiRefNet, hair matting, at edge brush",
+      "h1": "Alisin ang background ng larawan"
+    },
+    "pdf-merge": {
+      "name": "Pagsamahin ang PDF",
+      "tagline": "Biswal na ayusin ang mga pahina at panatilihin ang bookmark",
+      "h1": "Pagsamahin ang mga PDF file nang libre"
+    },
+    "pdf-split": {
+      "name": "Hatiin ang PDF",
+      "tagline": "Custom range, bawat N pahina, o ayon sa MB",
+      "h1": "Hatiin ang PDF nang libre online"
+    },
+    "pdf-compress": {
+      "name": "I-compress ang PDF",
+      "tagline": "Lossless QPDF at eksaktong KB target",
+      "h1": "I-compress ang PDF sa eksaktong KB"
+    },
+    "pdf-organize": {
+      "name": "Ayusin ang PDF",
+      "tagline": "Ayusin, i-rotate nang 90°, at tanggalin ang mga pahina",
+      "h1": "Ayusin, i-rotate, at tanggalin ang mga pahina ng PDF"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF papuntang JPG / PNG",
+      "tagline": "Eksaktong 72 / 150 / 300 DPI render",
+      "h1": "I-convert ang PDF sa JPG, PNG, at WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG papuntang PDF",
+      "tagline": "Hanggang 50 larawan na may A4 at auto-EXIF",
+      "h1": "I-convert ang JPG at PNG na larawan sa PDF"
+    },
+    "pdf-protect": {
+      "name": "Protektahan ang PDF AES-256",
+      "tagline": "Tunay na PDF 2.0 encryption at XMP cleanup",
+      "h1": "Protektahan ang PDF gamit ang AES-256 password"
+    },
+    "pdf-unlock": {
+      "name": "I-unlock ang PDF",
+      "tagline": "Ligtas na lokal na decryption sa RAM",
+      "h1": "I-unlock ang PDF gamit ang password"
+    },
+    "pdf-watermark": {
+      "name": "Watermark sa PDF",
+      "tagline": "Unicode text, PNG logo, at numero ng pahina",
+      "h1": "Magdagdag ng watermark at numero ng pahina sa PDF"
+    },
+    "pdf-sign": {
+      "name": "Lagdaan ang PDF",
+      "tagline": "Iguhit, i-type, o i-scan ang lagda nang lokal",
+      "h1": "Lagdaan ang mga dokumentong PDF nang libre"
+    },
+    "pdf-edit": {
+      "name": "I-edit ang PDF",
+      "tagline": "Teksto, whiteout, highlight, at form",
+      "h1": "I-edit at i-annotate ang mga PDF file"
+    },
+    "pdf-crop": {
+      "name": "I-crop ang PDF",
+      "tagline": "Biswal na crop at auto-trim ng margin",
+      "h1": "I-crop ang mga pahina at margin ng PDF"
+    },
+    "pdf-redact": {
+      "name": "I-redact ang PDF",
+      "tagline": "Lokal na PII detection at permanenteng pixel erase",
+      "h1": "Permanenteng i-redact at itago ang data sa PDF"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF papuntang Markdown at Teksto",
+      "tagline": "Kunin ang Markdown, TXT, HTML, JSON, at CSV table",
+      "h1": "I-convert ang PDF sa Markdown at teksto"
+    },
+    "pdf-compare": {
+      "name": "Ikumpara ang PDF",
+      "tagline": "Pixel visual diff at magkatabing teksto",
+      "h1": "Ikumpara ang dalawang PDF file"
+    },
+    "pdf-repair": {
+      "name": "Ayusin at I-flatten ang PDF",
+      "tagline": "QPDF repair, flatten, at metadata editor",
+      "h1": "Ayusin, i-flatten, at siyasatin ang PDF"
+    },
+    "scan-to-pdf": {
+      "name": "Scan papuntang PDF",
+      "tagline": "Camera at larawan tungo sa multi-page PDF",
+      "h1": "I-scan ang mga dokumento tungo sa PDF"
+    },
+    "pdf-forms": {
+      "name": "Mga Form ng PDF",
+      "tagline": "Punan o gumawa ng interactive field",
+      "h1": "Punan at gumawa ng mga form ng PDF"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "Na-scan na PDF tungo sa searchable text",
+      "h1": "OCR PDF tungo sa napipiling teksto"
+    }
+  }
+}

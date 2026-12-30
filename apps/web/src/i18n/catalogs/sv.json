@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Bild- och PDF-verktyg som stannar på din enhet.",
+  "heroSubtitle": "Inbyggd upplösning · Lokal WebGPU och WASM · Ingen uppladdning",
+  "homeTitle": "Gratis lokala bild- och PDF-verktyg | allmytools.app",
+  "homeMetaDescription": "Lokala webbläsarverktyg. Ta bort bakgrund, sammanfoga, komprimera, signera, redigera, maskera, jämför och kryptera PDF utan uppladdning.",
+  "searchPlaceholder": "Sök verktyg eller förval…",
+  "privacyBadge": "0 B uppladdat",
+  "dropzoneTitle": "Släpp en bild eller PDF här, eller klistra in (Ctrl+V)",
+  "dropzoneSub": "Bilder öppnar Ta bort bakgrund. En PDF öppnar valfri studio. Två eller fler PDF sammanfogas eller jämförs.",
+  "ctaChoose": "Välj filer",
+  "sampleImage": "Prova exempelbild",
+  "samplePdf": "Prova exempel-PDF",
+  "languageLabel": "Språk",
+  "navImageTools": "Bildverktyg",
+  "navPdfTools": "PDF-verktyg",
+  "footerTagline": "Lokal filbearbetning i webbläsaren. Ingen uppladdning.",
+  "privacyAudit": "Integritetsgranskning",
+  "privacyArchitecture": "Integritetsarkitektur",
+  "offlineMode": "Offlineläge",
+  "footerImage": "Bild",
+  "footerOrganize": "Organisera",
+  "footerEdit": "Redigera och granska",
+  "footerConvert": "Konvertera",
+  "footerSecurity": "Säkerhet",
+  "allPdfTools": "Alla PDF-verktyg",
+  "allImageTools": "Alla bildverktyg",
+  "studiosStayLocal": "20 lokala studior · Filer stannar i webbläsaren",
+  "howToTitle": "Så fungerar {tool} lokalt",
+  "edgeCasesTitle": "Tekniska detaljer och specialfall",
+  "faqTitle": "Vanliga frågor",
+  "relatedTools": "Relaterade verktyg",
+  "useCasePresets": "Användningsförval",
+  "primaryWorkspaces": "Primära arbetsytor",
+  "allTools": "Alla verktyg",
+  "quickPresets": "Snabb förval",
+  "imageToolsLink": "Bildverktyg →",
+  "pdfToolsLink": "PDF-verktyg →",
+  "pdfHubTitle": "Gratis offline-PDF-svit — lokala verktyg | allmytools.app",
+  "pdfHubH1": "Komplett PDF-svit — lokala verktyg, ingen uppladdning",
+  "pdfHubDescription": "Sammanfoga, dela, komprimera, OCR, skanna, fyll i formulär, redigera, signera, maskera, jämför, reparera och kryptera PDF lokalt.",
+  "pdfHubLead": "Lokala PDF-studior för organisering, konvertering, OCR, formulär och kryptering. Filer stannar i webbläsaren utan daglig gräns.",
+  "imageHubTitle": "Gratis lokala AI-bildverktyg | allmytools.app",
+  "imageHubH1": "AI-bildstudio — inbyggd upplösning, ingen uppladdning",
+  "imageHubDescription": "Ta bort bakgrund i full HD med BiRefNet WebGPU, hårmatting, oskärpa, klistermärkeskontur, passförval och bild till PDF.",
+  "imageHubLead": "Ta bort bakgrund i full HD med BiRefNet WebGPU, hårmatting, oskärpa, klistermärkeskontur, passförval och bild till PDF.",
+  "continueIn": "Fortsätt i:",
+  "opening": "Öppnar…",
+  "cancel": "Avbryt",
+  "selectPdf": "Välj PDF",
+  "selectImages": "Välj bilder",
+  "twoPdfsReady": "2 PDF klara",
+  "chooseAction": "Välj en åtgärd — bearbetas 100 % lokalt i webbläsaren.",
+  "processedLocally": "Välj valfri lokal PDF-studio — 0 byte lämnar enheten.",
+  "openFile": "Öppna",
+  "selectStudio": "Välj studio",
+  "mergeIntoOne": "Sammanfoga till 1 PDF",
+  "compareSideBySide": "Jämför skillnader sida vid sida",
+  "batchCompress": "Komprimera båda",
+  "batchEncrypt": "Kryptera båda med AES-256",
+  "openingBackground": "Öppnar Ta bort bakgrund…",
+  "openingImageToPdf": "Öppnar Bild till PDF…",
+  "openingPdfToImage": "Öppnar PDF till bild…",
+  "openingMerge": "Öppnar Sammanfoga PDF…",
+  "unableToRoute": "Kunde inte dirigera filen.",
+  "categoryImage": "Bild",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Organisera och kombinera",
+  "sectionOptimize": "Optimera och reparera",
+  "sectionEdit": "Redigera, signera, maskera och jämför",
+  "sectionConvert": "Konvertera till och från PDF",
+  "sectionScan": "Skanna, OCR och formulär",
+  "sectionSecurity": "Säkerhet och kryptering",
+  "toolsCount": "{count} verktyg",
+  "home": "Hem",
+  "stepSelectTitle": "Välj eller släpp filen",
+  "stepSelectBody": "Öppna en fil från enheten eller klistra in från urklipp. Bearbetningen startar i webbläsaren utan uppladdning.",
+  "stepProcessTitle": "Kör {tool} lokalt",
+  "stepProcessBody": "Studion bearbetar filen på din enhet med WebGPU eller WebAssembly. Du kan granska resultatet före export.",
+  "stepExportTitle": "Ladda ner den färdiga filen",
+  "stepExportBody": "Spara resultatet på enheten. Originalfilen lämnar inte webbläsaren.",
+  "edgePrivacyTitle": "Filer stannar på den här enheten",
+  "edgePrivacyBody": "Same-origin-bearbetning håller dokument i webbläsarens minne. Inget konto, vattenstämpel eller daglig gräns krävs.",
+  "edgeQualityTitle": "Full utdatakvalitet",
+  "edgeQualityBody": "Exporter behåller inbyggd upplösning och dokumenttrohet. Hårdvarugränser gäller bara när webbläsaren inte kan hålla filen.",
+  "qaFreeQ": "Är verktyget gratis i full kvalitet?",
+  "qaFreeA": "Ja. Bearbetningen körs på din enhet, utan krediter, vattenstämplar eller låst HD-export.",
+  "qaUploadQ": "Laddas mina filer upp?",
+  "qaUploadA": "Nej. Lokala studior behåller varje byte i webbläsaren. Integritetsmärket stannar på 0 B uppladdat.",
+  "qaOfflineQ": "Fungerar det offline?",
+  "qaOfflineA": "Efter första besöket cachelagras motorn och studion kan köras utan nätverk.",
+  "toggleTheme": "Växla ljust/mörkt tema",
+  "breadcrumbLabel": "Brödsmulor",
+  "primaryNav": "Huvudnavigering",
+  "reset": "Återställ",
+  "savedPrefix": "Sparad",
+  "benchTitle": "Lokal webbläsarmotor jämfört med molntjänster",
+  "benchSubtitle": "Objektiva tekniska specifikationer — ingen uppladdning, inga konstgjorda gränser",
+  "benchPrivacyLabel": "Filuppladdning och integritet",
+  "benchPrivacyNote": "Körs strikt i webbläsarens minne via WebGPU / WASM",
+  "benchLimitsLabel": "Dagliga och batchgränser",
+  "benchLimitsValue": "Obegränsat",
+  "benchLimitsNote": "Inga dagskvoter, inloggningskrav eller vattenstämplar",
+  "benchQualityLabel": "Utmatningskvalitet",
+  "benchQualityValue": "Full inbyggd upplösning",
+  "benchQualityNote": "Inga betalväggar för förhandsvisning eller konstgjord nedskalning",
+  "benchOfflineLabel": "Offline och verktygskedja",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Fungerar offline med direkt överlämning mellan alla 20 studior",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "AI-bakgrundsborttagare",
+      "tagline": "Utsnitt i ursprunglig upplösning med WebGPU BiRefNet, hårmatting och kantpensel",
+      "h1": "Ta bort bildbakgrund"
+    },
+    "pdf-merge": {
+      "name": "Sammanfoga PDF",
+      "tagline": "Visuell omordning av sidor med bevarade bokmärken",
+      "h1": "Sammanfoga PDF-filer gratis"
+    },
+    "pdf-split": {
+      "name": "Dela PDF",
+      "tagline": "Anpassade intervall, var N:e sida eller efter MB",
+      "h1": "Dela PDF gratis online"
+    },
+    "pdf-compress": {
+      "name": "Komprimera PDF",
+      "tagline": "Förlustfri QPDF och exakt KB-mål",
+      "h1": "Komprimera PDF till exakt KB"
+    },
+    "pdf-organize": {
+      "name": "Ordna PDF",
+      "tagline": "Omordning, 90° rotation och sidborttagning",
+      "h1": "Ordna, rotera och ta bort PDF-sidor"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF till JPG / PNG",
+      "tagline": "Exakt rendering i 72 / 150 / 300 DPI",
+      "h1": "Konvertera PDF till JPG, PNG och WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG till PDF",
+      "tagline": "Upp till 50 bilder med A4 och auto-EXIF",
+      "h1": "Konvertera JPG- och PNG-bilder till PDF"
+    },
+    "pdf-protect": {
+      "name": "Skydda PDF AES-256",
+      "tagline": "Äkta PDF 2.0-kryptering och XMP-rensning",
+      "h1": "Skydda PDF med AES-256-lösenord"
+    },
+    "pdf-unlock": {
+      "name": "Lås upp PDF",
+      "tagline": "Säker lokal dekryptering i RAM",
+      "h1": "Lås upp PDF med lösenord"
+    },
+    "pdf-watermark": {
+      "name": "PDF-vattenstämpel",
+      "tagline": "Unicode-text, PNG-logotyp och sidnummer",
+      "h1": "Lägg till vattenstämpel och sidnummer i PDF"
+    },
+    "pdf-sign": {
+      "name": "Signera PDF",
+      "tagline": "Rita, skriv eller skanna signaturen lokalt",
+      "h1": "Signera PDF-dokument gratis"
+    },
+    "pdf-edit": {
+      "name": "Redigera PDF",
+      "tagline": "Text, täckning, markering och formulär",
+      "h1": "Redigera och annotera PDF-filer"
+    },
+    "pdf-crop": {
+      "name": "Beskär PDF",
+      "tagline": "Visuell beskärning och automatisk marginaltrim",
+      "h1": "Beskär PDF-sidor och marginaler"
+    },
+    "pdf-redact": {
+      "name": "Maskera PDF",
+      "tagline": "Lokal PII-detektering och oåterkallelig pixelradering",
+      "h1": "Maskera och dölj PDF-data permanent"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF till Markdown och text",
+      "tagline": "Extrahera Markdown, TXT, HTML, JSON och CSV-tabeller",
+      "h1": "Konvertera PDF till Markdown och text"
+    },
+    "pdf-compare": {
+      "name": "Jämför PDF",
+      "tagline": "Visuella pixelskillnader och text sida vid sida",
+      "h1": "Jämför två PDF-filer"
+    },
+    "pdf-repair": {
+      "name": "Reparera och platta till PDF",
+      "tagline": "QPDF-reparation, tillplattning och metadataredigerare",
+      "h1": "Reparera, platta till och granska PDF"
+    },
+    "scan-to-pdf": {
+      "name": "Skanna till PDF",
+      "tagline": "Kamera och foton till flersidig PDF",
+      "h1": "Skanna dokument till PDF"
+    },
+    "pdf-forms": {
+      "name": "PDF-formulär",
+      "tagline": "Fyll i eller skapa interaktiva fält",
+      "h1": "Fyll i och skapa PDF-formulär"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "Skannad PDF till sökbar text",
+      "h1": "OCR PDF till markerbar text"
+    }
+  }
+}

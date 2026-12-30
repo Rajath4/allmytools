@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Attēlu un PDF rīki, kas paliek jūsu ierīcē.",
+  "heroSubtitle": "Oriģinālā izšķirtspēja · Lokāls WebGPU un WASM · Bez augšupielādes",
+  "homeTitle": "Bezmaksas lokāli attēlu un PDF rīki | allmytools.app",
+  "homeMetaDescription": "Lokāli pārlūka rīki. Noņemiet fonu, apvienojiet, saspiediet, parakstiet, rediģējiet, aizkrāsojiet, salīdziniet un šifrējiet PDF bez augšupielādes.",
+  "searchPlaceholder": "Meklēt rīkus…",
+  "privacyBadge": "0 B augšupielādēti",
+  "dropzoneTitle": "Nometiet attēlu vai PDF šeit vai ielīmējiet (Ctrl+V)",
+  "dropzoneSub": "Attēli atver Fona noņemšanu. Viens PDF atver jebkuru studiju. Divi vai vairāk PDF tiek apvienoti vai salīdzināti.",
+  "ctaChoose": "Izvēlēties failus",
+  "sampleImage": "Izmēģināt parauga attēlu",
+  "samplePdf": "Izmēģināt parauga PDF",
+  "languageLabel": "Valoda",
+  "navImageTools": "Attēlu rīki",
+  "navPdfTools": "PDF rīki",
+  "footerTagline": "Lokāla failu apstrāde pārlūkā. Bez augšupielādes.",
+  "privacyAudit": "Privātuma audits",
+  "privacyArchitecture": "Privātuma arhitektūra",
+  "offlineMode": "Bezsaistes režīms",
+  "footerImage": "Attēls",
+  "footerOrganize": "Kārtošana",
+  "footerEdit": "Rediģēšana un pārskats",
+  "footerConvert": "Konvertēšana",
+  "footerSecurity": "Drošība",
+  "allPdfTools": "Visi PDF rīki",
+  "allImageTools": "Visi attēlu rīki",
+  "studiosStayLocal": "20 lokālas studijas · Faili paliek pārlūkā",
+  "howToTitle": "Kā {tool} darbojas lokāli",
+  "edgeCasesTitle": "Tehniskās detaļas un ierobežojumi",
+  "faqTitle": "Biežāk uzdotie jautājumi",
+  "relatedTools": "Saistītie rīki",
+  "useCasePresets": "Lietošanas sagataves",
+  "primaryWorkspaces": "Galvenās darba telpas",
+  "allTools": "Visi rīki",
+  "quickPresets": "Ātrās sagataves",
+  "imageToolsLink": "Attēlu rīki →",
+  "pdfToolsLink": "PDF rīki →",
+  "pdfHubTitle": "Bezmaksas bezsaistes PDF komplekts | allmytools.app",
+  "pdfHubH1": "Pilns PDF komplekts — lokāli rīki, bez augšupielādes",
+  "pdfHubDescription": "Lokāli apvienojiet, sadaliet, saspiediet, veiciet OCR, skenējiet, aizpildiet veidlapas, rediģējiet, parakstiet, aizkrāsojiet un šifrējiet PDF.",
+  "pdfHubLead": "Lokālas PDF studijas kārtošanai, konvertēšanai, OCR, veidlapām un šifrēšanai. Faili paliek pārlūkā bez dienas limita.",
+  "imageHubTitle": "Bezmaksas lokāli MI attēlu rīki | allmytools.app",
+  "imageHubH1": "MI attēlu studija — oriģinālā izšķirtspēja, bez augšupielādes",
+  "imageHubDescription": "Noņemiet fonu pilnā HD ar BiRefNet WebGPU, matu izgriešanu, izpludināšanu, uzlīmju kontūrām, pases sagatavēm un attēla konvertēšanu uz PDF.",
+  "imageHubLead": "Noņemiet fonu pilnā HD ar BiRefNet WebGPU, matu izgriešanu, izpludināšanu, uzlīmju kontūrām, pases sagatavēm un attēla konvertēšanu uz PDF.",
+  "continueIn": "Turpināt ar:",
+  "opening": "Atver…",
+  "cancel": "Atcelt",
+  "selectPdf": "Izvēlēties PDF",
+  "selectImages": "Izvēlēties attēlus",
+  "twoPdfsReady": "Gatavi 2 PDF",
+  "chooseAction": "Izvēlieties darbību — apstrāde 100 % lokāli pārlūkā.",
+  "processedLocally": "Izvēlieties jebkuru lokālu PDF studiju — neviens baits nepamet ierīci.",
+  "openFile": "Atvērt",
+  "selectStudio": "Izvēlēties studiju",
+  "mergeIntoOne": "Apvienot 1 PDF",
+  "compareSideBySide": "Salīdzināt atšķirības blakus",
+  "batchCompress": "Saspiest abus",
+  "batchEncrypt": "Šifrēt abus ar AES-256",
+  "openingBackground": "Atver Fona noņemšanu…",
+  "openingImageToPdf": "Atver Attēls uz PDF…",
+  "openingPdfToImage": "Atver PDF uz attēlu…",
+  "openingMerge": "Atver PDF apvienošanu…",
+  "unableToRoute": "Neizdevās novirzīt failu.",
+  "categoryImage": "Attēls",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Kārtošana un apvienošana",
+  "sectionOptimize": "Optimizācija un labošana",
+  "sectionEdit": "Rediģēšana, parakstīšana, aizkrāsošana un salīdzināšana",
+  "sectionConvert": "Konvertēšana no un uz PDF",
+  "sectionScan": "Skenēšana, OCR un veidlapas",
+  "sectionSecurity": "Drošība un šifrēšana",
+  "toolsCount": "{count} rīki",
+  "home": "Sākums",
+  "stepSelectTitle": "Izvēlieties vai nometiet failu",
+  "stepSelectBody": "Atveriet failu no ierīces vai ielīmējiet no starpliktuves. Apstrāde sākas pārlūkā bez augšupielādes.",
+  "stepProcessTitle": "Palaidiet {tool} lokāli",
+  "stepProcessBody": "Studija apstrādā failu jūsu ierīcē ar WebGPU vai WebAssembly. Pirms eksporta varat pārbaudīt rezultātu.",
+  "stepExportTitle": "Lejupielādējiet gatavo failu",
+  "stepExportBody": "Saglabājiet rezultātu ierīcē. Oriģinālais fails nekad nepamet pārlūku.",
+  "edgePrivacyTitle": "Faili paliek šajā ierīcē",
+  "edgePrivacyBody": "Vienas izcelsmes apstrāde glabā dokumentus pārlūka atmiņā. Nav nepieciešams konts, ūdenszīme vai dienas limits.",
+  "edgeQualityTitle": "Pilna izvades kvalitāte",
+  "edgeQualityBody": "Eksports saglabā oriģinālo izšķirtspēju un dokumenta precizitāti. Aparatūras ierobežojumi attiecas tikai tad, ja pārlūks nespēj turēt failu.",
+  "qaFreeQ": "Vai šis rīks ir bezmaksas pilnā kvalitātē?",
+  "qaFreeA": "Jā. Apstrāde notiek jūsu ierīcē, bez kredītiem, ūdenszīmēm vai bloķēta HD eksporta.",
+  "qaUploadQ": "Vai mani faili tiek augšupielādēti?",
+  "qaUploadA": "Nē. Lokālās studijas patur katru baitu pārlūkā. Privātuma nozīme paliek pie 0 B augšupielādēti.",
+  "qaOfflineQ": "Vai darbojas bezsaistē?",
+  "qaOfflineA": "Pēc pirmā apmeklējuma dzinis tiek kešots un studija var darboties bez tīkla savienojuma.",
+  "toggleTheme": "Pārslēgt gaišo/tumšo motīvu",
+  "breadcrumbLabel": "Navigācijas ceļš",
+  "primaryNav": "Galvenā navigācija",
+  "reset": "Atiestatīt",
+  "savedPrefix": "Saglabāts",
+  "benchTitle": "Lokāls pārlūka dzinis salīdzinājumā ar mākoņpakalpojumiem",
+  "benchSubtitle": "Objektīvas tehniskās specifikācijas — bez augšupielādes un mākslīgiem limitiem",
+  "benchPrivacyLabel": "Failu augšupielāde un privātums",
+  "benchPrivacyNote": "Darbojas tikai pārlūka atmiņā ar WebGPU / WASM",
+  "benchLimitsLabel": "Dienas un pakešu limiti",
+  "benchLimitsValue": "Neierobežoti",
+  "benchLimitsNote": "Bez dienas kvotām, piespiedu pieteikšanās vai ūdenszīmēm",
+  "benchQualityLabel": "Izvades kvalitāte",
+  "benchQualityValue": "Pilna oriģinālā izšķirtspēja",
+  "benchQualityNote": "Bez maksas priekšskatījuma vai mākslīgas samazināšanas",
+  "benchOfflineLabel": "Bezsaistē un rīku ķēde",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Darbojas bezsaistē ar tiešu nodošanu starp visām 20 studijām",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "MI fona noņemšana",
+      "tagline": "Izgriezums oriģinālajā izšķirtspējā ar WebGPU BiRefNet, matiem un malu otu",
+      "h1": "Noņemt attēla fonu"
+    },
+    "pdf-merge": {
+      "name": "Apvienot PDF",
+      "tagline": "Vizuāla lapu pārkārtošana, saglabājot grāmatzīmes",
+      "h1": "Apvienot PDF failus"
+    },
+    "pdf-split": {
+      "name": "Sadalīt PDF",
+      "tagline": "Pielāgoti diapazoni, ik pēc N lapām vai pēc MB",
+      "h1": "Sadalīt PDF dokumentu"
+    },
+    "pdf-compress": {
+      "name": "Saspiest PDF",
+      "tagline": "Bezzudumu QPDF un precīzs KB mērķis",
+      "h1": "Saspiest PDF līdz precīzam KB izmēram"
+    },
+    "pdf-organize": {
+      "name": "Sakārtot PDF",
+      "tagline": "Pārkārtošana, pagriešana par 90° un lapu dzēšana",
+      "h1": "Sakārtot, pagriezt un dzēst PDF lapas"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF uz JPG / PNG",
+      "tagline": "Precīza 72 / 150 / 300 DPI renderēšana",
+      "h1": "Konvertēt PDF uz JPG, PNG un WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG uz PDF",
+      "tagline": "Līdz 50 attēliem ar A4 un automātisko EXIF",
+      "h1": "Konvertēt JPG un PNG attēlus uz PDF"
+    },
+    "pdf-protect": {
+      "name": "Aizsargāt PDF AES-256",
+      "tagline": "Īsta PDF 2.0 šifrēšana un XMP tīrīšana",
+      "h1": "Aizsargāt PDF ar AES-256 paroli"
+    },
+    "pdf-unlock": {
+      "name": "Atslēgt PDF",
+      "tagline": "Droša lokāla atšifrēšana operatīvajā atmiņā",
+      "h1": "Atslēgt PDF ar paroli"
+    },
+    "pdf-watermark": {
+      "name": "PDF ūdenszīme",
+      "tagline": "Unicode teksts, PNG logotips un lapu numuri",
+      "h1": "Pievienot PDF ūdenszīmi un lapu numurus"
+    },
+    "pdf-sign": {
+      "name": "Parakstīt PDF",
+      "tagline": "Zīmējiet, ierakstiet vai skenējiet parakstu lokāli",
+      "h1": "Elektroniski parakstīt PDF dokumentus"
+    },
+    "pdf-edit": {
+      "name": "Rediģēt PDF",
+      "tagline": "Teksts, aizklāšana, izcelšana un veidlapas",
+      "h1": "Rediģēt un anotēt PDF failus"
+    },
+    "pdf-crop": {
+      "name": "Apgriezt PDF",
+      "tagline": "Vizuāla apgriešana un automātiska malu apcirpšana",
+      "h1": "Apgriezt PDF lapas un malas"
+    },
+    "pdf-redact": {
+      "name": "Aizkrāsot PDF",
+      "tagline": "Lokāla personas datu noteikšana un neatgriezeniska pikseļu dzēšana",
+      "h1": "Neatgriezeniski aizkrāsot datus PDF failā"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF uz Markdown un tekstu",
+      "tagline": "Izvelciet Markdown, TXT, HTML, JSON un CSV tabulas",
+      "h1": "Konvertēt PDF uz Markdown un tekstu"
+    },
+    "pdf-compare": {
+      "name": "Salīdzināt PDF",
+      "tagline": "Vizuālas pikseļu atšķirības un teksts blakus",
+      "h1": "Salīdzināt divus PDF dokumentus"
+    },
+    "pdf-repair": {
+      "name": "Salabot un saplacināt PDF",
+      "tagline": "QPDF labošana, saplacināšana un metadatu redaktors",
+      "h1": "Salabot, saplacināt un pārbaudīt PDF"
+    },
+    "scan-to-pdf": {
+      "name": "Skenēt uz PDF",
+      "tagline": "Kamera un fotoattēli vairāku lapu PDF failā",
+      "h1": "Skenēt dokumentus uz PDF"
+    },
+    "pdf-forms": {
+      "name": "PDF veidlapas",
+      "tagline": "Aizpildiet vai izveidojiet interaktīvus laukus",
+      "h1": "Aizpildīt un izveidot PDF veidlapas"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "Skenēts PDF par meklējamu tekstu",
+      "h1": "OCR PDF uz meklējamu tekstu"
+    }
+  }
+}

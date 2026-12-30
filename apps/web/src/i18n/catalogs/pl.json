@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Narzędzia do obrazów i PDF, które zostają na Twoim urządzeniu.",
+  "heroSubtitle": "Natywna rozdzielczość · Lokalne WebGPU i WASM · Bez wysyłania",
+  "homeTitle": "Darmowe lokalne narzędzia do obrazów i PDF | allmytools.app",
+  "homeMetaDescription": "Lokalne narzędzia przeglądarki. Usuwaj tło, łącz, kompresuj, podpisuj, edytuj, zaczerniaj, porównuj i szyfruj PDF bez wysyłania.",
+  "searchPlaceholder": "Szukaj narzędzi…",
+  "privacyBadge": "0 B wysłane",
+  "dropzoneTitle": "Upuść obraz lub PDF tutaj albo wklej (Ctrl+V)",
+  "dropzoneSub": "Obrazy otwierają Usuń tło. Jeden PDF otwiera dowolne studio. Dwa lub więcej PDF są łączone lub porównywane.",
+  "ctaChoose": "Wybierz pliki",
+  "sampleImage": "Wypróbuj przykładowy obraz",
+  "samplePdf": "Wypróbuj przykładowy PDF",
+  "languageLabel": "Język",
+  "navImageTools": "Narzędzia obrazów",
+  "navPdfTools": "Narzędzia PDF",
+  "footerTagline": "Lokalne przetwarzanie plików w przeglądarce. Bez wysyłania.",
+  "privacyAudit": "Audyt prywatności",
+  "privacyArchitecture": "Architektura prywatności",
+  "offlineMode": "Tryb offline",
+  "footerImage": "Obraz",
+  "footerOrganize": "Organizuj",
+  "footerEdit": "Edycja i przegląd",
+  "footerConvert": "Konwertuj",
+  "footerSecurity": "Bezpieczeństwo",
+  "allPdfTools": "Wszystkie narzędzia PDF",
+  "allImageTools": "Wszystkie narzędzia obrazów",
+  "studiosStayLocal": "20 lokalnych studiów · Pliki zostają w przeglądarce",
+  "howToTitle": "Jak {tool} działa lokalnie",
+  "edgeCasesTitle": "Szczegóły techniczne i przypadki brzegowe",
+  "faqTitle": "Częste pytania",
+  "relatedTools": "Powiązane narzędzia",
+  "useCasePresets": "Presety zastosowań",
+  "primaryWorkspaces": "Główne przestrzenie robocze",
+  "allTools": "Wszystkie narzędzia",
+  "quickPresets": "Szybkie presety",
+  "imageToolsLink": "Narzędzia obrazów →",
+  "pdfToolsLink": "Narzędzia PDF →",
+  "pdfHubTitle": "Darmowy lokalny zestaw PDF offline | allmytools.app",
+  "pdfHubH1": "Pełny zestaw PDF — narzędzia lokalne, bez wysyłania",
+  "pdfHubDescription": "Łącz, dziel, kompresuj, rozpoznawaj OCR, skanuj, wypełniaj formularze, edytuj, podpisuj, zaczerniaj, porównuj, naprawiaj i szyfruj PDF lokalnie.",
+  "pdfHubLead": "Lokalne studia PDF do organizacji, konwersji, OCR, formularzy i szyfrowania. Pliki zostają w przeglądarce bez dziennych limitów.",
+  "imageHubTitle": "Darmowe lokalne narzędzia AI do obrazów | allmytools.app",
+  "imageHubH1": "Studio obrazów AI — natywna rozdzielczość, bez wysyłania",
+  "imageHubDescription": "Usuwaj tło w pełnym HD z BiRefNet WebGPU, wycinaniem włosów, rozmyciem, konturami, presetami paszportowymi i konwersją obrazu do PDF.",
+  "imageHubLead": "Usuwaj tło w pełnym HD z BiRefNet WebGPU, wycinaniem włosów, rozmyciem, konturami, presetami paszportowymi i konwersją obrazu do PDF.",
+  "continueIn": "Kontynuuj w:",
+  "opening": "Otwieranie…",
+  "cancel": "Anuluj",
+  "selectPdf": "Wybierz PDF",
+  "selectImages": "Wybierz obrazy",
+  "twoPdfsReady": "2 pliki PDF gotowe",
+  "chooseAction": "Wybierz działanie — przetwarzanie w 100% lokalnie w przeglądarce.",
+  "processedLocally": "Wybierz dowolne lokalne studio PDF — 0 bajtów nie opuszcza urządzenia.",
+  "openFile": "Otwórz",
+  "selectStudio": "Wybierz studio",
+  "mergeIntoOne": "Połącz w 1 PDF",
+  "compareSideBySide": "Porównaj różnice obok siebie",
+  "batchCompress": "Skompresuj oba",
+  "batchEncrypt": "Zaszyfruj oba AES-256",
+  "openingBackground": "Otwieranie Usuń tło…",
+  "openingImageToPdf": "Otwieranie Obraz do PDF…",
+  "openingPdfToImage": "Otwieranie PDF do obrazu…",
+  "openingMerge": "Otwieranie Połącz PDF…",
+  "unableToRoute": "Nie można przekierować pliku.",
+  "categoryImage": "Obraz",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Organizuj i łącz",
+  "sectionOptimize": "Optymalizuj i naprawiaj",
+  "sectionEdit": "Edytuj, podpisuj, zaczerniaj i porównuj",
+  "sectionConvert": "Konwertuj do i z PDF",
+  "sectionScan": "Skanuj, OCR i formularze",
+  "sectionSecurity": "Bezpieczeństwo i szyfrowanie",
+  "toolsCount": "{count} narzędzi",
+  "home": "Start",
+  "stepSelectTitle": "Wybierz lub upuść plik",
+  "stepSelectBody": "Otwórz plik z urządzenia lub wklej ze schowka. Przetwarzanie zaczyna się w przeglądarce bez wysyłania.",
+  "stepProcessTitle": "Uruchom {tool} lokalnie",
+  "stepProcessBody": "Studio przetwarza plik na urządzeniu przez WebGPU lub WebAssembly. Wynik możesz sprawdzić przed eksportem.",
+  "stepExportTitle": "Pobierz gotowy plik",
+  "stepExportBody": "Zapisz wynik na urządzeniu. Oryginalny plik nie opuszcza przeglądarki.",
+  "edgePrivacyTitle": "Pliki zostają na tym urządzeniu",
+  "edgePrivacyBody": "Przetwarzanie tego samego pochodzenia trzyma dokumenty w pamięci przeglądarki. Konto, znak wodny ani dzienny limit nie są potrzebne.",
+  "edgeQualityTitle": "Pełna jakość wyniku",
+  "edgeQualityBody": "Eksport zachowuje natywną rozdzielczość i wierność dokumentu. Limity sprzętowe działają tylko wtedy, gdy przeglądarka nie utrzyma pliku.",
+  "qaFreeQ": "Czy to narzędzie jest darmowe w pełnej jakości?",
+  "qaFreeA": "Tak. Przetwarzanie działa na Twoim urządzeniu, bez kredytów, znaków wodnych i zablokowanego eksportu HD.",
+  "qaUploadQ": "Czy moje pliki są wysyłane?",
+  "qaUploadA": "Nie. Lokalne studia trzymają każdy bajt w przeglądarce. Odznaka prywatności zostaje na 0 B wysłane.",
+  "qaOfflineQ": "Czy działa offline?",
+  "qaOfflineA": "Po pierwszej wizycie silnik jest w pamięci podręcznej i studio może działać bez sieci.",
+  "toggleTheme": "Przełącz jasny/ciemny motyw",
+  "breadcrumbLabel": "Ścieżka nawigacji",
+  "primaryNav": "Nawigacja główna",
+  "reset": "Resetuj",
+  "savedPrefix": "Zapisano",
+  "benchTitle": "Lokalny silnik przeglądarki vs usługi w chmurze",
+  "benchSubtitle": "Obiektywne dane techniczne — zero wysyłania, brak sztucznych limitów",
+  "benchPrivacyLabel": "Wysyłanie plików i prywatność",
+  "benchPrivacyNote": "Działa wyłącznie w pamięci przeglądarki przez WebGPU / WASM",
+  "benchLimitsLabel": "Limity dzienne i wsadowe",
+  "benchLimitsValue": "Bez limitu",
+  "benchLimitsNote": "Brak limitów dziennych, logowania ani znaków wodnych",
+  "benchQualityLabel": "Jakość wyjściowa",
+  "benchQualityValue": "Pełna natywna",
+  "benchQualityNote": "Brak płatnego HD ani sztucznego zmniejszania",
+  "benchOfflineLabel": "Offline i łączenie narzędzi",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Działa offline z bezpośrednim przekazaniem między 20 studiami",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "Usuwanie tła AI",
+      "tagline": "Wycinanie w natywnej rozdzielczości przez WebGPU BiRefNet, włosy i pędzel krawędzi",
+      "h1": "Usuń tło obrazu"
+    },
+    "pdf-merge": {
+      "name": "Połącz PDF",
+      "tagline": "Wizualna zmiana kolejności stron z zachowaniem zakładek",
+      "h1": "Połącz pliki PDF za darmo"
+    },
+    "pdf-split": {
+      "name": "Podziel PDF",
+      "tagline": "Zakresy, co N stron lub według MB",
+      "h1": "Podziel PDF za darmo online"
+    },
+    "pdf-compress": {
+      "name": "Kompresuj PDF",
+      "tagline": "Bezstratny QPDF i dokładny cel KB",
+      "h1": "Skompresuj PDF do dokładnych KB"
+    },
+    "pdf-organize": {
+      "name": "Organizuj PDF",
+      "tagline": "Zmiana kolejności, obrót 90° i usuwanie stron",
+      "h1": "Organizuj, obracaj i usuwaj strony PDF"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF do JPG / PNG",
+      "tagline": "Dokładny rendering 72 / 150 / 300 DPI",
+      "h1": "Konwertuj PDF do JPG, PNG i WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG do PDF",
+      "tagline": "Do 50 obrazów z A4 i auto-EXIF",
+      "h1": "Konwertuj obrazy JPG i PNG do PDF"
+    },
+    "pdf-protect": {
+      "name": "Chroń PDF AES-256",
+      "tagline": "Prawdziwe szyfrowanie PDF 2.0 i czyszczenie XMP",
+      "h1": "Chroń PDF hasłem AES-256"
+    },
+    "pdf-unlock": {
+      "name": "Odblokuj PDF",
+      "tagline": "Bezpieczne lokalne odszyfrowanie w RAM",
+      "h1": "Odblokuj PDF hasłem"
+    },
+    "pdf-watermark": {
+      "name": "Znak wodny PDF",
+      "tagline": "Tekst Unicode, logo PNG i numery stron",
+      "h1": "Dodaj znak wodny i numery stron do PDF"
+    },
+    "pdf-sign": {
+      "name": "Podpisz PDF",
+      "tagline": "Narysuj, wpisz lub zeskanuj podpis lokalnie",
+      "h1": "Podpisz dokumenty PDF za darmo"
+    },
+    "pdf-edit": {
+      "name": "Edytuj PDF",
+      "tagline": "Tekst, zakrycie, wyróżnienie i formularze",
+      "h1": "Edytuj i opisuj pliki PDF"
+    },
+    "pdf-crop": {
+      "name": "Przytnij PDF",
+      "tagline": "Wizualne przycinanie i auto-trim marginesów",
+      "h1": "Przytnij strony i marginesy PDF"
+    },
+    "pdf-redact": {
+      "name": "Zaczernij PDF",
+      "tagline": "Lokalne wykrywanie PII i nieodwracalne usuwanie pikseli",
+      "h1": "Trwale zaczernij i ukryj dane w PDF"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF do Markdown i tekstu",
+      "tagline": "Wyodrębnij Markdown, TXT, HTML, JSON i tabele CSV",
+      "h1": "Konwertuj PDF do Markdown i tekstu"
+    },
+    "pdf-compare": {
+      "name": "Porównaj PDF",
+      "tagline": "Różnice pikseli i porównanie tekstu obok siebie",
+      "h1": "Porównaj dwa pliki PDF"
+    },
+    "pdf-repair": {
+      "name": "Napraw i spłaszcz PDF",
+      "tagline": "Naprawa QPDF, spłaszczanie i edytor metadanych",
+      "h1": "Napraw, spłaszcz i sprawdź PDF"
+    },
+    "scan-to-pdf": {
+      "name": "Skanuj do PDF",
+      "tagline": "Aparat i zdjęcia do wielostronicowego PDF",
+      "h1": "Skanuj dokumenty do PDF"
+    },
+    "pdf-forms": {
+      "name": "Formularze PDF",
+      "tagline": "Wypełnij lub utwórz pola interaktywne",
+      "h1": "Wypełnij i utwórz formularze PDF"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "Zeskanowany PDF na tekst z wyszukiwaniem",
+      "h1": "OCR PDF do zaznaczalnego tekstu"
+    }
+  }
+}

@@ -64,7 +64,7 @@ allmytools/
 │   │   ├── integrations/             # Custom client:intent Astro directive
 │   │   ├── layouts/                  # ShellLayout.astro, ToolLayout.astro
 │   │   ├── components/               # ShellChromeIsland, UniversalDropzoneIsland, ToolStudioRouter, OfflineTrustIsland
-│   │   ├── i18n/                     # Dictionaries for en, es, de, fr, pt, hi, ja
+│   │   ├── i18n/                     # Dictionaries for 56 locales (market-ordered)
 │   │   └── pages/                    # Hubs, Trust, [slug].astro, [lang]/*, 4 XML sitemaps
 │   └── wrangler.jsonc                # Cloudflare Workers Static Assets config
 ├── packages/

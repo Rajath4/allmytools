@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Nástroje pre obrázky a PDF, ktoré zostanú vo vašom zariadení.",
+  "heroSubtitle": "Natívne rozlíšenie · Miestne WebGPU a WASM · Žiadne nahrávanie",
+  "homeTitle": "Miestne nástroje pre obrázky a PDF | allmytools.app",
+  "homeMetaDescription": "Miestne nástroje prehliadača. Odstráňte pozadie, zlučujte, komprimujte, podpisujte, upravujte, začierňujte, porovnávajte a šifrujte PDF bez nahratia.",
+  "searchPlaceholder": "Hľadať nástroje…",
+  "privacyBadge": "0 B nahraté",
+  "dropzoneTitle": "Presuňte sem obrázok alebo PDF, alebo vložte (Ctrl+V)",
+  "dropzoneSub": "Obrázky otvoria Odstrániť pozadie. Jedno PDF otvorí ľubovoľné štúdio. Dve a viac PDF sa zlúčia alebo porovnajú.",
+  "ctaChoose": "Vybrať súbory",
+  "sampleImage": "Vyskúšať ukážkový obrázok",
+  "samplePdf": "Vyskúšať ukážkové PDF",
+  "languageLabel": "Jazyk",
+  "navImageTools": "Nástroje obrázkov",
+  "navPdfTools": "Nástroje PDF",
+  "footerTagline": "Miestne spracovanie súborov v prehliadači. Žiadne nahrávanie.",
+  "privacyAudit": "Audit súkromia",
+  "privacyArchitecture": "Architektúra súkromia",
+  "offlineMode": "Režim offline",
+  "footerImage": "Obrázok",
+  "footerOrganize": "Usporiadať",
+  "footerEdit": "Upraviť a skontrolovať",
+  "footerConvert": "Previesť",
+  "footerSecurity": "Zabezpečenie",
+  "allPdfTools": "Všetky nástroje PDF",
+  "allImageTools": "Všetky nástroje obrázkov",
+  "studiosStayLocal": "20 miestnych štúdií · Súbory zostávajú v prehliadači",
+  "howToTitle": "Ako {tool} funguje miestne",
+  "edgeCasesTitle": "Technické detaily a okrajové prípady",
+  "faqTitle": "Časté otázky",
+  "relatedTools": "Súvisiace nástroje",
+  "useCasePresets": "Predvoľby použitia",
+  "primaryWorkspaces": "Hlavné pracovné priestory",
+  "allTools": "Všetky nástroje",
+  "quickPresets": "Rýchle predvoľby",
+  "imageToolsLink": "Nástroje obrázkov →",
+  "pdfToolsLink": "Nástroje PDF →",
+  "pdfHubTitle": "Bezplatná miestna offline sada PDF | allmytools.app",
+  "pdfHubH1": "Kompletná sada PDF — miestne nástroje, bez nahratia",
+  "pdfHubDescription": "Zlučujte, rozdeľujte, komprimujte, OCR, skenujte, vypĺňajte formuláre, upravujte, podpisujte, začierňujte, porovnávajte, opravujte a šifrujte PDF miestne.",
+  "pdfHubLead": "Miestne PDF štúdiá na usporiadanie, prevod, OCR, formuláre a šifrovanie. Súbory zostávajú v prehliadači bez denného limitu.",
+  "imageHubTitle": "Bezplatné miestne AI nástroje obrázkov | allmytools.app",
+  "imageHubH1": "AI štúdio obrázkov — natívne rozlíšenie, bez nahratia",
+  "imageHubDescription": "Odstráňte pozadie v plnom HD s BiRefNet WebGPU, vlasovým mattingom, rozostrením, obrysmi, pasovými predvoľbami a prevodom obrázka do PDF.",
+  "imageHubLead": "Odstráňte pozadie v plnom HD s BiRefNet WebGPU, vlasovým mattingom, rozostrením, obrysmi, pasovými predvoľbami a prevodom obrázka do PDF.",
+  "continueIn": "Pokračovať v:",
+  "opening": "Otváranie…",
+  "cancel": "Zrušiť",
+  "selectPdf": "Vybrať PDF",
+  "selectImages": "Vybrať obrázky",
+  "twoPdfsReady": "2 PDF pripravené",
+  "chooseAction": "Zvoľte akciu — spracovanie 100 % miestne v prehliadači.",
+  "processedLocally": "Zvoľte ľubovoľné miestne PDF štúdio — 0 bajtov neopustí zariadenie.",
+  "openFile": "Otvoriť",
+  "selectStudio": "Zvoliť štúdio",
+  "mergeIntoOne": "Zlúčiť do 1 PDF",
+  "compareSideBySide": "Porovnať rozdiely vedľa seba",
+  "batchCompress": "Komprimovať oba",
+  "batchEncrypt": "Zašifrovať oba AES-256",
+  "openingBackground": "Otváranie Odstrániť pozadie…",
+  "openingImageToPdf": "Otváranie Obrázok do PDF…",
+  "openingPdfToImage": "Otváranie PDF do obrázka…",
+  "openingMerge": "Otváranie Zlúčiť PDF…",
+  "unableToRoute": "Súbor sa nepodarilo smerovať.",
+  "categoryImage": "Obrázok",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Usporiadať a zlúčiť",
+  "sectionOptimize": "Optimalizovať a opraviť",
+  "sectionEdit": "Upraviť, podpísať, začierniť a porovnať",
+  "sectionConvert": "Previesť z PDF a do PDF",
+  "sectionScan": "Skenovať, OCR a formuláre",
+  "sectionSecurity": "Zabezpečenie a šifrovanie",
+  "toolsCount": "{count} nástrojov",
+  "home": "Domov",
+  "stepSelectTitle": "Vyberte alebo presuňte súbor",
+  "stepSelectBody": "Otvorte súbor zo zariadenia alebo vložte zo schránky. Spracovanie začína v prehliadači bez nahrania.",
+  "stepProcessTitle": "Spustite {tool} miestne",
+  "stepProcessBody": "Štúdio spracuje súbor vo vašom zariadení cez WebGPU alebo WebAssembly. Výsledok môžete skontrolovať pred exportom.",
+  "stepExportTitle": "Stiahnite hotový súbor",
+  "stepExportBody": "Uložte výstup do zariadenia. Pôvodný súbor prehliadač neopustí.",
+  "edgePrivacyTitle": "Súbory zostávajú v tomto zariadení",
+  "edgePrivacyBody": "Spracovanie rovnakého pôvodu drží dokumenty v pamäti prehliadača. Účet, vodoznak ani denný limit nie sú potrebné.",
+  "edgeQualityTitle": "Plná kvalita výstupu",
+  "edgeQualityBody": "Export zachová natívne rozlíšenie a vernosť dokumentu. Hardvérové limity platia len vtedy, keď prehliadač súbor neudrží.",
+  "qaFreeQ": "Je tento nástroj zadarmo v plnej kvalite?",
+  "qaFreeA": "Áno. Spracovanie beží vo vašom zariadení, bez kreditov, vodoznakov a uzamknutého HD exportu.",
+  "qaUploadQ": "Nahrávajú sa moje súbory?",
+  "qaUploadA": "Nie. Miestne štúdiá držia každý bajt v prehliadači. Odznak súkromia zostáva na 0 B nahraté.",
+  "qaOfflineQ": "Funguje to offline?",
+  "qaOfflineA": "Po prvej návšteve sa engine uloží do vyrovnávacej pamäte a štúdio môže bežať bez siete.",
+  "toggleTheme": "Prepnúť svetlý/tmavý motív",
+  "breadcrumbLabel": "Omrvinková navigácia",
+  "primaryNav": "Hlavná navigácia",
+  "reset": "Resetovať",
+  "savedPrefix": "Uložené",
+  "benchTitle": "Miestny engine prehliadača vs. cloudové služby",
+  "benchSubtitle": "Objektívne technické údaje — bez nahratia, bez umelých limitov",
+  "benchPrivacyLabel": "Nahrávanie súborov a súkromie",
+  "benchPrivacyNote": "Beží výhradne v pamäti prehliadača cez WebGPU / WASM",
+  "benchLimitsLabel": "Denné a dávkové limity",
+  "benchLimitsValue": "Bez obmedzení",
+  "benchLimitsNote": "Žiadne denné limity, nútené prihlásenie ani vodoznaky",
+  "benchQualityLabel": "Kvalita výstupu",
+  "benchQualityValue": "Plné natívne rozlíšenie",
+  "benchQualityNote": "Žiadny platený HD náhľad ani umelé zmenšenie",
+  "benchOfflineLabel": "Offline a reťazenie nástrojov",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Funguje offline s priamym odovzdaním medzi všetkými 20 štúdiami",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "AI odstránenie pozadia",
+      "tagline": "Výrez v natívnom rozlíšení cez WebGPU BiRefNet, vlasy a štetec okrajov",
+      "h1": "Odstrániť pozadie obrázka"
+    },
+    "pdf-merge": {
+      "name": "Zlúčiť PDF",
+      "tagline": "Vizuálne radenie strán so zachovaním záložiek",
+      "h1": "Zlúčiť súbory PDF zadarmo"
+    },
+    "pdf-split": {
+      "name": "Rozdeliť PDF",
+      "tagline": "Vlastné rozsahy, každých N strán alebo podľa MB",
+      "h1": "Rozdeliť PDF zadarmo online"
+    },
+    "pdf-compress": {
+      "name": "Komprimovať PDF",
+      "tagline": "Bezstratové QPDF a presný cieľ v KB",
+      "h1": "Komprimovať PDF na presné KB"
+    },
+    "pdf-organize": {
+      "name": "Usporiadať PDF",
+      "tagline": "Radenie, otočenie o 90° a mazanie strán",
+      "h1": "Usporiadať, otočiť a zmazať strany PDF"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF do JPG / PNG",
+      "tagline": "Presné vykreslenie 72 / 150 / 300 DPI",
+      "h1": "Previesť PDF do JPG, PNG a WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG do PDF",
+      "tagline": "Až 50 obrázkov s A4 a automatickým EXIF",
+      "h1": "Previesť obrázky JPG a PNG do PDF"
+    },
+    "pdf-protect": {
+      "name": "Chrániť PDF AES-256",
+      "tagline": "Skutočné šifrovanie PDF 2.0 a čistenie XMP",
+      "h1": "Chrániť PDF heslom AES-256"
+    },
+    "pdf-unlock": {
+      "name": "Odomknúť PDF",
+      "tagline": "Bezpečné miestne dešifrovanie v RAM",
+      "h1": "Odomknúť PDF heslom"
+    },
+    "pdf-watermark": {
+      "name": "Vodoznak PDF",
+      "tagline": "Text Unicode, logo PNG a čísla strán",
+      "h1": "Pridať vodoznak a čísla strán do PDF"
+    },
+    "pdf-sign": {
+      "name": "Podpísať PDF",
+      "tagline": "Podpis nakreslite, napíšte alebo naskenujte miestne",
+      "h1": "Podpísať dokumenty PDF zadarmo"
+    },
+    "pdf-edit": {
+      "name": "Upraviť PDF",
+      "tagline": "Text, zakrytie, zvýraznenie a formuláre",
+      "h1": "Upraviť a anotovať súbory PDF"
+    },
+    "pdf-crop": {
+      "name": "Orezať PDF",
+      "tagline": "Vizuálne orezanie a automatické orezanie okrajov",
+      "h1": "Orezať strany a okraje PDF"
+    },
+    "pdf-redact": {
+      "name": "Začierniť PDF",
+      "tagline": "Miestna detekcia osobných údajov a nevratné zmazanie pixelov",
+      "h1": "Natrvalo začierniť a skryť údaje v PDF"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF do Markdownu a textu",
+      "tagline": "Extrakcia Markdown, TXT, HTML, JSON a tabuliek CSV",
+      "h1": "Previesť PDF do Markdownu a textu"
+    },
+    "pdf-compare": {
+      "name": "Porovnať PDF",
+      "tagline": "Vizuálne rozdiely pixelov a text vedľa seba",
+      "h1": "Porovnať dva súbory PDF"
+    },
+    "pdf-repair": {
+      "name": "Opraviť a zlúčiť PDF",
+      "tagline": "Oprava QPDF, zlúčenie a editor metadát",
+      "h1": "Opraviť, zlúčiť a skontrolovať PDF"
+    },
+    "scan-to-pdf": {
+      "name": "Sken do PDF",
+      "tagline": "Fotoaparát a fotky do viacstranového PDF",
+      "h1": "Skenovať dokumenty do PDF"
+    },
+    "pdf-forms": {
+      "name": "Formuláre PDF",
+      "tagline": "Vyplniť alebo vytvoriť interaktívne polia",
+      "h1": "Vyplniť a vytvoriť formuláre PDF"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "Naskenované PDF na prehľadávateľný text",
+      "h1": "OCR PDF na vyberateľný text"
+    }
+  }
+}

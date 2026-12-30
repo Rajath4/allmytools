@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Pildi- ja PDF-tööriistad, mis jäävad sinu seadmesse.",
+  "heroSubtitle": "Algne eraldusvõime · Kohalik WebGPU ja WASM · Üleslaadimiseta",
+  "homeTitle": "Tasuta kohalikud pildi- ja PDF-tööriistad | allmytools.app",
+  "homeMetaDescription": "Kohalikud brauseritööriistad. Eemalda taust, ühenda, tihenda, allkirjasta, muuda, peida, võrdle ja krüpti PDF-e ilma üleslaadimiseta.",
+  "searchPlaceholder": "Otsi tööriistu…",
+  "privacyBadge": "0 B üles laaditud",
+  "dropzoneTitle": "Lohista pilt või PDF siia või kleebi (Ctrl+V)",
+  "dropzoneSub": "Pildid avavad Tausta eemaldamise. Üks PDF avab mis tahes stuudio. Kaks või enam PDF-i ühendatakse või võrreldakse.",
+  "ctaChoose": "Vali failid",
+  "sampleImage": "Proovi näidispilti",
+  "samplePdf": "Proovi näidis-PDF-i",
+  "languageLabel": "Keel",
+  "navImageTools": "Pilditööriistad",
+  "navPdfTools": "PDF-tööriistad",
+  "footerTagline": "Kohalik failitöötlus brauseris. Üleslaadimiseta.",
+  "privacyAudit": "Privaatsusaudit",
+  "privacyArchitecture": "Privaatsusarhitektuur",
+  "offlineMode": "Võrguühenduseta režiim",
+  "footerImage": "Pilt",
+  "footerOrganize": "Korraldamine",
+  "footerEdit": "Muutmine ja ülevaatus",
+  "footerConvert": "Teisendamine",
+  "footerSecurity": "Turvalisus",
+  "allPdfTools": "Kõik PDF-tööriistad",
+  "allImageTools": "Kõik pilditööriistad",
+  "studiosStayLocal": "20 kohalikku stuudiot · Failid jäävad brauserisse",
+  "howToTitle": "Kuidas {tool} töötab kohalikult",
+  "edgeCasesTitle": "Tehnilised üksikasjad ja erijuhud",
+  "faqTitle": "Korduma kippuvad küsimused",
+  "relatedTools": "Seotud tööriistad",
+  "useCasePresets": "Kasutusmallid",
+  "primaryWorkspaces": "Peamised tööalad",
+  "allTools": "Kõik tööriistad",
+  "quickPresets": "Kiirmallid",
+  "imageToolsLink": "Pilditööriistad →",
+  "pdfToolsLink": "PDF-tööriistad →",
+  "pdfHubTitle": "Tasuta kohalik PDF-pakett võrguühenduseta | allmytools.app",
+  "pdfHubH1": "Täielik PDF-pakett — kohalikud tööriistad, üleslaadimiseta",
+  "pdfHubDescription": "Ühenda, jaga, tihenda, tee OCR, skanni, täida vorme, muuda, allkirjasta, peida, võrdle, paranda ja krüpti PDF-e kohalikult.",
+  "pdfHubLead": "Kohalikud PDF-stuudiod korraldamiseks, teisendamiseks, OCR-iks, vormideks ja krüptimiseks. Failid jäävad brauserisse päevapiiranguta.",
+  "imageHubTitle": "Tasuta kohalikud AI-pilditööriistad | allmytools.app",
+  "imageHubH1": "AI-pildistuudio — algne eraldusvõime, üleslaadimiseta",
+  "imageHubDescription": "Eemalda taust täis-HD-s BiRefNet WebGPU-ga, juuste lõikamise, hägustamise, kleepsupiirjoonte, passimallide ja pildist PDF-iks teisendamisega.",
+  "imageHubLead": "Eemalda taust täis-HD-s BiRefNet WebGPU-ga, juuste lõikamise, hägustamise, kleepsupiirjoonte, passimallide ja pildist PDF-iks teisendamisega.",
+  "continueIn": "Jätka rakenduses:",
+  "opening": "Avamine…",
+  "cancel": "Tühista",
+  "selectPdf": "Vali PDF",
+  "selectImages": "Vali pildid",
+  "twoPdfsReady": "2 PDF-i valmis",
+  "chooseAction": "Vali toiming — töödeldakse 100% kohalikult brauseris.",
+  "processedLocally": "Vali mis tahes kohalik PDF-stuudio — seadmest ei lahku ühtegi baiti.",
+  "openFile": "Ava",
+  "selectStudio": "Vali stuudio",
+  "mergeIntoOne": "Ühenda 1 PDF-iks",
+  "compareSideBySide": "Võrdle erinevusi kõrvuti",
+  "batchCompress": "Tihenda mõlemad",
+  "batchEncrypt": "Krüpti mõlemad AES-256-ga",
+  "openingBackground": "Avan Tausta eemaldamise…",
+  "openingImageToPdf": "Avan Pilt PDF-iks…",
+  "openingPdfToImage": "Avan PDF pildiks…",
+  "openingMerge": "Avan Ühenda PDF…",
+  "unableToRoute": "Faili ei saanud suunata.",
+  "categoryImage": "Pilt",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Korraldamine ja ühendamine",
+  "sectionOptimize": "Optimeerimine ja parandamine",
+  "sectionEdit": "Muutmine, allkirjastamine, peitmine ja võrdlemine",
+  "sectionConvert": "Teisendamine PDF-ist ja PDF-iks",
+  "sectionScan": "Skannimine, OCR ja vormid",
+  "sectionSecurity": "Turvalisus ja krüptimine",
+  "toolsCount": "{count} tööriista",
+  "home": "Avaleht",
+  "stepSelectTitle": "Vali või lohista fail",
+  "stepSelectBody": "Ava fail seadmest või kleebi lõikelaualt. Töötlemine algab brauseris ilma üleslaadimiseta.",
+  "stepProcessTitle": "Käivita {tool} kohalikult",
+  "stepProcessBody": "Stuudio töötleb faili sinu seadmes WebGPU või WebAssembly abil. Saad tulemust enne eksportimist kontrollida.",
+  "stepExportTitle": "Laadi valmis fail alla",
+  "stepExportBody": "Salvesta väljund oma seadmesse. Algne fail ei lahku kunagi brauserist.",
+  "edgePrivacyTitle": "Failid jäävad sellesse seadmesse",
+  "edgePrivacyBody": "Sama päritoluga töötlus hoiab dokumendid brauseri mälus. Kontot, vesimärki ega päevapiirangut pole vaja.",
+  "edgeQualityTitle": "Täielik väljundkvaliteet",
+  "edgeQualityBody": "Eksport säilitab algse eraldusvõime ja dokumendi täpsuse. Riistvarapiirangud rakenduvad vaid siis, kui brauser ei suuda faili mahutada.",
+  "qaFreeQ": "Kas see tööriist on täiskvaliteediga tasuta?",
+  "qaFreeA": "Jah. Töötlus toimub sinu seadmes, seega pole krediite, vesimärke ega lukustatud HD-eksporti.",
+  "qaUploadQ": "Kas minu failid laaditakse üles?",
+  "qaUploadA": "Ei. Kohalikud stuudiod hoiavad iga baidi brauseris. Privaatsusmärk püsib 0 B üles laaditud peal.",
+  "qaOfflineQ": "Kas see töötab võrguühenduseta?",
+  "qaOfflineA": "Pärast esimese külastuse vahemällu salvestamist töötab stuudio ka ilma võrguühenduseta.",
+  "toggleTheme": "Lülita heledat/tumedat teemat",
+  "breadcrumbLabel": "Leivapuru",
+  "primaryNav": "Põhinavigatsioon",
+  "reset": "Lähtesta",
+  "savedPrefix": "Salvestatud",
+  "benchTitle": "Kohalik brauserimootor vs pilveteenused",
+  "benchSubtitle": "Objektiivsed tehnilised näitajad — üleslaadimiseta, kunstlike piiranguteta",
+  "benchPrivacyLabel": "Failide üleslaadimine ja privaatsus",
+  "benchPrivacyNote": "Töötab rangelt brauseri mälus WebGPU / WASM abil",
+  "benchLimitsLabel": "Päeva- ja partiipiirangud",
+  "benchLimitsValue": "Piiramatu",
+  "benchLimitsNote": "Pole päevakvoote, sunnitud sisselogimist ega vesimärke",
+  "benchQualityLabel": "Väljundi kvaliteet",
+  "benchQualityValue": "Täielik algne eraldusvõime",
+  "benchQualityNote": "Pole tasulisi eelvaatepiiranguid ega kunstlikku vähendamist",
+  "benchOfflineLabel": "Võrguühenduseta ja aheldamine",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Töötab võrguühenduseta ja edastab otse kõigi 20 stuudio vahel",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "AI tausta eemaldamine",
+      "tagline": "Algse eraldusvõimega väljalõige WebGPU BiRefNeti, juuste ja servapintsliga",
+      "h1": "Eemalda pildi taust"
+    },
+    "pdf-merge": {
+      "name": "Ühenda PDF",
+      "tagline": "Lehtede visuaalne ümberjärjestamine järjehoidjaid säilitades",
+      "h1": "Ühenda PDF-failid"
+    },
+    "pdf-split": {
+      "name": "Jaga PDF",
+      "tagline": "Kohandatud vahemikud, iga N leht või MB järgi",
+      "h1": "Jaga PDF-dokument"
+    },
+    "pdf-compress": {
+      "name": "Tihenda PDF",
+      "tagline": "Kadudeta QPDF ja täpne KB sihtmaht",
+      "h1": "Tihenda PDF täpse KB mahuni"
+    },
+    "pdf-organize": {
+      "name": "Korralda PDF",
+      "tagline": "Järjestamine, 90° pööramine ja lehtede kustutamine",
+      "h1": "Korralda, pööra ja kustuta PDF-lehti"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF JPG / PNG-ks",
+      "tagline": "Täpne 72 / 150 / 300 DPI renderdamine",
+      "h1": "Teisenda PDF JPG-, PNG- ja WebP-vormingusse"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG PDF-iks",
+      "tagline": "Kuni 50 pilti A4 ja automaatse EXIF-iga",
+      "h1": "Teisenda JPG- ja PNG-pildid PDF-iks"
+    },
+    "pdf-protect": {
+      "name": "Kaitse PDF AES-256",
+      "tagline": "Tõeline PDF 2.0 krüptimine ja XMP puhastus",
+      "h1": "Kaitse PDF AES-256 parooliga"
+    },
+    "pdf-unlock": {
+      "name": "Ava PDF",
+      "tagline": "Turvaline kohalik dekrüptimine mälus",
+      "h1": "Ava parooliga kaitstud PDF"
+    },
+    "pdf-watermark": {
+      "name": "PDF vesimärk",
+      "tagline": "Unicode tekst, PNG logo ja leheküljenumbrid",
+      "h1": "Lisa PDF-ile vesimärk ja leheküljenumbrid"
+    },
+    "pdf-sign": {
+      "name": "Allkirjasta PDF",
+      "tagline": "Joonista, kirjuta või skanni allkiri kohalikult",
+      "h1": "Allkirjasta PDF-dokumente elektrooniliselt"
+    },
+    "pdf-edit": {
+      "name": "Muuda PDF",
+      "tagline": "Tekst, katmine, esiletõstmine ja vormid",
+      "h1": "Muuda ja kommenteeri PDF-faile"
+    },
+    "pdf-crop": {
+      "name": "Kärbi PDF",
+      "tagline": "Visuaalne kärpimine ja automaatne veeriste lõikus",
+      "h1": "Kärbi PDF-lehti ja veeriseid"
+    },
+    "pdf-redact": {
+      "name": "Peida PDF",
+      "tagline": "Kohalik isikuandmete tuvastus ja pöördumatu pikslikustutus",
+      "h1": "Peida PDF-i tundlikud andmed jäädavalt"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF Markdowniks ja tekstiks",
+      "tagline": "Eralda Markdown, TXT, HTML, JSON ja CSV tabelid",
+      "h1": "Teisenda PDF Markdowniks ja tekstiks"
+    },
+    "pdf-compare": {
+      "name": "Võrdle PDF",
+      "tagline": "Visuaalsed pikslierinevused ja tekst kõrvuti",
+      "h1": "Võrdle kahte PDF-dokumenti"
+    },
+    "pdf-repair": {
+      "name": "Paranda ja lamenda PDF",
+      "tagline": "QPDF parandus, lamendamine ja metaandmete redaktor",
+      "h1": "Paranda, lamenda ja kontrolli PDF-i"
+    },
+    "scan-to-pdf": {
+      "name": "Skanni PDF-iks",
+      "tagline": "Kaamera ja fotod mitmeleheliseks PDF-iks",
+      "h1": "Skanni dokumendid PDF-iks"
+    },
+    "pdf-forms": {
+      "name": "PDF-vormid",
+      "tagline": "Täida või loo interaktiivseid välju",
+      "h1": "Täida ja loo PDF-vorme"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "Skannitud PDF otsitavaks tekstiks",
+      "h1": "OCR PDF otsitavaks tekstiks"
+    }
+  }
+}

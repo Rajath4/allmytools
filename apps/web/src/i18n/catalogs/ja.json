@@ -1,0 +1,211 @@
+{
+  "heroTitle": "画像とPDFのツールを、デバイス上で完結。",
+  "heroSubtitle": "ネイティブ解像度 · ローカル WebGPU / WASM · アップロードなし",
+  "homeTitle": "ローカル画像・PDFツール | allmytools.app",
+  "homeMetaDescription": "ブラウザ内で完結するローカルツール。背景透過、PDFの結合・圧縮・署名・編集・墨消し・比較・暗号化を、ファイルをアップロードせずに実行できます。",
+  "searchPlaceholder": "ツール・プリセットを検索…",
+  "privacyBadge": "0バイト送信",
+  "dropzoneTitle": "画像またはPDFをドロップ、または貼り付け (Ctrl+V)",
+  "dropzoneSub": "画像は背景透過へ。PDFが1件なら各スタジオへ。2件以上は結合または比較します。",
+  "ctaChoose": "ファイルを選択",
+  "sampleImage": "サンプル画像で試す",
+  "samplePdf": "サンプルPDFで試す",
+  "languageLabel": "言語",
+  "navImageTools": "画像ツール",
+  "navPdfTools": "PDFツール",
+  "footerTagline": "ブラウザ内でファイルをローカル処理。アップロードなし。",
+  "privacyAudit": "プライバシー監査",
+  "privacyArchitecture": "プライバシー設計",
+  "offlineMode": "オフラインモード",
+  "footerImage": "画像",
+  "footerOrganize": "整理",
+  "footerEdit": "編集と確認",
+  "footerConvert": "変換",
+  "footerSecurity": "セキュリティ",
+  "allPdfTools": "すべてのPDFツール",
+  "allImageTools": "すべての画像ツール",
+  "studiosStayLocal": "20のローカルスタジオ · ファイルはブラウザ内に保持",
+  "howToTitle": "{tool} のローカル動作",
+  "edgeCasesTitle": "技術詳細と例外",
+  "faqTitle": "よくある質問",
+  "relatedTools": "関連ツール",
+  "useCasePresets": "用途別プリセット",
+  "primaryWorkspaces": "主要ワークスペース",
+  "allTools": "すべてのツール",
+  "quickPresets": "クイックプリセット",
+  "imageToolsLink": "画像ツール →",
+  "pdfToolsLink": "PDFツール →",
+  "pdfHubTitle": "無料オフラインPDFスイート — ローカルツール | allmytools.app",
+  "pdfHubH1": "完全なPDFスイート — ローカルツール、アップロードなし",
+  "pdfHubDescription": "PDFの結合、分割、圧縮、OCR、スキャン、フォーム入力、編集、署名、墨消し、比較、修復、暗号化をローカルで実行します。",
+  "pdfHubLead": "整理、変換、OCR、フォーム、暗号化のためのローカルPDFスタジオ。ファイルはブラウザ内に留まり、1日あたりの回数制限はありません。",
+  "imageHubTitle": "無料ローカルAI画像ツール — アップロード不要 | allmytools.app",
+  "imageHubH1": "AI画像スタジオ — ネイティブ解像度、アップロードなし",
+  "imageHubDescription": "WebGPU BiRefNet AIでフルHDの背景透過、髪のマット、ぼかし、ステッカー輪郭、証明写真プリセット、画像からPDF変換に対応。",
+  "imageHubLead": "WebGPU BiRefNet AIでフルHDの背景透過、髪のマット、ぼかし、ステッカー輪郭、証明写真プリセット、画像からPDF変換に対応。",
+  "continueIn": "続けて使う:",
+  "opening": "開いています…",
+  "cancel": "キャンセル",
+  "selectPdf": "PDFを選択",
+  "selectImages": "画像を選択",
+  "twoPdfsReady": "PDFが2件準備できました",
+  "chooseAction": "操作を選択 — すべてブラウザ内でローカル処理します。",
+  "processedLocally": "任意のローカルPDFスタジオを選択 — デバイスから0バイトも出ません。",
+  "openFile": "開く",
+  "selectStudio": "スタジオを選択",
+  "mergeIntoOne": "1つのPDFに結合",
+  "compareSideBySide": "差分を並べて比較",
+  "batchCompress": "両方を圧縮",
+  "batchEncrypt": "両方をAES-256で暗号化",
+  "openingBackground": "背景透過を開いています…",
+  "openingImageToPdf": "画像からPDFを開いています…",
+  "openingPdfToImage": "PDFから画像を開いています…",
+  "openingMerge": "PDF結合を開いています…",
+  "unableToRoute": "ファイルを振り分けできません。",
+  "categoryImage": "画像",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "整理と結合",
+  "sectionOptimize": "最適化と修復",
+  "sectionEdit": "編集、署名、墨消し、比較",
+  "sectionConvert": "PDFとの相互変換",
+  "sectionScan": "スキャン、OCR、フォーム",
+  "sectionSecurity": "セキュリティと暗号化",
+  "toolsCount": "{count} ツール",
+  "home": "ホーム",
+  "stepSelectTitle": "ファイルを選択またはドロップ",
+  "stepSelectBody": "デバイスからファイルを開くか、クリップボードから貼り付けます。処理はブラウザ内で始まり、アップロードはありません。",
+  "stepProcessTitle": "{tool} をローカルで実行",
+  "stepProcessBody": "スタジオは WebGPU または WebAssembly でデバイス上のファイルを処理します。書き出し前に結果を確認できます。",
+  "stepExportTitle": "完成ファイルをダウンロード",
+  "stepExportBody": "出力をデバイスに保存します。元のファイルはブラウザから出ません。",
+  "edgePrivacyTitle": "ファイルはこのデバイスに残ります",
+  "edgePrivacyBody": "同一オリジン処理により、文書はブラウザのメモリ内に留まります。アカウント、透かし、1日あたりの制限は不要です。",
+  "edgeQualityTitle": "完全な出力品質",
+  "edgeQualityBody": "書き出しはネイティブ解像度と文書の再現性を保ちます。ブラウザがファイルを保持できない場合にのみハードウェア制限が適用されます。",
+  "qaFreeQ": "このツールはフル品質で無料ですか？",
+  "qaFreeA": "はい。処理はデバイス上で実行されるため、クレジット、透かし、ロックされたHD書き出しはありません。",
+  "qaUploadQ": "ファイルはアップロードされますか？",
+  "qaUploadA": "いいえ。ローカルスタジオはすべてのバイトをブラウザ内に保持します。プライバシー表示は0バイト送信のままです。",
+  "qaOfflineQ": "オフラインで使えますか？",
+  "qaOfflineA": "初回訪問でエンジンがキャッシュされた後は、ネットワークなしでスタジオを実行できます。",
+  "toggleTheme": "ライト/ダークテーマを切り替え",
+  "breadcrumbLabel": "パンくずリスト",
+  "primaryNav": "メインナビゲーション",
+  "reset": "リセット",
+  "savedPrefix": "保存済み",
+  "benchTitle": "ローカルブラウザエンジンとクラウドサービスの比較",
+  "benchSubtitle": "客観的な技術仕様 — アップロードなし、人為的な制限なし",
+  "benchPrivacyLabel": "ファイル送信とプライバシー",
+  "benchPrivacyNote": "WebGPU / WASM によりブラウザメモリ内のみで実行",
+  "benchLimitsLabel": "1日の回数・一括処理制限",
+  "benchLimitsValue": "無制限",
+  "benchLimitsNote": "回数制限、強制ログイン、透かしなし",
+  "benchQualityLabel": "出力品質",
+  "benchQualityValue": "フルネイティブ解像度",
+  "benchQualityNote": "プレビュー課金や強制的な解像度低下なし",
+  "benchOfflineLabel": "オフラインとツール連携",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "オフライン動作に対応し、20のスタジオ間で直接連携",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "AI 背景透過",
+      "tagline": "WebGPU でネイティブ解像度の切り抜き",
+      "h1": "画像背景をネイティブ解像度で透過"
+    },
+    "pdf-merge": {
+      "name": "PDF 結合",
+      "tagline": "ページ並べ替え・しおり自動維持",
+      "h1": "PDFを無料で結合"
+    },
+    "pdf-split": {
+      "name": "PDF 分割",
+      "tagline": "範囲指定・Nページ毎・最大MB分割",
+      "h1": "PDFを無料で分割"
+    },
+    "pdf-compress": {
+      "name": "PDF 圧縮",
+      "tagline": "QPDF ロスレス & 目標KB二分探索",
+      "h1": "PDFを目標KBまで圧縮"
+    },
+    "pdf-organize": {
+      "name": "PDF ページ整理",
+      "tagline": "並べ替え・回転・削除を視覚操作",
+      "h1": "PDFページ回転・削除・整理"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF 画像変換",
+      "tagline": "72 / 150 / 300 DPI でJPG/PNG/WebP化",
+      "h1": "PDFをJPG・PNG・WebPに変換"
+    },
+    "jpg-to-pdf": {
+      "name": "画像からPDF",
+      "tagline": "最大50枚・A4対応・EXIF自動回転",
+      "h1": "画像をPDFに変換"
+    },
+    "pdf-protect": {
+      "name": "PDF 暗号化 (AES-256)",
+      "tagline": "本物のPDF 2.0 AES-256保護とXMP削除",
+      "h1": "PDFにAES-256パスワード設定"
+    },
+    "pdf-unlock": {
+      "name": "PDF パスワード解除",
+      "tagline": "RAM内で安全に復号・XRef自動修復",
+      "h1": "PDFパスワードを解除"
+    },
+    "pdf-watermark": {
+      "name": "PDF 透かし・ページ番号",
+      "tagline": "日本語Unicode・PNGロゴ・ページ番号",
+      "h1": "PDFに透かしとページ番号を追加"
+    },
+    "pdf-sign": {
+      "name": "PDF 電子署名",
+      "tagline": "手書き・入力・スキャン署名をローカル配置",
+      "h1": "PDFに電子署名を追加"
+    },
+    "pdf-edit": {
+      "name": "PDF 編集・注釈",
+      "tagline": "テキスト・修正テープ・蛍光ペン・フォーム入力",
+      "h1": "PDFをローカルで編集・注釈"
+    },
+    "pdf-crop": {
+      "name": "PDF トリミング",
+      "tagline": "余白自動検出＆ロスレスCropBoxトリミング",
+      "h1": "PDFページ・余白をトリミング"
+    },
+    "pdf-redact": {
+      "name": "PDF 墨消し (完全削除)",
+      "tagline": "個人情報自動検出＆不可逆ラスター墨消し",
+      "h1": "PDFを完全に墨消し"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF→Markdown/テキスト",
+      "tagline": "AI向けMarkdown・TXT・HTML・JSON・CSV抽出",
+      "h1": "PDFをMarkdown・テキストに変換"
+    },
+    "pdf-compare": {
+      "name": "PDF 差分比較",
+      "tagline": "ピクセル差分ヒートマップ＆テキスト比較",
+      "h1": "2つのPDFを比較・差分検出"
+    },
+    "pdf-repair": {
+      "name": "PDF 修復・フラット化",
+      "tagline": "QPDF構造修復・フォーム固定・メタデータ編集",
+      "h1": "PDF修復・フラット化・解析"
+    },
+    "scan-to-pdf": {
+      "name": "スキャン to PDF",
+      "tagline": "カメラと写真から複数ページPDF",
+      "h1": "書類をスキャンしてPDF化"
+    },
+    "pdf-forms": {
+      "name": "PDFフォーム",
+      "tagline": "入力またはフィールド作成",
+      "h1": "PDFフォームの入力と作成"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "スキャンPDFを検索可能な文字へ",
+      "h1": "OCRでPDFを検索可能に"
+    }
+  }
+}

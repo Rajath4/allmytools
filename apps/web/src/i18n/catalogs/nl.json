@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Afbeeldings- en PDF-tools die op uw apparaat blijven.",
+  "heroSubtitle": "Native resolutie · Lokale WebGPU en WASM · Geen uploads",
+  "homeTitle": "Gratis lokale afbeeldings- en PDF-tools | allmytools.app",
+  "homeMetaDescription": "Lokale browsertools. Verwijder achtergronden, voeg samen, comprimeer, onderteken, bewerk, lak, vergelijk en versleutel PDF’s zonder upload.",
+  "searchPlaceholder": "Zoek tools of presets…",
+  "privacyBadge": "0 B geüpload",
+  "dropzoneTitle": "Sleep een afbeelding of PDF hierheen, of plak (Ctrl+V)",
+  "dropzoneSub": "Afbeeldingen openen Achtergrond verwijderen. Eén PDF opent elke studio. Twee of meer PDF’s worden samengevoegd of vergeleken.",
+  "ctaChoose": "Bestanden selecteren",
+  "sampleImage": "Voorbeeldafbeelding proberen",
+  "samplePdf": "Voorbeeld-PDF proberen",
+  "languageLabel": "Taal",
+  "navImageTools": "Afbeeldingstools",
+  "navPdfTools": "PDF-tools",
+  "footerTagline": "Lokale bestandsverwerking in de browser. Geen uploads.",
+  "privacyAudit": "Privacy-audit",
+  "privacyArchitecture": "Privacy-architectuur",
+  "offlineMode": "Offlinemodus",
+  "footerImage": "Afbeelding",
+  "footerOrganize": "Organiseren",
+  "footerEdit": "Bewerken en controleren",
+  "footerConvert": "Converteren",
+  "footerSecurity": "Beveiliging",
+  "allPdfTools": "Alle PDF-tools",
+  "allImageTools": "Alle afbeeldingstools",
+  "studiosStayLocal": "20 lokale studio’s · Bestanden blijven in de browser",
+  "howToTitle": "Hoe {tool} lokaal werkt",
+  "edgeCasesTitle": "Technische details en randgevallen",
+  "faqTitle": "Veelgestelde vragen",
+  "relatedTools": "Gerelateerde tools",
+  "useCasePresets": "Gebruikspresets",
+  "primaryWorkspaces": "Primaire werkruimten",
+  "allTools": "Alle tools",
+  "quickPresets": "Snelle presets",
+  "imageToolsLink": "Afbeeldingstools →",
+  "pdfToolsLink": "PDF-tools →",
+  "pdfHubTitle": "Gratis offline PDF-suite — lokale tools | allmytools.app",
+  "pdfHubH1": "Volledige PDF-suite — lokale tools, geen uploads",
+  "pdfHubDescription": "Voeg PDF’s samen, splits, comprimeer, OCR, scan, vul formulieren in, bewerk, onderteken, lak, vergelijk, herstel en versleutel lokaal.",
+  "pdfHubLead": "Lokale PDF-studio’s voor organiseren, converteren, OCR, formulieren en versleuteling. Bestanden blijven in de browser zonder daglimiet.",
+  "imageHubTitle": "Gratis lokale AI-afbeeldingstools | allmytools.app",
+  "imageHubH1": "AI-beeldstudio — native resolutie, geen uploads",
+  "imageHubDescription": "Verwijder achtergronden in native HD met BiRefNet WebGPU, haarmatting, vervaging, stickerranden, paspoortpresets en afbeelding naar PDF.",
+  "imageHubLead": "Verwijder achtergronden in native HD met BiRefNet WebGPU, haarmatting, vervaging, stickerranden, paspoortpresets en afbeelding naar PDF.",
+  "continueIn": "Doorgaan in:",
+  "opening": "Openen…",
+  "cancel": "Annuleren",
+  "selectPdf": "PDF’s selecteren",
+  "selectImages": "Afbeeldingen selecteren",
+  "twoPdfsReady": "2 PDF’s gereed",
+  "chooseAction": "Kies een actie — 100% lokaal verwerkt in de browser.",
+  "processedLocally": "Kies een lokale PDF-studio — 0 bytes verlaten het apparaat.",
+  "openFile": "Openen",
+  "selectStudio": "Studio kiezen",
+  "mergeIntoOne": "Samenvoegen tot 1 PDF",
+  "compareSideBySide": "Verschillen naast elkaar vergelijken",
+  "batchCompress": "Beide comprimeren",
+  "batchEncrypt": "Beide versleutelen met AES-256",
+  "openingBackground": "Achtergrond verwijderen openen…",
+  "openingImageToPdf": "Afbeelding naar PDF openen…",
+  "openingPdfToImage": "PDF naar afbeelding openen…",
+  "openingMerge": "PDF samenvoegen openen…",
+  "unableToRoute": "Bestand kon niet worden doorgestuurd.",
+  "categoryImage": "Afbeelding",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Organiseren en combineren",
+  "sectionOptimize": "Optimaliseren en herstellen",
+  "sectionEdit": "Bewerken, ondertekenen, lakken en vergelijken",
+  "sectionConvert": "Converteren van en naar PDF",
+  "sectionScan": "Scannen, OCR en formulieren",
+  "sectionSecurity": "Beveiliging en versleuteling",
+  "toolsCount": "{count} tools",
+  "home": "Home",
+  "stepSelectTitle": "Selecteer of sleep het bestand",
+  "stepSelectBody": "Open een bestand van het apparaat of plak vanaf het klembord. Verwerking start in de browser zonder upload.",
+  "stepProcessTitle": "Voer {tool} lokaal uit",
+  "stepProcessBody": "De studio verwerkt het bestand op uw apparaat met WebGPU of WebAssembly. U kunt het resultaat controleren voor export.",
+  "stepExportTitle": "Download het voltooide bestand",
+  "stepExportBody": "Sla de uitvoer op het apparaat op. Het originele bestand verlaat de browser niet.",
+  "edgePrivacyTitle": "Bestanden blijven op dit apparaat",
+  "edgePrivacyBody": "Same-origin-verwerking houdt documenten in het browsergeheugen. Geen account, watermerk of daglimiet nodig.",
+  "edgeQualityTitle": "Volledige uitvoerkwaliteit",
+  "edgeQualityBody": "Exports behouden native resolutie en documentgetrouwheid. Hardwarelimieten gelden alleen als de browser het bestand niet kan houden.",
+  "qaFreeQ": "Is deze tool gratis in volledige kwaliteit?",
+  "qaFreeA": "Ja. Verwerking draait op uw apparaat, zonder credits, watermerken of vergrendelde HD-exports.",
+  "qaUploadQ": "Worden mijn bestanden geüpload?",
+  "qaUploadA": "Nee. Lokale studio’s houden elke byte in de browser. De privacybadge blijft op 0 B geüpload.",
+  "qaOfflineQ": "Werkt het offline?",
+  "qaOfflineA": "Na het eerste bezoek is de engine gecachet en kan de studio zonder netwerk draaien.",
+  "toggleTheme": "Schakel licht/donker thema",
+  "breadcrumbLabel": "Kruimelpad",
+  "primaryNav": "Hoofdnavigatie",
+  "reset": "Resetten",
+  "savedPrefix": "Opgeslagen",
+  "benchTitle": "Lokale browserengine vs. clouddiensten",
+  "benchSubtitle": "Objectieve technische specificaties — geen uploads, geen kunstmatige limieten",
+  "benchPrivacyLabel": "Bestandsupload & privacy",
+  "benchPrivacyNote": "Draait strikt in het browsergeheugen via WebGPU / WASM",
+  "benchLimitsLabel": "Dagelijkse & batchlimieten",
+  "benchLimitsValue": "Onbeperkt",
+  "benchLimitsNote": "Geen daglimieten, inlogmuren of watermerken",
+  "benchQualityLabel": "Uitvoerkwaliteit",
+  "benchQualityValue": "Volledige native resolutie",
+  "benchQualityNote": "Geen betaalde HD-beperking of kunstmatige schaling",
+  "benchOfflineLabel": "Offline & toolketen",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Werkt offline met directe overdracht tussen alle 20 studio’s",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "AI-achtergrondverwijderaar",
+      "tagline": "Uitsnede in native resolutie met WebGPU BiRefNet, haarmatting en randpenseel",
+      "h1": "Achtergrond van afbeelding verwijderen"
+    },
+    "pdf-merge": {
+      "name": "PDF samenvoegen",
+      "tagline": "Pagina’s visueel herschikken en bladwijzers behouden",
+      "h1": "PDF-bestanden gratis samenvoegen"
+    },
+    "pdf-split": {
+      "name": "PDF splitsen",
+      "tagline": "Aangepaste bereiken, elke N pagina’s of per MB",
+      "h1": "PDF gratis online splitsen"
+    },
+    "pdf-compress": {
+      "name": "PDF comprimeren",
+      "tagline": "Verliesloze QPDF en exact KB-doel",
+      "h1": "PDF comprimeren naar exacte KB"
+    },
+    "pdf-organize": {
+      "name": "PDF organiseren",
+      "tagline": "Herschikken, 90° draaien en pagina’s verwijderen",
+      "h1": "PDF-pagina’s organiseren, draaien en verwijderen"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF naar JPG / PNG",
+      "tagline": "Exacte rendering op 72 / 150 / 300 DPI",
+      "h1": "PDF converteren naar JPG, PNG en WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG naar PDF",
+      "tagline": "Tot 50 afbeeldingen met A4 en auto-EXIF",
+      "h1": "JPG- en PNG-afbeeldingen converteren naar PDF"
+    },
+    "pdf-protect": {
+      "name": "PDF beveiligen AES-256",
+      "tagline": "Echte PDF 2.0-versleuteling en XMP-opschoning",
+      "h1": "PDF beveiligen met AES-256-wachtwoord"
+    },
+    "pdf-unlock": {
+      "name": "PDF ontgrendelen",
+      "tagline": "Veilige lokale ontsleuteling in RAM",
+      "h1": "PDF ontgrendelen met wachtwoord"
+    },
+    "pdf-watermark": {
+      "name": "PDF-watermerk",
+      "tagline": "Unicode-tekst, PNG-logo en paginanummers",
+      "h1": "Watermerk en paginanummers aan PDF toevoegen"
+    },
+    "pdf-sign": {
+      "name": "PDF ondertekenen",
+      "tagline": "Teken, typ of scan uw handtekening lokaal",
+      "h1": "PDF-documenten gratis ondertekenen"
+    },
+    "pdf-edit": {
+      "name": "PDF bewerken",
+      "tagline": "Tekst, white-out, markering en formulieren",
+      "h1": "PDF-bestanden bewerken en annoteren"
+    },
+    "pdf-crop": {
+      "name": "PDF bijsnijden",
+      "tagline": "Visueel bijsnijden en automatische margecorrectie",
+      "h1": "PDF-pagina’s en marges bijsnijden"
+    },
+    "pdf-redact": {
+      "name": "PDF lakken",
+      "tagline": "Lokale PII-detectie en onomkeerbare pixelwissing",
+      "h1": "PDF-gegevens permanent lakken en verbergen"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF naar Markdown en tekst",
+      "tagline": "Markdown, TXT, HTML, JSON en CSV-tabellen extraheren",
+      "h1": "PDF converteren naar Markdown en tekst"
+    },
+    "pdf-compare": {
+      "name": "PDF vergelijken",
+      "tagline": "Visuele pixelverschillen en tekst naast elkaar",
+      "h1": "Twee PDF-bestanden vergelijken"
+    },
+    "pdf-repair": {
+      "name": "PDF herstellen en afvlakken",
+      "tagline": "QPDF-herstel, afvlakken en metadata-editor",
+      "h1": "PDF herstellen, afvlakken en inspecteren"
+    },
+    "scan-to-pdf": {
+      "name": "Scannen naar PDF",
+      "tagline": "Camera en foto’s naar meerpagina-PDF",
+      "h1": "Documenten scannen naar PDF"
+    },
+    "pdf-forms": {
+      "name": "PDF-formulieren",
+      "tagline": "Interactieve velden invullen of maken",
+      "h1": "PDF-formulieren invullen en maken"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "Gescande PDF naar doorzoekbare tekst",
+      "h1": "OCR PDF naar selecteerbare tekst"
+    }
+  }
+}

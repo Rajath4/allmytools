@@ -1,0 +1,614 @@
+{
+  "es": [
+    [
+      "Quitar Fondo IA",
+      "Recorte a resolución nativa en tu dispositivo con WebGPU",
+      "Quitar Fondo de Imagen — Sin Subidas"
+    ],
+    [
+      "Unir PDF",
+      "Reordena páginas visualmente y conserva marcadores",
+      "Unir Archivos PDF Gratis — Sin Subidas"
+    ],
+    [
+      "Dividir PDF",
+      "Rangos personalizados, cada N páginas o por MB",
+      "Dividir PDF Gratis Online — Sin Subidas"
+    ],
+    [
+      "Comprimir PDF",
+      "QPDF sin pérdida y objetivo exacto en KB",
+      "Comprimir PDF Gratis a KB Exactos — Sin Subidas"
+    ],
+    [
+      "Organizar PDF",
+      "Reordenar, rotar 90° y eliminar páginas",
+      "Organizar, Rotar y Eliminar Páginas PDF — Local"
+    ],
+    [
+      "PDF a JPG / PNG",
+      "Renderizado exacto a 72 / 150 / 300 DPI",
+      "Convertir PDF a JPG, PNG y WebP — Sin Subidas"
+    ],
+    [
+      "JPG a PDF",
+      "Hasta 50 imágenes con tamaño A4 y auto-EXIF",
+      "Convertir Imágenes JPG y PNG a PDF — Sin Subidas"
+    ],
+    [
+      "Proteger PDF AES-256",
+      "Cifrado real PDF 2.0 y limpieza XMP",
+      "Proteger PDF con Contraseña AES-256 — Local"
+    ],
+    [
+      "Desbloquear PDF",
+      "Descifrado local seguro en RAM",
+      "Desbloquear PDF con Contraseña — Sin Subidas"
+    ],
+    [
+      "Marca de Agua PDF",
+      "Texto Unicode, logo PNG y numeración",
+      "Añadir Marca de Agua y Números de Página PDF"
+    ],
+    [
+      "Firmar PDF",
+      "Dibuja, escribe o escanea tu firma localmente",
+      "Firmar Documentos PDF Gratis — Sin Subidas"
+    ],
+    [
+      "Editar PDF",
+      "Texto, corrector blanco, resaltado y formularios",
+      "Editar y Anotar Archivos PDF — Local"
+    ],
+    [
+      "Recortar PDF",
+      "Recorte visual y auto-ajuste de márgenes",
+      "Recortar Páginas y Márgenes PDF — Sin Subidas"
+    ],
+    [
+      "Censurar PDF",
+      "Detección PII y borrado irreversible en píxeles",
+      "Censurar y Ocultar Datos en PDF Permanentemente"
+    ],
+    [
+      "PDF a Markdown y Texto",
+      "Extrae Markdown, TXT, HTML, JSON y tablas CSV",
+      "Convertir PDF a Markdown y Texto — Local"
+    ],
+    [
+      "Comparar PDF",
+      "Diferencias visuales por píxeles y texto lado a lado",
+      "Comparar Dos Archivos PDF — Sin Subidas"
+    ],
+    [
+      "Reparar y Aplanar PDF",
+      "Reparación QPDF, aplanado y editor de metadatos",
+      "Reparar, Aplanar e Inspeccionar PDF — Local"
+    ],
+    [
+      "Escanear a PDF",
+      "Cámara y fotos a PDF multipágina",
+      "Escanear documentos a PDF — Local"
+    ],
+    [
+      "Formularios PDF",
+      "Rellenar o crear campos interactivos",
+      "Rellenar y Crear Formularios PDF"
+    ],
+    [
+      "OCR PDF",
+      "PDF escaneado a texto buscable",
+      "OCR PDF a texto seleccionable — Local"
+    ]
+  ],
+  "de": [
+    [
+      "Hintergrund entfernen (KI)",
+      "Native Auflösung lokal mit WebGPU",
+      "Hintergrund in nativer Auflösung entfernen — Ohne Upload"
+    ],
+    [
+      "PDF zusammenfügen",
+      "Visuelle Seitensortierung & Lesezeichen erhalten",
+      "PDF-Dateien zusammenfügen — Ohne Upload"
+    ],
+    [
+      "PDF teilen",
+      "Seitenbereiche, alle N Seiten oder nach MB",
+      "PDF kostenlos teilen — Ohne Upload"
+    ],
+    [
+      "PDF komprimieren",
+      "QPDF verlustfrei & exaktes KB-Ziel",
+      "PDF auf exakte KB komprimieren — Lokal"
+    ],
+    [
+      "PDF organisieren",
+      "Drehen, sortieren und Seiten löschen",
+      "PDF-Seiten sortieren, drehen & löschen — Lokal"
+    ],
+    [
+      "PDF in JPG / PNG",
+      "Exakt 72 / 150 / 300 DPI lokal rendern",
+      "PDF in JPG, PNG & WebP umwandeln — Lokal"
+    ],
+    [
+      "JPG in PDF",
+      "Bis zu 50 Bilder mit A4 & Auto-EXIF",
+      "Bilder in PDF umwandeln — Ohne Upload"
+    ],
+    [
+      "PDF schützen (AES-256)",
+      "Echte AES-256 R=6 Verschlüsselung im RAM",
+      "PDF mit Passwort schützen (AES-256) — Lokal"
+    ],
+    [
+      "PDF entsperren",
+      "Sichere lokale Entschlüsselung ohne Upload",
+      "PDF-Passwort lokal entfernen — Ohne Upload"
+    ],
+    [
+      "PDF Wasserzeichen",
+      "Unicode-Text, PNG-Logo & Seitenzahlen",
+      "PDF Wasserzeichen & Seitenzahlen hinzufügen"
+    ],
+    [
+      "PDF unterschreiben",
+      "Zeichnen, tippen oder Scan lokal einfügen",
+      "PDF elektronisch unterschreiben — Ohne Upload"
+    ],
+    [
+      "PDF bearbeiten",
+      "Text, Weißabdeckung, Marker & Formulare",
+      "PDF bearbeiten & kommentieren — Lokal"
+    ],
+    [
+      "PDF zuschneiden",
+      "Visueller Zuschnitt & Auto-Randentfernung",
+      "PDF-Ränder verlustfrei zuschneiden — Lokal"
+    ],
+    [
+      "PDF schwärzen",
+      "PII-Scanner & unwiderrufliche Schwärzung",
+      "PDF dauerhaft schwärzen — Ohne Upload"
+    ],
+    [
+      "PDF in Markdown & Text",
+      "Markdown, TXT, HTML, JSON & CSV-Tabellen",
+      "PDF in Markdown & Text umwandeln — Lokal"
+    ],
+    [
+      "PDF vergleichen",
+      "Pixel-Overlay-Diff & Textvergleich nebeneinander",
+      "PDF-Dateien vergleichen — Ohne Upload"
+    ],
+    [
+      "PDF reparieren & reduzieren",
+      "QPDF-Reparatur, Formulare fixieren & Metadaten",
+      "PDF reparieren, reduzieren & prüfen — Lokal"
+    ],
+    [
+      "Scan zu PDF",
+      "Kamera und Fotos als mehrseitiges PDF",
+      "Dokumente zu PDF scannen — Lokal"
+    ],
+    [
+      "PDF-Formulare",
+      "Ausfüllen oder Felder erstellen",
+      "PDF-Formulare ausfüllen und erstellen"
+    ],
+    [
+      "PDF OCR",
+      "Scan-PDF in durchsuchbaren Text",
+      "PDF OCR für durchsuchbaren Text — Lokal"
+    ]
+  ],
+  "fr": [
+    [
+      "Supprimer le fond IA",
+      "Détourage en résolution native via WebGPU",
+      "Supprimer l’arrière-plan en résolution native — Local"
+    ],
+    [
+      "Fusionner PDF",
+      "Réorganisation visuelle & signets préservés",
+      "Fusionner des PDF gratuitement — Sans envoi"
+    ],
+    [
+      "Diviser PDF",
+      "Plages, toutes les N pages ou par Mo",
+      "Diviser un PDF gratuitement — Sans envoi"
+    ],
+    [
+      "Compresser PDF",
+      "QPDF sans perte & cible Ko exacte",
+      "Compresser un PDF vers une taille Ko exacte — Local"
+    ],
+    [
+      "Organiser PDF",
+      "Réorganiser, pivoter et supprimer des pages",
+      "Organiser, pivoter & supprimer des pages PDF"
+    ],
+    [
+      "PDF en JPG / PNG",
+      "Rendu vectoriel 72 / 150 / 300 DPI",
+      "Convertir PDF en JPG, PNG et WebP — Sans envoi"
+    ],
+    [
+      "JPG en PDF",
+      "Jusqu’à 50 images, A4 & auto-EXIF",
+      "Convertir des images en PDF — Sans envoi"
+    ],
+    [
+      "Protéger PDF AES-256",
+      "Chiffrement PDF 2.0 réel en mémoire RAM",
+      "Protéger un PDF par mot de passe AES-256 — Local"
+    ],
+    [
+      "Déverrouiller PDF",
+      "Déchiffrement local sécurisé",
+      "Déverrouiller un PDF localement — Sans envoi"
+    ],
+    [
+      "Filigrane PDF",
+      "Texte Unicode, logo PNG & numéros de page",
+      "Ajouter un filigrane et des numéros de page PDF"
+    ],
+    [
+      "Signer PDF",
+      "Dessinez, tapez ou scannez votre signature",
+      "Signer un PDF gratuitement — Sans envoi"
+    ],
+    [
+      "Modifier PDF",
+      "Texte, correcteur blanc, surlignage et formulaires",
+      "Modifier et annoter un PDF — Local"
+    ],
+    [
+      "Rogner PDF",
+      "Recadrage visuel et découpe auto des marges",
+      "Rogner un PDF sans perte — Sans envoi"
+    ],
+    [
+      "Biffer PDF",
+      "Scan PII local et masquage définitif en pixels",
+      "Biffer définitivement un PDF — Local"
+    ],
+    [
+      "PDF en Markdown & Texte",
+      "Markdown, TXT, HTML, JSON et tableaux CSV",
+      "Convertir un PDF en Markdown et Texte — Local"
+    ],
+    [
+      "Comparer PDF",
+      "Diff visuel par pixels et comparaison de texte",
+      "Comparer deux fichiers PDF — Sans envoi"
+    ],
+    [
+      "Réparer & Aplatir PDF",
+      "Réparation QPDF, aplatissement et métadonnées",
+      "Réparer, aplatir et inspecter un PDF — Local"
+    ],
+    [
+      "Scanner en PDF",
+      "Caméra et photos vers PDF multipage",
+      "Scanner des documents en PDF — Local"
+    ],
+    [
+      "Formulaires PDF",
+      "Remplir ou créer des champs",
+      "Remplir et créer des formulaires PDF"
+    ],
+    [
+      "OCR PDF",
+      "PDF scanné vers texte sélectionnable",
+      "OCR PDF vers texte sélectionnable — Local"
+    ]
+  ],
+  "pt": [
+    [
+      "Remover Fundo IA",
+      "Recorte em resolução nativa via WebGPU",
+      "Remover Fundo de Imagem em Resolução Nativa — Local"
+    ],
+    [
+      "Juntar PDF",
+      "Reordene páginas e mantenha marcadores",
+      "Juntar Arquivos PDF Grátis — Sem Upload"
+    ],
+    [
+      "Dividir PDF",
+      "Intervalos, a cada N páginas ou por MB",
+      "Dividir PDF Grátis Online — Sem Upload"
+    ],
+    [
+      "Comprimir PDF",
+      "QPDF sem perdas e meta exata em KB",
+      "Comprimir PDF para KB Exato — Sem Upload"
+    ],
+    [
+      "Organizar PDF",
+      "Girar 90°, reordenar e excluir páginas",
+      "Organizar, Girar e Excluir Páginas PDF — Local"
+    ],
+    [
+      "PDF para JPG / PNG",
+      "Renderização exata em 72 / 150 / 300 DPI",
+      "Converter PDF para JPG, PNG e WebP — Local"
+    ],
+    [
+      "JPG para PDF",
+      "Até 50 imagens com A4 e auto-EXIF",
+      "Converter Imagens em PDF — Sem Upload"
+    ],
+    [
+      "Proteger PDF AES-256",
+      "Criptografia PDF 2.0 real na RAM",
+      "Proteger PDF com Senha AES-256 — Local"
+    ],
+    [
+      "Desbloquear PDF",
+      "Descriptografia local segura na RAM",
+      "Desbloquear PDF com Senha — Sem Upload"
+    ],
+    [
+      "Marca d’água PDF",
+      "Texto Unicode, logo PNG e numeração",
+      "Adicionar Marca d’água e Números em PDF"
+    ],
+    [
+      "Assinar PDF",
+      "Desenhe, digite ou escaneie sua assinatura",
+      "Assinar PDF Eletronicamente — Sem Upload"
+    ],
+    [
+      "Editar PDF",
+      "Texto, corretivo branco, realce e formulários",
+      "Editar e Anotar Arquivos PDF — Local"
+    ],
+    [
+      "Cortar PDF",
+      "Recorte visual e remoção automática de margens",
+      "Cortar Páginas e Margens PDF — Sem Upload"
+    ],
+    [
+      "Ocultar Dados PDF",
+      "Detector PII local e tarja irreversível",
+      "Ocultar Dados em PDF Permanentemente — Local"
+    ],
+    [
+      "PDF para Markdown",
+      "Markdown, TXT, HTML, JSON e tabelas CSV",
+      "Converter PDF para Markdown e Texto — Local"
+    ],
+    [
+      "Comparar PDF",
+      "Diff visual por pixels e texto lado a lado",
+      "Comparar Dois PDFs — Sem Upload"
+    ],
+    [
+      "Reparar e Achatar PDF",
+      "Reparo QPDF, achatamento e editor de metadados",
+      "Reparar, Achatar e Inspecionar PDF — Local"
+    ],
+    [
+      "Digitalizar para PDF",
+      "Câmera e fotos para PDF multipágina",
+      "Digitalizar documentos para PDF — Local"
+    ],
+    [
+      "Formulários PDF",
+      "Preencher ou criar campos",
+      "Preencher e Criar Formulários PDF"
+    ],
+    [
+      "OCR PDF",
+      "PDF digitalizado para texto pesquisável",
+      "OCR PDF para texto selecionável — Local"
+    ]
+  ],
+  "hi": [
+    [
+      "AI बैकग्राउंड रिमूवर",
+      "मूल रिज़ॉल्यूशन कटआउट WebGPU के साथ",
+      "मूल रिज़ॉल्यूशन पर बैकग्राउंड हटाएं — बिना अपलोड के"
+    ],
+    [
+      "PDF मर्ज करें",
+      "पेज क्रम बदलें और बुकमार्क सुरक्षित रखें",
+      "PDF फाइलें जोड़ें (Merge) — बिना अपलोड के"
+    ],
+    [
+      "PDF स्प्लिट करें",
+      "कस्टम रेंज, हर N पेज या MB सीमा से विभाजन",
+      "PDF विभाजित करें (Split) — बिना अपलोड के"
+    ],
+    [
+      "PDF कंप्रेस करें",
+      "50KB, 100KB, 200KB सटीक टारगेट कंप्रेसन",
+      "PDF साइज़ कम करें (Exact KB) — बिना अपलोड के"
+    ],
+    [
+      "PDF व्यवस्थित करें",
+      "पेज घुमाएँ, हटाएँ और क्रम बदलें",
+      "PDF पेज घुमाएँ और हटाएँ — लोकल"
+    ],
+    [
+      "PDF से JPG / PNG",
+      "72 / 150 / 300 DPI हाई-रेज़ एक्सपोर्ट",
+      "PDF को JPG, PNG या WebP में बदलें"
+    ],
+    [
+      "JPG से PDF",
+      "A4 साइज और ऑटो-EXIF के साथ 50 इमेज तक",
+      "इमेज को PDF में बदलें — बिना अपलोड के"
+    ],
+    [
+      "PDF सुरक्षित करें (AES-256)",
+      "असली PDF 2.0 AES-256 पासवर्ड लॉक",
+      "PDF पर AES-256 पासवर्ड लगाएं — लोकल"
+    ],
+    [
+      "PDF अनलॉक करें",
+      "बैंक स्टेटमेंट लोकली सुरक्षित अनलॉक करें",
+      "PDF पासवर्ड हटाएं — बिना अपलोड के"
+    ],
+    [
+      "वॉटरमार्क और पेज नंबर",
+      "हिंदी Unicode, PNG लोगो और पेज X / Y",
+      "PDF में वॉटरमार्क और पेज नंबर जोड़ें"
+    ],
+    [
+      "PDF साइन करें",
+      "हस्ताक्षर बनाएं, टाइप करें या स्कैन जोड़ें",
+      "PDF पर इलेक्ट्रॉनिक हस्ताक्षर करें — बिना अपलोड"
+    ],
+    [
+      "PDF एडिट करें",
+      "टेक्स्ट, व्हाइटआउट, हाइलाइट और फॉर्म भरें",
+      "PDF एडिट और एनोटेट करें — लोकल"
+    ],
+    [
+      "PDF क्रॉप करें",
+      "विजुअल क्रॉप बॉक्स और ऑटो-ट्रिम मार्जिन",
+      "PDF पेज और मार्जिन क्रॉप करें — बिना अपलोड"
+    ],
+    [
+      "PDF रेडैक्ट करें",
+      "लोकल PII स्कैन और स्थायी ब्लैकआउट",
+      "PDF से गोपनीय डेटा स्थायी रूप से हटाएं"
+    ],
+    [
+      "PDF से Markdown / टेक्स्ट",
+      "Markdown, TXT, HTML, JSON और CSV टेबल",
+      "PDF को Markdown और टेक्स्ट में बदलें"
+    ],
+    [
+      "PDF तुलना (Compare)",
+      "पिक्सेल डिफ़ ओवरले और साइड-बाय-साइड टेक्स्ट",
+      "दो PDF फाइलों की तुलना करें — लोकल"
+    ],
+    [
+      "PDF रिपेयर और फ्लैटन",
+      "QPDF रिपेयर, फॉर्म फ्लैटन और मेटाडेटा",
+      "PDF रिपेयर, फ्लैटन और जांचें — लोकल"
+    ],
+    [
+      "स्कैन से PDF",
+      "कैमरा और फ़ोटो से बहु-पृष्ठ PDF",
+      "दस्तावेज़ स्कैन कर PDF बनाएं — लोकल"
+    ],
+    [
+      "PDF फ़ॉर्म",
+      "भरें या इंटरैक्टिव फ़ील्ड बनाएँ",
+      "PDF फ़ॉर्म भरें और बनाएँ"
+    ],
+    [
+      "OCR PDF",
+      "स्कैन PDF को खोज योग्य टेक्स्ट बनाएँ",
+      "OCR PDF से चयन योग्य टेक्स्ट — लोकल"
+    ]
+  ],
+  "ja": [
+    [
+      "AI 背景透過",
+      "WebGPU でネイティブ解像度の切り抜き",
+      "画像背景をネイティブ解像度で透過 — アップロード不要"
+    ],
+    [
+      "PDF 結合",
+      "ページ並べ替え・しおり自動維持",
+      "PDFを無料で結合 — アップロード不要"
+    ],
+    [
+      "PDF 分割",
+      "範囲指定・Nページ毎・最大MB分割",
+      "PDFを無料で分割 — アップロード不要"
+    ],
+    [
+      "PDF 圧縮",
+      "QPDF ロスレス & 目標KB二分探索",
+      "PDFを目標KBまで圧縮 — ローカル処理"
+    ],
+    [
+      "PDF ページ整理",
+      "並べ替え・回転・削除を視覚操作",
+      "PDFページ回転・削除・整理 — ローカル"
+    ],
+    [
+      "PDF 画像変換",
+      "72 / 150 / 300 DPI でJPG/PNG/WebP化",
+      "PDFをJPG・PNG・WebPに変換 — アップロード不要"
+    ],
+    [
+      "画像からPDF",
+      "最大50枚・A4対応・EXIF自動回転",
+      "画像をPDFに変換 — アップロード不要"
+    ],
+    [
+      "PDF 暗号化 (AES-256)",
+      "本物のPDF 2.0 AES-256保護とXMP削除",
+      "PDFにAES-256パスワード設定 — ローカル"
+    ],
+    [
+      "PDF パスワード解除",
+      "RAM内で安全に復号・XRef自動修復",
+      "PDFパスワードを解除 — アップロード不要"
+    ],
+    [
+      "PDF 透かし・ページ番号",
+      "日本語Unicode・PNGロゴ・ページ番号",
+      "PDFに透かしとページ番号を追加"
+    ],
+    [
+      "PDF 電子署名",
+      "手書き・入力・スキャン署名をローカル配置",
+      "PDFに電子署名を追加 — アップロード不要"
+    ],
+    [
+      "PDF 編集・注釈",
+      "テキスト・修正テープ・蛍光ペン・フォーム入力",
+      "PDFをローカルで編集・注釈 — 無料"
+    ],
+    [
+      "PDF トリミング",
+      "余白自動検出＆ロスレスCropBoxトリミング",
+      "PDFページ・余白をトリミング — ローカル"
+    ],
+    [
+      "PDF 墨消し (完全削除)",
+      "個人情報自動検出＆不可逆ラスター墨消し",
+      "PDFを完全に墨消し — アップロード不要"
+    ],
+    [
+      "PDF→Markdown/テキスト",
+      "AI向けMarkdown・TXT・HTML・JSON・CSV抽出",
+      "PDFをMarkdown・テキストに変換 — ローカル"
+    ],
+    [
+      "PDF 差分比較",
+      "ピクセル差分ヒートマップ＆テキスト比較",
+      "2つのPDFを比較・差分検出 — ローカル"
+    ],
+    [
+      "PDF 修復・フラット化",
+      "QPDF構造修復・フォーム固定・メタデータ編集",
+      "PDF修復・フラット化・解析 — ローカル"
+    ],
+    [
+      "スキャン to PDF",
+      "カメラと写真から複数ページPDF",
+      "書類をスキャンしてPDF化 — ローカル"
+    ],
+    [
+      "PDFフォーム",
+      "入力またはフィールド作成",
+      "PDFフォームの入力と作成"
+    ],
+    [
+      "OCR PDF",
+      "スキャンPDFを検索可能な文字へ",
+      "OCRでPDFを検索可能に — ローカル"
+    ]
+  ]
+}

@@ -1,4 +1,6 @@
 export * from './manifest';
+export * from './locales';
+export * from './localized-slugs';
 export * from './model-manifest';
 export * from './runtime-checksums';
 export * from './device-guards';

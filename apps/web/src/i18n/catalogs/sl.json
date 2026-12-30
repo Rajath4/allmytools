@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Orodja za slike in PDF, ki ostanejo v vaši napravi.",
+  "heroSubtitle": "Izvorna ločljivost · Lokalni WebGPU in WASM · Brez nalaganja",
+  "homeTitle": "Brezplačna lokalna orodja za slike in PDF | allmytools.app",
+  "homeMetaDescription": "Lokalna brskalniška orodja. Odstranite ozadje, združite, stisnite, podpišite, uredite, začrnite, primerjajte in šifrirajte PDF brez nalaganja.",
+  "searchPlaceholder": "Išči orodja…",
+  "privacyBadge": "0 B naloženih",
+  "dropzoneTitle": "Spustite sliko ali PDF sem ali prilepite (Ctrl+V)",
+  "dropzoneSub": "Slike odprejo Odstrani ozadje. En PDF odpre kateri koli studio. Dva ali več PDF-jev se združi ali primerja.",
+  "ctaChoose": "Izberi datoteke",
+  "sampleImage": "Preizkusi vzorčno sliko",
+  "samplePdf": "Preizkusi vzorčni PDF",
+  "languageLabel": "Jezik",
+  "navImageTools": "Orodja za slike",
+  "navPdfTools": "PDF orodja",
+  "footerTagline": "Lokalna obdelava datotek v brskalniku. Brez nalaganja.",
+  "privacyAudit": "Revizija zasebnosti",
+  "privacyArchitecture": "Arhitektura zasebnosti",
+  "offlineMode": "Način brez povezave",
+  "footerImage": "Slika",
+  "footerOrganize": "Urejanje strani",
+  "footerEdit": "Urejanje in pregled",
+  "footerConvert": "Pretvorba",
+  "footerSecurity": "Varnost",
+  "allPdfTools": "Vsa PDF orodja",
+  "allImageTools": "Vsa orodja za slike",
+  "studiosStayLocal": "20 lokalnih studiev · Datoteke ostanejo v brskalniku",
+  "howToTitle": "Kako {tool} deluje lokalno",
+  "edgeCasesTitle": "Tehnične podrobnosti in robni primeri",
+  "faqTitle": "Pogosta vprašanja",
+  "relatedTools": "Sorodna orodja",
+  "useCasePresets": "Predloge uporabe",
+  "primaryWorkspaces": "Glavni delovni prostori",
+  "allTools": "Vsa orodja",
+  "quickPresets": "Hitre predloge",
+  "imageToolsLink": "Orodja za slike →",
+  "pdfToolsLink": "PDF orodja →",
+  "pdfHubTitle": "Brezplačen lokalni PDF paket brez povezave | allmytools.app",
+  "pdfHubH1": "Celoten PDF paket — lokalna orodja, brez nalaganja",
+  "pdfHubDescription": "Lokalno združite, razdelite, stisnite, opravite OCR, skenirajte, izpolnite obrazce, uredite, podpišite, začrnite, primerjajte in šifrirajte PDF.",
+  "pdfHubLead": "Lokalni PDF studii za urejanje, pretvorbo, OCR, obrazce in šifriranje. Datoteke ostanejo v brskalniku brez dnevnih omejitev.",
+  "imageHubTitle": "Brezplačna lokalna AI orodja za slike | allmytools.app",
+  "imageHubH1": "AI studio za slike — izvorna ločljivost, brez nalaganja",
+  "imageHubDescription": "Odstranite ozadje v polni HD ločljivosti z BiRefNet WebGPU, izrezom las, zameglitvijo, obrisi nalepk, predlogami za potni list in sliko v PDF.",
+  "imageHubLead": "Odstranite ozadje v polni HD ločljivosti z BiRefNet WebGPU, izrezom las, zameglitvijo, obrisi nalepk, predlogami za potni list in sliko v PDF.",
+  "continueIn": "Nadaljuj v:",
+  "opening": "Odpiranje…",
+  "cancel": "Prekliči",
+  "selectPdf": "Izberi PDF",
+  "selectImages": "Izberi slike",
+  "twoPdfsReady": "2 PDF pripravljena",
+  "chooseAction": "Izberite dejanje — 100 % lokalna obdelava v brskalniku.",
+  "processedLocally": "Izberite kateri koli lokalni PDF studio — noben bajt ne zapusti naprave.",
+  "openFile": "Odpri",
+  "selectStudio": "Izberi studio",
+  "mergeIntoOne": "Združi v 1 PDF",
+  "compareSideBySide": "Primerjaj razlike vzporedno",
+  "batchCompress": "Stisni oba",
+  "batchEncrypt": "Šifriraj oba z AES-256",
+  "openingBackground": "Odpiranje Odstrani ozadje…",
+  "openingImageToPdf": "Odpiranje Slika v PDF…",
+  "openingPdfToImage": "Odpiranje PDF v sliko…",
+  "openingMerge": "Odpiranje Združi PDF…",
+  "unableToRoute": "Datoteke ni bilo mogoče usmeriti.",
+  "categoryImage": "Slika",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Organizacija in združevanje",
+  "sectionOptimize": "Optimizacija in popravilo",
+  "sectionEdit": "Urejanje, podpis, začrnitev in primerjava",
+  "sectionConvert": "Pretvorba iz in v PDF",
+  "sectionScan": "Skeniranje, OCR in obrazci",
+  "sectionSecurity": "Varnost in šifriranje",
+  "toolsCount": "{count} orodij",
+  "home": "Domov",
+  "stepSelectTitle": "Izberite ali spustite datoteko",
+  "stepSelectBody": "Odprite datoteko iz naprave ali prilepite iz odložišča. Obdelava se začne v brskalniku brez nalaganja.",
+  "stepProcessTitle": "Zaženite {tool} lokalno",
+  "stepProcessBody": "Studio obdela datoteko v vaši napravi z WebGPU ali WebAssembly. Rezultat lahko pregledate pred izvozom.",
+  "stepExportTitle": "Prenesite končno datoteko",
+  "stepExportBody": "Shranite izhod v napravo. Izvirna datoteka ne zapusti brskalnika.",
+  "edgePrivacyTitle": "Datoteke ostanejo v tej napravi",
+  "edgePrivacyBody": "Obdelava istega izvora hrani dokumente v pomnilniku brskalnika. Račun, vodni žig ali dnevna omejitev niso potrebni.",
+  "edgeQualityTitle": "Polna kakovost izhoda",
+  "edgeQualityBody": "Izvoz ohrani izvorno ločljivost in zvestobo dokumenta. Strojne omejitve veljajo le, ko brskalnik ne zmore zadržati datoteke.",
+  "qaFreeQ": "Ali je to orodje brezplačno v polni kakovosti?",
+  "qaFreeA": "Da. Obdelava teče v vaši napravi, zato ni kreditov, vodnih žigov ali zaklenjenega HD izvoza.",
+  "qaUploadQ": "Ali se moje datoteke nalagajo?",
+  "qaUploadA": "Ne. Lokalni studii hranijo vsak bajt v brskalniku. Značka zasebnosti ostane na 0 B naloženih.",
+  "qaOfflineQ": "Ali deluje brez povezave?",
+  "qaOfflineA": "Ko prvi obisk predpomni pogon, lahko studio deluje brez omrežne povezave.",
+  "toggleTheme": "Preklopi svetlo/temno temo",
+  "breadcrumbLabel": "Drobtinice",
+  "primaryNav": "Glavna navigacija",
+  "reset": "Ponastavi",
+  "savedPrefix": "Shranjeno",
+  "benchTitle": "Lokalni pogon brskalnika v primerjavi z oblakom",
+  "benchSubtitle": "Objektivne tehnične specifikacije — brez nalaganja, brez umetnih omejitev",
+  "benchPrivacyLabel": "Nalaganje datotek in zasebnost",
+  "benchPrivacyNote": "Deluje izključno v pomnilniku brskalnika prek WebGPU / WASM",
+  "benchLimitsLabel": "Dnevne in paketne omejitve",
+  "benchLimitsValue": "Neomejeno",
+  "benchLimitsNote": "Brez dnevnih kvot, obvezne prijave ali vodnih žigov",
+  "benchQualityLabel": "Kakovost izhoda",
+  "benchQualityValue": "Polna izvorna ločljivost",
+  "benchQualityNote": "Brez plačljivega predogleda ali umetnega zmanjšanja",
+  "benchOfflineLabel": "Brez povezave in veriga orodij",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Deluje brez povezave z neposrednim prenosom med vsemi 20 studii",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "AI odstranjevanje ozadja",
+      "tagline": "Izrez v izvorni ločljivosti z WebGPU BiRefNet, lasmi in čopičem robov",
+      "h1": "Odstrani ozadje slike"
+    },
+    "pdf-merge": {
+      "name": "Združi PDF",
+      "tagline": "Vizualno razvrščanje strani z ohranitvijo zaznamkov",
+      "h1": "Združi PDF datoteke"
+    },
+    "pdf-split": {
+      "name": "Razdeli PDF",
+      "tagline": "Poljubni razponi, vsakih N strani ali po MB",
+      "h1": "Razdeli PDF dokument"
+    },
+    "pdf-compress": {
+      "name": "Stisni PDF",
+      "tagline": "Brezizgubni QPDF in natančen cilj v KB",
+      "h1": "Stisni PDF na natančno število KB"
+    },
+    "pdf-organize": {
+      "name": "Organiziraj PDF",
+      "tagline": "Razvrščanje, vrtenje za 90° in brisanje strani",
+      "h1": "Uredi, zavrti in izbriši strani PDF"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF v JPG / PNG",
+      "tagline": "Natančen izris pri 72 / 150 / 300 DPI",
+      "h1": "Pretvori PDF v JPG, PNG in WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG v PDF",
+      "tagline": "Do 50 slik z A4 in samodejnim EXIF",
+      "h1": "Pretvori slike JPG in PNG v PDF"
+    },
+    "pdf-protect": {
+      "name": "Zaščiti PDF AES-256",
+      "tagline": "Pravo šifriranje PDF 2.0 in čiščenje XMP",
+      "h1": "Zaščiti PDF z geslom AES-256"
+    },
+    "pdf-unlock": {
+      "name": "Odkleni PDF",
+      "tagline": "Varno lokalno dešifriranje v RAM-u",
+      "h1": "Odkleni PDF z geslom"
+    },
+    "pdf-watermark": {
+      "name": "Vodni žig PDF",
+      "tagline": "Besedilo Unicode, logotip PNG in številke strani",
+      "h1": "Dodaj vodni žig in številke strani v PDF"
+    },
+    "pdf-sign": {
+      "name": "Podpiši PDF",
+      "tagline": "Podpis narišite, vtipkajte ali skenirajte lokalno",
+      "h1": "Elektronsko podpiši PDF dokumente"
+    },
+    "pdf-edit": {
+      "name": "Uredi PDF",
+      "tagline": "Besedilo, prekrivanje, označevanje in obrazci",
+      "h1": "Uredi in označi PDF datoteke"
+    },
+    "pdf-crop": {
+      "name": "Obreži PDF",
+      "tagline": "Vizualno obrezovanje in samodejno rezanje robov",
+      "h1": "Obreži strani in robove PDF"
+    },
+    "pdf-redact": {
+      "name": "Začrni PDF",
+      "tagline": "Lokalno zaznavanje osebnih podatkov in nepovratno brisanje pikslov",
+      "h1": "Trajno začrni podatke v PDF"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF v Markdown in besedilo",
+      "tagline": "Izvlecite Markdown, TXT, HTML, JSON in tabele CSV",
+      "h1": "Pretvori PDF v Markdown in besedilo"
+    },
+    "pdf-compare": {
+      "name": "Primerjaj PDF",
+      "tagline": "Vizualne razlike pikslov in besedilo vzporedno",
+      "h1": "Primerjaj dva PDF dokumenta"
+    },
+    "pdf-repair": {
+      "name": "Popravi in splošči PDF",
+      "tagline": "Popravilo QPDF, sploščitev in urejevalnik metapodatkov",
+      "h1": "Popravi, splošči in preglej PDF"
+    },
+    "scan-to-pdf": {
+      "name": "Skeniraj v PDF",
+      "tagline": "Kamera in fotografije v večstranski PDF",
+      "h1": "Skeniraj dokumente v PDF"
+    },
+    "pdf-forms": {
+      "name": "PDF obrazci",
+      "tagline": "Izpolnite ali ustvarite interaktivna polja",
+      "h1": "Izpolni in ustvari PDF obrazce"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "Skenirani PDF v iskalno besedilo",
+      "h1": "OCR PDF v iskalno besedilo"
+    }
+  }
+}

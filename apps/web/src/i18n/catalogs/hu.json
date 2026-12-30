@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Kép- és PDF-eszközök, amelyek az eszközén maradnak.",
+  "heroSubtitle": "Natív felbontás · Helyi WebGPU és WASM · Nincs feltöltés",
+  "homeTitle": "Ingyenes helyi kép- és PDF-eszközök | allmytools.app",
+  "homeMetaDescription": "Helyi böngészős eszközök. Háttér eltávolítása, PDF egyesítése, tömörítése, aláírása, szerkesztése, kitakarása, összehasonlítása és titkosítása feltöltés nélkül.",
+  "searchPlaceholder": "Eszközök keresése…",
+  "privacyBadge": "0 B feltöltve",
+  "dropzoneTitle": "Húzzon ide képet vagy PDF-et, vagy illessze be (Ctrl+V)",
+  "dropzoneSub": "A képek a Háttér eltávolítását nyitják meg. Egy PDF bármely stúdiót megnyitja. Két vagy több PDF egyesül vagy összehasonlítódik.",
+  "ctaChoose": "Fájlok kiválasztása",
+  "sampleImage": "Mintakép kipróbálása",
+  "samplePdf": "Minta PDF kipróbálása",
+  "languageLabel": "Nyelv",
+  "navImageTools": "Képeszközök",
+  "navPdfTools": "PDF-eszközök",
+  "footerTagline": "Helyi fájlfeldolgozás a böngészőben. Nincs feltöltés.",
+  "privacyAudit": "Adatvédelmi audit",
+  "privacyArchitecture": "Adatvédelmi architektúra",
+  "offlineMode": "Offline mód",
+  "footerImage": "Kép",
+  "footerOrganize": "Rendezés",
+  "footerEdit": "Szerkesztés és áttekintés",
+  "footerConvert": "Átalakítás",
+  "footerSecurity": "Biztonság",
+  "allPdfTools": "Összes PDF-eszköz",
+  "allImageTools": "Összes képeszköz",
+  "studiosStayLocal": "20 helyi stúdió · A fájlok a böngészőben maradnak",
+  "howToTitle": "Hogyan működik helyben a {tool}",
+  "edgeCasesTitle": "Műszaki részletek és szélső esetek",
+  "faqTitle": "Gyakori kérdések",
+  "relatedTools": "Kapcsolódó eszközök",
+  "useCasePresets": "Használati előbeállítások",
+  "primaryWorkspaces": "Elsődleges munkaterületek",
+  "allTools": "Összes eszköz",
+  "quickPresets": "Gyors előbeállítások",
+  "imageToolsLink": "Képeszközök →",
+  "pdfToolsLink": "PDF-eszközök →",
+  "pdfHubTitle": "Ingyenes helyi offline PDF-csomag | allmytools.app",
+  "pdfHubH1": "Teljes PDF-csomag — helyi eszközök, nincs feltöltés",
+  "pdfHubDescription": "PDF egyesítése, felosztása, tömörítése, OCR, szkennelés, űrlap, szerkesztés, aláírás, kitakarás, összehasonlítás, javítás és titkosítás helyben.",
+  "pdfHubLead": "Helyi PDF-stúdiók rendezéshez, átalakításhoz, OCR-hez, űrlapokhoz és titkosításhoz. A fájlok a böngészőben maradnak, napi korlát nélkül.",
+  "imageHubTitle": "Ingyenes helyi MI képeszközök | allmytools.app",
+  "imageHubH1": "MI képstúdió — natív felbontás, nincs feltöltés",
+  "imageHubDescription": "Háttér eltávolítása teljes HD-ben BiRefNet WebGPU-val, hajmattolással, elmosással, matrica körvonallal, útlevél-előbeállítással és képből PDF.",
+  "imageHubLead": "Háttér eltávolítása teljes HD-ben BiRefNet WebGPU-val, hajmattolással, elmosással, matrica körvonallal, útlevél-előbeállítással és képből PDF.",
+  "continueIn": "Folytatás itt:",
+  "opening": "Megnyitás…",
+  "cancel": "Mégse",
+  "selectPdf": "PDF kiválasztása",
+  "selectImages": "Képek kiválasztása",
+  "twoPdfsReady": "2 PDF kész",
+  "chooseAction": "Válasszon műveletet — 100%-ban helyben, a böngészőben.",
+  "processedLocally": "Válasszon bármely helyi PDF-stúdiót — 0 bájt nem hagyja el az eszközt.",
+  "openFile": "Megnyitás",
+  "selectStudio": "Stúdió választása",
+  "mergeIntoOne": "Egyesítés 1 PDF-be",
+  "compareSideBySide": "Különbségek összehasonlítása egymás mellett",
+  "batchCompress": "Mindkettő tömörítése",
+  "batchEncrypt": "Mindkettő titkosítása AES-256-tal",
+  "openingBackground": "Háttér eltávolítása megnyitása…",
+  "openingImageToPdf": "Képből PDF megnyitása…",
+  "openingPdfToImage": "PDF-ből kép megnyitása…",
+  "openingMerge": "PDF egyesítése megnyitása…",
+  "unableToRoute": "A fájlt nem sikerült továbbítani.",
+  "categoryImage": "Kép",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Rendezés és egyesítés",
+  "sectionOptimize": "Optimalizálás és javítás",
+  "sectionEdit": "Szerkesztés, aláírás, kitakarás és összehasonlítás",
+  "sectionConvert": "Átalakítás PDF-ből és PDF-be",
+  "sectionScan": "Szkennelés, OCR és űrlapok",
+  "sectionSecurity": "Biztonság és titkosítás",
+  "toolsCount": "{count} eszköz",
+  "home": "Kezdőlap",
+  "stepSelectTitle": "Válassza ki vagy húzza ide a fájlt",
+  "stepSelectBody": "Nyisson meg fájlt az eszközről, vagy illessze be a vágólapról. A feldolgozás a böngészőben indul, feltöltés nélkül.",
+  "stepProcessTitle": "Futtassa helyben a {tool} eszközt",
+  "stepProcessBody": "A stúdió WebGPU-val vagy WebAssemblyvel dolgozza fel a fájlt az eszközén. Export előtt ellenőrizheti az eredményt.",
+  "stepExportTitle": "Töltse le a kész fájlt",
+  "stepExportBody": "Mentse a kimenetet az eszközre. Az eredeti fájl nem hagyja el a böngészőt.",
+  "edgePrivacyTitle": "A fájlok ezen az eszközön maradnak",
+  "edgePrivacyBody": "Az azonos forrású feldolgozás a dokumentumokat a böngésző memóriájában tartja. Fiók, vízjel vagy napi korlát nem kell.",
+  "edgeQualityTitle": "Teljes kimeneti minőség",
+  "edgeQualityBody": "Az export megőrzi a natív felbontást és a dokumentumhűséget. Hardverkorlát csak akkor érvényes, ha a böngésző nem tudja tartani a fájlt.",
+  "qaFreeQ": "Ez az eszköz ingyenes teljes minőségben?",
+  "qaFreeA": "Igen. A feldolgozás az eszközén fut, ezért nincs kredit, vízjel vagy zárolt HD-export.",
+  "qaUploadQ": "Feltöltődnek a fájljaim?",
+  "qaUploadA": "Nem. A helyi stúdiók minden bájtot a böngészőben tartanak. Az adatvédelmi jelvény 0 B feltöltve marad.",
+  "qaOfflineQ": "Működik offline?",
+  "qaOfflineA": "Az első látogatás után a motor gyorsítótárazódik, és a stúdió hálózat nélkül is futhat.",
+  "toggleTheme": "Világos/sötét téma váltása",
+  "breadcrumbLabel": "Morzsamorzsák",
+  "primaryNav": "Fő navigáció",
+  "reset": "Visszaállítás",
+  "savedPrefix": "Mentve",
+  "benchTitle": "Helyi böngészőmotor vs. felhőszolgáltatások",
+  "benchSubtitle": "Objektív műszaki adatok — nincs feltöltés, nincsenek mesterséges korlátok",
+  "benchPrivacyLabel": "Fájlfeltöltés és adatvédelem",
+  "benchPrivacyNote": "Kizárólag a böngésző memóriájában fut WebGPU / WASM alapon",
+  "benchLimitsLabel": "Napi és kötegelt korlátok",
+  "benchLimitsValue": "Korlátlan",
+  "benchLimitsNote": "Nincs napi kvóta, kényszerített belépés vagy vízjel",
+  "benchQualityLabel": "Kimeneti minőség",
+  "benchQualityValue": "Teljes natív felbontás",
+  "benchQualityNote": "Nincs fizetős HD korlát vagy mesterséges minőségromlás",
+  "benchOfflineLabel": "Offline és eszközlánc",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Offline is működik, közvetlen átadással mind a 20 stúdió között",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "AI háttéreltávolító",
+      "tagline": "Natív felbontású kivágás WebGPU BiRefNettel, hajmattolással és él ecsettel",
+      "h1": "Kép hátterének eltávolítása"
+    },
+    "pdf-merge": {
+      "name": "PDF egyesítése",
+      "tagline": "Oldalak vizuális átrendezése könyvjelzők megtartásával",
+      "h1": "PDF fájlok egyesítése ingyen"
+    },
+    "pdf-split": {
+      "name": "PDF felosztása",
+      "tagline": "Egyéni tartományok, minden N. oldal vagy MB szerint",
+      "h1": "PDF felosztása ingyen online"
+    },
+    "pdf-compress": {
+      "name": "PDF tömörítése",
+      "tagline": "Veszteségmentes QPDF és pontos KB cél",
+      "h1": "PDF tömörítése pontos KB méretre"
+    },
+    "pdf-organize": {
+      "name": "PDF rendezése",
+      "tagline": "Átrendezés, 90°-os forgatás és oldaltörlés",
+      "h1": "PDF oldalak rendezése, forgatása és törlése"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF JPG / PNG formátumba",
+      "tagline": "Pontos 72 / 150 / 300 DPI renderelés",
+      "h1": "PDF konvertálása JPG, PNG és WebP formátumba"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG PDF formátumba",
+      "tagline": "Akár 50 kép A4-gyel és automatikus EXIF-fel",
+      "h1": "JPG és PNG képek konvertálása PDF-be"
+    },
+    "pdf-protect": {
+      "name": "PDF védelme AES-256",
+      "tagline": "Valódi PDF 2.0 titkosítás és XMP tisztítás",
+      "h1": "PDF védelme AES-256 jelszóval"
+    },
+    "pdf-unlock": {
+      "name": "PDF feloldása",
+      "tagline": "Biztonságos helyi visszafejtés a RAM-ban",
+      "h1": "PDF feloldása jelszóval"
+    },
+    "pdf-watermark": {
+      "name": "PDF vízjel",
+      "tagline": "Unicode szöveg, PNG logó és oldalszámok",
+      "h1": "Vízjel és oldalszámok hozzáadása a PDF-hez"
+    },
+    "pdf-sign": {
+      "name": "PDF aláírása",
+      "tagline": "Rajzolja, gépelje vagy szkennelje az aláírást helyben",
+      "h1": "PDF dokumentumok aláírása ingyen"
+    },
+    "pdf-edit": {
+      "name": "PDF szerkesztése",
+      "tagline": "Szöveg, kitakarás, kiemelés és űrlapok",
+      "h1": "PDF fájlok szerkesztése és jegyzetelése"
+    },
+    "pdf-crop": {
+      "name": "PDF vágása",
+      "tagline": "Vizuális vágás és automatikus margóvágás",
+      "h1": "PDF oldalak és margók vágása"
+    },
+    "pdf-redact": {
+      "name": "PDF kitakarása",
+      "tagline": "Helyi személyesadat-felismerés és visszafordíthatatlan pixeltörlés",
+      "h1": "PDF adatok végleges kitakarása és elrejtése"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF Markdownba és szövegbe",
+      "tagline": "Markdown, TXT, HTML, JSON és CSV táblák kinyerése",
+      "h1": "PDF konvertálása Markdownba és szövegbe"
+    },
+    "pdf-compare": {
+      "name": "PDF összehasonlítása",
+      "tagline": "Pixeles vizuális különbség és egymás melletti szöveg",
+      "h1": "Két PDF fájl összehasonlítása"
+    },
+    "pdf-repair": {
+      "name": "PDF javítása és lapítása",
+      "tagline": "QPDF javítás, lapítás és metaadat-szerkesztő",
+      "h1": "PDF javítása, lapítása és ellenőrzése"
+    },
+    "scan-to-pdf": {
+      "name": "Szkennelés PDF-be",
+      "tagline": "Kamera és fotók többoldalas PDF-be",
+      "h1": "Dokumentumok szkennelése PDF-be"
+    },
+    "pdf-forms": {
+      "name": "PDF űrlapok",
+      "tagline": "Interaktív mezők kitöltése vagy létrehozása",
+      "h1": "PDF űrlapok kitöltése és létrehozása"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "Szkennelt PDF kereshető szöveggé",
+      "h1": "OCR PDF kijelölhető szöveggé"
+    }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Alat gambar dan PDF yang tetap di perangkat Anda.",
+  "heroSubtitle": "Resolusi asli · WebGPU dan WASM lokal · Tanpa unggahan",
+  "homeTitle": "Alat Gambar & PDF Lokal Gratis | allmytools.app",
+  "homeMetaDescription": "Utilitas browser lokal. Hapus latar gambar, gabungkan, kompres, tanda tangani, edit, sensor, bandingkan, dan enkripsi PDF tanpa unggahan.",
+  "searchPlaceholder": "Cari alat atau preset…",
+  "privacyBadge": "0 B Terunggah",
+  "dropzoneTitle": "Letakkan gambar atau PDF di sini, atau tempel (Ctrl+V)",
+  "dropzoneSub": "Gambar membuka Hapus Latar. Satu PDF membuka studio mana pun. Dua PDF atau lebih digabung atau dibandingkan.",
+  "ctaChoose": "Pilih File",
+  "sampleImage": "Coba Gambar Contoh",
+  "samplePdf": "Coba PDF Contoh",
+  "languageLabel": "Bahasa",
+  "navImageTools": "Alat Gambar",
+  "navPdfTools": "Alat PDF",
+  "footerTagline": "Pemrosesan file lokal di browser. Tanpa unggahan.",
+  "privacyAudit": "Audit Privasi",
+  "privacyArchitecture": "Arsitektur Privasi",
+  "offlineMode": "Mode Offline",
+  "footerImage": "Gambar",
+  "footerOrganize": "Atur",
+  "footerEdit": "Edit & Tinjau",
+  "footerConvert": "Konversi",
+  "footerSecurity": "Keamanan",
+  "allPdfTools": "Semua Alat PDF",
+  "allImageTools": "Semua Alat Gambar",
+  "studiosStayLocal": "20 studio lokal · File tetap di browser",
+  "howToTitle": "Cara {tool} bekerja secara lokal",
+  "edgeCasesTitle": "Detail teknis & kasus khusus",
+  "faqTitle": "Pertanyaan umum",
+  "relatedTools": "Alat Terkait",
+  "useCasePresets": "Preset Kasus Pakai",
+  "primaryWorkspaces": "Ruang Kerja Utama",
+  "allTools": "Semua Alat",
+  "quickPresets": "Preset Cepat",
+  "imageToolsLink": "Alat Gambar →",
+  "pdfToolsLink": "Alat PDF →",
+  "pdfHubTitle": "Suite PDF Offline Gratis — Alat Lokal | allmytools.app",
+  "pdfHubH1": "Suite PDF Lengkap — Alat Lokal, Tanpa Unggahan",
+  "pdfHubDescription": "Gabungkan, pisahkan, kompres, OCR, pindai, isi formulir, edit, tanda tangani, sensor, bandingkan, perbaiki, dan enkripsi PDF secara lokal.",
+  "pdfHubLead": "Studio PDF lokal untuk mengatur, mengonversi, OCR, formulir, dan enkripsi. File tetap di browser tanpa batas tugas harian.",
+  "imageHubTitle": "Alat Gambar AI Lokal Gratis — Tanpa Unggah | allmytools.app",
+  "imageHubH1": "Studio Gambar AI — Resolusi Asli, Tanpa Unggahan",
+  "imageHubDescription": "Hapus latar HD penuh dengan BiRefNet WebGPU, matting rambut, blur, outline stiker, preset paspor, dan konversi gambar ke PDF.",
+  "imageHubLead": "Hapus latar HD penuh dengan BiRefNet WebGPU, matting rambut, blur, outline stiker, preset paspor, dan konversi gambar ke PDF.",
+  "continueIn": "Lanjutkan di:",
+  "opening": "Membuka…",
+  "cancel": "Batal",
+  "selectPdf": "Pilih PDF",
+  "selectImages": "Pilih Gambar",
+  "twoPdfsReady": "2 PDF siap",
+  "chooseAction": "Pilih tindakan — diproses 100% secara lokal di browser.",
+  "processedLocally": "Pilih studio PDF lokal mana pun — 0 byte meninggalkan perangkat.",
+  "openFile": "Buka",
+  "selectStudio": "Pilih studio",
+  "mergeIntoOne": "Gabungkan menjadi 1 PDF",
+  "compareSideBySide": "Bandingkan perbedaan berdampingan",
+  "batchCompress": "Kompres keduanya",
+  "batchEncrypt": "Enkripsi keduanya AES-256",
+  "openingBackground": "Membuka Hapus Latar…",
+  "openingImageToPdf": "Membuka Gambar ke PDF…",
+  "openingPdfToImage": "Membuka PDF ke Gambar…",
+  "openingMerge": "Membuka Gabung PDF…",
+  "unableToRoute": "Tidak dapat mengarahkan file.",
+  "categoryImage": "Gambar",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Atur & Gabungkan",
+  "sectionOptimize": "Optimalkan & Perbaiki",
+  "sectionEdit": "Edit, Tanda Tangani, Sensor & Bandingkan",
+  "sectionConvert": "Konversi Ke & Dari PDF",
+  "sectionScan": "Pindai, OCR & Formulir",
+  "sectionSecurity": "Keamanan & Enkripsi",
+  "toolsCount": "{count} alat",
+  "home": "Beranda",
+  "stepSelectTitle": "Pilih atau letakkan file",
+  "stepSelectBody": "Buka file dari perangkat atau tempel dari papan klip. Pemrosesan dimulai di browser tanpa unggahan.",
+  "stepProcessTitle": "Jalankan {tool} secara lokal",
+  "stepProcessBody": "Studio memproses file di perangkat Anda dengan WebGPU atau WebAssembly. Anda dapat memeriksa hasil sebelum mengekspor.",
+  "stepExportTitle": "Unduh file selesai",
+  "stepExportBody": "Simpan hasil ke perangkat. File asli tidak meninggalkan browser.",
+  "edgePrivacyTitle": "File tetap di perangkat ini",
+  "edgePrivacyBody": "Pemrosesan origin yang sama menjaga dokumen di memori browser. Tidak perlu akun, watermark, atau batas tugas harian.",
+  "edgeQualityTitle": "Kualitas keluaran penuh",
+  "edgeQualityBody": "Ekspor menjaga resolusi asli dan ketepatan dokumen. Batas perangkat hanya berlaku jika browser tidak dapat menampung file.",
+  "qaFreeQ": "Apakah alat ini gratis dengan kualitas penuh?",
+  "qaFreeA": "Ya. Pemrosesan berjalan di perangkat Anda, tanpa kredit, watermark, atau ekspor HD terkunci.",
+  "qaUploadQ": "Apakah file saya diunggah?",
+  "qaUploadA": "Tidak. Studio lokal menyimpan setiap byte di browser. Lencana privasi tetap 0 B terunggah.",
+  "qaOfflineQ": "Apakah berfungsi offline?",
+  "qaOfflineA": "Setelah kunjungan pertama menyimpan mesin, studio dapat berjalan tanpa jaringan.",
+  "toggleTheme": "Ganti tema terang/gelap",
+  "breadcrumbLabel": "Jejak navigasi",
+  "primaryNav": "Navigasi utama",
+  "reset": "Atur ulang",
+  "savedPrefix": "Tersimpan",
+  "benchTitle": "Mesin Browser Lokal vs. Layanan Cloud",
+  "benchSubtitle": "Spesifikasi teknis objektif — tanpa unggahan, tanpa batas buatan",
+  "benchPrivacyLabel": "Unggah File & Privasi",
+  "benchPrivacyNote": "Berjalan sepenuhnya di memori browser melalui WebGPU / WASM",
+  "benchLimitsLabel": "Batas Harian & Batch",
+  "benchLimitsValue": "Tanpa batas",
+  "benchLimitsNote": "Tanpa kuota harian, wajib masuk, atau watermark",
+  "benchQualityLabel": "Kualitas Keluaran",
+  "benchQualityValue": "Resolusi Asli",
+  "benchQualityNote": "Tanpa paywall pratinjau atau penurunan kualitas buatan",
+  "benchOfflineLabel": "Offline & Rantai Alat",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Berjalan offline dengan serah terima langsung antar 20 studio",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "Penghapus Latar AI",
+      "tagline": "Potongan resolusi asli dengan WebGPU BiRefNet, matting rambut, dan kuas tepi",
+      "h1": "Hapus Latar Gambar"
+    },
+    "pdf-merge": {
+      "name": "Gabung PDF",
+      "tagline": "Susun ulang halaman secara visual dan pertahankan bookmark",
+      "h1": "Gabungkan File PDF Gratis"
+    },
+    "pdf-split": {
+      "name": "Pisah PDF",
+      "tagline": "Rentang kustom, setiap N halaman, atau per MB",
+      "h1": "Pisahkan PDF Gratis Online"
+    },
+    "pdf-compress": {
+      "name": "Kompres PDF",
+      "tagline": "QPDF lossless dan target KB yang tepat",
+      "h1": "Kompres PDF ke KB Tepat"
+    },
+    "pdf-organize": {
+      "name": "Atur PDF",
+      "tagline": "Susun ulang, putar 90°, dan hapus halaman",
+      "h1": "Atur, Putar, dan Hapus Halaman PDF"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF ke JPG / PNG",
+      "tagline": "Render tepat 72 / 150 / 300 DPI",
+      "h1": "Ubah PDF ke JPG, PNG, dan WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG ke PDF",
+      "tagline": "Hingga 50 gambar dengan A4 dan auto-EXIF",
+      "h1": "Ubah Gambar JPG dan PNG ke PDF"
+    },
+    "pdf-protect": {
+      "name": "Lindungi PDF AES-256",
+      "tagline": "Enkripsi PDF 2.0 nyata dan pembersihan XMP",
+      "h1": "Lindungi PDF dengan Kata Sandi AES-256"
+    },
+    "pdf-unlock": {
+      "name": "Buka PDF",
+      "tagline": "Dekripsi lokal aman di RAM",
+      "h1": "Buka PDF dengan Kata Sandi"
+    },
+    "pdf-watermark": {
+      "name": "Watermark PDF",
+      "tagline": "Teks Unicode, logo PNG, dan nomor halaman",
+      "h1": "Tambahkan Watermark dan Nomor Halaman PDF"
+    },
+    "pdf-sign": {
+      "name": "Tanda Tangani PDF",
+      "tagline": "Gambar, ketik, atau pindai tanda tangan secara lokal",
+      "h1": "Tanda Tangani Dokumen PDF Gratis"
+    },
+    "pdf-edit": {
+      "name": "Edit PDF",
+      "tagline": "Teks, whiteout, sorotan, dan formulir",
+      "h1": "Edit dan Anotasi File PDF"
+    },
+    "pdf-crop": {
+      "name": "Potong PDF",
+      "tagline": "Potong visual dan rapikan margin otomatis",
+      "h1": "Potong Halaman dan Margin PDF"
+    },
+    "pdf-redact": {
+      "name": "Sensor PDF",
+      "tagline": "Deteksi PII lokal dan penghapusan piksel permanen",
+      "h1": "Sensor dan Sembunyikan Data PDF Secara Permanen"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF ke Markdown dan Teks",
+      "tagline": "Ekstrak Markdown, TXT, HTML, JSON, dan tabel CSV",
+      "h1": "Ubah PDF ke Markdown dan Teks"
+    },
+    "pdf-compare": {
+      "name": "Bandingkan PDF",
+      "tagline": "Perbedaan visual piksel dan teks berdampingan",
+      "h1": "Bandingkan Dua File PDF"
+    },
+    "pdf-repair": {
+      "name": "Perbaiki dan Ratakan PDF",
+      "tagline": "Perbaikan QPDF, perataan, dan editor metadata",
+      "h1": "Perbaiki, Ratakan, dan Periksa PDF"
+    },
+    "scan-to-pdf": {
+      "name": "Pindai ke PDF",
+      "tagline": "Kamera dan foto menjadi PDF multihalaman",
+      "h1": "Pindai dokumen ke PDF"
+    },
+    "pdf-forms": {
+      "name": "Formulir PDF",
+      "tagline": "Isi atau buat bidang interaktif",
+      "h1": "Isi dan Buat Formulir PDF"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "PDF pindaian menjadi teks yang dapat dicari",
+      "h1": "OCR PDF ke teks yang dapat dipilih"
+    }
+  }
+}

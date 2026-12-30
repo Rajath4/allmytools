@@ -47,7 +47,12 @@ allmytools.app is a privacy-first utility platform. Every listed tool executes w
 - [Privacy architecture](https://allmytools.app/privacy-architecture)
 - [Offline mode](https://allmytools.app/offline-mode)
 
+## Multilingual availability (56 languages)
+
+All hubs and 20 core tools are available natively in 56 languages (English at root plus 55 localized language prefixes including `/zh`, `/es`, `/ar`, `/id`, `/pt`, `/fr`, `/ja`, `/ru`, `/de`, `/hi`, `/ko`, `/it`, `/tr`, `/vi`, `/bn`, `/th`, `/pl`, `/nl`, `/zh-tw`, `/ms`, `/uk`, `/fa`, `/ur`, `/he`, `/cs`, `/ro`, `/sv`, `/hu`, `/el`, `/da`, `/fi`, `/nb`, `/sk`, `/bg`, `/hr`, `/sr`, `/ca`, `/sw`, `/ne`, `/uz`, `/az`, `/kk`, `/lt`, `/sl`, `/ka`, `/lv`, `/et`, and South Asian markets) with full bidirectional `hreflang` annotations.
+
 ## Optional
 
 - [Sitemap](https://allmytools.app/sitemap-index.xml)
+- [Localized sitemap](https://allmytools.app/sitemap-i18n.xml)
 - [Robots](https://allmytools.app/robots.txt)

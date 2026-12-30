@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Strumenti per immagini e PDF che restano sul dispositivo.",
+  "heroSubtitle": "Risoluzione nativa · WebGPU e WASM locali · Zero caricamenti",
+  "homeTitle": "Strumenti locali per immagini e PDF | allmytools.app",
+  "homeMetaDescription": "Utility locali nel browser. Rimuovi sfondi, unisci, comprimi, firma, modifica, oscura, confronta e cifra PDF senza caricamenti.",
+  "searchPlaceholder": "Cerca strumenti…",
+  "privacyBadge": "0 B caricati",
+  "dropzoneTitle": "Trascina un’immagine o un PDF qui, o incolla (Ctrl+V)",
+  "dropzoneSub": "Le immagini aprono Rimuovi sfondo. Un PDF apre qualsiasi studio. Due o più PDF si uniscono o si confrontano.",
+  "ctaChoose": "Seleziona file",
+  "sampleImage": "Prova immagine di esempio",
+  "samplePdf": "Prova PDF di esempio",
+  "languageLabel": "Lingua",
+  "navImageTools": "Strumenti immagine",
+  "navPdfTools": "Strumenti PDF",
+  "footerTagline": "Elaborazione file locale nel browser. Zero caricamenti.",
+  "privacyAudit": "Audit privacy",
+  "privacyArchitecture": "Architettura privacy",
+  "offlineMode": "Modalità offline",
+  "footerImage": "Immagine",
+  "footerOrganize": "Organizza",
+  "footerEdit": "Modifica e revisione",
+  "footerConvert": "Converti",
+  "footerSecurity": "Sicurezza",
+  "allPdfTools": "Tutti gli strumenti PDF",
+  "allImageTools": "Tutti gli strumenti immagine",
+  "studiosStayLocal": "20 studi locali · I file restano nel browser",
+  "howToTitle": "Come funziona {tool} in locale",
+  "edgeCasesTitle": "Dettagli tecnici e casi limite",
+  "faqTitle": "Domande frequenti",
+  "relatedTools": "Strumenti correlati",
+  "useCasePresets": "Preset per caso d’uso",
+  "primaryWorkspaces": "Aree di lavoro principali",
+  "allTools": "Tutti gli strumenti",
+  "quickPresets": "Preset rapidi",
+  "imageToolsLink": "Strumenti immagine →",
+  "pdfToolsLink": "Strumenti PDF →",
+  "pdfHubTitle": "Suite PDF locale offline gratuita | allmytools.app",
+  "pdfHubH1": "Suite PDF completa — strumenti locali, zero caricamenti",
+  "pdfHubDescription": "Unisci, dividi, comprimi, esegui OCR, scansiona, compila moduli, modifica, firma, oscura, confronta, ripara e cifra PDF in locale.",
+  "pdfHubLead": "Studi PDF locali per organizzare, convertire, OCR, moduli e cifratura. I file restano nel browser senza limiti giornalieri.",
+  "imageHubTitle": "Strumenti immagine IA locali gratis | allmytools.app",
+  "imageHubH1": "Studio immagine IA — risoluzione nativa, zero caricamenti",
+  "imageHubDescription": "Rimuovi sfondi in HD nativo con BiRefNet WebGPU, matting dei capelli, sfocatura, contorni, preset passaporto e conversione immagine in PDF.",
+  "imageHubLead": "Rimuovi sfondi in HD nativo con BiRefNet WebGPU, matting dei capelli, sfocatura, contorni, preset passaporto e conversione immagine in PDF.",
+  "continueIn": "Continua in:",
+  "opening": "Apertura…",
+  "cancel": "Annulla",
+  "selectPdf": "Seleziona PDF",
+  "selectImages": "Seleziona immagini",
+  "twoPdfsReady": "2 PDF pronti",
+  "chooseAction": "Scegli un’azione — elaborazione 100% locale nel browser.",
+  "processedLocally": "Scegli qualsiasi studio PDF locale — 0 byte lasciano il dispositivo.",
+  "openFile": "Apri",
+  "selectStudio": "Scegli uno studio",
+  "mergeIntoOne": "Unisci in 1 PDF",
+  "compareSideBySide": "Confronta le differenze affiancate",
+  "batchCompress": "Comprimi entrambi",
+  "batchEncrypt": "Cifra entrambi con AES-256",
+  "openingBackground": "Apertura Rimuovi sfondo…",
+  "openingImageToPdf": "Apertura Immagine in PDF…",
+  "openingPdfToImage": "Apertura PDF in immagine…",
+  "openingMerge": "Apertura Unisci PDF…",
+  "unableToRoute": "Impossibile instradare il file.",
+  "categoryImage": "Immagine",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Organizza e combina",
+  "sectionOptimize": "Ottimizza e ripara",
+  "sectionEdit": "Modifica, firma, oscura e confronta",
+  "sectionConvert": "Converti da e verso PDF",
+  "sectionScan": "Scansione, OCR e moduli",
+  "sectionSecurity": "Sicurezza e cifratura",
+  "toolsCount": "{count} strumenti",
+  "home": "Home",
+  "stepSelectTitle": "Seleziona o trascina il file",
+  "stepSelectBody": "Apri un file dal dispositivo o incollalo dagli appunti. L’elaborazione inizia nel browser senza caricamenti.",
+  "stepProcessTitle": "Esegui {tool} in locale",
+  "stepProcessBody": "Lo studio elabora il file sul dispositivo con WebGPU o WebAssembly. Puoi controllare il risultato prima dell’esportazione.",
+  "stepExportTitle": "Scarica il file finito",
+  "stepExportBody": "Salva il risultato sul dispositivo. Il file originale non lascia il browser.",
+  "edgePrivacyTitle": "I file restano su questo dispositivo",
+  "edgePrivacyBody": "L’elaborazione same-origin mantiene i documenti nella memoria del browser. Non servono account, filigrana o limite giornaliero.",
+  "edgeQualityTitle": "Qualità di output completa",
+  "edgeQualityBody": "Le esportazioni conservano risoluzione nativa e fedeltà del documento. I limiti hardware si applicano solo se il browser non può contenere il file.",
+  "qaFreeQ": "Questo strumento è gratuito a qualità completa?",
+  "qaFreeA": "Sì. L’elaborazione avviene sul dispositivo, senza crediti, filigrane o export HD bloccati.",
+  "qaUploadQ": "I miei file vengono caricati?",
+  "qaUploadA": "No. Gli studi locali tengono ogni byte nel browser. Il badge privacy resta a 0 B caricati.",
+  "qaOfflineQ": "Funziona offline?",
+  "qaOfflineA": "Dopo la prima visita il motore è in cache e lo studio può funzionare senza rete.",
+  "toggleTheme": "Cambia tema chiaro/scuro",
+  "breadcrumbLabel": "Percorso di navigazione",
+  "primaryNav": "Navigazione principale",
+  "reset": "Reimposta",
+  "savedPrefix": "Salvato",
+  "benchTitle": "Motore locale del browser vs servizi cloud",
+  "benchSubtitle": "Specifiche tecniche oggettive — zero caricamenti, nessun limite artificiale",
+  "benchPrivacyLabel": "Caricamento e privacy",
+  "benchPrivacyNote": "Esecuzione strettamente nella memoria del browser via WebGPU / WASM",
+  "benchLimitsLabel": "Limiti giornalieri e batch",
+  "benchLimitsValue": "Illimitati",
+  "benchLimitsNote": "Nessuna quota giornaliera, accesso forzato o filigrana",
+  "benchQualityLabel": "Fedeltà in uscita",
+  "benchQualityValue": "Nativa completa",
+  "benchQualityNote": "Nessuna anteprima bloccata o riduzione artificiale",
+  "benchOfflineLabel": "Offline e collegamento strumenti",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Funziona offline con passaggio diretto tra tutti i 20 studi",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "Rimozione sfondo IA",
+      "tagline": "Ritaglio a risoluzione nativa con WebGPU BiRefNet, matting dei capelli e pennello bordi",
+      "h1": "Rimuovi sfondo immagine"
+    },
+    "pdf-merge": {
+      "name": "Unisci PDF",
+      "tagline": "Riordina le pagine visivamente e conserva i segnalibri",
+      "h1": "Unisci file PDF gratis"
+    },
+    "pdf-split": {
+      "name": "Dividi PDF",
+      "tagline": "Intervalli personalizzati, ogni N pagine o per MB",
+      "h1": "Dividi PDF gratis online"
+    },
+    "pdf-compress": {
+      "name": "Comprimi PDF",
+      "tagline": "QPDF senza perdita e obiettivo KB esatto",
+      "h1": "Comprimi PDF a KB esatti"
+    },
+    "pdf-organize": {
+      "name": "Organizza PDF",
+      "tagline": "Riordina, ruota di 90° ed elimina pagine",
+      "h1": "Organizza, ruota ed elimina pagine PDF"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF in JPG / PNG",
+      "tagline": "Rendering esatto a 72 / 150 / 300 DPI",
+      "h1": "Converti PDF in JPG, PNG e WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG in PDF",
+      "tagline": "Fino a 50 immagini con A4 e auto-EXIF",
+      "h1": "Converti immagini JPG e PNG in PDF"
+    },
+    "pdf-protect": {
+      "name": "Proteggi PDF AES-256",
+      "tagline": "Crittografia PDF 2.0 reale e pulizia XMP",
+      "h1": "Proteggi PDF con password AES-256"
+    },
+    "pdf-unlock": {
+      "name": "Sblocca PDF",
+      "tagline": "Decrittografia locale sicura in RAM",
+      "h1": "Sblocca PDF con password"
+    },
+    "pdf-watermark": {
+      "name": "Filigrana PDF",
+      "tagline": "Testo Unicode, logo PNG e numerazione",
+      "h1": "Aggiungi filigrana e numeri di pagina al PDF"
+    },
+    "pdf-sign": {
+      "name": "Firma PDF",
+      "tagline": "Disegna, digita o scansiona la firma in locale",
+      "h1": "Firma documenti PDF gratis"
+    },
+    "pdf-edit": {
+      "name": "Modifica PDF",
+      "tagline": "Testo, coprente bianco, evidenziazione e moduli",
+      "h1": "Modifica e annota file PDF"
+    },
+    "pdf-crop": {
+      "name": "Ritaglia PDF",
+      "tagline": "Ritaglio visivo e rifilo automatico dei margini",
+      "h1": "Ritaglia pagine e margini PDF"
+    },
+    "pdf-redact": {
+      "name": "Oscura PDF",
+      "tagline": "Rilevamento PII locale e cancellazione pixel irreversibile",
+      "h1": "Oscura e nascondi dati PDF in modo permanente"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF in Markdown e testo",
+      "tagline": "Estrai Markdown, TXT, HTML, JSON e tabelle CSV",
+      "h1": "Converti PDF in Markdown e testo"
+    },
+    "pdf-compare": {
+      "name": "Confronta PDF",
+      "tagline": "Differenze visive per pixel e testo affiancato",
+      "h1": "Confronta due file PDF"
+    },
+    "pdf-repair": {
+      "name": "Ripara e appiattisci PDF",
+      "tagline": "Riparazione QPDF, appiattimento ed editor metadati",
+      "h1": "Ripara, appiattisci e ispeziona PDF"
+    },
+    "scan-to-pdf": {
+      "name": "Scansiona in PDF",
+      "tagline": "Fotocamera e foto in PDF multipagina",
+      "h1": "Scansiona documenti in PDF"
+    },
+    "pdf-forms": {
+      "name": "Moduli PDF",
+      "tagline": "Compila o crea campi interattivi",
+      "h1": "Compila e crea moduli PDF"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "PDF scansionato in testo ricercabile",
+      "h1": "OCR PDF in testo selezionabile"
+    }
+  }
+}

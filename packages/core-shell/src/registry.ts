@@ -6,10 +6,14 @@ import type {
   ToolManifest,
   ToolPreset,
 } from './manifest';
+import { LOCALE_META, SUPPORTED_LOCALES, isLocaleCode } from './locales';
+import { LOCALIZED_SLUGS } from './localized-slugs';
 import { MODEL_MANIFEST } from './model-manifest';
 import { RUNTIME_CHECKSUMS } from './runtime-checksums';
 import { PRESET_DEFINITIONS } from './presets';
 import { buildCanonicalUrl } from './seo';
+
+export { LOCALIZED_SLUGS };
 
 export const TOOL_REGISTRY: ToolManifest[] = [
   {
@@ -1021,142 +1025,6 @@ export const TRUST_PAGES = [
   },
 ];
 
-/** Localized Tier-1 core tool slugs across 6 global languages. */
-export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, Record<string, string>> = {
-  es: {
-    'remove-background': 'quitar-fondo',
-    'merge-pdf': 'unir-pdf',
-    'split-pdf': 'dividir-pdf',
-    'compress-pdf': 'comprimir-pdf',
-    'organize-pdf': 'organizar-pdf',
-    'pdf-to-jpg': 'pdf-a-jpg',
-    'jpg-to-pdf': 'jpg-a-pdf',
-    'protect-pdf': 'proteger-pdf',
-    'unlock-pdf': 'desbloquear-pdf',
-    'watermark-pdf': 'marca-de-agua-pdf',
-    'sign-pdf': 'firmar-pdf',
-    'edit-pdf': 'editar-pdf',
-    'crop-pdf': 'recortar-pdf',
-    'redact-pdf': 'censurar-pdf',
-    'pdf-to-markdown': 'pdf-a-markdown',
-    'compare-pdf': 'comparar-pdf',
-    'repair-pdf': 'reparar-pdf',
-    'scan-to-pdf': 'escanear-a-pdf',
-    'pdf-forms': 'formularios-pdf',
-    'ocr-pdf': 'ocr-pdf',
-  },
-  de: {
-    'remove-background': 'hintergrund-entfernen',
-    'merge-pdf': 'pdf-zusammenfuegen',
-    'split-pdf': 'pdf-teilen',
-    'compress-pdf': 'pdf-komprimieren',
-    'organize-pdf': 'pdf-organisieren',
-    'pdf-to-jpg': 'pdf-in-jpg',
-    'jpg-to-pdf': 'jpg-in-pdf',
-    'protect-pdf': 'pdf-schuetzen',
-    'unlock-pdf': 'pdf-entsperren',
-    'watermark-pdf': 'pdf-wasserzeichen',
-    'sign-pdf': 'pdf-unterschreiben',
-    'edit-pdf': 'pdf-bearbeiten',
-    'crop-pdf': 'pdf-zuschneiden',
-    'redact-pdf': 'pdf-schwaerzen',
-    'pdf-to-markdown': 'pdf-in-markdown',
-    'compare-pdf': 'pdf-vergleichen',
-    'repair-pdf': 'pdf-reparieren',
-    'scan-to-pdf': 'scan-zu-pdf',
-    'pdf-forms': 'pdf-formulare',
-    'ocr-pdf': 'pdf-ocr',
-  },
-  fr: {
-    'remove-background': 'supprimer-fond',
-    'merge-pdf': 'fusionner-pdf',
-    'split-pdf': 'diviser-pdf',
-    'compress-pdf': 'compresser-pdf',
-    'organize-pdf': 'organiser-pdf',
-    'pdf-to-jpg': 'pdf-en-jpg',
-    'jpg-to-pdf': 'jpg-en-pdf',
-    'protect-pdf': 'proteger-pdf',
-    'unlock-pdf': 'deverrouiller-pdf',
-    'watermark-pdf': 'filigrane-pdf',
-    'sign-pdf': 'signer-pdf',
-    'edit-pdf': 'modifier-pdf',
-    'crop-pdf': 'rogner-pdf',
-    'redact-pdf': 'biffer-pdf',
-    'pdf-to-markdown': 'pdf-en-markdown',
-    'compare-pdf': 'comparer-pdf',
-    'repair-pdf': 'reparer-pdf',
-    'scan-to-pdf': 'scanner-en-pdf',
-    'pdf-forms': 'formulaires-pdf',
-    'ocr-pdf': 'ocr-pdf',
-  },
-  pt: {
-    'remove-background': 'remover-fundo',
-    'merge-pdf': 'juntar-pdf',
-    'split-pdf': 'dividir-pdf',
-    'compress-pdf': 'comprimir-pdf',
-    'organize-pdf': 'organizar-pdf',
-    'pdf-to-jpg': 'pdf-para-jpg',
-    'jpg-to-pdf': 'jpg-para-pdf',
-    'protect-pdf': 'proteger-pdf',
-    'unlock-pdf': 'desbloquear-pdf',
-    'watermark-pdf': 'marca-dagua-pdf',
-    'sign-pdf': 'assinar-pdf',
-    'edit-pdf': 'editar-pdf',
-    'crop-pdf': 'cortar-pdf',
-    'redact-pdf': 'ocultar-pdf',
-    'pdf-to-markdown': 'pdf-para-markdown',
-    'compare-pdf': 'comparar-pdf',
-    'repair-pdf': 'reparar-pdf',
-    'scan-to-pdf': 'digitalizar-para-pdf',
-    'pdf-forms': 'formularios-pdf',
-    'ocr-pdf': 'ocr-pdf',
-  },
-  hi: {
-    'remove-background': 'background-remove',
-    'merge-pdf': 'merge-pdf',
-    'split-pdf': 'split-pdf',
-    'compress-pdf': 'compress-pdf',
-    'organize-pdf': 'organize-pdf',
-    'pdf-to-jpg': 'pdf-to-jpg',
-    'jpg-to-pdf': 'jpg-to-pdf',
-    'protect-pdf': 'protect-pdf',
-    'unlock-pdf': 'unlock-pdf',
-    'watermark-pdf': 'watermark-pdf',
-    'sign-pdf': 'sign-pdf',
-    'edit-pdf': 'edit-pdf',
-    'crop-pdf': 'crop-pdf',
-    'redact-pdf': 'redact-pdf',
-    'pdf-to-markdown': 'pdf-to-markdown',
-    'compare-pdf': 'compare-pdf',
-    'repair-pdf': 'repair-pdf',
-    'scan-to-pdf': 'scan-to-pdf',
-    'pdf-forms': 'pdf-forms',
-    'ocr-pdf': 'ocr-pdf',
-  },
-  ja: {
-    'remove-background': 'background-remove',
-    'merge-pdf': 'merge-pdf',
-    'split-pdf': 'split-pdf',
-    'compress-pdf': 'compress-pdf',
-    'organize-pdf': 'organize-pdf',
-    'pdf-to-jpg': 'pdf-to-jpg',
-    'jpg-to-pdf': 'jpg-to-pdf',
-    'protect-pdf': 'protect-pdf',
-    'unlock-pdf': 'unlock-pdf',
-    'watermark-pdf': 'watermark-pdf',
-    'sign-pdf': 'sign-pdf',
-    'edit-pdf': 'edit-pdf',
-    'crop-pdf': 'crop-pdf',
-    'redact-pdf': 'redact-pdf',
-    'pdf-to-markdown': 'pdf-to-markdown',
-    'compare-pdf': 'compare-pdf',
-    'repair-pdf': 'repair-pdf',
-    'scan-to-pdf': 'scan-to-pdf',
-    'pdf-forms': 'pdf-forms',
-    'ocr-pdf': 'ocr-pdf',
-  },
-};
-
 export function getToolById(id: string): ToolManifest | undefined {
   return TOOL_REGISTRY.find((t) => t.id === id);
 }
@@ -1173,20 +1041,63 @@ export function getPresetsForTool(toolId: string): ToolPreset[] {
   return PRESET_DEFINITIONS.filter((p) => p.parentToolId === toolId);
 }
 
+export function getLocalizedSlug(enSlug: string, locale: LocaleCode): string {
+  if (locale === 'en') return enSlug;
+  return LOCALIZED_SLUGS[locale]?.[enSlug] || enSlug;
+}
+
 export function getLocalizedToolPath(enSlug: string, locale: LocaleCode): string {
   if (locale === 'en') return `/${enSlug}`;
-  const localized = LOCALIZED_SLUGS[locale]?.[enSlug] || enSlug;
-  return `/${locale}/${localized}`;
+  return `/${locale}/${getLocalizedSlug(enSlug, locale)}`;
+}
+
+export function getLocalizedHubPath(hubSlug: 'pdf-tools' | 'image-tools' | '', locale: LocaleCode): string {
+  if (!hubSlug) return locale === 'en' ? '/' : `/${locale}`;
+  return getLocalizedToolPath(hubSlug, locale);
+}
+
+export function resolveEnglishSlug(locale: LocaleCode, localizedSlug: string): string | undefined {
+  if (locale === 'en') return localizedSlug;
+  const map = LOCALIZED_SLUGS[locale];
+  if (!map) return undefined;
+  if (map[localizedSlug]) return localizedSlug;
+  return Object.keys(map).find((enSlug) => map[enSlug] === localizedSlug);
+}
+
+export function getLocaleHomePath(locale: LocaleCode): string {
+  return locale === 'en' ? '/' : `/${locale}`;
+}
+
+export function getLocaleSwitchPath(pathname: string, target: LocaleCode): string {
+  const parts = pathname.split('/').filter(Boolean);
+  const current: LocaleCode = parts[0] && isLocaleCode(parts[0]) && parts[0] !== 'en' ? parts[0] : 'en';
+  const rest = current === 'en' ? parts : parts.slice(1);
+  if (rest.length === 0) return getLocaleHomePath(target);
+  const slug = rest[0];
+  const enSlug = resolveEnglishSlug(current, slug) || slug;
+  if (enSlug === 'pdf-tools' || enSlug === 'image-tools' || TOOL_REGISTRY.some((t) => t.slug === enSlug)) {
+    return getLocalizedToolPath(enSlug, target);
+  }
+  const preset = getPresetBySlug(enSlug);
+  if (preset) {
+    if (target === 'en') return `/${preset.slug}`;
+    const parent = getToolById(preset.parentToolId);
+    if (parent) return getLocalizedToolPath(parent.slug, target);
+  }
+  return getLocaleHomePath(target);
+}
+
+function hreflangFor(locale: LocaleCode): string {
+  return LOCALE_META[locale].hreflang;
 }
 
 export function getToolHreflangAlternates(enSlug: string): Array<{ hreflang: string; href: string }> {
   const alts: Array<{ hreflang: string; href: string }> = [
     { hreflang: 'x-default', href: buildCanonicalUrl(`/${enSlug}`) },
-    { hreflang: 'en', href: buildCanonicalUrl(`/${enSlug}`) },
   ];
-  for (const lang of Object.keys(LOCALIZED_SLUGS) as Array<Exclude<LocaleCode, 'en'>>) {
+  for (const lang of SUPPORTED_LOCALES) {
     alts.push({
-      hreflang: lang,
+      hreflang: hreflangFor(lang),
       href: buildCanonicalUrl(getLocalizedToolPath(enSlug, lang)),
     });
   }
@@ -1196,12 +1107,31 @@ export function getToolHreflangAlternates(enSlug: string): Array<{ hreflang: str
 export function getHomeHreflangAlternates(): Array<{ hreflang: string; href: string }> {
   const alts: Array<{ hreflang: string; href: string }> = [
     { hreflang: 'x-default', href: buildCanonicalUrl('/') },
-    { hreflang: 'en', href: buildCanonicalUrl('/') },
   ];
-  for (const lang of Object.keys(LOCALIZED_SLUGS) as Array<Exclude<LocaleCode, 'en'>>) {
-    alts.push({ hreflang: lang, href: buildCanonicalUrl(`/${lang}`) });
+  for (const lang of SUPPORTED_LOCALES) {
+    alts.push({ hreflang: hreflangFor(lang), href: buildCanonicalUrl(getLocaleHomePath(lang)) });
   }
   return alts;
+}
+
+export function getHubHreflangAlternates(hubSlug: 'pdf-tools' | 'image-tools'): Array<{ hreflang: string; href: string }> {
+  const alts: Array<{ hreflang: string; href: string }> = [
+    { hreflang: 'x-default', href: buildCanonicalUrl(`/${hubSlug}`) },
+  ];
+  for (const lang of SUPPORTED_LOCALES) {
+    alts.push({
+      hreflang: hreflangFor(lang),
+      href: buildCanonicalUrl(getLocalizedHubPath(hubSlug, lang)),
+    });
+  }
+  return alts;
+}
+
+export function getLocaleSwitchMap(pathname: string): Record<LocaleCode, string> {
+  return Object.fromEntries(SUPPORTED_LOCALES.map((locale) => [locale, getLocaleSwitchPath(pathname, locale)])) as Record<
+    LocaleCode,
+    string
+  >;
 }
 
 export function getAllCanonicalEnglishRoutes(): RouteDescriptor[] {
@@ -1221,23 +1151,31 @@ export function getAllCanonicalEnglishRoutes(): RouteDescriptor[] {
   return routes;
 }
 
-export function buildCommandPaletteIndex(localePrefix = ''): CommandPaletteItem[] {
+export function buildCommandPaletteIndex(
+  localePrefix = '',
+  labels?: {
+    names?: Record<string, string>;
+    taglines?: Record<string, string>;
+    hubs?: { home?: string; pdf?: string; image?: string };
+    trust?: { privacy?: string; offline?: string };
+  }
+): CommandPaletteItem[] {
   const prefix = localePrefix ? `/${localePrefix}` : '';
   const items: CommandPaletteItem[] = [];
 
   for (const t of TOOL_REGISTRY) {
     items.push({
       id: `tool:${t.id}`,
-      title: t.name,
-      subtitle: t.tagline,
+      title: labels?.names?.[t.slug] || t.name,
+      subtitle: labels?.taglines?.[t.slug] || t.tagline,
       href: localePrefix ? getLocalizedToolPath(t.slug, localePrefix as LocaleCode) : `/${t.slug}`,
       group: 'Tools',
-      keywords: [t.id, t.slug, t.shortName, t.category, ...t.acceptsExt],
+      keywords: [t.id, t.slug, t.shortName, t.category, t.name, ...t.acceptsExt],
       icon: t.icon,
     });
   }
 
-  for (const p of PRESET_DEFINITIONS) {
+  for (const p of localePrefix ? [] : PRESET_DEFINITIONS) {
     const parent = getToolById(p.parentToolId);
     items.push({
       id: `preset:${p.slug}`,
@@ -1253,9 +1191,9 @@ export function buildCommandPaletteIndex(localePrefix = ''): CommandPaletteItem[
   for (const h of HUB_DEFINITIONS) {
     items.push({
       id: `hub:${h.id}`,
-      title: h.name,
-      subtitle: h.path,
-      href: h.id === 'home' ? prefix || '/' : h.path,
+      title: h.id === 'home' ? (labels?.hubs?.home || h.name) : h.id === 'pdf-tools' ? (labels?.hubs?.pdf || h.name) : h.id === 'image-tools' ? (labels?.hubs?.image || h.name) : h.name,
+      subtitle: h.id === 'home' ? (prefix || '/') : localePrefix ? getLocalizedHubPath(h.path.slice(1) as 'pdf-tools' | 'image-tools', localePrefix as LocaleCode) : h.path,
+      href: h.id === 'home' ? prefix || '/' : localePrefix ? getLocalizedHubPath(h.path.slice(1) as 'pdf-tools' | 'image-tools', localePrefix as LocaleCode) : h.path,
       group: 'Hubs',
       keywords: [h.id, h.name, h.category || 'all'],
       icon: h.category === 'image' ? 'cutout' : 'merge',
@@ -1265,7 +1203,7 @@ export function buildCommandPaletteIndex(localePrefix = ''): CommandPaletteItem[
   for (const tr of TRUST_PAGES) {
     items.push({
       id: `trust:${tr.slug}`,
-      title: tr.name,
+      title: tr.slug === 'privacy-architecture' ? (labels?.trust?.privacy || tr.name) : tr.slug === 'offline-mode' ? (labels?.trust?.offline || tr.name) : tr.name,
       subtitle: tr.path,
       href: tr.path,
       group: 'Trust',

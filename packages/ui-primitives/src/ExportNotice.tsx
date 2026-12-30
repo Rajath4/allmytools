@@ -10,6 +10,8 @@ export interface ExportNoticeProps {
  * Calm, verified post-export confirmation bar with exact filename and byte telemetry.
  */
 export function ExportNotice({ fileName, sizeBytes, detail }: ExportNoticeProps) {
+  const savedLabel = (typeof document !== 'undefined' ? document.body?.dataset.amtSaved : '') || 'Saved';
+  const uploadedLabel = (typeof document !== 'undefined' ? document.body?.dataset.amtUploaded : '') || '0 B uploaded';
   return (
     <div
       role="status"
@@ -20,12 +22,12 @@ export function ExportNotice({ fileName, sizeBytes, detail }: ExportNoticeProps)
       <div class="flex min-w-0 items-center gap-2">
         <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-verified" />
         <span class="truncate font-medium">
-          Saved <strong class="font-mono">{fileName}</strong>
+          {savedLabel} <strong class="font-mono">{fileName}</strong>
           {sizeBytes !== undefined ? <span class="font-mono tabular-nums"> ({formatBytes(sizeBytes)})</span> : null}
           {detail ? ` · ${detail}` : ''}
         </span>
       </div>
-      <span class="shrink-0 font-mono text-[11px] font-semibold">0 B uploaded</span>
+      <span class="shrink-0 font-mono text-[11px] font-semibold">{uploadedLabel}</span>
     </div>
   );
 }

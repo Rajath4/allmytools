@@ -17,8 +17,9 @@ export function StudioHeader({
   telemetryLabel,
   telemetryTone = 'ready',
   onReset,
-  resetLabel = 'Reset',
+  resetLabel,
 }: StudioHeaderProps) {
+  const effectiveReset = resetLabel || (typeof document !== 'undefined' ? document.body?.dataset.amtReset : '') || 'Reset';
   return (
     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
       <span class="min-w-0 text-xs font-medium text-ink-muted tabular-nums sm:truncate" title={meta}>
@@ -32,7 +33,7 @@ export function StudioHeader({
             onClick={onReset}
             class="inline-flex min-h-[28px] cursor-pointer items-center rounded-md border border-line-strong bg-surface px-2.5 py-1 text-[11px] font-medium text-ink-2 transition-colors duration-100 hover:border-ink/40 hover:text-ink"
           >
-            {resetLabel}
+            {effectiveReset}
           </button>
         )}
       </div>

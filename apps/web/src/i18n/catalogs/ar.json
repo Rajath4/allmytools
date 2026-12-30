@@ -1,0 +1,211 @@
+{
+  "heroTitle": "أدوات الصور وPDF تبقى على جهازك.",
+  "heroSubtitle": "دقة أصلية · WebGPU وWASM محليان · بدون رفع",
+  "homeTitle": "أدوات صور وPDF محلية مجانية | allmytools.app",
+  "homeMetaDescription": "أدوات متصفح محلية. أزل خلفيات الصور وادمج ملفات PDF واضغطها ووقّعها وحرّرها واحجبها وقارنها وشفّرها دون رفع.",
+  "searchPlaceholder": "ابحث عن أدوات أو إعدادات…",
+  "privacyBadge": "0 بايت مرفوع",
+  "dropzoneTitle": "أسقط صورة أو ملف PDF هنا، أو الصق (Ctrl+V)",
+  "dropzoneSub": "الصور تفتح إزالة الخلفية. ملف PDF واحد يفتح أي استوديو. ملفان أو أكثر يُدمجان أو يُقارنان.",
+  "ctaChoose": "اختيار الملفات",
+  "sampleImage": "تجربة صورة نموذجية",
+  "samplePdf": "تجربة PDF نموذجي",
+  "languageLabel": "اللغة",
+  "navImageTools": "أدوات الصور",
+  "navPdfTools": "أدوات PDF",
+  "footerTagline": "معالجة الملفات محليًا في المتصفح. بدون رفع.",
+  "privacyAudit": "تدقيق الخصوصية",
+  "privacyArchitecture": "بنية الخصوصية",
+  "offlineMode": "وضع عدم الاتصال",
+  "footerImage": "الصور",
+  "footerOrganize": "التنظيم",
+  "footerEdit": "التحرير والمراجعة",
+  "footerConvert": "التحويل",
+  "footerSecurity": "الأمان",
+  "allPdfTools": "كل أدوات PDF",
+  "allImageTools": "كل أدوات الصور",
+  "studiosStayLocal": "20 استوديو محليًا · الملفات تبقى في المتصفح",
+  "howToTitle": "كيف يعمل {tool} محليًا",
+  "edgeCasesTitle": "تفاصيل تقنية وحالات خاصة",
+  "faqTitle": "الأسئلة الشائعة",
+  "relatedTools": "أدوات ذات صلة",
+  "useCasePresets": "إعدادات حسب الاستخدام",
+  "primaryWorkspaces": "مساحات العمل الرئيسية",
+  "allTools": "كل الأدوات",
+  "quickPresets": "إعدادات سريعة",
+  "imageToolsLink": "أدوات الصور ←",
+  "pdfToolsLink": "أدوات PDF ←",
+  "pdfHubTitle": "حزمة PDF محلية دون اتصال | allmytools.app",
+  "pdfHubH1": "حزمة PDF كاملة — أدوات محلية بلا رفع",
+  "pdfHubDescription": "ادمج ملفات PDF وقسّمها واضغطها واستخرج النص وامسح واملأ النماذج وحرّر ووقّع واحجب وقارن وأصلح وشفّر محليًا.",
+  "pdfHubLead": "استوديوهات PDF محلية للتنظيم والتحويل واستخراج النص والنماذج والتشفير. الملفات تبقى في المتصفح بلا حدود يومية.",
+  "imageHubTitle": "أدوات صور بالذكاء الاصطناعي محليًا | allmytools.app",
+  "imageHubH1": "استوديو الصور — دقة أصلية بلا رفع",
+  "imageHubDescription": "أزل الخلفيات بدقة كاملة عبر BiRefNet على WebGPU مع قص الشعر والتمويه والإطار المقصوص وإعدادات الجواز وتحويل الصور إلى PDF.",
+  "imageHubLead": "أزل الخلفيات بدقة كاملة عبر BiRefNet على WebGPU مع قص الشعر والتمويه والإطار المقصوص وإعدادات الجواز وتحويل الصور إلى PDF.",
+  "continueIn": "المتابعة في:",
+  "opening": "جارٍ الفتح…",
+  "cancel": "إلغاء",
+  "selectPdf": "اختيار ملفات PDF",
+  "selectImages": "اختيار الصور",
+  "twoPdfsReady": "ملفان PDF جاهزان",
+  "chooseAction": "اختر إجراءً — تتم المعالجة بالكامل داخل المتصفح.",
+  "processedLocally": "اختر أي استوديو PDF محلي — لا يغادر الجهاز أي بايت.",
+  "openFile": "فتح",
+  "selectStudio": "اختيار استوديو",
+  "mergeIntoOne": "دمج في ملف PDF واحد",
+  "compareSideBySide": "مقارنة الفروقات جنبًا إلى جنب",
+  "batchCompress": "ضغط الملفين",
+  "batchEncrypt": "تشفير الملفين بـ AES-256",
+  "openingBackground": "جارٍ فتح إزالة الخلفية…",
+  "openingImageToPdf": "جارٍ فتح تحويل الصورة إلى PDF…",
+  "openingPdfToImage": "جارٍ فتح تحويل PDF إلى صورة…",
+  "openingMerge": "جارٍ فتح دمج PDF…",
+  "unableToRoute": "تعذر توجيه الملف.",
+  "categoryImage": "صورة",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "التنظيم والدمج",
+  "sectionOptimize": "التحسين والإصلاح",
+  "sectionEdit": "التحرير والتوقيع والحجب والمقارنة",
+  "sectionConvert": "التحويل من PDF وإليه",
+  "sectionScan": "المسح واستخراج النص والنماذج",
+  "sectionSecurity": "الأمان والتشفير",
+  "toolsCount": "{count} أدوات",
+  "home": "الرئيسية",
+  "stepSelectTitle": "اختر الملف أو أسقطه",
+  "stepSelectBody": "افتح ملفًا من جهازك أو الصقه من الحافظة. تبدأ المعالجة في المتصفح دون رفع.",
+  "stepProcessTitle": "شغّل {tool} محليًا",
+  "stepProcessBody": "يعالج الاستوديو الملف على جهازك عبر WebGPU أو WebAssembly. يمكنك مراجعة النتيجة قبل التصدير.",
+  "stepExportTitle": "نزّل الملف النهائي",
+  "stepExportBody": "احفظ الناتج على جهازك. الملف الأصلي لا يغادر المتصفح.",
+  "edgePrivacyTitle": "الملفات تبقى على هذا الجهاز",
+  "edgePrivacyBody": "المعالجة من المصدر نفسه تبقي المستندات في ذاكرة المتصفح. لا حاجة لحساب أو علامة مائية أو حد يومي.",
+  "edgeQualityTitle": "جودة إخراج كاملة",
+  "edgeQualityBody": "يحافظ التصدير على الدقة الأصلية ودقة المستند. تُطبَّق حدود الجهاز فقط عندما يتعذر على المتصفح استيعاب الملف.",
+  "qaFreeQ": "هل هذه الأداة مجانية بالجودة الكاملة؟",
+  "qaFreeA": "نعم. تتم المعالجة على جهازك، لذلك لا توجد أرصدة أو علامات مائية أو تصدير عالي الدقة مقفل.",
+  "qaUploadQ": "هل تُرفع ملفاتي؟",
+  "qaUploadA": "لا. الاستوديوهات المحلية تبقي كل بايت في المتصفح. تبقى شارة الخصوصية عند 0 بايت مرفوع.",
+  "qaOfflineQ": "هل تعمل دون اتصال؟",
+  "qaOfflineA": "بعد أن تخزّن الزيارة الأولى المحرك مؤقتًا، يمكن للاستوديو العمل بلا شبكة.",
+  "toggleTheme": "تبديل المظهر الفاتح/الداكن",
+  "breadcrumbLabel": "مسار التنقل",
+  "primaryNav": "التنقل الرئيسي",
+  "reset": "إعادة تعيين",
+  "savedPrefix": "تم الحفظ",
+  "benchTitle": "المحرك المحلي في المتصفح مقابل الخدمات السحابية",
+  "benchSubtitle": "مواصفات تقنية موضوعية — بدون رفع وبدون قيود مصطنعة",
+  "benchPrivacyLabel": "رفع الملفات والخصوصية",
+  "benchPrivacyNote": "يعمل بالكامل داخل ذاكرة المتصفح عبر WebGPU / WASM",
+  "benchLimitsLabel": "الحدود اليومية والدفعات",
+  "benchLimitsValue": "غير محدود",
+  "benchLimitsNote": "بلا حدود يومية أو تسجيل إلزامي أو علامات مائية",
+  "benchQualityLabel": "دقة المخرجات",
+  "benchQualityValue": "دقة أصلية كاملة",
+  "benchQualityNote": "بلا قيود معاينة مدفوعة أو تقليل قسري للجودة",
+  "benchOfflineLabel": "العمل دون اتصال والربط",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "يعمل دون اتصال مع تمرير مباشر بين جميع الاستوديوهات العشرين",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "إزالة الخلفية بالذكاء الاصطناعي",
+      "tagline": "قص بالدقة الأصلية عبر WebGPU BiRefNet مع معالجة الشعر وفرشاة الحواف",
+      "h1": "إزالة خلفية الصورة"
+    },
+    "pdf-merge": {
+      "name": "دمج PDF",
+      "tagline": "إعادة ترتيب الصفحات بصريًا مع الحفاظ على الإشارات",
+      "h1": "دمج ملفات PDF مجانًا"
+    },
+    "pdf-split": {
+      "name": "تقسيم PDF",
+      "tagline": "نطاقات مخصصة أو كل N صفحات أو حسب الميغابايت",
+      "h1": "تقسيم PDF مجانًا عبر الإنترنت"
+    },
+    "pdf-compress": {
+      "name": "ضغط PDF",
+      "tagline": "ضغط QPDF بلا فقدان وهدف كيلوبايت دقيق",
+      "h1": "ضغط PDF إلى كيلوبايت محدد"
+    },
+    "pdf-organize": {
+      "name": "تنظيم PDF",
+      "tagline": "إعادة ترتيب وتدوير 90° وحذف الصفحات",
+      "h1": "تنظيم صفحات PDF وتدويرها وحذفها"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF إلى JPG / PNG",
+      "tagline": "تصيير دقيق بدقة 72 / 150 / 300 نقطة",
+      "h1": "تحويل PDF إلى JPG وPNG وWebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG إلى PDF",
+      "tagline": "حتى 50 صورة مع A4 وتدوير EXIF التلقائي",
+      "h1": "تحويل صور JPG وPNG إلى PDF"
+    },
+    "pdf-protect": {
+      "name": "حماية PDF AES-256",
+      "tagline": "تشفير PDF 2.0 حقيقي وتنظيف XMP",
+      "h1": "حماية PDF بكلمة مرور AES-256"
+    },
+    "pdf-unlock": {
+      "name": "فتح PDF",
+      "tagline": "فك تشفير محلي آمن في الذاكرة",
+      "h1": "فتح PDF بكلمة المرور"
+    },
+    "pdf-watermark": {
+      "name": "علامة مائية PDF",
+      "tagline": "نص Unicode وشعار PNG وترقيم الصفحات",
+      "h1": "إضافة علامة مائية وأرقام صفحات إلى PDF"
+    },
+    "pdf-sign": {
+      "name": "توقيع PDF",
+      "tagline": "ارسم أو اكتب أو امسح توقيعك محليًا",
+      "h1": "توقيع مستندات PDF مجانًا"
+    },
+    "pdf-edit": {
+      "name": "تحرير PDF",
+      "tagline": "نص وتغطية بيضاء وتمييز ونماذج",
+      "h1": "تحرير ملفات PDF والتعليق عليها"
+    },
+    "pdf-crop": {
+      "name": "قص PDF",
+      "tagline": "قص مرئي وتشذيب تلقائي للهوامش",
+      "h1": "قص صفحات وهوامش PDF"
+    },
+    "pdf-redact": {
+      "name": "حجب PDF",
+      "tagline": "اكتشاف البيانات الشخصية ومسح بكسل غير قابل للعكس",
+      "h1": "حجب بيانات PDF وإخفاؤها نهائيًا"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF إلى Markdown ونص",
+      "tagline": "استخراج Markdown وTXT وHTML وJSON وجداول CSV",
+      "h1": "تحويل PDF إلى Markdown ونص"
+    },
+    "pdf-compare": {
+      "name": "مقارنة PDF",
+      "tagline": "فروقات بصرية بالبكسل ومقارنة نص جنبًا إلى جنب",
+      "h1": "مقارنة ملفي PDF"
+    },
+    "pdf-repair": {
+      "name": "إصلاح وتسطيح PDF",
+      "tagline": "إصلاح QPDF وتسطيح ومحرر بيانات وصفية",
+      "h1": "إصلاح PDF وتسطيحه وفحصه"
+    },
+    "scan-to-pdf": {
+      "name": "مسح إلى PDF",
+      "tagline": "الكاميرا والصور إلى PDF متعدد الصفحات",
+      "h1": "مسح المستندات إلى PDF"
+    },
+    "pdf-forms": {
+      "name": "نماذج PDF",
+      "tagline": "املأ الحقول أو أنشئ حقولًا تفاعلية",
+      "h1": "ملء نماذج PDF وإنشاؤها"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "تحويل PDF الممسوح إلى نص قابل للبحث",
+      "h1": "OCR PDF إلى نص قابل للتحديد"
+    }
+  }
+}

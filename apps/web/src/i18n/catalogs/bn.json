@@ -1,0 +1,211 @@
+{
+  "heroTitle": "ইমেজ ও PDF টুল, যা আপনার ডিভাইসেই থাকে।",
+  "heroSubtitle": "নেটিভ রেজোলিউশন · লোকাল WebGPU ও WASM · আপলোড নেই",
+  "homeTitle": "ফ্রি লোকাল ইমেজ ও PDF টুল | allmytools.app",
+  "homeMetaDescription": "ব্রাউজারে লোকাল টুল। ব্যাকগ্রাউন্ড সরান, PDF মার্জ, কমপ্রেস, সাইন, এডিট, রিড্যাক্ট, তুলনা ও এনক্রিপ্ট করুন — আপলোড ছাড়াই।",
+  "searchPlaceholder": "টুল বা প্রিসেট খুঁজুন…",
+  "privacyBadge": "০ বাইট আপলোড",
+  "dropzoneTitle": "ইমেজ বা PDF এখানে ছাড়ুন, অথবা পেস্ট করুন (Ctrl+V)",
+  "dropzoneSub": "ইমেজ ব্যাকগ্রাউন্ড রিমুভার খোলে। একটি PDF যেকোনো স্টুডিও খোলে। দুই বা তার বেশি PDF মার্জ বা তুলনা হয়।",
+  "ctaChoose": "ফাইল বেছে নিন",
+  "sampleImage": "নমুনা ইমেজ চেষ্টা করুন",
+  "samplePdf": "নমুনা PDF চেষ্টা করুন",
+  "languageLabel": "ভাষা",
+  "navImageTools": "ইমেজ টুল",
+  "navPdfTools": "PDF টুল",
+  "footerTagline": "ব্রাউজারে লোকাল ফাইল প্রসেসিং। আপলোড নেই।",
+  "privacyAudit": "প্রাইভেসি অডিট",
+  "privacyArchitecture": "প্রাইভেসি আর্কিটেকচার",
+  "offlineMode": "অফলাইন মোড",
+  "footerImage": "ইমেজ",
+  "footerOrganize": "সাজান",
+  "footerEdit": "এডিট ও রিভিউ",
+  "footerConvert": "কনভার্ট",
+  "footerSecurity": "নিরাপত্তা",
+  "allPdfTools": "সব PDF টুল",
+  "allImageTools": "সব ইমেজ টুল",
+  "studiosStayLocal": "২০টি লোকাল স্টুডিও · ফাইল ব্রাউজারে থাকে",
+  "howToTitle": "{tool} লোকালভাবে কীভাবে কাজ করে",
+  "edgeCasesTitle": "প্রযুক্তিগত বিবরণ ও বিশেষ ক্ষেত্র",
+  "faqTitle": "সাধারণ প্রশ্ন",
+  "relatedTools": "সম্পর্কিত টুল",
+  "useCasePresets": "ব্যবহার প্রিসেট",
+  "primaryWorkspaces": "প্রধান ওয়ার্কস্পেস",
+  "allTools": "সব টুল",
+  "quickPresets": "দ্রুত প্রিসেট",
+  "imageToolsLink": "ইমেজ টুল →",
+  "pdfToolsLink": "PDF টুল →",
+  "pdfHubTitle": "ফ্রি অফলাইন PDF স্যুট — লোকাল টুল | allmytools.app",
+  "pdfHubH1": "পূর্ণ PDF স্যুট — লোকাল টুল, আপলোড নেই",
+  "pdfHubDescription": "PDF মার্জ, স্প্লিট, কমপ্রেস, OCR, স্ক্যান, ফর্ম, এডিট, সাইন, রিড্যাক্ট, তুলনা, মেরামত ও এনক্রিপ্ট লোকালভাবে করুন।",
+  "pdfHubLead": "সাজানো, কনভার্ট, OCR, ফর্ম ও এনক্রিপশনের লোকাল PDF স্টুডিও। ফাইল ব্রাউজারে থাকে, দৈনিক সীমা নেই।",
+  "imageHubTitle": "ফ্রি লোকাল AI ইমেজ টুল — আপলোড নেই | allmytools.app",
+  "imageHubH1": "AI ইমেজ স্টুডিও — নেটিভ রেজোলিউশন, আপলোড নেই",
+  "imageHubDescription": "BiRefNet WebGPU দিয়ে ফুল HD ব্যাকগ্রাউন্ড সরান, চুলের ম্যাটিং, ব্লার, স্টিকার আউটলাইন, পাসপোর্ট প্রিসেট ও ইমেজ-টু-PDF।",
+  "imageHubLead": "BiRefNet WebGPU দিয়ে ফুল HD ব্যাকগ্রাউন্ড সরান, চুলের ম্যাটিং, ব্লার, স্টিকার আউটলাইন, পাসপোর্ট প্রিসেট ও ইমেজ-টু-PDF।",
+  "continueIn": "এখানে চালিয়ে যান:",
+  "opening": "খোলা হচ্ছে…",
+  "cancel": "বাতিল",
+  "selectPdf": "PDF বেছে নিন",
+  "selectImages": "ইমেজ বেছে নিন",
+  "twoPdfsReady": "২টি PDF প্রস্তুত",
+  "chooseAction": "একটি কাজ বেছে নিন — ব্রাউজারে ১০০% লোকাল প্রসেস।",
+  "processedLocally": "যেকোনো লোকাল PDF স্টুডিও বেছে নিন — ডিভাইস থেকে ০ বাইট বের হয় না।",
+  "openFile": "খুলুন",
+  "selectStudio": "স্টুডিও বেছে নিন",
+  "mergeIntoOne": "১টি PDF-এ মার্জ করুন",
+  "compareSideBySide": "পাশাপাশি পার্থক্য তুলনা করুন",
+  "batchCompress": "দুটোই কমপ্রেস করুন",
+  "batchEncrypt": "দুটোই AES-256 এনক্রিপ্ট করুন",
+  "openingBackground": "ব্যাকগ্রাউন্ড রিমুভার খোলা হচ্ছে…",
+  "openingImageToPdf": "ইমেজ থেকে PDF খোলা হচ্ছে…",
+  "openingPdfToImage": "PDF থেকে ইমেজ খোলা হচ্ছে…",
+  "openingMerge": "PDF মার্জ খোলা হচ্ছে…",
+  "unableToRoute": "ফাইল রাউট করা যায়নি।",
+  "categoryImage": "ইমেজ",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "সাজান ও একত্র করুন",
+  "sectionOptimize": "অপ্টিমাইজ ও মেরামত",
+  "sectionEdit": "এডিট, সাইন, রিড্যাক্ট ও তুলনা",
+  "sectionConvert": "PDF থেকে ও PDF-এ কনভার্ট",
+  "sectionScan": "স্ক্যান, OCR ও ফর্ম",
+  "sectionSecurity": "নিরাপত্তা ও এনক্রিপশন",
+  "toolsCount": "{count}টি টুল",
+  "home": "হোম",
+  "stepSelectTitle": "ফাইল বেছে নিন বা ছাড়ুন",
+  "stepSelectBody": "ডিভাইস থেকে ফাইল খুলুন বা ক্লিপবোর্ড থেকে পেস্ট করুন। প্রসেস ব্রাউজারে শুরু হয়, আপলোড হয় না।",
+  "stepProcessTitle": "{tool} লোকাল চালান",
+  "stepProcessBody": "স্টুডিও WebGPU বা WebAssembly দিয়ে আপনার ডিভাইসে ফাইল প্রসেস করে। এক্সপোর্টের আগে ফল দেখতে পারেন।",
+  "stepExportTitle": "শেষ ফাইল ডাউনলোড করুন",
+  "stepExportBody": "আউটপুট ডিভাইসে সেভ করুন। মূল ফাইল ব্রাউজার ছাড়ে না।",
+  "edgePrivacyTitle": "ফাইল এই ডিভাইসেই থাকে",
+  "edgePrivacyBody": "সেম-অরিজিন প্রসেসিং নথি ব্রাউজার মেমোরিতে রাখে। অ্যাকাউন্ট, ওয়াটারমার্ক বা দৈনিক সীমা লাগে না।",
+  "edgeQualityTitle": "পূর্ণ আউটপুট মান",
+  "edgeQualityBody": "এক্সপোর্ট নেটিভ রেজোলিউশন ও নথির নির্ভুলতা রাখে। হার্ডওয়্যার সীমা তখনই লাগে যখন ব্রাউজার ফাইল ধরে রাখতে পারে না।",
+  "qaFreeQ": "এই টুল কি পূর্ণ মানে ফ্রি?",
+  "qaFreeA": "হ্যাঁ। প্রসেস আপনার ডিভাইসে চলে, তাই ক্রেডিট, ওয়াটারমার্ক বা লক করা HD এক্সপোর্ট নেই।",
+  "qaUploadQ": "আমার ফাইল কি আপলোড হয়?",
+  "qaUploadA": "না। লোকাল স্টুডিও প্রতিটি বাইট ব্রাউজারে রাখে। প্রাইভেসি ব্যাজ ০ বাইট আপলোডে থাকে।",
+  "qaOfflineQ": "এটি কি অফলাইনে কাজ করে?",
+  "qaOfflineA": "প্রথম ভিজিটের পর ইঞ্জিন ক্যাশ হয় এবং স্টুডিও নেটওয়ার্ক ছাড়া চলতে পারে।",
+  "toggleTheme": "লাইট/ডার্ক থিম বদলান",
+  "breadcrumbLabel": "ব্রেডক্রাম্ব",
+  "primaryNav": "প্রধান নেভিগেশন",
+  "reset": "রিসেট",
+  "savedPrefix": "সংরক্ষিত",
+  "benchTitle": "লোকাল ব্রাউজার ইঞ্জিন বনাম ক্লাউড সেবা",
+  "benchSubtitle": "বস্তুনিষ্ঠ প্রযুক্তিগত বৈশিষ্ট্য — কোনো আপলোড ও কৃত্রিম সীমা নেই",
+  "benchPrivacyLabel": "ফাইল আপলোড ও গোপনীয়তা",
+  "benchPrivacyNote": "WebGPU / WASM-এর মাধ্যমে সম্পূর্ণ ব্রাউজার মেমরিতে চলে",
+  "benchLimitsLabel": "দৈনিক কাজ ও ব্যাচ সীমা",
+  "benchLimitsValue": "সীমাহীন",
+  "benchLimitsNote": "কোনো দৈনিক কোটা, লগইন বাধা বা ওয়াটারমার্ক নেই",
+  "benchQualityLabel": "আউটপুট মান",
+  "benchQualityValue": "সম্পূর্ণ মূল রেজোলিউশন",
+  "benchQualityNote": "কোনো প্রিভিউ পেওয়াল বা কৃত্রিম মান কমানো নেই",
+  "benchOfflineLabel": "অফলাইন ও টুল চেইন",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "অফলাইনে চলে এবং ২০টি স্টুডিওর মধ্যে সরাসরি হস্তান্তর করে",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "AI ব্যাকগ্রাউন্ড রিমুভার",
+      "tagline": "WebGPU BiRefNet দিয়ে নেটিভ রেজোলিউশন কাটআউট, চুলের ম্যাটিং ও এজ ব্রাশ",
+      "h1": "ইমেজ ব্যাকগ্রাউন্ড সরান"
+    },
+    "pdf-merge": {
+      "name": "PDF মার্জ",
+      "tagline": "ভিজ্যুয়াল পেজ সাজানো ও বুকমার্ক রাখা",
+      "h1": "PDF ফাইল ফ্রি মার্জ"
+    },
+    "pdf-split": {
+      "name": "PDF স্প্লিট",
+      "tagline": "কাস্টম রেঞ্জ, প্রতি N পেজ বা MB",
+      "h1": "PDF ফ্রি অনলাইন স্প্লিট"
+    },
+    "pdf-compress": {
+      "name": "PDF কমপ্রেস",
+      "tagline": "লসলেস QPDF ও সঠিক KB লক্ষ্য",
+      "h1": "PDF সঠিক KB-তে কমপ্রেস"
+    },
+    "pdf-organize": {
+      "name": "PDF সাজান",
+      "tagline": "সাজানো, ৯০° ঘোরানো ও পেজ মুছে ফেলা",
+      "h1": "PDF পেজ সাজান, ঘোরান ও মুছুন"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF থেকে JPG / PNG",
+      "tagline": "৭২ / ১৫০ / ৩০০ DPI সঠিক রেন্ডার",
+      "h1": "PDF কে JPG, PNG ও WebP-তে বদলান"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG থেকে PDF",
+      "tagline": "A4 ও অটো-EXIF সহ ৫০টি পর্যন্ত ইমেজ",
+      "h1": "JPG ও PNG ইমেজ PDF-এ বদলান"
+    },
+    "pdf-protect": {
+      "name": "PDF সুরক্ষা AES-256",
+      "tagline": "আসল PDF ২.০ এনক্রিপশন ও XMP পরিষ্কার",
+      "h1": "AES-256 পাসওয়ার্ডে PDF সুরক্ষা"
+    },
+    "pdf-unlock": {
+      "name": "PDF আনলক",
+      "tagline": "RAM-এ নিরাপদ লোকাল ডিক্রিপশন",
+      "h1": "পাসওয়ার্ড দিয়ে PDF আনলক"
+    },
+    "pdf-watermark": {
+      "name": "PDF ওয়াটারমার্ক",
+      "tagline": "ইউনিকোড টেক্সট, PNG লোগো ও পেজ নম্বর",
+      "h1": "PDF-এ ওয়াটারমার্ক ও পেজ নম্বর যোগ করুন"
+    },
+    "pdf-sign": {
+      "name": "PDF সাইন",
+      "tagline": "লোকালভাবে স্বাক্ষর আঁকুন, টাইপ বা স্ক্যান করুন",
+      "h1": "PDF নথি ফ্রি সাইন"
+    },
+    "pdf-edit": {
+      "name": "PDF এডিট",
+      "tagline": "টেক্সট, হোয়াইটআউট, হাইলাইট ও ফর্ম",
+      "h1": "PDF ফাইল এডিট ও অ্যানোটেট"
+    },
+    "pdf-crop": {
+      "name": "PDF ক্রপ",
+      "tagline": "ভিজ্যুয়াল ক্রপ ও অটো মার্জিন ট্রিম",
+      "h1": "PDF পেজ ও মার্জিন ক্রপ"
+    },
+    "pdf-redact": {
+      "name": "PDF রিড্যাক্ট",
+      "tagline": "লোকাল PII শনাক্ত ও অপরিবর্তনীয় পিক্সেল মুছে ফেলা",
+      "h1": "PDF-এর ডেটা স্থায়ীভাবে রিড্যাক্ট ও লুকান"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF থেকে Markdown ও টেক্সট",
+      "tagline": "Markdown, TXT, HTML, JSON ও CSV টেবিল বের করা",
+      "h1": "PDF কে Markdown ও টেক্সটে বদলান"
+    },
+    "pdf-compare": {
+      "name": "PDF তুলনা",
+      "tagline": "পিক্সেল ভিজ্যুয়াল পার্থক্য ও পাশাপাশি টেক্সট",
+      "h1": "দুটি PDF ফাইল তুলনা"
+    },
+    "pdf-repair": {
+      "name": "PDF মেরামত ও ফ্ল্যাটেন",
+      "tagline": "QPDF মেরামত, ফ্ল্যাটেন ও মেটাডেটা এডিটর",
+      "h1": "PDF মেরামত, ফ্ল্যাটেন ও পরীক্ষা"
+    },
+    "scan-to-pdf": {
+      "name": "স্ক্যান থেকে PDF",
+      "tagline": "ক্যামেরা ও ছবি থেকে বহুপৃষ্ঠার PDF",
+      "h1": "নথি স্ক্যান করে PDF"
+    },
+    "pdf-forms": {
+      "name": "PDF ফর্ম",
+      "tagline": "ইন্টারঅ্যাকটিভ ফিল্ড পূরণ বা তৈরি",
+      "h1": "PDF ফর্ম পূরণ ও তৈরি"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "স্ক্যান PDF থেকে খোঁজারযোগ্য টেক্সট",
+      "h1": "OCR PDF থেকে নির্বাচনযোগ্য টেক্সট"
+    }
+  }
+}

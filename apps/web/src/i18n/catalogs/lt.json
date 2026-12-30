@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Vaizdų ir PDF įrankiai, liekantys jūsų įrenginyje.",
+  "heroSubtitle": "Originali raiška · Vietinis WebGPU ir WASM · Be įkėlimo",
+  "homeTitle": "Nemokami vietiniai vaizdų ir PDF įrankiai | allmytools.app",
+  "homeMetaDescription": "Vietiniai naršyklės įrankiai. Šalinkite foną, junkite, glaudinkite, pasirašykite, redaguokite, užtušuokite, lyginkite ir šifruokite PDF be įkėlimo.",
+  "searchPlaceholder": "Ieškoti įrankių…",
+  "privacyBadge": "0 B įkelta",
+  "dropzoneTitle": "Vilkite vaizdą ar PDF čia arba įklijuokite (Ctrl+V)",
+  "dropzoneSub": "Vaizdai atidaro Fono šalinimą. Vienas PDF atidaro bet kurią studiją. Du ar daugiau PDF sujungiami arba lyginami.",
+  "ctaChoose": "Pasirinkti failus",
+  "sampleImage": "Išbandyti pavyzdinį vaizdą",
+  "samplePdf": "Išbandyti pavyzdinį PDF",
+  "languageLabel": "Kalba",
+  "navImageTools": "Vaizdų įrankiai",
+  "navPdfTools": "PDF įrankiai",
+  "footerTagline": "Vietinis failų apdorojimas naršyklėje. Be įkėlimo.",
+  "privacyAudit": "Privatumo auditas",
+  "privacyArchitecture": "Privatumo architektūra",
+  "offlineMode": "Režimas neprisijungus",
+  "footerImage": "Vaizdas",
+  "footerOrganize": "Tvarkymas",
+  "footerEdit": "Redagavimas ir peržiūra",
+  "footerConvert": "Konvertavimas",
+  "footerSecurity": "Saugumas",
+  "allPdfTools": "Visi PDF įrankiai",
+  "allImageTools": "Visi vaizdų įrankiai",
+  "studiosStayLocal": "20 vietinių studijų · Failai lieka naršyklėje",
+  "howToTitle": "Kaip {tool} veikia vietiškai",
+  "edgeCasesTitle": "Techninė informacija ir išimtys",
+  "faqTitle": "Dažniausi klausimai",
+  "relatedTools": "Susiję įrankiai",
+  "useCasePresets": "Naudojimo šablonai",
+  "primaryWorkspaces": "Pagrindinės darbo sritys",
+  "allTools": "Visi įrankiai",
+  "quickPresets": "Greitieji šablonai",
+  "imageToolsLink": "Vaizdų įrankiai →",
+  "pdfToolsLink": "PDF įrankiai →",
+  "pdfHubTitle": "Nemokamas PDF rinkinys neprisijungus | allmytools.app",
+  "pdfHubH1": "Visas PDF rinkinys — vietiniai įrankiai, be įkėlimo",
+  "pdfHubDescription": "Vietiškai junkite, dalinkite, glaudinkite, atlikite OCR, skenuokite, pildykite formas, redaguokite, pasirašykite, užtušuokite ir šifruokite PDF.",
+  "pdfHubLead": "Vietinės PDF studijos tvarkymui, konvertavimui, OCR, formoms ir šifravimui. Failai lieka naršyklėje be dienos apribojimų.",
+  "imageHubTitle": "Nemokami vietiniai DI vaizdų įrankiai | allmytools.app",
+  "imageHubH1": "DI vaizdų studija — originali raiška, be įkėlimo",
+  "imageHubDescription": "Šalinkite foną pilna HD raiška su BiRefNet WebGPU, plaukų kirpimu, suliejimu, lipdukų kontūrais, paso šablonais ir vaizdų į PDF konvertavimu.",
+  "imageHubLead": "Šalinkite foną pilna HD raiška su BiRefNet WebGPU, plaukų kirpimu, suliejimu, lipdukų kontūrais, paso šablonais ir vaizdų į PDF konvertavimu.",
+  "continueIn": "Tęsti su:",
+  "opening": "Atidaroma…",
+  "cancel": "Atšaukti",
+  "selectPdf": "Pasirinkti PDF",
+  "selectImages": "Pasirinkti vaizdus",
+  "twoPdfsReady": "Paruošti 2 PDF",
+  "chooseAction": "Pasirinkite veiksmą — apdorojama 100 % vietiškai naršyklėje.",
+  "processedLocally": "Pasirinkite bet kurią vietinę PDF studiją — nė vienas baitas neišeina iš įrenginio.",
+  "openFile": "Atidaryti",
+  "selectStudio": "Pasirinkti studiją",
+  "mergeIntoOne": "Sujungti į 1 PDF",
+  "compareSideBySide": "Palyginti skirtumus greta",
+  "batchCompress": "Suspausti abu",
+  "batchEncrypt": "Užšifruoti abu AES-256",
+  "openingBackground": "Atidaromas Fono šalinimas…",
+  "openingImageToPdf": "Atidaromas Vaizdas į PDF…",
+  "openingPdfToImage": "Atidaromas PDF į vaizdą…",
+  "openingMerge": "Atidaromas PDF sujungimas…",
+  "unableToRoute": "Nepavyko nukreipti failo.",
+  "categoryImage": "Vaizdas",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Tvarkymas ir jungimas",
+  "sectionOptimize": "Optimizavimas ir taisymas",
+  "sectionEdit": "Redagavimas, pasirašymas, užtušavimas ir palyginimas",
+  "sectionConvert": "Konvertavimas iš ir į PDF",
+  "sectionScan": "Skenavimas, OCR ir formos",
+  "sectionSecurity": "Saugumas ir šifravimas",
+  "toolsCount": "{count} įrankių",
+  "home": "Pradžia",
+  "stepSelectTitle": "Pasirinkite arba vilkite failą",
+  "stepSelectBody": "Atidarykite failą iš įrenginio arba įklijuokite iš iškarpinės. Apdorojimas prasideda naršyklėje be įkėlimo.",
+  "stepProcessTitle": "Paleiskite {tool} vietiškai",
+  "stepProcessBody": "Studija apdoroja failą jūsų įrenginyje su WebGPU arba WebAssembly. Prieš eksportuodami galite peržiūrėti rezultatą.",
+  "stepExportTitle": "Atsisiųskite gatavą failą",
+  "stepExportBody": "Išsaugokite rezultatą įrenginyje. Originalus failas niekada neišeina iš naršyklės.",
+  "edgePrivacyTitle": "Failai lieka šiame įrenginyje",
+  "edgePrivacyBody": "Tos pačios kilmės apdorojimas laiko dokumentus naršyklės atmintyje. Nereikia paskyros, vandens ženklų ar dienos limitų.",
+  "edgeQualityTitle": "Visa išvesties kokybė",
+  "edgeQualityBody": "Eksportuojant išsaugoma originali raiška ir dokumento tikslumas. Aparatiniai ribojimai taikomi tik kai naršyklė negali išlaikyti failo.",
+  "qaFreeQ": "Ar šis įrankis nemokamas pilna kokybe?",
+  "qaFreeA": "Taip. Apdorojimas vyksta jūsų įrenginyje, todėl nėra kreditų, vandens ženklų ar užrakinto HD eksporto.",
+  "qaUploadQ": "Ar mano failai įkeliami?",
+  "qaUploadA": "Ne. Vietinės studijos laiko kiekvieną baitą naršyklėje. Privatumo ženklelis išlieka 0 B įkelta.",
+  "qaOfflineQ": "Ar veikia neprisijungus?",
+  "qaOfflineA": "Po pirmo apsilankymo variklis išsaugomas talpykloje ir studija veikia be interneto ryšio.",
+  "toggleTheme": "Perjungti šviesią/tamsią temą",
+  "breadcrumbLabel": "Naršymo kelias",
+  "primaryNav": "Pagrindinė navigacija",
+  "reset": "Atstatyti",
+  "savedPrefix": "Išsaugota",
+  "benchTitle": "Vietinis naršyklės variklis ir debesijos paslaugos",
+  "benchSubtitle": "Objektyvios techninės specifikacijos — be įkėlimo ir dirbtinių ribojimų",
+  "benchPrivacyLabel": "Failų įkėlimas ir privatumas",
+  "benchPrivacyNote": "Veikia tik naršyklės atmintyje per WebGPU / WASM",
+  "benchLimitsLabel": "Dienos ir paketų ribos",
+  "benchLimitsValue": "Neribota",
+  "benchLimitsNote": "Jokių dienos kvotų, privalomo prisijungimo ar vandens ženklų",
+  "benchQualityLabel": "Išvesties kokybė",
+  "benchQualityValue": "Pilna originali raiška",
+  "benchQualityNote": "Jokių mokamų peržiūrų ar dirbtinio mažinimo",
+  "benchOfflineLabel": "Neprisijungus ir įrankių grandinė",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Veikia neprisijungus su tiesioginiu perdavimu tarp visų 20 studijų",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "DI fono šalinimas",
+      "tagline": "Originalios raiškos iškarpa su WebGPU BiRefNet, plaukais ir kraštų teptuku",
+      "h1": "Pašalinti vaizdo foną"
+    },
+    "pdf-merge": {
+      "name": "Sujungti PDF",
+      "tagline": "Vizualus puslapių rikiavimas išsaugant žymes",
+      "h1": "Sujungti PDF failus"
+    },
+    "pdf-split": {
+      "name": "Padalinti PDF",
+      "tagline": "Pasirinkti intervalai, kas N puslapių ar pagal MB",
+      "h1": "Padalinti PDF dokumentą"
+    },
+    "pdf-compress": {
+      "name": "Suspausti PDF",
+      "tagline": "Nenuostolingas QPDF ir tikslus KB limitas",
+      "h1": "Suspausti PDF iki tikslaus KB dydžio"
+    },
+    "pdf-organize": {
+      "name": "Tvarkyti PDF",
+      "tagline": "Rikiavimas, sukimas 90° ir puslapių šalinimas",
+      "h1": "Tvarkyti, sukti ir trinti PDF puslapius"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF į JPG / PNG",
+      "tagline": "Tikslus 72 / 150 / 300 DPI atvaizdavimas",
+      "h1": "Konvertuoti PDF į JPG, PNG ir WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG į PDF",
+      "tagline": "Iki 50 vaizdų su A4 ir automatiniu EXIF",
+      "h1": "Konvertuoti JPG ir PNG vaizdus į PDF"
+    },
+    "pdf-protect": {
+      "name": "Apsaugoti PDF AES-256",
+      "tagline": "Tikras PDF 2.0 šifravimas ir XMP valymas",
+      "h1": "Apsaugoti PDF AES-256 slaptažodžiu"
+    },
+    "pdf-unlock": {
+      "name": "Atrakinti PDF",
+      "tagline": "Saugus vietinis iššifravimas RAM atmintyje",
+      "h1": "Atrakinti PDF su slaptažodžiu"
+    },
+    "pdf-watermark": {
+      "name": "PDF vandens ženklas",
+      "tagline": "Unicode tekstas, PNG logotipas ir puslapių numeriai",
+      "h1": "Pridėti vandens ženklą ir puslapių numerius PDF"
+    },
+    "pdf-sign": {
+      "name": "Pasirašyti PDF",
+      "tagline": "Pieškite, įveskite arba nuskenuokite parašą vietiškai",
+      "h1": "Pasirašyti PDF dokumentus elektroniniu parašu"
+    },
+    "pdf-edit": {
+      "name": "Redaguoti PDF",
+      "tagline": "Tekstas, uždengimas, paryškinimas ir formos",
+      "h1": "Redaguoti ir komentuoti PDF failus"
+    },
+    "pdf-crop": {
+      "name": "Apkarpyti PDF",
+      "tagline": "Vizualus apkarpymas ir automatinis paraščių kirpimas",
+      "h1": "Apkarpyti PDF puslapius ir paraštes"
+    },
+    "pdf-redact": {
+      "name": "Užtušuoti PDF",
+      "tagline": "Vietinis asmens duomenų aptikimas ir negrįžtamas pikselių trynimas",
+      "h1": "Negrįžtamai užtušuoti duomenis PDF faile"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF į Markdown ir tekstą",
+      "tagline": "Išgaukite Markdown, TXT, HTML, JSON ir CSV lenteles",
+      "h1": "Konvertuoti PDF į Markdown ir tekstą"
+    },
+    "pdf-compare": {
+      "name": "Palyginti PDF",
+      "tagline": "Vizualūs pikselių skirtumai ir tekstas greta",
+      "h1": "Palyginti du PDF dokumentus"
+    },
+    "pdf-repair": {
+      "name": "Pataisyti ir sulieti PDF",
+      "tagline": "QPDF taisymas, suliejimas ir metaduomenų redaktorius",
+      "h1": "Pataisyti, sulieti ir patikrinti PDF"
+    },
+    "scan-to-pdf": {
+      "name": "Skenuoti į PDF",
+      "tagline": "Kamera ir nuotraukos į kelių puslapių PDF",
+      "h1": "Skenuoti dokumentus į PDF"
+    },
+    "pdf-forms": {
+      "name": "PDF formos",
+      "tagline": "Užpildykite arba kurkite interaktyvius laukus",
+      "h1": "Pildyti ir kurti PDF formas"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "Nuskenuotas PDF į ieškomą tekstą",
+      "h1": "OCR PDF į ieškomą tekstą"
+    }
+  }
+}

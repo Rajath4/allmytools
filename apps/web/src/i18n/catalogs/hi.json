@@ -1,0 +1,211 @@
+{
+  "heroTitle": "इमेज और PDF टूल, जो आपके डिवाइस पर रहते हैं।",
+  "heroSubtitle": "मूल रिज़ॉल्यूशन · लोकल WebGPU और WASM · शून्य अपलोड",
+  "homeTitle": "लोकल इमेज और PDF टूल | allmytools.app",
+  "homeMetaDescription": "ब्राउज़र में लोकल टूल। बैकग्राउंड हटाएं, PDF मर्ज, कंप्रेस, साइन, एडिट, रेडैक्ट, तुलना और एन्क्रिप्ट करें — बिना अपलोड के।",
+  "searchPlaceholder": "टूल या प्रीसेट खोजें…",
+  "privacyBadge": "0 बाइट अपलोड",
+  "dropzoneTitle": "इमेज या PDF यहाँ छोड़ें, या पेस्ट करें (Ctrl+V)",
+  "dropzoneSub": "इमेज बैकग्राउंड रिमूवर खोलती हैं। एक PDF कोई भी स्टूडियो खोलता है। दो या अधिक PDF मर्ज या तुलना होते हैं।",
+  "ctaChoose": "फ़ाइलें चुनें",
+  "sampleImage": "सैंपल इमेज आज़माएं",
+  "samplePdf": "सैंपल PDF आज़माएं",
+  "languageLabel": "भाषा",
+  "navImageTools": "इमेज टूल",
+  "navPdfTools": "PDF टूल",
+  "footerTagline": "ब्राउज़र में लोकल फ़ाइल प्रोसेसिंग। शून्य अपलोड।",
+  "privacyAudit": "प्राइवेसी ऑडिट",
+  "privacyArchitecture": "प्राइवेसी आर्किटेक्चर",
+  "offlineMode": "ऑफ़लाइन मोड",
+  "footerImage": "इमेज",
+  "footerOrganize": "व्यवस्थित करें",
+  "footerEdit": "संपादित और समीक्षा",
+  "footerConvert": "कनवर्ट",
+  "footerSecurity": "सुरक्षा",
+  "allPdfTools": "सभी PDF टूल",
+  "allImageTools": "सभी इमेज टूल",
+  "studiosStayLocal": "20 लोकल स्टूडियो · फ़ाइलें ब्राउज़र में रहती हैं",
+  "howToTitle": "{tool} लोकल रूप से कैसे काम करता है",
+  "edgeCasesTitle": "तकनीकी विवरण और विशेष स्थितियाँ",
+  "faqTitle": "अक्सर पूछे जाने वाले प्रश्न",
+  "relatedTools": "संबंधित टूल",
+  "useCasePresets": "उपयोग प्रीसेट",
+  "primaryWorkspaces": "मुख्य वर्कस्पेस",
+  "allTools": "सभी टूल",
+  "quickPresets": "त्वरित प्रीसेट",
+  "imageToolsLink": "इमेज टूल →",
+  "pdfToolsLink": "PDF टूल →",
+  "pdfHubTitle": "मुफ़्त ऑफ़लाइन PDF सूट — लोकल टूल | allmytools.app",
+  "pdfHubH1": "पूरा PDF सूट — लोकल टूल, शून्य अपलोड",
+  "pdfHubDescription": "PDF मर्ज, स्प्लिट, कंप्रेस, OCR, स्कैन, फ़ॉर्म, एडिट, साइन, रेडैक्ट, तुलना, रिपेयर और एन्क्रिप्ट लोकल रूप से करें।",
+  "pdfHubLead": "व्यवस्थित करने, कनवर्ट, OCR, फ़ॉर्म और एन्क्रिप्शन के लोकल PDF स्टूडियो। फ़ाइलें ब्राउज़र में रहती हैं, कोई दैनिक सीमा नहीं।",
+  "imageHubTitle": "मुफ़्त लोकल AI इमेज टूल — बिना अपलोड | allmytools.app",
+  "imageHubH1": "AI इमेज स्टूडियो — मूल रिज़ॉल्यूशन, शून्य अपलोड",
+  "imageHubDescription": "BiRefNet WebGPU से फुल HD बैकग्राउंड हटाएं, हेयर मैटिंग, ब्लर, स्टिकर आउटलाइन, पासपोर्ट प्रीसेट और इमेज-टू-PDF।",
+  "imageHubLead": "BiRefNet WebGPU से फुल HD बैकग्राउंड हटाएं, हेयर मैटिंग, ब्लर, स्टिकर आउटलाइन, पासपोर्ट प्रीसेट और इमेज-टू-PDF।",
+  "continueIn": "इसमें जारी रखें:",
+  "opening": "खोला जा रहा है…",
+  "cancel": "रद्द करें",
+  "selectPdf": "PDF चुनें",
+  "selectImages": "इमेज चुनें",
+  "twoPdfsReady": "2 PDF तैयार",
+  "chooseAction": "कार्रवाई चुनें — 100% ब्राउज़र में लोकल प्रोसेस।",
+  "processedLocally": "कोई भी लोकल PDF स्टूडियो चुनें — डिवाइस से 0 बाइट बाहर नहीं जाते।",
+  "openFile": "खोलें",
+  "selectStudio": "स्टूडियो चुनें",
+  "mergeIntoOne": "1 PDF में मर्ज करें",
+  "compareSideBySide": "अगल-बगल अंतर तुलना करें",
+  "batchCompress": "दोनों कंप्रेस करें",
+  "batchEncrypt": "दोनों को AES-256 से एन्क्रिप्ट करें",
+  "openingBackground": "बैकग्राउंड रिमूवर खोला जा रहा है…",
+  "openingImageToPdf": "इमेज से PDF खोला जा रहा है…",
+  "openingPdfToImage": "PDF से इमेज खोला जा रहा है…",
+  "openingMerge": "PDF मर्ज खोला जा रहा है…",
+  "unableToRoute": "फ़ाइल रूट नहीं हो सकी।",
+  "categoryImage": "इमेज",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "व्यवस्थित और संयोजित करें",
+  "sectionOptimize": "ऑप्टिमाइज़ और रिपेयर",
+  "sectionEdit": "एडिट, साइन, रेडैक्ट और तुलना",
+  "sectionConvert": "PDF से और PDF में कनवर्ट",
+  "sectionScan": "स्कैन, OCR और फ़ॉर्म",
+  "sectionSecurity": "सुरक्षा और एन्क्रिप्शन",
+  "toolsCount": "{count} टूल",
+  "home": "होम",
+  "stepSelectTitle": "फ़ाइल चुनें या छोड़ें",
+  "stepSelectBody": "डिवाइस से फ़ाइल खोलें या क्लिपबोर्ड से पेस्ट करें। प्रोसेस ब्राउज़र में शुरू होती है, बिना अपलोड के।",
+  "stepProcessTitle": "{tool} लोकल चलाएँ",
+  "stepProcessBody": "स्टूडियो WebGPU या WebAssembly से आपके डिवाइस पर फ़ाइल प्रोसेस करता है। एक्सपोर्ट से पहले परिणाम देख सकते हैं।",
+  "stepExportTitle": "तैयार फ़ाइल डाउनलोड करें",
+  "stepExportBody": "आउटपुट डिवाइस पर सहेजें। मूल फ़ाइल ब्राउज़र से बाहर नहीं जाती।",
+  "edgePrivacyTitle": "फ़ाइलें इसी डिवाइस पर रहती हैं",
+  "edgePrivacyBody": "सेम-ओरिजिन प्रोसेसिंग दस्तावेज़ों को ब्राउज़र मेमोरी में रखती है। खाता, वॉटरमार्क या दैनिक सीमा नहीं चाहिए।",
+  "edgeQualityTitle": "पूरी आउटपुट गुणवत्ता",
+  "edgeQualityBody": "एक्सपोर्ट मूल रिज़ॉल्यूशन और दस्तावेज़ सटीकता रखते हैं। हार्डवेयर सीमा तभी लगती है जब ब्राउज़र फ़ाइल नहीं रख सकता।",
+  "qaFreeQ": "क्या यह टूल पूरी गुणवत्ता पर मुफ़्त है?",
+  "qaFreeA": "हाँ। प्रोसेस आपके डिवाइस पर चलती है, इसलिए क्रेडिट, वॉटरमार्क या लॉक HD एक्सपोर्ट नहीं हैं।",
+  "qaUploadQ": "क्या मेरी फ़ाइलें अपलोड होती हैं?",
+  "qaUploadA": "नहीं। लोकल स्टूडियो हर बाइट ब्राउज़र में रखते हैं। प्राइवेसी बैज 0 बाइट अपलोड पर रहता है।",
+  "qaOfflineQ": "क्या यह ऑफ़लाइन काम करता है?",
+  "qaOfflineA": "पहली विज़िट के बाद इंजन कैश हो जाता है और स्टूडियो बिना नेटवर्क चल सकता है।",
+  "toggleTheme": "लाइट/डार्क थीम बदलें",
+  "breadcrumbLabel": "ब्रेडक्रंब",
+  "primaryNav": "मुख्य नेविगेशन",
+  "reset": "रीसेट",
+  "savedPrefix": "सहेजा गया",
+  "benchTitle": "लोकल ब्राउज़र इंजन बनाम क्लाउड सेवाएँ",
+  "benchSubtitle": "वस्तुनिष्ठ तकनीकी विनिर्देश — शून्य अपलोड, कोई कृत्रिम सीमा नहीं",
+  "benchPrivacyLabel": "फ़ाइल अपलोड और गोपनीयता",
+  "benchPrivacyNote": "WebGPU / WASM द्वारा पूरी तरह ब्राउज़र मेमोरी में चलता है",
+  "benchLimitsLabel": "दैनिक कार्य और बैच सीमा",
+  "benchLimitsValue": "असीमित",
+  "benchLimitsNote": "कोई दैनिक सीमा, लॉगिन बाधा या वॉटरमार्क नहीं",
+  "benchQualityLabel": "आउटपुट गुणवत्ता",
+  "benchQualityValue": "पूर्ण मूल रिज़ॉल्यूशन",
+  "benchQualityNote": "कोई पेड प्रिव्यू सीमा या गुणवत्ता में कटौती नहीं",
+  "benchOfflineLabel": "ऑफ़लाइन और टूल चेन",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "ऑफ़लाइन चलता है और सभी 20 स्टूडियो के बीच सीधा हैंडऑफ़ देता है",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "AI बैकग्राउंड रिमूवर",
+      "tagline": "मूल रिज़ॉल्यूशन कटआउट WebGPU के साथ",
+      "h1": "मूल रिज़ॉल्यूशन पर बैकग्राउंड हटाएं"
+    },
+    "pdf-merge": {
+      "name": "PDF मर्ज करें",
+      "tagline": "पेज क्रम बदलें और बुकमार्क सुरक्षित रखें",
+      "h1": "PDF फाइलें जोड़ें (Merge)"
+    },
+    "pdf-split": {
+      "name": "PDF स्प्लिट करें",
+      "tagline": "कस्टम रेंज, हर N पेज या MB सीमा से विभाजन",
+      "h1": "PDF विभाजित करें (Split)"
+    },
+    "pdf-compress": {
+      "name": "PDF कंप्रेस करें",
+      "tagline": "50KB, 100KB, 200KB सटीक टारगेट कंप्रेसन",
+      "h1": "PDF साइज़ कम करें (Exact KB)"
+    },
+    "pdf-organize": {
+      "name": "PDF व्यवस्थित करें",
+      "tagline": "पेज घुमाएँ, हटाएँ और क्रम बदलें",
+      "h1": "PDF पेज घुमाएँ और हटाएँ"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF से JPG / PNG",
+      "tagline": "72 / 150 / 300 DPI हाई-रेज़ एक्सपोर्ट",
+      "h1": "PDF को JPG, PNG या WebP में बदलें"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG से PDF",
+      "tagline": "A4 साइज और ऑटो-EXIF के साथ 50 इमेज तक",
+      "h1": "इमेज को PDF में बदलें"
+    },
+    "pdf-protect": {
+      "name": "PDF सुरक्षित करें (AES-256)",
+      "tagline": "असली PDF 2.0 AES-256 पासवर्ड लॉक",
+      "h1": "PDF पर AES-256 पासवर्ड लगाएं"
+    },
+    "pdf-unlock": {
+      "name": "PDF अनलॉक करें",
+      "tagline": "बैंक स्टेटमेंट लोकली सुरक्षित अनलॉक करें",
+      "h1": "PDF पासवर्ड हटाएं"
+    },
+    "pdf-watermark": {
+      "name": "वॉटरमार्क और पेज नंबर",
+      "tagline": "हिंदी Unicode, PNG लोगो और पेज X / Y",
+      "h1": "PDF में वॉटरमार्क और पेज नंबर जोड़ें"
+    },
+    "pdf-sign": {
+      "name": "PDF साइन करें",
+      "tagline": "हस्ताक्षर बनाएं, टाइप करें या स्कैन जोड़ें",
+      "h1": "PDF पर इलेक्ट्रॉनिक हस्ताक्षर करें"
+    },
+    "pdf-edit": {
+      "name": "PDF एडिट करें",
+      "tagline": "टेक्स्ट, व्हाइटआउट, हाइलाइट और फॉर्म भरें",
+      "h1": "PDF एडिट और एनोटेट करें"
+    },
+    "pdf-crop": {
+      "name": "PDF क्रॉप करें",
+      "tagline": "विजुअल क्रॉप बॉक्स और ऑटो-ट्रिम मार्जिन",
+      "h1": "PDF पेज और मार्जिन क्रॉप करें"
+    },
+    "pdf-redact": {
+      "name": "PDF रेडैक्ट करें",
+      "tagline": "लोकल PII स्कैन और स्थायी ब्लैकआउट",
+      "h1": "PDF से गोपनीय डेटा स्थायी रूप से हटाएं"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF से Markdown / टेक्स्ट",
+      "tagline": "Markdown, TXT, HTML, JSON और CSV टेबल",
+      "h1": "PDF को Markdown और टेक्स्ट में बदलें"
+    },
+    "pdf-compare": {
+      "name": "PDF तुलना (Compare)",
+      "tagline": "पिक्सेल डिफ़ ओवरले और साइड-बाय-साइड टेक्स्ट",
+      "h1": "दो PDF फाइलों की तुलना करें"
+    },
+    "pdf-repair": {
+      "name": "PDF रिपेयर और फ्लैटन",
+      "tagline": "QPDF रिपेयर, फॉर्म फ्लैटन और मेटाडेटा",
+      "h1": "PDF रिपेयर, फ्लैटन और जांचें"
+    },
+    "scan-to-pdf": {
+      "name": "स्कैन से PDF",
+      "tagline": "कैमरा और फ़ोटो से बहु-पृष्ठ PDF",
+      "h1": "दस्तावेज़ स्कैन कर PDF बनाएं"
+    },
+    "pdf-forms": {
+      "name": "PDF फ़ॉर्म",
+      "tagline": "भरें या इंटरैक्टिव फ़ील्ड बनाएँ",
+      "h1": "PDF फ़ॉर्म भरें और बनाएँ"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "स्कैन PDF को खोज योग्य टेक्स्ट बनाएँ",
+      "h1": "OCR PDF से चयन योग्य टेक्स्ट"
+    }
+  }
+}

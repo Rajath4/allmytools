@@ -58,9 +58,9 @@ tools/<id>/
    - Load binaries inside the worker strictly through `loadVerifiedBinary()` from `@allmytools/storage-opfs`.
 3. **Register Manifest:** Add the tool entry to `TOOL_REGISTRY` in `packages/core-shell/src/registry.ts` (verb-first root `slug`, `executionMode: 'local' | 'hybrid' | 'server'`, `seo.title <= 60 chars`, 3 `howToSteps`, `>= 2` `edgeCases`, `>= 2` `qa`, valid `chainTargets`) and add its `id` to the relevant Hub in `HUB_DEFINITIONS`.
 4. **Register Lazy Studio Loader:** Add `'<id>': () => import('@allmytools/<id>')` to `LOADERS` in `apps/web/src/components/ToolStudioRouter.tsx`.
-5. **Localize Across All 6 Languages:**
-   - Add native slugs for `es`, `de`, `fr`, `pt`, `hi`, `ja` in `LOCALIZED_SLUGS` (`packages/core-shell/src/registry.ts`).
-   - Add native `name`, `tagline`, and `h1` entries to `I18N_STRINGS` (`apps/web/src/i18n/dictionaries.ts`).
+5. **Localize Across All 48 Locales:**
+   - Add ASCII localized slugs for every locale in `scripts/i18n-slugs.mjs` / `scripts/i18n-slugs-rest.mjs`, then run `node scripts/generate-localized-slugs.mjs`.
+   - Add native `name`, `tagline`, and `h1` entries for every locale, then run `node scripts/generate-i18n-dictionaries.mjs` and `node scripts/generate-i18n-redirects.mjs`.
 6. **Update CI Budgets & Tests:**
    - Add the new canonical EN slug and localized slugs to `scripts/check-budgets.mjs`.
    - Update route count assertions in `tests/unit/registry-seo.test.ts` and add engine unit tests in `tests/unit/`.

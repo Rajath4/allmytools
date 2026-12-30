@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Billed- og PDF-værktøjer, der bliver på din enhed.",
+  "heroSubtitle": "Native opløsning · Lokal WebGPU og WASM · Ingen upload",
+  "homeTitle": "Gratis lokale billed- og PDF-værktøjer | allmytools.app",
+  "homeMetaDescription": "Lokale browserværktøjer. Fjern baggrund, flet, komprimer, underskriv, rediger, overstreg, sammenlign og krypter PDF uden upload.",
+  "searchPlaceholder": "Søg værktøjer…",
+  "privacyBadge": "0 B uploadet",
+  "dropzoneTitle": "Slip et billede eller PDF her, eller indsæt (Ctrl+V)",
+  "dropzoneSub": "Billeder åbner Fjern baggrund. Én PDF åbner ethvert studie. To eller flere PDF flettes eller sammenlignes.",
+  "ctaChoose": "Vælg filer",
+  "sampleImage": "Prøv eksempelbillede",
+  "samplePdf": "Prøv eksempel-PDF",
+  "languageLabel": "Sprog",
+  "navImageTools": "Billedværktøjer",
+  "navPdfTools": "PDF-værktøjer",
+  "footerTagline": "Lokal filbehandling i browseren. Ingen upload.",
+  "privacyAudit": "Privatlivsaudit",
+  "privacyArchitecture": "Privatlivsarkitektur",
+  "offlineMode": "Offlinetilstand",
+  "footerImage": "Billede",
+  "footerOrganize": "Organiser",
+  "footerEdit": "Rediger og gennemgå",
+  "footerConvert": "Konverter",
+  "footerSecurity": "Sikkerhed",
+  "allPdfTools": "Alle PDF-værktøjer",
+  "allImageTools": "Alle billedværktøjer",
+  "studiosStayLocal": "20 lokale studier · Filer bliver i browseren",
+  "howToTitle": "Sådan virker {tool} lokalt",
+  "edgeCasesTitle": "Tekniske detaljer og særlige tilfælde",
+  "faqTitle": "Ofte stillede spørgsmål",
+  "relatedTools": "Relaterede værktøjer",
+  "useCasePresets": "Brugsforudindstillinger",
+  "primaryWorkspaces": "Primære arbejdsområder",
+  "allTools": "Alle værktøjer",
+  "quickPresets": "Hurtige forudindstillinger",
+  "imageToolsLink": "Billedværktøjer →",
+  "pdfToolsLink": "PDF-værktøjer →",
+  "pdfHubTitle": "Gratis offline PDF-suite — lokale værktøjer | allmytools.app",
+  "pdfHubH1": "Komplet PDF-suite — lokale værktøjer, ingen upload",
+  "pdfHubDescription": "Flet, opdel, komprimer, OCR, scan, udfyld formularer, rediger, underskriv, overstreg, sammenlign, reparer og krypter PDF lokalt.",
+  "pdfHubLead": "Lokale PDF-studier til organisering, konvertering, OCR, formularer og kryptering. Filer bliver i browseren uden daglig grænse.",
+  "imageHubTitle": "Gratis lokale AI-billedværktøjer | allmytools.app",
+  "imageHubH1": "AI-billedstudie — native opløsning, ingen upload",
+  "imageHubDescription": "Fjern baggrund i fuld HD med BiRefNet WebGPU, hårmatting, sløring, klistermærkekontur, pasforudindstillinger og billede til PDF.",
+  "imageHubLead": "Fjern baggrund i fuld HD med BiRefNet WebGPU, hårmatting, sløring, klistermærkekontur, pasforudindstillinger og billede til PDF.",
+  "continueIn": "Fortsæt i:",
+  "opening": "Åbner…",
+  "cancel": "Annuller",
+  "selectPdf": "Vælg PDF",
+  "selectImages": "Vælg billeder",
+  "twoPdfsReady": "2 PDF klar",
+  "chooseAction": "Vælg en handling — behandles 100 % lokalt i browseren.",
+  "processedLocally": "Vælg et lokalt PDF-studie — 0 byte forlader enheden.",
+  "openFile": "Åbn",
+  "selectStudio": "Vælg studie",
+  "mergeIntoOne": "Flet til 1 PDF",
+  "compareSideBySide": "Sammenlign forskelle side om side",
+  "batchCompress": "Komprimer begge",
+  "batchEncrypt": "Krypter begge med AES-256",
+  "openingBackground": "Åbner Fjern baggrund…",
+  "openingImageToPdf": "Åbner Billede til PDF…",
+  "openingPdfToImage": "Åbner PDF til billede…",
+  "openingMerge": "Åbner Flet PDF…",
+  "unableToRoute": "Filen kunne ikke viderestilles.",
+  "categoryImage": "Billede",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Organiser og kombiner",
+  "sectionOptimize": "Optimer og reparer",
+  "sectionEdit": "Rediger, underskriv, overstreg og sammenlign",
+  "sectionConvert": "Konverter til og fra PDF",
+  "sectionScan": "Scan, OCR og formularer",
+  "sectionSecurity": "Sikkerhed og kryptering",
+  "toolsCount": "{count} værktøjer",
+  "home": "Hjem",
+  "stepSelectTitle": "Vælg eller slip filen",
+  "stepSelectBody": "Åbn en fil fra enheden eller indsæt fra udklipsholderen. Behandlingen starter i browseren uden upload.",
+  "stepProcessTitle": "Kør {tool} lokalt",
+  "stepProcessBody": "Studiet behandler filen på din enhed med WebGPU eller WebAssembly. Du kan gennemgå resultatet før eksport.",
+  "stepExportTitle": "Download den færdige fil",
+  "stepExportBody": "Gem output på enheden. Originalfilen forlader ikke browseren.",
+  "edgePrivacyTitle": "Filer bliver på denne enhed",
+  "edgePrivacyBody": "Same-origin-behandling holder dokumenter i browserens hukommelse. Ingen konto, vandmærke eller daglig grænse er nødvendig.",
+  "edgeQualityTitle": "Fuld outputkvalitet",
+  "edgeQualityBody": "Eksporter bevarer native opløsning og dokumenttroskab. Hardwaregrænser gælder kun, når browseren ikke kan holde filen.",
+  "qaFreeQ": "Er dette værktøj gratis i fuld kvalitet?",
+  "qaFreeA": "Ja. Behandlingen kører på din enhed, uden credits, vandmærker eller låst HD-eksport.",
+  "qaUploadQ": "Uploadets mine filer?",
+  "qaUploadA": "Nej. Lokale studier holder hver byte i browseren. Privatlivsmærket bliver på 0 B uploadet.",
+  "qaOfflineQ": "Virker det offline?",
+  "qaOfflineA": "Efter første besøg caches motoren, og studiet kan køre uden netværk.",
+  "toggleTheme": "Skift lyst/mørkt tema",
+  "breadcrumbLabel": "Brødkrumme",
+  "primaryNav": "Hovednavigation",
+  "reset": "Nulstil",
+  "savedPrefix": "Gemt",
+  "benchTitle": "Lokal browsermotor vs. cloudtjenester",
+  "benchSubtitle": "Objektive tekniske specifikationer — ingen upload, ingen kunstige grænser",
+  "benchPrivacyLabel": "Filupload og privatliv",
+  "benchPrivacyNote": "Kører udelukkende i browserens hukommelse via WebGPU / WASM",
+  "benchLimitsLabel": "Daglige og batchgrænser",
+  "benchLimitsValue": "Ubegrænset",
+  "benchLimitsNote": "Ingen daglige kvoter, tvunget login eller vandmærker",
+  "benchQualityLabel": "Outputkvalitet",
+  "benchQualityValue": "Fuld oprindelig opløsning",
+  "benchQualityNote": "Ingen betalingsmur for forhåndsvisning eller kunstig nedskalering",
+  "benchOfflineLabel": "Offline og værktøjskæde",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Fungerer offline med direkte overførsel mellem alle 20 studier",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "AI-baggrundsfjerner",
+      "tagline": "Udklip i original opløsning med WebGPU BiRefNet, hårmatting og kantpensel",
+      "h1": "Fjern billedbaggrund"
+    },
+    "pdf-merge": {
+      "name": "Flet PDF",
+      "tagline": "Visuel omrokering af sider med bevarede bogmærker",
+      "h1": "Flet PDF-filer gratis"
+    },
+    "pdf-split": {
+      "name": "Opdel PDF",
+      "tagline": "Tilpassede intervaller, hver N. side eller efter MB",
+      "h1": "Opdel PDF gratis online"
+    },
+    "pdf-compress": {
+      "name": "Komprimer PDF",
+      "tagline": "Tabsfri QPDF og præcist KB-mål",
+      "h1": "Komprimer PDF til præcis KB"
+    },
+    "pdf-organize": {
+      "name": "Organiser PDF",
+      "tagline": "Omrokering, 90° rotation og sletning af sider",
+      "h1": "Organiser, roter og slet PDF-sider"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF til JPG / PNG",
+      "tagline": "Præcis gengivelse i 72 / 150 / 300 DPI",
+      "h1": "Konverter PDF til JPG, PNG og WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG til PDF",
+      "tagline": "Op til 50 billeder med A4 og auto-EXIF",
+      "h1": "Konverter JPG- og PNG-billeder til PDF"
+    },
+    "pdf-protect": {
+      "name": "Beskyt PDF AES-256",
+      "tagline": "Ægte PDF 2.0-kryptering og XMP-oprydning",
+      "h1": "Beskyt PDF med AES-256-adgangskode"
+    },
+    "pdf-unlock": {
+      "name": "Lås PDF op",
+      "tagline": "Sikker lokal dekryptering i RAM",
+      "h1": "Lås PDF op med adgangskode"
+    },
+    "pdf-watermark": {
+      "name": "PDF-vandmærke",
+      "tagline": "Unicode-tekst, PNG-logo og sidetal",
+      "h1": "Tilføj vandmærke og sidetal til PDF"
+    },
+    "pdf-sign": {
+      "name": "Underskriv PDF",
+      "tagline": "Tegn, skriv eller scan underskriften lokalt",
+      "h1": "Underskriv PDF-dokumenter gratis"
+    },
+    "pdf-edit": {
+      "name": "Rediger PDF",
+      "tagline": "Tekst, overdækning, fremhævning og formularer",
+      "h1": "Rediger og annoter PDF-filer"
+    },
+    "pdf-crop": {
+      "name": "Beskær PDF",
+      "tagline": "Visuel beskæring og automatisk margenklip",
+      "h1": "Beskær PDF-sider og margener"
+    },
+    "pdf-redact": {
+      "name": "Overstreg PDF",
+      "tagline": "Lokal PII-detektion og uigenkaldelig pixelsletning",
+      "h1": "Overstreg og skjul PDF-data permanent"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF til Markdown og tekst",
+      "tagline": "Udtræk Markdown, TXT, HTML, JSON og CSV-tabeller",
+      "h1": "Konverter PDF til Markdown og tekst"
+    },
+    "pdf-compare": {
+      "name": "Sammenlign PDF",
+      "tagline": "Visuelle pixelforskelle og tekst side om side",
+      "h1": "Sammenlign to PDF-filer"
+    },
+    "pdf-repair": {
+      "name": "Reparer og udjævn PDF",
+      "tagline": "QPDF-reparation, udjævning og metadataeditor",
+      "h1": "Reparer, udjævn og inspicer PDF"
+    },
+    "scan-to-pdf": {
+      "name": "Scan til PDF",
+      "tagline": "Kamera og fotos til flersidet PDF",
+      "h1": "Scan dokumenter til PDF"
+    },
+    "pdf-forms": {
+      "name": "PDF-formularer",
+      "tagline": "Udfyld eller opret interaktive felter",
+      "h1": "Udfyld og opret PDF-formularer"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "Scannet PDF til søgbar tekst",
+      "h1": "OCR PDF til markerbar tekst"
+    }
+  }
+}

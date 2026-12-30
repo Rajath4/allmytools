@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Nástroje pro obrázky a PDF, které zůstanou ve vašem zařízení.",
+  "heroSubtitle": "Nativní rozlišení · Místní WebGPU a WASM · Žádné nahrávání",
+  "homeTitle": "Bezplatné místní nástroje pro obrázky a PDF | allmytools.app",
+  "homeMetaDescription": "Místní nástroje prohlížeče. Odstraňte pozadí, slučujte, komprimujte, podepisujte, upravujte, začerňujte, porovnávejte a šifrujte PDF bez nahrání.",
+  "searchPlaceholder": "Hledat nástroje…",
+  "privacyBadge": "0 B nahráno",
+  "dropzoneTitle": "Přetáhněte sem obrázek nebo PDF, nebo vložte (Ctrl+V)",
+  "dropzoneSub": "Obrázky otevřou Odstranit pozadí. Jedno PDF otevře libovolné studio. Dvě a více PDF se sloučí nebo porovnají.",
+  "ctaChoose": "Vybrat soubory",
+  "sampleImage": "Vyzkoušet ukázkový obrázek",
+  "samplePdf": "Vyzkoušet ukázkové PDF",
+  "languageLabel": "Jazyk",
+  "navImageTools": "Nástroje obrázků",
+  "navPdfTools": "Nástroje PDF",
+  "footerTagline": "Místní zpracování souborů v prohlížeči. Žádné nahrávání.",
+  "privacyAudit": "Audit soukromí",
+  "privacyArchitecture": "Architektura soukromí",
+  "offlineMode": "Režim offline",
+  "footerImage": "Obrázek",
+  "footerOrganize": "Uspořádat",
+  "footerEdit": "Upravit a zkontrolovat",
+  "footerConvert": "Převést",
+  "footerSecurity": "Zabezpečení",
+  "allPdfTools": "Všechny nástroje PDF",
+  "allImageTools": "Všechny nástroje obrázků",
+  "studiosStayLocal": "20 místních studií · Soubory zůstávají v prohlížeči",
+  "howToTitle": "Jak {tool} funguje místně",
+  "edgeCasesTitle": "Technické detaily a okrajové případy",
+  "faqTitle": "Časté otázky",
+  "relatedTools": "Související nástroje",
+  "useCasePresets": "Předvolby použití",
+  "primaryWorkspaces": "Hlavní pracovní prostory",
+  "allTools": "Všechny nástroje",
+  "quickPresets": "Rychlé předvolby",
+  "imageToolsLink": "Nástroje obrázků →",
+  "pdfToolsLink": "Nástroje PDF →",
+  "pdfHubTitle": "Bezplatná místní offline sada PDF | allmytools.app",
+  "pdfHubH1": "Kompletní sada PDF — místní nástroje, bez nahrání",
+  "pdfHubDescription": "Slučujte, rozdělujte, komprimujte, OCR, skenujte, vyplňujte formuláře, upravujte, podepisujte, začerňujte, porovnávejte, opravujte a šifrujte PDF místně.",
+  "pdfHubLead": "Místní PDF studia pro uspořádání, převod, OCR, formuláře a šifrování. Soubory zůstávají v prohlížeči bez denního limitu.",
+  "imageHubTitle": "Bezplatné místní AI nástroje obrázků | allmytools.app",
+  "imageHubH1": "AI studio obrázků — nativní rozlišení, bez nahrání",
+  "imageHubDescription": "Odstraňte pozadí v plném HD s BiRefNet WebGPU, vlasovým mattingem, rozostřením, obrysy, pasovými předvolbami a převodem obrázku do PDF.",
+  "imageHubLead": "Odstraňte pozadí v plném HD s BiRefNet WebGPU, vlasovým mattingem, rozostřením, obrysy, pasovými předvolbami a převodem obrázku do PDF.",
+  "continueIn": "Pokračovat v:",
+  "opening": "Otevírání…",
+  "cancel": "Zrušit",
+  "selectPdf": "Vybrat PDF",
+  "selectImages": "Vybrat obrázky",
+  "twoPdfsReady": "2 PDF připravena",
+  "chooseAction": "Zvolte akci — zpracování 100% místně v prohlížeči.",
+  "processedLocally": "Zvolte libovolné místní PDF studio — žádný bajt neopustí zařízení.",
+  "openFile": "Otevřít",
+  "selectStudio": "Zvolit studio",
+  "mergeIntoOne": "Sloučit do 1 PDF",
+  "compareSideBySide": "Porovnat rozdíly vedle sebe",
+  "batchCompress": "Komprimovat oba",
+  "batchEncrypt": "Zašifrovat oba AES-256",
+  "openingBackground": "Otevírání Odstranit pozadí…",
+  "openingImageToPdf": "Otevírání Obrázek do PDF…",
+  "openingPdfToImage": "Otevírání PDF do obrázku…",
+  "openingMerge": "Otevírání Sloučit PDF…",
+  "unableToRoute": "Soubor se nepodařilo směrovat.",
+  "categoryImage": "Obrázek",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Uspořádat a sloučit",
+  "sectionOptimize": "Optimalizovat a opravit",
+  "sectionEdit": "Upravit, podepsat, začernit a porovnat",
+  "sectionConvert": "Převést z PDF a do PDF",
+  "sectionScan": "Skenovat, OCR a formuláře",
+  "sectionSecurity": "Zabezpečení a šifrování",
+  "toolsCount": "{count} nástrojů",
+  "home": "Domů",
+  "stepSelectTitle": "Vyberte nebo přetáhněte soubor",
+  "stepSelectBody": "Otevřete soubor ze zařízení nebo vložte ze schránky. Zpracování začíná v prohlížeči bez nahrání.",
+  "stepProcessTitle": "Spusťte {tool} místně",
+  "stepProcessBody": "Studio zpracuje soubor ve vašem zařízení přes WebGPU nebo WebAssembly. Výsledek můžete zkontrolovat před exportem.",
+  "stepExportTitle": "Stáhněte hotový soubor",
+  "stepExportBody": "Uložte výstup do zařízení. Původní soubor prohlížeč neopustí.",
+  "edgePrivacyTitle": "Soubory zůstávají v tomto zařízení",
+  "edgePrivacyBody": "Zpracování stejného původu drží dokumenty v paměti prohlížeče. Účet, vodoznak ani denní limit nejsou potřeba.",
+  "edgeQualityTitle": "Plná kvalita výstupu",
+  "edgeQualityBody": "Export zachová nativní rozlišení a věrnost dokumentu. Hardwarové limity platí jen tehdy, když prohlížeč soubor neudrží.",
+  "qaFreeQ": "Je tento nástroj zdarma v plné kvalitě?",
+  "qaFreeA": "Ano. Zpracování běží ve vašem zařízení, bez kreditů, vodoznaků a uzamčeného HD exportu.",
+  "qaUploadQ": "Nahrávají se mé soubory?",
+  "qaUploadA": "Ne. Místní studia drží každý bajt v prohlížeči. Odznak soukromí zůstává na 0 B nahráno.",
+  "qaOfflineQ": "Funguje to offline?",
+  "qaOfflineA": "Po první návštěvě se engine uloží do mezipaměti a studio může běžet bez sítě.",
+  "toggleTheme": "Přepnout světlý/tmavý motiv",
+  "breadcrumbLabel": "Drobečková navigace",
+  "primaryNav": "Hlavní navigace",
+  "reset": "Resetovat",
+  "savedPrefix": "Uloženo",
+  "benchTitle": "Místní engine prohlížeče vs. cloudové služby",
+  "benchSubtitle": "Objektivní technické parametry — žádné nahrávání, žádné umělé limity",
+  "benchPrivacyLabel": "Nahrávání souborů a soukromí",
+  "benchPrivacyNote": "Běží výhradně v paměti prohlížeče přes WebGPU / WASM",
+  "benchLimitsLabel": "Denní a dávkové limity",
+  "benchLimitsValue": "Bez omezení",
+  "benchLimitsNote": "Žádné denní limity, nucené přihlášení ani vodoznaky",
+  "benchQualityLabel": "Kvalita výstupu",
+  "benchQualityValue": "Plné nativní rozlišení",
+  "benchQualityNote": "Žádný placený HD náhled ani umělé zmenšení",
+  "benchOfflineLabel": "Offline a řetězení nástrojů",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Funguje offline s přímým předáním mezi všemi 20 studii",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "AI odstranění pozadí",
+      "tagline": "Výřez v nativním rozlišení přes WebGPU BiRefNet, vlasy a štětec okrajů",
+      "h1": "Odstranit pozadí obrázku"
+    },
+    "pdf-merge": {
+      "name": "Sloučit PDF",
+      "tagline": "Vizuální řazení stránek se zachováním záložek",
+      "h1": "Sloučit soubory PDF zdarma"
+    },
+    "pdf-split": {
+      "name": "Rozdělit PDF",
+      "tagline": "Vlastní rozsahy, každých N stránek nebo podle MB",
+      "h1": "Rozdělit PDF zdarma online"
+    },
+    "pdf-compress": {
+      "name": "Komprimovat PDF",
+      "tagline": "Bezeztrátové QPDF a přesný cíl v KB",
+      "h1": "Komprimovat PDF na přesné KB"
+    },
+    "pdf-organize": {
+      "name": "Uspořádat PDF",
+      "tagline": "Řazení, otočení o 90° a mazání stránek",
+      "h1": "Uspořádat, otočit a smazat stránky PDF"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF do JPG / PNG",
+      "tagline": "Přesné vykreslení 72 / 150 / 300 DPI",
+      "h1": "Převést PDF do JPG, PNG a WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG do PDF",
+      "tagline": "Až 50 obrázků s A4 a automatickým EXIF",
+      "h1": "Převést obrázky JPG a PNG do PDF"
+    },
+    "pdf-protect": {
+      "name": "Chránit PDF AES-256",
+      "tagline": "Skutečné šifrování PDF 2.0 a čištění XMP",
+      "h1": "Chránit PDF heslem AES-256"
+    },
+    "pdf-unlock": {
+      "name": "Odemknout PDF",
+      "tagline": "Bezpečné místní dešifrování v RAM",
+      "h1": "Odemknout PDF heslem"
+    },
+    "pdf-watermark": {
+      "name": "Vodoznak PDF",
+      "tagline": "Text Unicode, logo PNG a čísla stránek",
+      "h1": "Přidat vodoznak a čísla stránek do PDF"
+    },
+    "pdf-sign": {
+      "name": "Podepsat PDF",
+      "tagline": "Podpis nakreslete, napište nebo naskenujte místně",
+      "h1": "Podepsat dokumenty PDF zdarma"
+    },
+    "pdf-edit": {
+      "name": "Upravit PDF",
+      "tagline": "Text, zakrytí, zvýraznění a formuláře",
+      "h1": "Upravit a anotovat soubory PDF"
+    },
+    "pdf-crop": {
+      "name": "Oříznout PDF",
+      "tagline": "Vizuální ořez a automatické oříznutí okrajů",
+      "h1": "Oříznout stránky a okraje PDF"
+    },
+    "pdf-redact": {
+      "name": "Začernit PDF",
+      "tagline": "Místní detekce osobních údajů a nevratné smazání pixelů",
+      "h1": "Trvale začernit a skrýt data v PDF"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF do Markdownu a textu",
+      "tagline": "Extrakce Markdown, TXT, HTML, JSON a tabulek CSV",
+      "h1": "Převést PDF do Markdownu a textu"
+    },
+    "pdf-compare": {
+      "name": "Porovnat PDF",
+      "tagline": "Vizuální rozdíly pixelů a text vedle sebe",
+      "h1": "Porovnat dva soubory PDF"
+    },
+    "pdf-repair": {
+      "name": "Opravit a sloučit PDF",
+      "tagline": "Oprava QPDF, sloučení a editor metadat",
+      "h1": "Opravit, sloučit a zkontrolovat PDF"
+    },
+    "scan-to-pdf": {
+      "name": "Sken do PDF",
+      "tagline": "Fotoaparát a fotky do vícestránkového PDF",
+      "h1": "Skenovat dokumenty do PDF"
+    },
+    "pdf-forms": {
+      "name": "Formuláře PDF",
+      "tagline": "Vyplnit nebo vytvořit interaktivní pole",
+      "h1": "Vyplnit a vytvořit formuláře PDF"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "Naskenované PDF na prohledávatelný text",
+      "h1": "OCR PDF na vybratelný text"
+    }
+  }
+}

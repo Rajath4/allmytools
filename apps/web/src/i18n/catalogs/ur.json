@@ -1,0 +1,211 @@
+{
+  "heroTitle": "امیج اور PDF ٹولز جو آپ کے آلے پر رہتے ہیں۔",
+  "heroSubtitle": "اصل ریزولیوشن · مقامی WebGPU اور WASM · کوئی اپ لوڈ نہیں",
+  "homeTitle": "مفت مقامی امیج اور PDF ٹولز | allmytools.app",
+  "homeMetaDescription": "براؤزر کے مقامی ٹولز۔ پس منظر ہٹائیں، PDF ضم، کمپریس، دستخط، ترمیم، چھپائیں، موازنہ اور خفیہ کاری کریں — بغیر اپ لوڈ کے۔",
+  "searchPlaceholder": "ٹولز یا پیش سیٹ تلاش کریں…",
+  "privacyBadge": "0 بائٹ اپ لوڈ",
+  "dropzoneTitle": "امیج یا PDF یہاں چھوڑیں، یا پیسٹ کریں (Ctrl+V)",
+  "dropzoneSub": "امیجز پس منظر ہٹانے والا کھولتی ہیں۔ ایک PDF کوئی بھی اسٹوڈیو کھولتا ہے۔ دو یا زیادہ PDF ضم یا موازنہ ہوتے ہیں۔",
+  "ctaChoose": "فائلیں منتخب کریں",
+  "sampleImage": "نمونہ امیج آزمائیں",
+  "samplePdf": "نمونہ PDF آزمائیں",
+  "languageLabel": "زبان",
+  "navImageTools": "امیج ٹولز",
+  "navPdfTools": "PDF ٹولز",
+  "footerTagline": "براؤزر میں مقامی فائل پروسیسنگ۔ کوئی اپ لوڈ نہیں۔",
+  "privacyAudit": "پرائیویسی آڈٹ",
+  "privacyArchitecture": "پرائیویسی آرکیٹیکچر",
+  "offlineMode": "آف لائن موڈ",
+  "footerImage": "امیج",
+  "footerOrganize": "ترتیب",
+  "footerEdit": "ترمیم اور جائزہ",
+  "footerConvert": "تبدیل",
+  "footerSecurity": "سیکیورٹی",
+  "allPdfTools": "تمام PDF ٹولز",
+  "allImageTools": "تمام امیج ٹولز",
+  "studiosStayLocal": "20 مقامی اسٹوڈیوز · فائلیں براؤزر میں رہتی ہیں",
+  "howToTitle": "{tool} مقامی طور پر کیسے کام کرتا ہے",
+  "edgeCasesTitle": "تکنیکی تفصیل اور خاص صورتیں",
+  "faqTitle": "عمومی سوالات",
+  "relatedTools": "متعلقہ ٹولز",
+  "useCasePresets": "استعمال کے پیش سیٹ",
+  "primaryWorkspaces": "اہم ورک اسپیس",
+  "allTools": "تمام ٹولز",
+  "quickPresets": "فوری پیش سیٹ",
+  "imageToolsLink": "امیج ٹولز ←",
+  "pdfToolsLink": "PDF ٹولز ←",
+  "pdfHubTitle": "مفت آف لائن PDF سوٹ — مقامی ٹولز | allmytools.app",
+  "pdfHubH1": "مکمل PDF سوٹ — مقامی ٹولز، کوئی اپ لوڈ نہیں",
+  "pdfHubDescription": "PDF ضم، تقسیم، کمپریس، OCR، اسکین، فارم، ترمیم، دستخط، چھپانا، موازنہ، مرمت اور خفیہ کاری مقامی طور پر کریں۔",
+  "pdfHubLead": "ترتیب، تبدیلی، OCR، فارم اور خفیہ کاری کے مقامی PDF اسٹوڈیوز۔ فائلیں براؤزر میں رہتی ہیں، روزانہ حد نہیں۔",
+  "imageHubTitle": "مفت مقامی AI امیج ٹولز — بغیر اپ لوڈ | allmytools.app",
+  "imageHubH1": "AI امیج اسٹوڈیو — اصل ریزولیوشن، کوئی اپ لوڈ نہیں",
+  "imageHubDescription": "BiRefNet WebGPU سے فل HD پس منظر ہٹائیں، بالوں کی میٹنگ، دھندلاپن، اسٹیکر آؤٹ لائن، پاسپورٹ پیش سیٹ اور امیج سے PDF۔",
+  "imageHubLead": "BiRefNet WebGPU سے فل HD پس منظر ہٹائیں، بالوں کی میٹنگ، دھندلاپن، اسٹیکر آؤٹ لائن، پاسپورٹ پیش سیٹ اور امیج سے PDF۔",
+  "continueIn": "اس میں جاری رکھیں:",
+  "opening": "کھل رہا ہے…",
+  "cancel": "منسوخ",
+  "selectPdf": "PDF منتخب کریں",
+  "selectImages": "امیجز منتخب کریں",
+  "twoPdfsReady": "2 PDF تیار",
+  "chooseAction": "عمل منتخب کریں — براؤزر میں 100% مقامی پروسیس۔",
+  "processedLocally": "کوئی بھی مقامی PDF اسٹوڈیو منتخب کریں — آلے سے 0 بائٹ باہر نہیں جاتے۔",
+  "openFile": "کھولیں",
+  "selectStudio": "اسٹوڈیو منتخب کریں",
+  "mergeIntoOne": "1 PDF میں ضم کریں",
+  "compareSideBySide": "ساتھ ساتھ فرق کا موازنہ کریں",
+  "batchCompress": "دونوں کمپریس کریں",
+  "batchEncrypt": "دونوں کو AES-256 سے خفیہ کریں",
+  "openingBackground": "پس منظر ہٹانا کھل رہا ہے…",
+  "openingImageToPdf": "امیج سے PDF کھل رہا ہے…",
+  "openingPdfToImage": "PDF سے امیج کھل رہا ہے…",
+  "openingMerge": "PDF ضم کھل رہا ہے…",
+  "unableToRoute": "فائل روٹ نہیں ہو سکی۔",
+  "categoryImage": "امیج",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "ترتیب اور ملاپ",
+  "sectionOptimize": "بہتری اور مرمت",
+  "sectionEdit": "ترمیم، دستخط، چھپانا اور موازنہ",
+  "sectionConvert": "PDF سے اور PDF میں تبدیل",
+  "sectionScan": "اسکین، OCR اور فارم",
+  "sectionSecurity": "سیکیورٹی اور خفیہ کاری",
+  "toolsCount": "{count} ٹولز",
+  "home": "ہوم",
+  "stepSelectTitle": "فائل منتخب کریں یا چھوڑیں",
+  "stepSelectBody": "آلے سے فائل کھولیں یا کلپ بورڈ سے پیسٹ کریں۔ پروسیس براؤزر میں شروع ہوتی ہے، اپ لوڈ نہیں ہوتا۔",
+  "stepProcessTitle": "{tool} مقامی چلائیں",
+  "stepProcessBody": "اسٹوڈیو WebGPU یا WebAssembly سے آپ کے آلے پر فائل پروسیس کرتا ہے۔ ایکسپورٹ سے پہلے نتیجہ دیکھ سکتے ہیں۔",
+  "stepExportTitle": "تیار فائل ڈاؤن لوڈ کریں",
+  "stepExportBody": "آؤٹ پٹ آلے پر محفوظ کریں۔ اصل فائل براؤزر نہیں چھوڑتی۔",
+  "edgePrivacyTitle": "فائلیں اسی آلے پر رہتی ہیں",
+  "edgePrivacyBody": "سیم اوریجن پروسیسنگ دستاویزات کو براؤزر میموری میں رکھتی ہے۔ اکاؤنٹ، واٹر مارک یا روزانہ حد درکار نہیں۔",
+  "edgeQualityTitle": "مکمل آؤٹ پٹ معیار",
+  "edgeQualityBody": "ایکسپورٹ اصل ریزولیوشن اور دستاویز کی درستگی رکھتے ہیں۔ ہارڈویئر حد تب لگتی ہے جب براؤزر فائل نہ رکھ سکے۔",
+  "qaFreeQ": "کیا یہ ٹول مکمل معیار پر مفت ہے؟",
+  "qaFreeA": "ہاں۔ پروسیس آپ کے آلے پر چلتی ہے، اس لیے کریڈٹ، واٹر مارک یا مقفل HD ایکسپورٹ نہیں۔",
+  "qaUploadQ": "کیا میری فائلیں اپ لوڈ ہوتی ہیں؟",
+  "qaUploadA": "نہیں۔ مقامی اسٹوڈیوز ہر بائٹ براؤزر میں رکھتے ہیں۔ پرائیویسی بیج 0 بائٹ اپ لوڈ پر رہتا ہے۔",
+  "qaOfflineQ": "کیا یہ آف لائن کام کرتا ہے؟",
+  "qaOfflineA": "پہلی وزٹ کے بعد انجن کیش ہو جاتا ہے اور اسٹوڈیو بغیر نیٹ ورک چل سکتا ہے۔",
+  "toggleTheme": "لائٹ/ڈارک تھیم بدلیں",
+  "breadcrumbLabel": "بریڈ کرمب",
+  "primaryNav": "بنیادی نیویگیشن",
+  "reset": "ری سیٹ",
+  "savedPrefix": "محفوظ ہوا",
+  "benchTitle": "مقامی براؤزر انجن بمقابلہ کلاؤڈ سروسز",
+  "benchSubtitle": "معروضی تکنیکی خصوصیات — کوئی اپ لوڈ نہیں، کوئی مصنوعی حد نہیں",
+  "benchPrivacyLabel": "فائل اپ لوڈ اور رازداری",
+  "benchPrivacyNote": "WebGPU / WASM کے ذریعے مکمل طور پر براؤزر میموری میں چلتا ہے",
+  "benchLimitsLabel": "روزانہ اور بیچ حدود",
+  "benchLimitsValue": "لامحدود",
+  "benchLimitsNote": "کوئی روزانہ کوٹہ، لازمی لاگ ان یا واٹر مارک نہیں",
+  "benchQualityLabel": "آؤٹ پٹ معیار",
+  "benchQualityValue": "مکمل اصل ریزولوشن",
+  "benchQualityNote": "کوئی پیڈ پری ویو یا مصنوعی کمی نہیں",
+  "benchOfflineLabel": "آف لائن اور ٹول چین",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "آف لائن چلتا ہے اور تمام 20 اسٹوڈیوز کے درمیان براہِ راست منتقلی دیتا ہے",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "AI پس منظر ہٹانے والا",
+      "tagline": "WebGPU BiRefNet سے اصل ریزولیوشن کٹ آؤٹ، بالوں کی میٹنگ اور ایج برش",
+      "h1": "تصویر کا پس منظر ہٹائیں"
+    },
+    "pdf-merge": {
+      "name": "PDF ضم",
+      "tagline": "صفحات کی بصری ترتیب اور بک مارک محفوظ",
+      "h1": "PDF فائلیں مفت ضم کریں"
+    },
+    "pdf-split": {
+      "name": "PDF تقسیم",
+      "tagline": "حسب ضرورت رینج، ہر N صفحہ یا MB",
+      "h1": "PDF مفت آن لائن تقسیم کریں"
+    },
+    "pdf-compress": {
+      "name": "PDF کمپریس",
+      "tagline": "بغیر نقصان QPDF اور درست KB ہدف",
+      "h1": "PDF کو درست KB پر کمپریس کریں"
+    },
+    "pdf-organize": {
+      "name": "PDF ترتیب",
+      "tagline": "ترتیب، 90° گھمانا اور صفحات حذف",
+      "h1": "PDF صفحات ترتیب دیں، گھمائیں اور حذف کریں"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF سے JPG / PNG",
+      "tagline": "72 / 150 / 300 DPI درست رینڈر",
+      "h1": "PDF کو JPG، PNG اور WebP میں بدلیں"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG سے PDF",
+      "tagline": "A4 اور خودکار EXIF کے ساتھ 50 تصاویر تک",
+      "h1": "JPG اور PNG تصاویر کو PDF میں بدلیں"
+    },
+    "pdf-protect": {
+      "name": "PDF تحفظ AES-256",
+      "tagline": "اصل PDF 2.0 خفیہ کاری اور XMP صفائی",
+      "h1": "AES-256 پاس ورڈ سے PDF محفوظ کریں"
+    },
+    "pdf-unlock": {
+      "name": "PDF ان لاک",
+      "tagline": "RAM میں محفوظ مقامی ڈکرپشن",
+      "h1": "پاس ورڈ سے PDF ان لاک کریں"
+    },
+    "pdf-watermark": {
+      "name": "PDF واٹر مارک",
+      "tagline": "یونیکوڈ متن، PNG لوگو اور صفحہ نمبر",
+      "h1": "PDF میں واٹر مارک اور صفحہ نمبر شامل کریں"
+    },
+    "pdf-sign": {
+      "name": "PDF دستخط",
+      "tagline": "مقامی طور پر دستخط بنائیں، ٹائپ یا اسکین کریں",
+      "h1": "PDF دستاویزات مفت دستخط کریں"
+    },
+    "pdf-edit": {
+      "name": "PDF ترمیم",
+      "tagline": "متن، وائٹ آؤٹ، ہائی لائٹ اور فارم",
+      "h1": "PDF فائلیں ترمیم اور نوٹ کریں"
+    },
+    "pdf-crop": {
+      "name": "PDF کراپ",
+      "tagline": "بصری کراپ اور خودکار مارجن تراش",
+      "h1": "PDF صفحات اور مارجن کراپ کریں"
+    },
+    "pdf-redact": {
+      "name": "PDF چھپانا",
+      "tagline": "مقامی ذاتی ڈیٹا شناخت اور ناقابل واپسی پکسل حذف",
+      "h1": "PDF کا ڈیٹا مستقل طور پر چھپائیں"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF سے Markdown اور متن",
+      "tagline": "Markdown، TXT، HTML، JSON اور CSV جدول نکالنا",
+      "h1": "PDF کو Markdown اور متن میں بدلیں"
+    },
+    "pdf-compare": {
+      "name": "PDF موازنہ",
+      "tagline": "پکسل بصری فرق اور ساتھ ساتھ متن",
+      "h1": "دو PDF فائلوں کا موازنہ"
+    },
+    "pdf-repair": {
+      "name": "PDF مرمت اور فلیٹن",
+      "tagline": "QPDF مرمت، فلیٹن اور میٹا ڈیٹا ایڈیٹر",
+      "h1": "PDF مرمت، فلیٹن اور جانچ"
+    },
+    "scan-to-pdf": {
+      "name": "اسکین سے PDF",
+      "tagline": "کیمرہ اور تصاویر سے کثیر صفحہ PDF",
+      "h1": "دستاویزات اسکین کر کے PDF"
+    },
+    "pdf-forms": {
+      "name": "PDF فارم",
+      "tagline": "انٹرایکٹو فیلڈ بھریں یا بنائیں",
+      "h1": "PDF فارم بھریں اور بنائیں"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "اسکین PDF سے قابل تلاش متن",
+      "h1": "OCR PDF سے قابل انتخاب متن"
+    }
+  }
+}

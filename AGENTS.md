@@ -31,7 +31,7 @@ Every PR/build MUST pass `node scripts/check-budgets.mjs` and Playwright zero-eg
 - **Node.js:** `>= 22.23.4` (`.nvmrc` pinned to `24`; Astro 7.5 + Vite 8 + Rolldown require Node 22.23.4+)
 - **Package Manager:** `pnpm@10` + Turborepo (`pnpm-workspace.yaml`: `apps/*`, `packages/*`, `tools/*`)
 - **Layout:**
-  - `apps/web/` — Astro 7.5 static shell, `client:intent` directive, 41 canonical EN routes + 66 localized i18n routes (`es, de, fr, pt, hi, ja`), partitioned XML sitemaps, PWA (`sw.js`, `manifest.webmanifest`), Cloudflare `wrangler.jsonc`
+  - `apps/web/` — Astro 7.5 static shell, `client:intent` directive, 55 canonical EN routes + 1,265 localized i18n routes across 56 locales, partitioned XML sitemaps, PWA (`sw.js`, `manifest.webmanifest`), Cloudflare `wrangler.jsonc`
   - `packages/core-shell/` — `ToolManifest`, `ToolRegistry`, 26 presets, lean `@allmytools/core-shell/client` runtime export, SEO/JSON-LD builders, device/Safari guards, verified checksum manifests
   - `packages/storage-opfs/` — `crypto.subtle` SHA-256 verifier, permanent OPFS model cache, `FileSystemSyncAccessHandle` scratchpad, transient `/handoff/<uuid>` cross-route tool chaining
   - `packages/worker-bridge/` — Typed Worker RPC + Transferable `ArrayBuffer` + progress + cancellation + structured errors

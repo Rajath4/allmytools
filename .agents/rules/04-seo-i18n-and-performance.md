@@ -1,5 +1,5 @@
 ---
-description: Verb-first URL structure, 2026 JSON-LD rules, anti-doorway preset standards, 6-language i18n, sitemaps, and CWV enforcement
+description: Verb-first URL structure, 2026 JSON-LD rules, anti-doorway preset standards, 56-locale i18n, sitemaps, and CWV enforcement
 ---
 
 # Rule 04 — SEO, Programmatic Presets, i18n & Core Web Vitals
@@ -9,7 +9,7 @@ description: Verb-first URL structure, 2026 JSON-LD rules, anti-doorway preset s
 - **Tier 0 Hubs:** `/`, `/pdf-tools`, `/image-tools` (plus future Phase 2 hubs like `/media-tools`, `/dev-tools`).
 - **Tier 1 Core Tools:** Sit directly at the root with crisp verb-first slugs (`/remove-background`, `/merge-pdf`, `/compress-pdf`). **NEVER** bury core tools under `/tools/pdf/merge`.
 - **Tier 2 Programmatic Presets:** High-intent modifier routes at the root (`/compress-pdf-to-200kb`, `/remove-background-amazon`, `/jpg-to-pdf-a4`) that mount their parent tool island with locked `defaultConfig`.
-- **Tier 3 Trust & Localized Routes:** `/privacy-architecture`, `/offline-mode`, and `/{es,de,fr,pt,hi,ja}/<localized-slug>` with `trailingSlash: 'never'` and `build.format: 'directory'`.
+- **Tier 3 Trust & Localized Routes:** `/privacy-architecture`, `/offline-mode`, and `/{locale}/<localized-slug>` for every non-English market in `SUPPORTED_LOCALES`, with `trailingSlash: 'never'` and `build.format: 'directory'`.
 
 ## Metadata, 2026 Schema & Anti-Doorway Quality Gate
 
@@ -27,7 +27,7 @@ description: Verb-first URL structure, 2026 JSON-LD rules, anti-doorway preset s
 
 ## i18n, Partitioned Sitemaps & AI Search (GEO)
 
-- **6 Global Languages:** `es`, `de`, `fr`, `pt`, `hi`, `ja` (plus default `en` without prefix). Every Tier-1 tool and homepage MUST emit symmetric bidirectional `<link rel="alternate" hreflang="...">` tags for all 7 locales plus `x-default`.
+- **56 locales, largest markets first:** default `en` is unprefixed; remaining locales use `/{locale}/` plus ASCII localized slugs. Every homepage, hub, and Tier-1 tool MUST emit symmetric bidirectional `<link rel="alternate" hreflang="...">` tags strictly compliant with ISO 639-1 (+ optional ISO 15924 script, e.g. `tl` for `/fil`, `pt` for `/pt`, `zh-Hans`/`zh-Hant`) for all 56 locales plus `x-default`. RTL locales (`ar`, `fa`, `ur`, `he`) set `dir="rtl"`. The language switcher maps to the equivalent page (or parent tool on presets) in the target locale.
 - **Partitioned Sitemaps:** `sitemap-index.xml` splits `sitemap-core.xml`, `sitemap-presets.xml`, and `sitemap-i18n.xml` automatically from `ToolRegistry` with build-time `lastmod`.
 - **AI Crawler Policy (`public/robots.txt`):** Explicitly allow `Googlebot`, `Bingbot`, `OAI-SearchBot`, `PerplexityBot`, and `Claude-SearchBot`.
 

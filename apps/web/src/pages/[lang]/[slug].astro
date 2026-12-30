@@ -1,11 +1,16 @@
 ---
 import ToolLayout from '../../layouts/ToolLayout.astro';
+import PdfHubView from '../../views/PdfHubView.astro';
+import ImageHubView from '../../views/ImageHubView.astro';
 import {
+  LOCALE_META,
   LOCALIZED_SLUGS,
   TOOL_REGISTRY,
   buildLocalizedToolDescription,
   buildLocalizedToolTitle,
   buildWebApplicationJsonLd,
+  getLocaleHomePath,
+  getLocalizedHubPath,
   getLocalizedToolPath,
   getToolHreflangAlternates,
   type LocaleCode,
@@ -16,50 +21,74 @@ import { I18N_STRINGS } from '../../i18n/dictionaries';
 export function getStaticPaths() {
   const paths: Array<{
     params: { lang: string; slug: string };
-    props: { lang: Exclude<LocaleCode, 'en'>; tool: ToolManifest; slug: string };
+    props: { lang: Exclude<LocaleCode, 'en'>; kind: 'tool' | 'pdf-hub' | 'image-hub'; tool?: ToolManifest };
   }> = [];
 
   for (const lang of Object.keys(LOCALIZED_SLUGS) as Array<Exclude<LocaleCode, 'en'>>) {
     for (const tool of TOOL_REGISTRY) {
       const slug = LOCALIZED_SLUGS[lang][tool.slug] || tool.slug;
-      paths.push({ params: { lang, slug }, props: { lang, tool, slug } });
+      paths.push({ params: { lang, slug }, props: { lang, kind: 'tool', tool } });
     }
+    paths.push({
+      params: { lang, slug: LOCALIZED_SLUGS[lang]['pdf-tools'] || 'pdf-tools' },
+      props: { lang, kind: 'pdf-hub' },
+    });
+    paths.push({
+      params: { lang, slug: LOCALIZED_SLUGS[lang]['image-tools'] || 'image-tools' },
+      props: { lang, kind: 'image-hub' },
+    });
   }
   return paths;
 }
 
-const { lang, tool } = Astro.props as { lang: Exclude<LocaleCode, 'en'>; tool: ToolManifest; slug: string };
+const { lang, kind, tool } = Astro.props as {
+  lang: Exclude<LocaleCode, 'en'>;
+  kind: 'tool' | 'pdf-hub' | 'image-hub';
+  tool?: ToolManifest;
+};
+
 const t = I18N_STRINGS[lang];
-const loc = t.toolPrefix[tool.id];
-const canonicalPath = getLocalizedToolPath(tool.slug, lang);
-
-const title = buildLocalizedToolTitle(loc?.name || tool.name, lang);
-const h1 = loc?.h1 || tool.seo.h1;
-const description = buildLocalizedToolDescription(h1, loc?.tagline || tool.tagline, lang);
-
-const jsonLd = buildWebApplicationJsonLd({
-  name: loc?.name || tool.name,
-  description,
-  url: canonicalPath,
-  locale: lang,
-  breadcrumbs: [
-    { name: 'allmytools.app', url: `/${lang}` },
-    { name: loc?.name || tool.name, url: canonicalPath },
-  ],
-});
+const meta = LOCALE_META[lang];
+const loc = tool ? t.toolPrefix[tool.id] : undefined;
+const canonicalPath = tool ? getLocalizedToolPath(tool.slug, lang) : '';
+const title = tool ? buildLocalizedToolTitle(loc?.name || tool.name, lang) : '';
+const h1 = tool ? loc?.h1 || tool.seo.h1 : '';
+const description = tool ? buildLocalizedToolDescription(h1, loc?.tagline || tool.tagline, lang) : '';
+const ogImage = tool?.id === 'bg-remover' ? '/og-remove-bg.jpg' : '/og-card.jpg';
+const jsonLd = tool
+  ? buildWebApplicationJsonLd({
+      name: loc?.name || tool.name,
+      description,
+      url: canonicalPath,
+      locale: meta.htmlLang,
+      screenshot: ogImage,
+      breadcrumbs: [
+        { name: t.home, url: getLocaleHomePath(lang) },
+        {
+          name: tool.category === 'image' ? t.navImageTools : t.navPdfTools,
+          url: getLocalizedHubPath(tool.category === 'image' ? 'image-tools' : 'pdf-tools', lang),
+        },
+        { name: loc?.name || tool.name, url: canonicalPath },
+      ],
+    })
+  : undefined;
 ---
 
-<ToolLayout
-  tool={tool}
-  title={title}
-  h1={h1}
-  description={description}
-  canonicalPath={canonicalPath}
-  locale={lang}
-  hreflangAlternates={getToolHreflangAlternates(tool.slug)}
-  jsonLd={jsonLd}
-  lead={loc?.tagline || tool.tagline}
-  howToSteps={tool.seo.howToSteps}
-  edgeCases={tool.seo.edgeCases}
-  qa={tool.seo.qa}
-/>
+{kind === 'pdf-hub' && <PdfHubView locale={lang} />}
+{kind === 'image-hub' && <ImageHubView locale={lang} />}
+{kind === 'tool' && tool && (
+  <ToolLayout
+    tool={tool}
+    title={title}
+    h1={h1}
+    description={description}
+    canonicalPath={canonicalPath}
+    locale={lang}
+    hreflangAlternates={getToolHreflangAlternates(tool.slug)}
+    jsonLd={jsonLd}
+    lead={loc?.tagline || tool.tagline}
+    howToSteps={tool.seo.howToSteps}
+    edgeCases={tool.seo.edgeCases}
+    qa={tool.seo.qa}
+  />
+)}

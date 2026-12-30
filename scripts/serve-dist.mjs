@@ -58,11 +58,54 @@ function matchPattern(pattern, pathname) {
   return pathname === pattern;
 }
 
-const headerRules = parseHeadersFile(path.join(DIST_DIR, '_headers'));
+function parseRedirects(filePath) {
+  const map = new Map();
+  if (!fs.existsSync(filePath)) return map;
+  for (const raw of fs.readFileSync(filePath, 'utf8').split('\n')) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const [from, to, code] = line.split(/\s+/);
+    if (from && to) map.set(from, { to, status: Number(code) || 301 });
+  }
+  return map;
+}
+
+const headersPath = path.join(DIST_DIR, '_headers');
+const redirectsPath = path.join(DIST_DIR, '_redirects');
+let headersMtime = -1;
+let redirectsMtime = -1;
+let headerRules = [];
+let redirects = new Map();
+
+function syncRuntimeTables() {
+  if (fs.existsSync(headersPath)) {
+    const mt = fs.statSync(headersPath).mtimeMs;
+    if (mt !== headersMtime) {
+      headersMtime = mt;
+      headerRules = parseHeadersFile(headersPath);
+    }
+  }
+  if (fs.existsSync(redirectsPath)) {
+    const mt = fs.statSync(redirectsPath).mtimeMs;
+    if (mt !== redirectsMtime) {
+      redirectsMtime = mt;
+      redirects = parseRedirects(redirectsPath);
+    }
+  }
+}
+
+syncRuntimeTables();
 
 const server = http.createServer((req, res) => {
+  syncRuntimeTables();
   const url = new URL(req.url || '/', `http://127.0.0.1:${PORT}`);
   const pathname = decodeURIComponent(url.pathname);
+  const redirect = redirects.get(pathname);
+  if (redirect) {
+    res.writeHead(redirect.status, { Location: redirect.to });
+    res.end();
+    return;
+  }
 
   let filePath = path.join(DIST_DIR, pathname);
   if (pathname.endsWith('/')) {

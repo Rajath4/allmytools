@@ -4,10 +4,17 @@ import {
   LOCALE_META,
   SUPPORTED_LOCALES,
   SITE_NAME,
+  TOOL_REGISTRY,
   buildCanonicalUrl,
+  getLocaleHomePath,
+  getLocaleSwitchPath,
+  getLocalizedHubPath,
+  getLocalizedToolPath,
   type LocaleCode,
 } from '@allmytools/core-shell';
 import { I18N_STRINGS } from '../i18n/dictionaries';
+import { paletteCopy } from '../i18n/palette-copy';
+import { buildToolPathMap } from '../i18n/paths';
 import ShellChromeIsland from '../components/ShellChromeIsland';
 
 export interface Props {
@@ -38,8 +45,20 @@ const canonical = buildCanonicalUrl(canonicalPath);
 const ogImageUrl = buildCanonicalUrl(ogImage);
 const meta = LOCALE_META[locale] || LOCALE_META.en;
 const t = I18N_STRINGS[locale] || I18N_STRINGS.en;
-const langPrefix = locale === 'en' ? '' : locale;
-const homeHref = langPrefix ? `/${langPrefix}` : '/';
+const homeHref = getLocaleHomePath(locale);
+const imageHubHref = getLocalizedHubPath('image-tools', locale);
+const pdfHubHref = getLocalizedHubPath('pdf-tools', locale);
+const toolHref = (slug: string) => getLocalizedToolPath(slug, locale);
+const toolName = (id: string, fallback: string) => t.toolPrefix[id]?.name || fallback;
+const byId = new Map(TOOL_REGISTRY.map((tool) => [tool.id, tool]));
+const nameOf = (id: string) => {
+  const tool = byId.get(id);
+  return toolName(id, tool?.name || id);
+};
+const hrefOf = (id: string) => {
+  const tool = byId.get(id);
+  return tool ? toolHref(tool.slug) : homeHref;
+};
 ---
 
 <!doctype html>
@@ -57,6 +76,7 @@ const homeHref = langPrefix ? `/${langPrefix}` : '/';
     <meta name="theme-color" content="#141413" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content={meta.ogLocale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -72,18 +92,31 @@ const homeHref = langPrefix ? `/${langPrefix}` : '/';
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     {preloadImage && <link rel="preload" as="image" type="image/webp" href={preloadImage} fetchpriority="high" />}
 
     <!-- <0.5KB inline anti-FOUC theme + early-intent capture bootstrapper -->
     <script is:inline>
-      (function(){var s=null;try{s=localStorage.getItem('amt-theme')}catch(e){}var d=s?s==='dark':matchMedia('(prefers-color-scheme:dark)').matches,h=document.documentElement;h.classList.toggle('dark',d);h.dataset.theme=d?'dark':'light';var w=window.__AMT_EARLY__={files:[],cmdK:false,audit:false};addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();w.cmdK=true}});addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-amt-action]');if(!b)return;var a=b.getAttribute('data-amt-action');if(a==='audit')w.audit=true;if(a==='cmdk')w.cmdK=true},{capture:true})})();
+      (function(){var s=null;try{s=localStorage.getItem('amt-theme')}catch(e){}var d=s?s==='dark':matchMedia('(prefers-color-scheme:dark)').matches,h=document.documentElement;h.classList.toggle('dark',d);h.dataset.theme=d?'dark':'light';var w=window.__AMT_EARLY__={files:[],cmdK:false,audit:false};addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();w.cmdK=true}});addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-amt-action]');if(!b)return;var a=b.getAttribute('data-amt-action');if(a==='audit')w.audit=true;if(a==='cmdk')w.cmdK=true},{capture:true});addEventListener('change',function(e){var el=e.target;if(el&&el.hasAttribute&&el.hasAttribute('data-amt-lang')&&el.value){location.href=el.value}},{capture:true})})();
     </script>
 
     {jsonLd && (
       <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     )}
   </head>
-  <body class="flex min-h-screen flex-col bg-canvas text-ink">
+  <body
+    class="flex min-h-screen flex-col bg-canvas text-ink"
+    data-amt-locale={locale}
+    data-amt-paths={JSON.stringify(buildToolPathMap(locale))}
+    data-amt-names={JSON.stringify(Object.fromEntries(TOOL_REGISTRY.map((tool) => [tool.slug, t.toolPrefix[tool.id]?.name || tool.shortName])))}
+    data-amt-taglines={JSON.stringify(Object.fromEntries(TOOL_REGISTRY.map((tool) => [tool.slug, t.toolPrefix[tool.id]?.tagline || tool.tagline])))}
+    data-amt-palette={JSON.stringify({ ...paletteCopy(locale), placeholder: t.searchPlaceholder, privacyPage: t.privacyArchitecture, offlinePage: t.offlineMode, pdfHub: t.navPdfTools, imageHub: t.navImageTools, homeHub: t.home })}
+    data-amt-continue={t.continueIn}
+    data-amt-opening={t.opening}
+    data-amt-reset={t.reset}
+    data-amt-saved={t.savedPrefix}
+    data-amt-uploaded={t.privacyBadge}
+  >
     <!-- Sticky Top Bar (52px) -->
     <header class="sticky top-0 z-40 h-[52px] border-b border-line bg-canvas/92 backdrop-blur-md">
       <div class="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-3 sm:px-6">
@@ -98,9 +131,9 @@ const homeHref = langPrefix ? `/${langPrefix}` : '/';
             </svg>
             <span>allmytools<span class="text-ink-muted">.app</span></span>
           </a>
-          <nav aria-label="Primary categories" class="hidden items-center gap-4 text-xs font-medium text-ink-2 lg:flex">
-            <a href="/image-tools" class="transition-colors hover:text-ink">Image Tools</a>
-            <a href="/pdf-tools" class="transition-colors hover:text-ink">PDF Tools</a>
+          <nav aria-label={t.primaryNav} class="hidden items-center gap-4 text-xs font-medium text-ink-2 lg:flex">
+            <a href={imageHubHref} class="transition-colors hover:text-ink">{t.navImageTools}</a>
+            <a href={pdfHubHref} class="transition-colors hover:text-ink">{t.navPdfTools}</a>
           </nav>
         </div>
 
@@ -108,14 +141,14 @@ const homeHref = langPrefix ? `/${langPrefix}` : '/';
         <button
           type="button"
           data-amt-action="cmdk"
-          aria-label="Open command search"
+          aria-label={t.searchPlaceholder}
           class="hidden max-w-md flex-1 cursor-pointer items-center justify-between rounded-lg border border-line bg-surface px-3 py-1.5 text-xs text-ink-muted transition-colors duration-100 hover:border-line-strong hover:text-ink sm:flex"
         >
           <span class="flex items-center gap-2 truncate">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <span class="truncate">{t.searchPlaceholder}</span>
           </span>
-          <kbd class="rounded border border-line bg-surface-subtle px-1.5 py-0.5 font-mono text-[10px] font-medium text-ink-2">⌘K</kbd>
+          <kbd dir="ltr" class="rounded border border-line bg-surface-subtle px-1.5 py-0.5 font-mono text-[10px] font-medium text-ink-2">⌘K</kbd>
         </button>
 
         <!-- Right Controls -->
@@ -124,7 +157,7 @@ const homeHref = langPrefix ? `/${langPrefix}` : '/';
           <button
             type="button"
             data-amt-action="cmdk"
-            aria-label="Search tools"
+            aria-label={t.searchPlaceholder}
             class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface text-ink-2 transition-colors duration-100 hover:border-line-strong hover:text-ink sm:hidden"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -139,19 +172,19 @@ const homeHref = langPrefix ? `/${langPrefix}` : '/';
           >
             <span class="h-1.5 w-1.5 rounded-full bg-verified"></span>
             <span class="hidden md:inline">{t.privacyBadge}</span>
-            <span class="md:hidden">0 B</span>
+            <span dir="ltr" class="md:hidden">0 B</span>
           </button>
 
           <!-- Language Selector -->
-          <label class="sr-only" for="amt-lang-select">Language</label>
+          <label class="sr-only" for="amt-lang-select">{t.languageLabel}</label>
           <select
             id="amt-lang-select"
             data-amt-lang
-            class="h-8 cursor-pointer rounded-lg border border-line bg-surface px-2 font-mono text-[11px] font-medium text-ink-2 transition-colors duration-100 hover:border-line-strong hover:text-ink"
+            class="h-8 w-[5.25rem] max-w-[5.25rem] cursor-pointer truncate rounded-lg border border-line bg-surface px-1.5 font-mono text-[11px] font-medium text-ink-2 transition-colors duration-100 hover:border-line-strong hover:text-ink sm:w-auto sm:max-w-[11rem] sm:px-2"
           >
             {SUPPORTED_LOCALES.map((code) => (
-              <option value={code === 'en' ? '/' : `/${code}`} selected={code === locale} class="bg-surface text-ink">
-                {LOCALE_META[code].label}
+              <option value={getLocaleSwitchPath(canonicalPath, code)} selected={code === locale} class="bg-surface text-ink">
+                {LOCALE_META[code].nativeName}
               </option>
             ))}
           </select>
@@ -161,7 +194,7 @@ const homeHref = langPrefix ? `/${langPrefix}` : '/';
             type="button"
             data-amt-action="theme"
             data-testid="theme-toggle-btn"
-            aria-label="Toggle Light/Dark theme"
+            aria-label={t.toggleTheme}
             class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface text-ink-2 transition-colors duration-100 hover:border-line-strong hover:text-ink"
           >
             <svg class="dark:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -182,7 +215,7 @@ const homeHref = langPrefix ? `/${langPrefix}` : '/';
           <div class="space-y-1">
             <p class="text-sm font-semibold tracking-tight text-ink">allmytools<span class="text-ink-muted">.app</span></p>
             <p class="text-xs text-ink-muted">
-              Local browser file processing. Zero uploads.
+              {t.footerTagline}
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -192,72 +225,71 @@ const homeHref = langPrefix ? `/${langPrefix}` : '/';
               class="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border border-verified/30 bg-verified-soft px-3 py-1.5 text-xs font-semibold text-verified-text transition-colors duration-100 hover:border-verified/60"
             >
               <span class="h-1.5 w-1.5 rounded-full bg-verified"></span>
-              Privacy Audit
+              {t.privacyAudit}
             </button>
-            <a href="/privacy-architecture" class="inline-flex min-h-[34px] items-center rounded-lg border border-line bg-canvas px-3 py-1.5 text-xs font-medium text-ink-2 transition-colors duration-100 hover:border-line-strong hover:text-ink">Privacy Architecture</a>
-            <a href="/offline-mode" class="inline-flex min-h-[34px] items-center rounded-lg border border-line bg-canvas px-3 py-1.5 text-xs font-medium text-ink-2 transition-colors duration-100 hover:border-line-strong hover:text-ink">Offline Mode</a>
+            <a href="/privacy-architecture" class="inline-flex min-h-[34px] items-center rounded-lg border border-line bg-canvas px-3 py-1.5 text-xs font-medium text-ink-2 transition-colors duration-100 hover:border-line-strong hover:text-ink">{t.privacyArchitecture}</a>
+            <a href="/offline-mode" class="inline-flex min-h-[34px] items-center rounded-lg border border-line bg-canvas px-3 py-1.5 text-xs font-medium text-ink-2 transition-colors duration-100 hover:border-line-strong hover:text-ink">{t.offlineMode}</a>
           </div>
         </div>
 
         <div class="mt-6 grid gap-6 text-[11px] text-ink-muted sm:grid-cols-2 lg:grid-cols-5">
           <div>
-            <p class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-ink uppercase">Image</p>
+            <p class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-ink uppercase">{t.footerImage}</p>
             <div class="flex flex-col gap-1.5">
-              <a href="/remove-background" class="hover:text-ink">Remove Background</a>
-              <a href="/jpg-to-pdf" class="hover:text-ink">Image to PDF</a>
-              <a href="/pdf-to-jpg" class="hover:text-ink">PDF to Image</a>
+              <a href={hrefOf('bg-remover')} class="hover:text-ink">{nameOf('bg-remover')}</a>
+              <a href={hrefOf('jpg-to-pdf')} class="hover:text-ink">{nameOf('jpg-to-pdf')}</a>
+              <a href={hrefOf('pdf-to-jpg')} class="hover:text-ink">{nameOf('pdf-to-jpg')}</a>
             </div>
           </div>
           <div>
-            <p class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-ink uppercase">Organize</p>
+            <p class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-ink uppercase">{t.footerOrganize}</p>
             <div class="flex flex-col gap-1.5">
-              <a href="/merge-pdf" class="hover:text-ink">Merge PDF</a>
-              <a href="/split-pdf" class="hover:text-ink">Split PDF</a>
-              <a href="/organize-pdf" class="hover:text-ink">Organize PDF</a>
-              <a href="/crop-pdf" class="hover:text-ink">Crop PDF</a>
-              <a href="/compress-pdf" class="hover:text-ink">Compress PDF</a>
-              <a href="/repair-pdf" class="hover:text-ink">Repair PDF</a>
+              <a href={hrefOf('pdf-merge')} class="hover:text-ink">{nameOf('pdf-merge')}</a>
+              <a href={hrefOf('pdf-split')} class="hover:text-ink">{nameOf('pdf-split')}</a>
+              <a href={hrefOf('pdf-organize')} class="hover:text-ink">{nameOf('pdf-organize')}</a>
+              <a href={hrefOf('pdf-crop')} class="hover:text-ink">{nameOf('pdf-crop')}</a>
+              <a href={hrefOf('pdf-compress')} class="hover:text-ink">{nameOf('pdf-compress')}</a>
+              <a href={hrefOf('pdf-repair')} class="hover:text-ink">{nameOf('pdf-repair')}</a>
             </div>
           </div>
           <div>
-            <p class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-ink uppercase">Edit &amp; Review</p>
+            <p class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-ink uppercase">{t.footerEdit}</p>
             <div class="flex flex-col gap-1.5">
-              <a href="/edit-pdf" class="hover:text-ink">Edit PDF</a>
-              <a href="/sign-pdf" class="hover:text-ink">Sign PDF</a>
-              <a href="/watermark-pdf" class="hover:text-ink">Watermark PDF</a>
-              <a href="/add-page-numbers" class="hover:text-ink">Page Numbers</a>
-              <a href="/redact-pdf" class="hover:text-ink">Redact PDF</a>
-              <a href="/compare-pdf" class="hover:text-ink">Compare PDF</a>
-              <a href="/pdf-to-markdown" class="hover:text-ink">PDF to Markdown</a>
+              <a href={hrefOf('pdf-edit')} class="hover:text-ink">{nameOf('pdf-edit')}</a>
+              <a href={hrefOf('pdf-sign')} class="hover:text-ink">{nameOf('pdf-sign')}</a>
+              <a href={hrefOf('pdf-watermark')} class="hover:text-ink">{nameOf('pdf-watermark')}</a>
+              <a href={hrefOf('pdf-redact')} class="hover:text-ink">{nameOf('pdf-redact')}</a>
+              <a href={hrefOf('pdf-compare')} class="hover:text-ink">{nameOf('pdf-compare')}</a>
+              <a href={hrefOf('pdf-to-markdown')} class="hover:text-ink">{nameOf('pdf-to-markdown')}</a>
             </div>
           </div>
           <div>
-            <p class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-ink uppercase">Convert</p>
+            <p class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-ink uppercase">{t.footerConvert}</p>
             <div class="flex flex-col gap-1.5">
-              <a href="/pdf-to-jpg" class="hover:text-ink">PDF to JPG</a>
-              <a href="/jpg-to-pdf" class="hover:text-ink">JPG to PDF</a>
-              <a href="/ocr-pdf" class="hover:text-ink">OCR PDF</a>
-              <a href="/scan-to-pdf" class="hover:text-ink">Scan to PDF</a>
+              <a href={hrefOf('pdf-to-jpg')} class="hover:text-ink">{nameOf('pdf-to-jpg')}</a>
+              <a href={hrefOf('jpg-to-pdf')} class="hover:text-ink">{nameOf('jpg-to-pdf')}</a>
+              <a href={hrefOf('ocr-pdf')} class="hover:text-ink">{nameOf('ocr-pdf')}</a>
+              <a href={hrefOf('scan-to-pdf')} class="hover:text-ink">{nameOf('scan-to-pdf')}</a>
             </div>
           </div>
           <div>
-            <p class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-ink uppercase">Security</p>
+            <p class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-ink uppercase">{t.footerSecurity}</p>
             <div class="flex flex-col gap-1.5">
-              <a href="/protect-pdf" class="hover:text-ink">Protect PDF</a>
-              <a href="/unlock-pdf" class="hover:text-ink">Unlock PDF</a>
-              <a href="/pdf-forms" class="hover:text-ink">PDF Forms</a>
-              <a href="/pdf-tools" class="hover:text-ink">All PDF Tools</a>
-              <a href="/image-tools" class="hover:text-ink">All Image Tools</a>
+              <a href={hrefOf('pdf-protect')} class="hover:text-ink">{nameOf('pdf-protect')}</a>
+              <a href={hrefOf('pdf-unlock')} class="hover:text-ink">{nameOf('pdf-unlock')}</a>
+              <a href={hrefOf('pdf-forms')} class="hover:text-ink">{nameOf('pdf-forms')}</a>
+              <a href={pdfHubHref} class="hover:text-ink">{t.allPdfTools}</a>
+              <a href={imageHubHref} class="hover:text-ink">{t.allImageTools}</a>
             </div>
           </div>
         </div>
         <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-[11px] text-ink-muted">
-          <p>20 local studios · Files stay in the browser</p>
-          <span class="font-mono tabular-nums">© 2026 allmytools.app</span>
+          <p>{t.studiosStayLocal}</p>
+          <span dir="ltr" class="font-mono tabular-nums">© 2026 allmytools.app</span>
         </div>
       </div>
     </footer>
 
-    <ShellChromeIsland client:intent localePrefix={langPrefix} />
+    <ShellChromeIsland client:intent localePrefix={locale === 'en' ? '' : locale} />
   </body>
 </html>

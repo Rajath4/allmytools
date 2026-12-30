@@ -35,6 +35,32 @@ import type { BgModelPreference, RemoveBgResult, ResolvedModelId } from './worke
 
 export interface BgRemoverStudioProps {
   initialConfig?: Record<string, unknown>;
+  captions?: {
+    dropImages: string;
+    imageFormats: string;
+    selectImages: string;
+    trySample: string;
+    samplePortrait: string;
+    sampleProduct: string;
+    samplePet: string;
+    trySamplePortrait: string;
+    trySampleProduct: string;
+    trySamplePet: string;
+    realLocalOutput: string;
+    portrait: string;
+    product: string;
+    original: string;
+    cutout: string;
+    preview: string;
+    bgLabel: string;
+    checkerboard: string;
+    pureWhite: string;
+    carbonDark: string;
+    studioGray: string;
+    birefnetReady: string;
+    ormbgReady: string;
+    localEngine: string;
+  };
 }
 
 interface ProcessedItem {
@@ -87,10 +113,10 @@ const SOLID_SWATCHES = [
 ];
 
 const EXTRA_SAMPLES = [
-  { label: 'Portrait', ariaLabel: 'Try Sample Portrait', url: '/samples/sample-portrait.jpg', name: 'sample-portrait.jpg' },
-  { label: 'Product', ariaLabel: 'Try Sample Product', url: '/samples/sample-product.jpg', name: 'sample-product.jpg' },
-  { label: 'Pet', ariaLabel: 'Try Sample Pet', url: '/samples/sample-pet.jpg', name: 'sample-pet.jpg' },
-];
+  { id: 'portrait', label: 'Portrait', ariaLabel: 'Try Sample Portrait', url: '/samples/sample-portrait.jpg', name: 'sample-portrait.jpg' },
+  { id: 'product', label: 'Product', ariaLabel: 'Try Sample Product', url: '/samples/sample-product.jpg', name: 'sample-product.jpg' },
+  { id: 'pet', label: 'Pet', ariaLabel: 'Try Sample Pet', url: '/samples/sample-pet.jpg', name: 'sample-pet.jpg' },
+] as const;
 
 const SPECIMEN_BACKDROPS = [
   { id: 'alpha', label: 'Transparent checkerboard', cls: 'bg-checkerboard', bg: undefined },
@@ -323,7 +349,7 @@ function composeOutputCanvas(item: ProcessedItem, opts: ComposeOptions): HTMLCan
   return out;
 }
 
-export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps) {
+export default function BgRemoverStudio({ initialConfig, captions }: BgRemoverStudioProps) {
   const rpcRef = useRef<WorkerRpcClient | null>(null);
   const customBgInputRef = useRef<HTMLInputElement>(null);
   const outlineCacheRef = useRef<{ key: string; mask: Uint8ClampedArray } | null>(null);
@@ -436,7 +462,9 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
       .call<{ webgpu: boolean; gpuLabel: string; recommendedModel: ResolvedModelId }>('probeCapabilities', {})
       .then((cap) => {
         setTelemetryLabel(
-          cap.webgpu ? `${cap.gpuLabel} · BiRefNet Ready` : 'Local Engine · ORMBG Ready'
+          cap.webgpu
+            ? `${cap.gpuLabel} · ${captions?.birefnetReady || 'BiRefNet Ready'}`
+            : `${captions?.localEngine || 'Local Engine'} · ${captions?.ormbgReady || 'ORMBG Ready'}`
         );
         // Zero-network silent pre-warm if model is already cached in OPFS (instant ~2s first cutout)
         window.setTimeout(() => {
@@ -1023,26 +1051,38 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
               fullHeight
               maxFileSizeMB={maxSizeMB}
               maxBatchCount={maxBatchCount}
-              title="Drop images here, or paste (Ctrl+V)"
-              subtitle="JPG, PNG, WebP, AVIF, BMP · Native resolution with edge-aware hair matting"
-              ctaLabel="Select Images"
+              title={captions?.dropImages || 'Drop images here, or paste (Ctrl+V)'}
+              subtitle={captions?.imageFormats || 'JPG, PNG, WebP, AVIF, BMP · Native resolution with edge-aware hair matting'}
+              ctaLabel={captions?.selectImages || 'Select Images'}
               onFiles={processFiles}
               onError={setError}
               footerSlot={
                 <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-ink-muted">
-                  <span class="font-medium">Try a sample:</span>
-                  {EXTRA_SAMPLES.map((s) => (
+                  <span class="font-medium">{captions?.trySample || 'Try a sample:'}</span>
+                  {EXTRA_SAMPLES.map((s) => {
+                    const label = s.id === 'portrait'
+                      ? (captions?.samplePortrait || s.label)
+                      : s.id === 'product'
+                        ? (captions?.sampleProduct || s.label)
+                        : (captions?.samplePet || s.label);
+                    const ariaLabel = s.id === 'portrait'
+                      ? (captions?.trySamplePortrait || s.ariaLabel)
+                      : s.id === 'product'
+                        ? (captions?.trySampleProduct || s.ariaLabel)
+                        : (captions?.trySamplePet || s.ariaLabel);
+                    return (
                     <button
                       key={s.url}
                       type="button"
-                      aria-label={s.ariaLabel}
+                      aria-label={ariaLabel}
                       onClick={() => handleLoadSampleUrl(s.url, s.name)}
                       class="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-surface-subtle px-2.5 py-1 text-xs font-medium text-ink transition-colors duration-100 hover:border-accent hover:bg-surface"
                     >
                       <img src={s.url} alt="" class="h-5 w-5 rounded-xs object-cover" loading="lazy" />
-                      <span>{s.label}</span>
+                      <span>{label}</span>
                     </button>
-                  ))}
+                    );
+                  })}
                 </div>
               }
             />
@@ -1052,7 +1092,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
           <div class="flex flex-col justify-between border-t border-line bg-surface lg:col-span-5 lg:border-t-0 lg:border-l">
             <div class="flex items-center justify-between gap-2 border-b border-line px-4 py-2.5">
               <span class="font-mono text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
-                Real Local Output
+                {captions?.realLocalOutput || 'Real Local Output'}
               </span>
               <div class="inline-flex rounded-md border border-line bg-surface-subtle p-0.5 text-[11px] font-medium">
                 {(['portrait', 'product'] as const).map((k) => (
@@ -1064,7 +1104,7 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                       specimenKey === k ? 'bg-surface font-semibold text-ink shadow-xs' : 'text-ink-muted hover:text-ink'
                     }`}
                   >
-                    {SPECIMENS[k].label}
+                    {k === 'portrait' ? (captions?.portrait || SPECIMENS[k].label) : (captions?.product || SPECIMENS[k].label)}
                   </button>
                 ))}
               </div>
@@ -1079,8 +1119,8 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                 priority
                 beforeUrl={activeSpecimen.beforeUrl}
                 afterUrl={activeSpecimen.afterUrl}
-                beforeLabel="Original"
-                afterLabel={activeSpecBg.id === 'alpha' ? 'Cutout' : 'Preview'}
+                beforeLabel={captions?.original || 'Original'}
+                afterLabel={activeSpecBg.id === 'alpha' ? (captions?.cutout || 'Cutout') : (captions?.preview || 'Preview')}
                 backgroundStyle={activeSpecBg.bg}
                 backdropClass={activeSpecBg.bg ? '' : 'bg-checkerboard'}
                 initialPosition={52}
@@ -1091,13 +1131,21 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
 
             <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-[11px]">
               <div class="flex items-center gap-1.5" title="Test real cutout edge fidelity against different backgrounds">
-                <span class="font-mono text-[10px] font-medium text-ink-muted uppercase">Bg</span>
-                {SPECIMEN_BACKDROPS.map((bd) => (
+                <span class="font-mono text-[10px] font-medium text-ink-muted uppercase">{captions?.bgLabel || 'Bg'}</span>
+                {SPECIMEN_BACKDROPS.map((bd) => {
+                  const backdropLabel = bd.id === 'alpha'
+                    ? (captions?.checkerboard || bd.label)
+                    : bd.id === 'white'
+                      ? (captions?.pureWhite || bd.label)
+                      : bd.id === 'carbon'
+                        ? (captions?.carbonDark || bd.label)
+                        : (captions?.studioGray || bd.label);
+                  return (
                   <button
                     key={bd.id}
                     type="button"
-                    aria-label={bd.label}
-                    title={bd.label}
+                    aria-label={backdropLabel}
+                    title={backdropLabel}
                     onClick={() => setSpecimenBackdrop(bd.id)}
                     class={`h-4 w-4 cursor-pointer rounded-full border transition ${bd.cls} ${
                       specimenBackdrop === bd.id
@@ -1105,7 +1153,8 @@ export default function BgRemoverStudio({ initialConfig }: BgRemoverStudioProps)
                         : 'border-line-strong'
                     }`}
                   />
-                ))}
+                  );
+                })}
               </div>
               <TelemetryPill label={telemetryLabel} tone={progress ? 'compute' : 'ready'} />
             </div>

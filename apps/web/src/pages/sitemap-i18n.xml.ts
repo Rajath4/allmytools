@@ -1,11 +1,20 @@
 import type { APIRoute } from 'astro';
-import { LOCALIZED_SLUGS, TOOL_REGISTRY, buildCanonicalUrl, getLocalizedToolPath, type LocaleCode } from '@allmytools/core-shell';
+import {
+  LOCALIZED_SLUGS,
+  TOOL_REGISTRY,
+  buildCanonicalUrl,
+  getLocalizedHubPath,
+  getLocalizedToolPath,
+  type LocaleCode,
+} from '@allmytools/core-shell';
 
 export const GET: APIRoute = () => {
   const lastmod = new Date().toISOString().split('T')[0];
   const urls: string[] = [];
   for (const lang of Object.keys(LOCALIZED_SLUGS) as Array<Exclude<LocaleCode, 'en'>>) {
     urls.push(buildCanonicalUrl(`/${lang}`));
+    urls.push(buildCanonicalUrl(getLocalizedHubPath('pdf-tools', lang)));
+    urls.push(buildCanonicalUrl(getLocalizedHubPath('image-tools', lang)));
     for (const tool of TOOL_REGISTRY) {
       urls.push(buildCanonicalUrl(getLocalizedToolPath(tool.slug, lang)));
     }

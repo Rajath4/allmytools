@@ -14,7 +14,11 @@ export default defineConfig({
   integrations: [preact(), intentDirective()],
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'es', 'de', 'fr', 'pt', 'hi', 'ja'],
+    locales: [
+      'en', 'zh', 'es', 'ar', 'id', 'pt', 'fr', 'ja', 'ru', 'de', 'hi', 'ko', 'it', 'tr', 'vi', 'bn', 'th', 'pl', 'nl', 'zh-tw',
+      'ms', 'uk', 'fa', 'ur', 'ta', 'te', 'mr', 'gu', 'fil', 'he', 'cs', 'ro', 'sv', 'hu', 'el', 'ml', 'kn', 'pa', 'da', 'fi',
+      'nb', 'sk', 'bg', 'hr', 'sr', 'ca', 'sw', 'ne', 'uz', 'az', 'kk', 'lt', 'sl', 'ka', 'lv', 'et',
+    ],
     routing: {
       prefixDefaultLocale: false,
     },

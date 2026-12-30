@@ -10,10 +10,19 @@ import {
   type ToolManifest,
 } from '@allmytools/core-shell';
 import { I18N_STRINGS } from '../i18n/dictionaries';
+import { dropzoneBundle } from '../i18n/dropzone';
 
 const t = I18N_STRINGS.en;
+const dropzone = dropzoneBundle('en');
 const jsonLd = buildWebSiteJsonLd(
-  TOOL_REGISTRY.map((tool) => ({ name: tool.name, url: `/${tool.slug}` }))
+  TOOL_REGISTRY.map((tool) => ({ name: tool.name, url: `/${tool.slug}` })),
+  {
+    url: '/',
+    searchUrl: '/',
+    description: t.homeMetaDescription,
+    listName: t.homeTitle,
+    locale: 'en',
+  }
 );
 const byId = new Map<string, ToolManifest>(TOOL_REGISTRY.map((tool) => [tool.id, tool]));
 
@@ -121,6 +130,8 @@ const toolSections: Array<{ title: string; toolIds: string[] }> = [
         ctaLabel={t.ctaChoose}
         sampleImageLabel={t.sampleImage}
         samplePdfLabel={t.samplePdf}
+        copy={dropzone.copy}
+        labels={dropzone.labels}
       />
     </section>
 

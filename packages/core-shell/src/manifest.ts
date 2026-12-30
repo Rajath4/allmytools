@@ -7,22 +7,16 @@ export type ToolCategory = 'image' | 'pdf' | 'media' | 'dev' | 'data';
  */
 export type ToolExecutionMode = 'local' | 'hybrid' | 'server';
 
-export type LocaleCode = 'en' | 'es' | 'de' | 'fr' | 'pt' | 'hi' | 'ja';
-
-export const SUPPORTED_LOCALES: LocaleCode[] = ['en', 'es', 'de', 'fr', 'pt', 'hi', 'ja'];
-
-export const LOCALE_META: Record<
-  LocaleCode,
-  { code: LocaleCode; label: string; nativeName: string; htmlLang: string; dir: 'ltr' | 'rtl' }
-> = {
-  en: { code: 'en', label: 'EN', nativeName: 'English', htmlLang: 'en', dir: 'ltr' },
-  es: { code: 'es', label: 'ES', nativeName: 'Español', htmlLang: 'es', dir: 'ltr' },
-  de: { code: 'de', label: 'DE', nativeName: 'Deutsch', htmlLang: 'de', dir: 'ltr' },
-  fr: { code: 'fr', label: 'FR', nativeName: 'Français', htmlLang: 'fr', dir: 'ltr' },
-  pt: { code: 'pt', label: 'PT', nativeName: 'Português', htmlLang: 'pt', dir: 'ltr' },
-  hi: { code: 'hi', label: 'HI', nativeName: 'हिन्दी', htmlLang: 'hi', dir: 'ltr' },
-  ja: { code: 'ja', label: 'JA', nativeName: '日本語', htmlLang: 'ja', dir: 'ltr' },
-};
+export type { LocaleCode, LocaleMeta } from './locales';
+export {
+  SUPPORTED_LOCALES,
+  LOCALIZED_LOCALES,
+  LOCALE_META,
+  LOCALE_PREFIXES,
+  isLocaleCode,
+  localeFromPathname,
+} from './locales';
+import type { LocaleCode } from './locales';
 
 export interface EngineAsset {
   name: string;

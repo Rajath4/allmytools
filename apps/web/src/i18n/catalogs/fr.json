@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Outils image et PDF qui restent sur votre appareil.",
+  "heroSubtitle": "Résolution native · WebGPU et WASM locaux · Zéro envoi",
+  "homeTitle": "Outils image et PDF locaux | allmytools.app",
+  "homeMetaDescription": "Utilitaires locaux dans le navigateur. Détourez, fusionnez, compressez, signez, modifiez, biffez, comparez et chiffrez des PDF sans envoi.",
+  "searchPlaceholder": "Rechercher un outil…",
+  "privacyBadge": "0 octet envoyé",
+  "dropzoneTitle": "Déposez une image ou un PDF ici, ou collez (Ctrl+V)",
+  "dropzoneSub": "Les images ouvrent le détourage. Un PDF ouvre n’importe quel studio. Deux PDF ou plus se fusionnent ou se comparent.",
+  "ctaChoose": "Sélectionner des fichiers",
+  "sampleImage": "Essayer image exemple",
+  "samplePdf": "Essayer PDF exemple",
+  "languageLabel": "Langue",
+  "navImageTools": "Outils image",
+  "navPdfTools": "Outils PDF",
+  "footerTagline": "Traitement local dans le navigateur. Zéro envoi.",
+  "privacyAudit": "Audit de confidentialité",
+  "privacyArchitecture": "Architecture de confidentialité",
+  "offlineMode": "Mode hors ligne",
+  "footerImage": "Image",
+  "footerOrganize": "Organiser",
+  "footerEdit": "Modifier et relire",
+  "footerConvert": "Convertir",
+  "footerSecurity": "Sécurité",
+  "allPdfTools": "Tous les outils PDF",
+  "allImageTools": "Tous les outils image",
+  "studiosStayLocal": "20 studios locaux · Les fichiers restent dans le navigateur",
+  "howToTitle": "Comment {tool} fonctionne en local",
+  "edgeCasesTitle": "Détails techniques et cas limites",
+  "faqTitle": "Questions fréquentes",
+  "relatedTools": "Outils associés",
+  "useCasePresets": "Préréglages d’usage",
+  "primaryWorkspaces": "Espaces principaux",
+  "allTools": "Tous les outils",
+  "quickPresets": "Préréglages rapides",
+  "imageToolsLink": "Outils image →",
+  "pdfToolsLink": "Outils PDF →",
+  "pdfHubTitle": "Suite PDF locale hors ligne | allmytools.app",
+  "pdfHubH1": "Suite PDF complète — outils locaux, zéro envoi",
+  "pdfHubDescription": "Fusionnez, divisez, compressez, océrisez, scannez, remplissez, modifiez, signez, biffez, comparez, réparez et chiffrez des PDF en local.",
+  "pdfHubLead": "Studios PDF locaux pour organiser, convertir, OCR, formulaires et chiffrement. Les fichiers restent dans le navigateur sans quota quotidien.",
+  "imageHubTitle": "Outils image IA locaux — sans envoi | allmytools.app",
+  "imageHubH1": "Studio image IA — résolution native, zéro envoi",
+  "imageHubDescription": "Détourez en HD native avec BiRefNet WebGPU, matting des cheveux, flou, contours, photos d’identité et conversion image vers PDF.",
+  "imageHubLead": "Détourez en HD native avec BiRefNet WebGPU, matting des cheveux, flou, contours, photos d’identité et conversion image vers PDF.",
+  "continueIn": "Continuer dans :",
+  "opening": "Ouverture…",
+  "cancel": "Annuler",
+  "selectPdf": "Sélectionner des PDF",
+  "selectImages": "Sélectionner des images",
+  "twoPdfsReady": "2 PDF prêts",
+  "chooseAction": "Choisissez une action — traitement 100 % local dans le navigateur.",
+  "processedLocally": "Choisissez n’importe quel studio PDF local — aucun octet ne quitte l’appareil.",
+  "openFile": "Ouvrir",
+  "selectStudio": "Choisir un studio",
+  "mergeIntoOne": "Fusionner en 1 PDF",
+  "compareSideBySide": "Comparer les écarts côte à côte",
+  "batchCompress": "Compresser les deux",
+  "batchEncrypt": "Chiffrer les deux en AES-256",
+  "openingBackground": "Ouverture du détourage…",
+  "openingImageToPdf": "Ouverture Image vers PDF…",
+  "openingPdfToImage": "Ouverture PDF vers image…",
+  "openingMerge": "Ouverture Fusionner PDF…",
+  "unableToRoute": "Impossible d’acheminer le fichier.",
+  "categoryImage": "Image",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Organiser et combiner",
+  "sectionOptimize": "Optimiser et réparer",
+  "sectionEdit": "Modifier, signer, biffer et comparer",
+  "sectionConvert": "Convertir depuis et vers PDF",
+  "sectionScan": "Scanner, OCR et formulaires",
+  "sectionSecurity": "Sécurité et chiffrement",
+  "toolsCount": "{count} outils",
+  "home": "Accueil",
+  "stepSelectTitle": "Sélectionnez ou déposez le fichier",
+  "stepSelectBody": "Ouvrez un fichier de l’appareil ou collez-le depuis le presse-papiers. Le traitement commence dans le navigateur sans envoi.",
+  "stepProcessTitle": "Exécutez {tool} en local",
+  "stepProcessBody": "Le studio traite le fichier sur votre appareil avec WebGPU ou WebAssembly. Vous pouvez vérifier le résultat avant l’export.",
+  "stepExportTitle": "Téléchargez le fichier terminé",
+  "stepExportBody": "Enregistrez le résultat sur l’appareil. Le fichier d’origine ne quitte pas le navigateur.",
+  "edgePrivacyTitle": "Les fichiers restent sur cet appareil",
+  "edgePrivacyBody": "Le traitement de même origine conserve les documents dans la mémoire du navigateur. Aucun compte, filigrane ni quota quotidien n’est requis.",
+  "edgeQualityTitle": "Qualité de sortie complète",
+  "edgeQualityBody": "Les exports conservent la résolution native et la fidélité du document. Les limites matérielles s’appliquent seulement si le navigateur ne peut pas contenir le fichier.",
+  "qaFreeQ": "Cet outil est-il gratuit en qualité complète ?",
+  "qaFreeA": "Oui. Le traitement s’exécute sur votre appareil, sans crédits, filigranes ni exports HD verrouillés.",
+  "qaUploadQ": "Mes fichiers sont-ils envoyés ?",
+  "qaUploadA": "Non. Les studios locaux conservent chaque octet dans le navigateur. Le badge de confidentialité reste à 0 octet envoyé.",
+  "qaOfflineQ": "Fonctionne-t-il hors ligne ?",
+  "qaOfflineA": "Après la première visite, le moteur est mis en cache et le studio peut fonctionner sans réseau.",
+  "toggleTheme": "Basculer le thème clair/sombre",
+  "breadcrumbLabel": "Fil d’Ariane",
+  "primaryNav": "Navigation principale",
+  "reset": "Réinitialiser",
+  "savedPrefix": "Enregistré",
+  "benchTitle": "Moteur local du navigateur vs services cloud",
+  "benchSubtitle": "Spécifications techniques objectives — zéro envoi, aucune limite artificielle",
+  "benchPrivacyLabel": "Envoi de fichiers et confidentialité",
+  "benchPrivacyNote": "Exécution stricte dans la mémoire du navigateur via WebGPU / WASM",
+  "benchLimitsLabel": "Limites quotidiennes et par lots",
+  "benchLimitsValue": "Illimité",
+  "benchLimitsNote": "Aucun quota quotidien, connexion forcée ni filigrane",
+  "benchQualityLabel": "Fidélité de sortie",
+  "benchQualityValue": "Native complète",
+  "benchQualityNote": "Aucun aperçu payant ni réduction artificielle",
+  "benchOfflineLabel": "Hors ligne et chaînage",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Fonctionne hors ligne avec transfert direct entre les 20 studios",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "Supprimer le fond IA",
+      "tagline": "Détourage en résolution native via WebGPU",
+      "h1": "Supprimer l’arrière-plan en résolution native"
+    },
+    "pdf-merge": {
+      "name": "Fusionner PDF",
+      "tagline": "Réorganisation visuelle & signets préservés",
+      "h1": "Fusionner des PDF gratuitement"
+    },
+    "pdf-split": {
+      "name": "Diviser PDF",
+      "tagline": "Plages, toutes les N pages ou par Mo",
+      "h1": "Diviser un PDF gratuitement"
+    },
+    "pdf-compress": {
+      "name": "Compresser PDF",
+      "tagline": "QPDF sans perte & cible Ko exacte",
+      "h1": "Compresser un PDF vers une taille Ko exacte"
+    },
+    "pdf-organize": {
+      "name": "Organiser PDF",
+      "tagline": "Réorganiser, pivoter et supprimer des pages",
+      "h1": "Organiser, pivoter & supprimer des pages PDF"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF en JPG / PNG",
+      "tagline": "Rendu vectoriel 72 / 150 / 300 DPI",
+      "h1": "Convertir PDF en JPG, PNG et WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG en PDF",
+      "tagline": "Jusqu’à 50 images, A4 & auto-EXIF",
+      "h1": "Convertir des images en PDF"
+    },
+    "pdf-protect": {
+      "name": "Protéger PDF AES-256",
+      "tagline": "Chiffrement PDF 2.0 réel en mémoire RAM",
+      "h1": "Protéger un PDF par mot de passe AES-256"
+    },
+    "pdf-unlock": {
+      "name": "Déverrouiller PDF",
+      "tagline": "Déchiffrement local sécurisé",
+      "h1": "Déverrouiller un PDF localement"
+    },
+    "pdf-watermark": {
+      "name": "Filigrane PDF",
+      "tagline": "Texte Unicode, logo PNG & numéros de page",
+      "h1": "Ajouter un filigrane et des numéros de page PDF"
+    },
+    "pdf-sign": {
+      "name": "Signer PDF",
+      "tagline": "Dessinez, tapez ou scannez votre signature",
+      "h1": "Signer un PDF gratuitement"
+    },
+    "pdf-edit": {
+      "name": "Modifier PDF",
+      "tagline": "Texte, correcteur blanc, surlignage et formulaires",
+      "h1": "Modifier et annoter un PDF"
+    },
+    "pdf-crop": {
+      "name": "Rogner PDF",
+      "tagline": "Recadrage visuel et découpe auto des marges",
+      "h1": "Rogner un PDF sans perte"
+    },
+    "pdf-redact": {
+      "name": "Biffer PDF",
+      "tagline": "Scan PII local et masquage définitif en pixels",
+      "h1": "Biffer définitivement un PDF"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF en Markdown & Texte",
+      "tagline": "Markdown, TXT, HTML, JSON et tableaux CSV",
+      "h1": "Convertir un PDF en Markdown et Texte"
+    },
+    "pdf-compare": {
+      "name": "Comparer PDF",
+      "tagline": "Diff visuel par pixels et comparaison de texte",
+      "h1": "Comparer deux fichiers PDF"
+    },
+    "pdf-repair": {
+      "name": "Réparer & Aplatir PDF",
+      "tagline": "Réparation QPDF, aplatissement et métadonnées",
+      "h1": "Réparer, aplatir et inspecter un PDF"
+    },
+    "scan-to-pdf": {
+      "name": "Scanner en PDF",
+      "tagline": "Caméra et photos vers PDF multipage",
+      "h1": "Scanner des documents en PDF"
+    },
+    "pdf-forms": {
+      "name": "Formulaires PDF",
+      "tagline": "Remplir ou créer des champs",
+      "h1": "Remplir et créer des formulaires PDF"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "PDF scanné vers texte sélectionnable",
+      "h1": "OCR PDF vers texte sélectionnable"
+    }
+  }
+}

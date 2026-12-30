@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const ORIGIN = 'http://127.0.0.1:4322';
+const ORIGIN = `http://127.0.0.1:${process.env.E2E_PORT || 4322}`;
 
 test.describe('Zero-Upload Cryptographic Egress & Strict CSP Verification', () => {
   test('processes real image (ORMBG q8 ONNX) and real PDFs with 0 uploads, 0 3rd-party calls, and 0 CSP violations', async ({

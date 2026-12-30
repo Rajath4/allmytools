@@ -70,21 +70,12 @@ export default function ShellChromeIsland({ localePrefix = '' }: ShellChromeIsla
       }
     };
 
-    const onLang = (e: Event) => {
-      const sel = e.target as HTMLSelectElement | null;
-      if (sel && sel.getAttribute('data-amt-lang') !== null && sel.value) {
-        window.location.href = sel.value;
-      }
-    };
-
     window.addEventListener('keydown', onKey);
     document.addEventListener('click', onClick);
-    document.addEventListener('change', onLang);
 
     return () => {
       window.removeEventListener('keydown', onKey);
       document.removeEventListener('click', onClick);
-      document.removeEventListener('change', onLang);
     };
   }, []);
 

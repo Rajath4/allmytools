@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Cihazınızda qalan şəkil və PDF alətləri.",
+  "heroSubtitle": "Orijinal keyfiyyət · Yerli WebGPU və WASM · Yükləməsiz",
+  "homeTitle": "Pulsuz yerli şəkil və PDF alətləri | allmytools.app",
+  "homeMetaDescription": "Yerli brauzer alətləri. Şəkil fonunu silin, PDF-ləri birləşdirin, sıxın, imzalayın, redaktə edin, gizlədin, müqayisə edin və şifrələyin — yükləməsiz.",
+  "searchPlaceholder": "Alətləri axtarın…",
+  "privacyBadge": "0 B yükləndi",
+  "dropzoneTitle": "Şəkil və ya PDF faylı bura buraxın və ya yapışdırın (Ctrl+V)",
+  "dropzoneSub": "Şəkillər Fonu sil alətini açır. Tək PDF istənilən studiyanı açır. İki və ya daha çox PDF birləşdirilir və ya müqayisə olunur.",
+  "ctaChoose": "Faylları seçin",
+  "sampleImage": "Nümunə şəkli sınayın",
+  "samplePdf": "Nümunə PDF-i sınayın",
+  "languageLabel": "Dil",
+  "navImageTools": "Şəkil alətləri",
+  "navPdfTools": "PDF alətləri",
+  "footerTagline": "Brauzerdə yerli fayl emalı. Fayl yüklənmir.",
+  "privacyAudit": "Məxfilik auditi",
+  "privacyArchitecture": "Məxfilik arxitekturası",
+  "offlineMode": "Oflayn rejim",
+  "footerImage": "Şəkil",
+  "footerOrganize": "Sıralama",
+  "footerEdit": "Redaktə və baxış",
+  "footerConvert": "Çevirmə",
+  "footerSecurity": "Təhlükəsizlik",
+  "allPdfTools": "Bütün PDF alətləri",
+  "allImageTools": "Bütün şəkil alətləri",
+  "studiosStayLocal": "20 yerli studiya · Fayllar brauzerdə qalır",
+  "howToTitle": "{tool} yerli necə işləyir",
+  "edgeCasesTitle": "Texniki detallar və istisnalar",
+  "faqTitle": "Tez-tez verilən suallar",
+  "relatedTools": "Əlaqəli alətlər",
+  "useCasePresets": "İstifadə şablonları",
+  "primaryWorkspaces": "Əsas iş sahələri",
+  "allTools": "Bütün alətlər",
+  "quickPresets": "Sürətli şablonlar",
+  "imageToolsLink": "Şəkil alətləri →",
+  "pdfToolsLink": "PDF alətləri →",
+  "pdfHubTitle": "Pulsuz oflayn PDF dəsti — yerli alətlər | allmytools.app",
+  "pdfHubH1": "Tam PDF dəsti — yerli alətlər, fayl yükləməsiz",
+  "pdfHubDescription": "PDF-ləri yerli birləşdirin, bölün, sıxın, OCR edin, skan edin, formaları doldurun, redaktə edin, imzalayın, gizlədin, müqayisə və şifrələyin.",
+  "pdfHubLead": "Sıralama, çevirmə, OCR, formalar və şifrələmə üçün yerli PDF studiyaları. Fayllar brauzerdə qalır, gündəlik limit yoxdur.",
+  "imageHubTitle": "Pulsuz yerli AI şəkil alətləri | allmytools.app",
+  "imageHubH1": "AI şəkil studiyası — orijinal keyfiyyət, yükləməsiz",
+  "imageHubDescription": "WebGPU BiRefNet ilə tam HD fon silmə, saç və kənar emalı, bulanıqlıq, stiker konturu, pasport şablonları və şəkildən PDF-ə çevirmə.",
+  "imageHubLead": "WebGPU BiRefNet ilə tam HD fon silmə, saç və kənar emalı, bulanıqlıq, stiker konturu, pasport şablonları və şəkildən PDF-ə çevirmə.",
+  "continueIn": "Davam et:",
+  "opening": "Açılır…",
+  "cancel": "Ləğv et",
+  "selectPdf": "PDF seçin",
+  "selectImages": "Şəkilləri seçin",
+  "twoPdfsReady": "2 PDF hazırdır",
+  "chooseAction": "Əməliyyat seçin — brauzerdə 100% yerli emal olunur.",
+  "processedLocally": "İstənilən yerli PDF studiyanı seçin — cihazdan 0 bayt çıxır.",
+  "openFile": "Aç",
+  "selectStudio": "Studiya seçin",
+  "mergeIntoOne": "1 PDF-də birləşdir",
+  "compareSideBySide": "Fərqləri yan-yana müqayisə et",
+  "batchCompress": "Hər ikisini sıx",
+  "batchEncrypt": "Hər ikisini AES-256 ilə şifrələ",
+  "openingBackground": "Fonu sil açılır…",
+  "openingImageToPdf": "Şəkildən PDF açılır…",
+  "openingPdfToImage": "PDF-dən şəkil açılır…",
+  "openingMerge": "PDF birləşdir açılır…",
+  "unableToRoute": "Fayl yönləndirilə bilmədi.",
+  "categoryImage": "Şəkil",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Sıralama və birləşdirmə",
+  "sectionOptimize": "Optimallaşdırma və bərpa",
+  "sectionEdit": "Redaktə, imza, gizlətmə və müqayisə",
+  "sectionConvert": "PDF-dən və PDF-ə çevirmə",
+  "sectionScan": "Skan, OCR və formalar",
+  "sectionSecurity": "Təhlükəsizlik və şifrələmə",
+  "toolsCount": "{count} alət",
+  "home": "Ana səhifə",
+  "stepSelectTitle": "Faylı seçin və ya buraxın",
+  "stepSelectBody": "Cihazdan fayl açın və ya mübadilə buferindən yapışdırın. Emal brauzerdə fayl yükləmədən başlayır.",
+  "stepProcessTitle": "{tool} alətini yerli işlədin",
+  "stepProcessBody": "Studiya faylı cihazınızda WebGPU və ya WebAssembly ilə emal edir. İxracdan əvvəl nəticəni yoxlaya bilərsiniz.",
+  "stepExportTitle": "Hazır faylı endirin",
+  "stepExportBody": "Nəticəni cihazınıza yadda saxlayın. Orijinal fayl brauzerdən çıxmır.",
+  "edgePrivacyTitle": "Fayllar bu cihazda qalır",
+  "edgePrivacyBody": "Eyni mənbəli emal sənədləri brauzer yaddaşında saxlayır. Hesab, su nişanı və ya gündəlik limit tələb olunmur.",
+  "edgeQualityTitle": "Tam çıxış keyfiyyəti",
+  "edgeQualityBody": "İxrac orijinal təsvir ölçüsünü və sənəd dəqiqliyini qoruyur. Aparat limitləri yalnız brauzer faylı tuta bilməyəndə tətbiq edilir.",
+  "qaFreeQ": "Bu alət tam keyfiyyətdə pulsuzdurmu?",
+  "qaFreeA": "Bəli. Emal cihazınızda işləyir, buna görə kredit, su nişanı və ya kilidli HD ixrac yoxdur.",
+  "qaUploadQ": "Fayllarım yüklənirmi?",
+  "qaUploadA": "Xeyr. Yerli studiyalar hər baytı brauzerdə saxlayır. Məxfilik nişanı 0 B yükləndi olaraq qalır.",
+  "qaOfflineQ": "Oflayn işləyirmi?",
+  "qaOfflineA": "İlk ziyarət mühərriki keşlədikdən sonra studiya şəbəkə olmadan da işləyə bilər.",
+  "toggleTheme": "İşıqlı/qaranlıq mövzunu dəyişdir",
+  "breadcrumbLabel": "Naviqasiya yolu",
+  "primaryNav": "Əsas naviqasiya",
+  "reset": "Sıfırla",
+  "savedPrefix": "Yadda saxlanıldı",
+  "benchTitle": "Yerli brauzer mühərriki və bulud xidmətləri",
+  "benchSubtitle": "Obyektiv texniki göstəricilər — yükləməsiz, süni məhdudiyyətsiz",
+  "benchPrivacyLabel": "Fayl yükləmə və məxfilik",
+  "benchPrivacyNote": "WebGPU / WASM ilə yalnız brauzer yaddaşında işləyir",
+  "benchLimitsLabel": "Gündəlik və toplu limitlər",
+  "benchLimitsValue": "Limitsiz",
+  "benchLimitsNote": "Gündəlik kvota, məcburi giriş və ya su nişanı yoxdur",
+  "benchQualityLabel": "Çıxış keyfiyyəti",
+  "benchQualityValue": "Tam orijinal keyfiyyət",
+  "benchQualityNote": "Ödənişli önizləmə və ya süni keyfiyyət azaldılması yoxdur",
+  "benchOfflineLabel": "Oflayn və alət zənciri",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Oflayn işləyir və bütün 20 studiya arasında birbaşa ötürmə verir",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "AI fon silmə",
+      "tagline": "WebGPU BiRefNet ilə orijinal keyfiyyətdə kəsim, saç və kənar fırçası",
+      "h1": "Şəkil fonunu silin"
+    },
+    "pdf-merge": {
+      "name": "PDF birləşdir",
+      "tagline": "Səhifələri vizual sıralama və əlfəcinlərin qorunması",
+      "h1": "PDF fayllarını birləşdirin"
+    },
+    "pdf-split": {
+      "name": "PDF böl",
+      "tagline": "Fərdi aralıqlar, hər N səhifə və ya MB üzrə",
+      "h1": "PDF faylını bölün"
+    },
+    "pdf-compress": {
+      "name": "PDF sıx",
+      "tagline": "İtkisiz QPDF və dəqiq KB hədəfi",
+      "h1": "PDF-i dəqiq KB ölçüsünə sıxın"
+    },
+    "pdf-organize": {
+      "name": "PDF düzənlə",
+      "tagline": "Sıralama, 90° döndərmə və səhifə silmə",
+      "h1": "PDF səhifələrini düzənləyin, döndərin və silin"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF-dən JPG / PNG",
+      "tagline": "72 / 150 / 300 DPI dəqiq render",
+      "h1": "PDF-i JPG, PNG və WebP-yə çevirin"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG-dən PDF",
+      "tagline": "A4 və avtomatik EXIF ilə 50-dək şəkil",
+      "h1": "JPG və PNG şəkilləri PDF-ə çevirin"
+    },
+    "pdf-protect": {
+      "name": "PDF qoru AES-256",
+      "tagline": "Əsl PDF 2.0 şifrələmə və XMP təmizləmə",
+      "h1": "PDF-i AES-256 parolu ilə qoruyun"
+    },
+    "pdf-unlock": {
+      "name": "PDF kilidini aç",
+      "tagline": "RAM-da təhlükəsiz yerli şifrə açma",
+      "h1": "Parollu PDF faylını açın"
+    },
+    "pdf-watermark": {
+      "name": "PDF su nişanı",
+      "tagline": "Unicode mətn, PNG loqo və səhifə nömrələri",
+      "h1": "PDF-ə su nişanı və səhifə nömrəsi əlavə edin"
+    },
+    "pdf-sign": {
+      "name": "PDF imzala",
+      "tagline": "İmzanı yerli çəkin, yazın və ya skan edin",
+      "h1": "PDF sənədlərini elektron imzalayın"
+    },
+    "pdf-edit": {
+      "name": "PDF redaktə et",
+      "tagline": "Mətn, ağ örtük, vurğulama və formalar",
+      "h1": "PDF fayllarını redaktə və qeyd edin"
+    },
+    "pdf-crop": {
+      "name": "PDF kəs",
+      "tagline": "Vizual kəsim və avtomatik kənar təmizləmə",
+      "h1": "PDF səhifələrini və kənarlarını kəsin"
+    },
+    "pdf-redact": {
+      "name": "PDF gizlət",
+      "tagline": "Yerli şəxsi məlumat aşkarlaması və geri dönməz piksel silmə",
+      "h1": "PDF məlumatlarını həmişəlik gizlədin"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF-dən Markdown və mətn",
+      "tagline": "Markdown, TXT, HTML, JSON və CSV cədvəllər çıxarma",
+      "h1": "PDF-i Markdown və mətnə çevirin"
+    },
+    "pdf-compare": {
+      "name": "PDF müqayisə et",
+      "tagline": "Piksel vizual fərqləri və yan-yana mətn",
+      "h1": "İki PDF sənədini müqayisə edin"
+    },
+    "pdf-repair": {
+      "name": "PDF bərpa və düzləşdir",
+      "tagline": "QPDF bərpası, düzləşdirmə və metadata redaktoru",
+      "h1": "PDF-i bərpa edin, düzləşdirin və yoxlayın"
+    },
+    "scan-to-pdf": {
+      "name": "Skan-dan PDF",
+      "tagline": "Kamera və fotolardan çoxsəhifəli PDF",
+      "h1": "Sənədləri PDF-ə skan edin"
+    },
+    "pdf-forms": {
+      "name": "PDF formalar",
+      "tagline": "İnteraktiv sahələri doldurun və ya yaradın",
+      "h1": "PDF formalarını doldurun və yaradın"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "Skan olunmuş PDF-i axtarılan mətnə çevirmə",
+      "h1": "OCR PDF: axtarılan mətnə çevirin"
+    }
+  }
+}

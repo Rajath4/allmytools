@@ -363,19 +363,74 @@ test.describe('allmytools.app — Full End-to-End Enterprise Suite & Visual Capt
     for (const [route, expectedText] of [
       ['/es/quitar-fondo', 'Quitar Fondo'],
       ['/de/hintergrund-entfernen', 'Hintergrund'],
-      ['/ja/background-remove', '背景'],
+      ['/ja/haikei-sakujo', '背景'],
+      ['/zh/yichu-beijing', '背景'],
+      ['/ar/izalat-alkhalfia', 'خلفية'],
+      ['/sr/ukloni-pozadinu', 'Уклони'],
+      ['/et/eemalda-taust', 'Eemalda'],
+      ['/ka/fonis-washla', 'ფონის'],
     ]) {
       await page.goto(route, { waitUntil: 'networkidle' });
       await expect(page.locator('h1')).toContainText(expectedText);
       const hreflangs = await page.locator('link[rel="alternate"][hreflang]').count();
-      expect(hreflangs).toBeGreaterThanOrEqual(7);
+      expect(hreflangs).toBeGreaterThanOrEqual(57);
     }
 
-    // Mobile 390x844 viewport check
+    // Verify Google ISO 639-1 hreflang compliance (tl for Filipino, pt for Portuguese)
+    await page.goto('/remove-background', { waitUntil: 'networkidle' });
+    await expect(page.locator('link[rel="alternate"][hreflang="tl"]')).toHaveAttribute('href', /\/fil\/alisin-background$/);
+    await expect(page.locator('link[rel="alternate"][hreflang="pt"]')).toHaveAttribute('href', /\/pt\/remover-fundo$/);
+
+    // Verify Arabic RTL layout + localized PDF studio dropzone (no English overwrite after hydration!)
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/ar', { waitUntil: 'networkidle' });
+    expect(await page.locator('html').getAttribute('dir')).toBe('rtl');
+    expect(await page.locator('html').getAttribute('lang')).toBe('ar');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+    await page.screenshot({ path: path.join(SHOTS_DIR, '22-ar-rtl-home.png'), fullPage: true });
+
+    await page.goto('/ar/damj-pdf', { waitUntil: 'networkidle' });
+    await expect(page.getByTestId('smart-dropzone')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId('smart-dropzone')).toContainText('اختيار ملفات PDF');
+    await expect(page.getByTestId('smart-dropzone')).not.toContainText('Select PDFs');
+    await expect(page.getByTestId('smart-dropzone')).not.toContainText('Add Appendix');
+    await page.screenshot({ path: path.join(SHOTS_DIR, '23-ar-rtl-merge-pdf.png'), fullPage: true });
+
+    await page.goto('/zh', { waitUntil: 'networkidle' });
+    await expect(page.locator('h1')).toContainText('图像');
+    await expect(page.locator('body')).toContainText('可离线使用');
+    await expect(page.locator('body')).not.toContainText('Offline-ready');
+
+    // Verify legacy 301 redirects (including fixed slug typos/false friends)
+    for (const [legacy, expected] of [
+      ['/zh/remove-background', '/zh/yichu-beijing'],
+      ['/ja/background-remove', '/ja/haikei-sakujo'],
+      ['/ro/redacteaza-pdf', '/ro/cenzureaza-pdf'],
+      ['/ru/zamalzat-pdf', '/ru/skryt-pdf'],
+      ['/th/bip-a-pdf', '/th/bip-at-pdf'],
+    ]) {
+      const res = await page.goto(legacy, { waitUntil: 'domcontentloaded' });
+      expect(res?.url()).toContain(expected);
+    }
+
+    // Language switcher on homepage + preset -> localized parent tool
+    await page.goto('/zh', { waitUntil: 'networkidle' });
+    await page.locator('#amt-lang-select').selectOption('/ja');
+    await page.waitForURL('**/ja');
+
+    await page.goto('/compress-pdf-to-200kb', { waitUntil: 'networkidle' });
+    await page.locator('#amt-lang-select').selectOption('/es/comprimir-pdf');
+    await page.waitForURL('**/es/comprimir-pdf');
+
+    // Mobile 390x844 viewport check (English + Arabic RTL + Amazon preset)
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/', { waitUntil: 'networkidle' });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
     await page.screenshot({ path: path.join(SHOTS_DIR, '07-mobile-390-home.png'), fullPage: true });
+
+    await page.goto('/ar', { waitUntil: 'networkidle' });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+    await page.screenshot({ path: path.join(SHOTS_DIR, '24-mobile-390-ar-rtl.png'), fullPage: true });
 
     await page.goto('/remove-background-amazon', { waitUntil: 'networkidle' });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);

@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Alat imej dan PDF yang kekal pada peranti anda.",
+  "heroSubtitle": "Resolusi asal · WebGPU dan WASM setempat · Tiada muat naik",
+  "homeTitle": "Alat Imej & PDF Setempat Percuma | allmytools.app",
+  "homeMetaDescription": "Utiliti pelayar setempat. Buang latar imej, gabung, mampat, tandatangan, edit, tapis, banding dan sulitkan PDF tanpa muat naik.",
+  "searchPlaceholder": "Cari alat atau pratetap…",
+  "privacyBadge": "0 B Dimuat naik",
+  "dropzoneTitle": "Lepaskan imej atau PDF di sini, atau tampal (Ctrl+V)",
+  "dropzoneSub": "Imej membuka Buang Latar. Satu PDF membuka mana-mana studio. Dua PDF atau lebih digabung atau dibanding.",
+  "ctaChoose": "Pilih Fail",
+  "sampleImage": "Cuba Imej Contoh",
+  "samplePdf": "Cuba PDF Contoh",
+  "languageLabel": "Bahasa",
+  "navImageTools": "Alat Imej",
+  "navPdfTools": "Alat PDF",
+  "footerTagline": "Pemprosesan fail setempat dalam pelayar. Tiada muat naik.",
+  "privacyAudit": "Audit Privasi",
+  "privacyArchitecture": "Seni Bina Privasi",
+  "offlineMode": "Mod Luar Talian",
+  "footerImage": "Imej",
+  "footerOrganize": "Susun",
+  "footerEdit": "Edit & Semak",
+  "footerConvert": "Tukar",
+  "footerSecurity": "Keselamatan",
+  "allPdfTools": "Semua Alat PDF",
+  "allImageTools": "Semua Alat Imej",
+  "studiosStayLocal": "20 studio setempat · Fail kekal dalam pelayar",
+  "howToTitle": "Cara {tool} berfungsi secara setempat",
+  "edgeCasesTitle": "Butiran teknikal & kes khas",
+  "faqTitle": "Soalan lazim",
+  "relatedTools": "Alat Berkaitan",
+  "useCasePresets": "Pratetap Kes Guna",
+  "primaryWorkspaces": "Ruang Kerja Utama",
+  "allTools": "Semua Alat",
+  "quickPresets": "Pratetap Pantas",
+  "imageToolsLink": "Alat Imej →",
+  "pdfToolsLink": "Alat PDF →",
+  "pdfHubTitle": "Suite PDF Luar Talian Setempat | allmytools.app",
+  "pdfHubH1": "Suite PDF Lengkap — Alat Setempat, Tiada Muat Naik",
+  "pdfHubDescription": "Gabung, pisah, mampat, OCR, imbas, isi borang, edit, tandatangan, tapis, banding, baiki dan sulitkan PDF secara setempat.",
+  "pdfHubLead": "Studio PDF setempat untuk menyusun, menukar, OCR, borang dan penyulitan. Fail kekal dalam pelayar tanpa had tugas harian.",
+  "imageHubTitle": "Alat Imej AI Setempat Percuma | allmytools.app",
+  "imageHubH1": "Studio Imej AI — Resolusi Asal, Tiada Muat Naik",
+  "imageHubDescription": "Buang latar HD penuh dengan BiRefNet WebGPU, matting rambut, kabur, garis luar pelekat, pratetap pasport dan imej ke PDF.",
+  "imageHubLead": "Buang latar HD penuh dengan BiRefNet WebGPU, matting rambut, kabur, garis luar pelekat, pratetap pasport dan imej ke PDF.",
+  "continueIn": "Teruskan dalam:",
+  "opening": "Membuka…",
+  "cancel": "Batal",
+  "selectPdf": "Pilih PDF",
+  "selectImages": "Pilih Imej",
+  "twoPdfsReady": "2 PDF sedia",
+  "chooseAction": "Pilih tindakan — diproses 100% secara setempat dalam pelayar.",
+  "processedLocally": "Pilih mana-mana studio PDF setempat — 0 bait meninggalkan peranti.",
+  "openFile": "Buka",
+  "selectStudio": "Pilih studio",
+  "mergeIntoOne": "Gabung menjadi 1 PDF",
+  "compareSideBySide": "Banding perbezaan bersebelahan",
+  "batchCompress": "Mampat kedua-duanya",
+  "batchEncrypt": "Sulitkan kedua-duanya AES-256",
+  "openingBackground": "Membuka Buang Latar…",
+  "openingImageToPdf": "Membuka Imej ke PDF…",
+  "openingPdfToImage": "Membuka PDF ke Imej…",
+  "openingMerge": "Membuka Gabung PDF…",
+  "unableToRoute": "Tidak dapat menghalakan fail.",
+  "categoryImage": "Imej",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Susun & Gabung",
+  "sectionOptimize": "Optimum & Baiki",
+  "sectionEdit": "Edit, Tandatangan, Tapis & Banding",
+  "sectionConvert": "Tukar Ke & Dari PDF",
+  "sectionScan": "Imbas, OCR & Borang",
+  "sectionSecurity": "Keselamatan & Penyulitan",
+  "toolsCount": "{count} alat",
+  "home": "Laman utama",
+  "stepSelectTitle": "Pilih atau lepaskan fail",
+  "stepSelectBody": "Buka fail dari peranti atau tampal dari papan keratan. Pemprosesan bermula dalam pelayar tanpa muat naik.",
+  "stepProcessTitle": "Jalankan {tool} secara setempat",
+  "stepProcessBody": "Studio memproses fail pada peranti anda dengan WebGPU atau WebAssembly. Anda boleh semak hasil sebelum eksport.",
+  "stepExportTitle": "Muat turun fail siap",
+  "stepExportBody": "Simpan output ke peranti. Fail asal tidak meninggalkan pelayar.",
+  "edgePrivacyTitle": "Fail kekal pada peranti ini",
+  "edgePrivacyBody": "Pemprosesan asal sama mengekalkan dokumen dalam memori pelayar. Akaun, tera air atau had harian tidak diperlukan.",
+  "edgeQualityTitle": "Kualiti output penuh",
+  "edgeQualityBody": "Eksport mengekalkan resolusi asal dan ketepatan dokumen. Had perkakasan hanya terpakai jika pelayar tidak dapat menampung fail.",
+  "qaFreeQ": "Adakah alat ini percuma pada kualiti penuh?",
+  "qaFreeA": "Ya. Pemprosesan berjalan pada peranti anda, tanpa kredit, tera air atau eksport HD terkunci.",
+  "qaUploadQ": "Adakah fail saya dimuat naik?",
+  "qaUploadA": "Tidak. Studio setempat menyimpan setiap bait dalam pelayar. Lencana privasi kekal pada 0 B dimuat naik.",
+  "qaOfflineQ": "Adakah ia berfungsi luar talian?",
+  "qaOfflineA": "Selepas lawatan pertama menyimpan enjin, studio boleh berjalan tanpa rangkaian.",
+  "toggleTheme": "Tukar tema cerah/gelap",
+  "breadcrumbLabel": "Jejak navigasi",
+  "primaryNav": "Navigasi utama",
+  "reset": "Set semula",
+  "savedPrefix": "Disimpan",
+  "benchTitle": "Enjin Pelayar Setempat lwn Perkhidmatan Awan",
+  "benchSubtitle": "Spesifikasi teknikal objektif — tiada muat naik, tiada had buatan",
+  "benchPrivacyLabel": "Muat Naik Fail & Privasi",
+  "benchPrivacyNote": "Berjalan sepenuhnya dalam memori pelayar melalui WebGPU / WASM",
+  "benchLimitsLabel": "Had Harian & Kelompok",
+  "benchLimitsValue": "Tanpa had",
+  "benchLimitsNote": "Tiada had harian, log masuk paksa atau tera air",
+  "benchQualityLabel": "Kualiti Output",
+  "benchQualityValue": "Resolusi Asli Penuh",
+  "benchQualityNote": "Tiada sekatan pratonton atau penurunan kualiti buatan",
+  "benchOfflineLabel": "Luar Talian & Rantaian Alat",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Berfungsi luar talian dengan serahan terus antara 20 studio",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "Pembuang Latar AI",
+      "tagline": "Potongan resolusi asal dengan WebGPU BiRefNet, matting rambut dan berus tepi",
+      "h1": "Buang latar imej"
+    },
+    "pdf-merge": {
+      "name": "Gabung PDF",
+      "tagline": "Susun semula halaman secara visual dan kekalkan penanda buku",
+      "h1": "Gabungkan fail PDF percuma"
+    },
+    "pdf-split": {
+      "name": "Pisah PDF",
+      "tagline": "Julat tersuai, setiap N halaman atau mengikut MB",
+      "h1": "Pisahkan PDF percuma dalam talian"
+    },
+    "pdf-compress": {
+      "name": "Mampat PDF",
+      "tagline": "QPDF tanpa hilang dan sasaran KB tepat",
+      "h1": "Mampatkan PDF kepada KB tepat"
+    },
+    "pdf-organize": {
+      "name": "Susun PDF",
+      "tagline": "Susun semula, putar 90° dan padam halaman",
+      "h1": "Susun, putar dan padam halaman PDF"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF ke JPG / PNG",
+      "tagline": "Render tepat 72 / 150 / 300 DPI",
+      "h1": "Tukar PDF kepada JPG, PNG dan WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG ke PDF",
+      "tagline": "Sehingga 50 imej dengan A4 dan auto-EXIF",
+      "h1": "Tukar imej JPG dan PNG kepada PDF"
+    },
+    "pdf-protect": {
+      "name": "Lindungi PDF AES-256",
+      "tagline": "Penyulitan PDF 2.0 sebenar dan pembersihan XMP",
+      "h1": "Lindungi PDF dengan kata laluan AES-256"
+    },
+    "pdf-unlock": {
+      "name": "Buka PDF",
+      "tagline": "Nyahsulit setempat selamat dalam RAM",
+      "h1": "Buka PDF dengan kata laluan"
+    },
+    "pdf-watermark": {
+      "name": "Tera Air PDF",
+      "tagline": "Teks Unicode, logo PNG dan nombor halaman",
+      "h1": "Tambah tera air dan nombor halaman pada PDF"
+    },
+    "pdf-sign": {
+      "name": "Tandatangan PDF",
+      "tagline": "Lukis, taip atau imbas tandatangan secara setempat",
+      "h1": "Tandatangan dokumen PDF percuma"
+    },
+    "pdf-edit": {
+      "name": "Edit PDF",
+      "tagline": "Teks, whiteout, sorotan dan borang",
+      "h1": "Edit dan anotasi fail PDF"
+    },
+    "pdf-crop": {
+      "name": "Pangkas PDF",
+      "tagline": "Pangkas visual dan trim margin automatik",
+      "h1": "Pangkas halaman dan margin PDF"
+    },
+    "pdf-redact": {
+      "name": "Tapis PDF",
+      "tagline": "Pengesanan PII setempat dan padam piksel kekal",
+      "h1": "Tapis dan sembunyikan data PDF secara kekal"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF ke Markdown dan Teks",
+      "tagline": "Ekstrak Markdown, TXT, HTML, JSON dan jadual CSV",
+      "h1": "Tukar PDF kepada Markdown dan teks"
+    },
+    "pdf-compare": {
+      "name": "Banding PDF",
+      "tagline": "Perbezaan visual piksel dan teks bersebelahan",
+      "h1": "Bandingkan dua fail PDF"
+    },
+    "pdf-repair": {
+      "name": "Baiki dan Ratakan PDF",
+      "tagline": "Pembaikan QPDF, perataan dan editor metadata",
+      "h1": "Baiki, ratakan dan periksa PDF"
+    },
+    "scan-to-pdf": {
+      "name": "Imbas ke PDF",
+      "tagline": "Kamera dan foto kepada PDF berbilang halaman",
+      "h1": "Imbas dokumen kepada PDF"
+    },
+    "pdf-forms": {
+      "name": "Borang PDF",
+      "tagline": "Isi atau cipta medan interaktif",
+      "h1": "Isi dan cipta borang PDF"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "PDF imbasan kepada teks boleh dicari",
+      "h1": "OCR PDF kepada teks boleh pilih"
+    }
+  }
+}

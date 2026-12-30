@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Bild- und PDF-Tools, die auf Ihrem Gerät bleiben.",
+  "heroSubtitle": "Native Auflösung · Lokales WebGPU und WASM · Keine Uploads",
+  "homeTitle": "Lokale Bild- und PDF-Tools | allmytools.app",
+  "homeMetaDescription": "Lokale Browser-Tools: Hintergründe entfernen, PDFs zusammenfügen, komprimieren, signieren, bearbeiten, schwärzen, vergleichen und verschlüsseln.",
+  "searchPlaceholder": "Tools oder Vorlagen suchen…",
+  "privacyBadge": "0 Bytes hochgeladen",
+  "dropzoneTitle": "Bild oder PDF hier ablegen oder einfügen (Ctrl+V)",
+  "dropzoneSub": "Bilder öffnen Hintergrund entfernen. Ein PDF öffnet jedes Studio. Zwei oder mehr PDFs werden zusammengefügt oder verglichen.",
+  "ctaChoose": "Dateien auswählen",
+  "sampleImage": "Beispielbild testen",
+  "samplePdf": "Beispiel-PDF testen",
+  "languageLabel": "Sprache",
+  "navImageTools": "Bild-Tools",
+  "navPdfTools": "PDF-Tools",
+  "footerTagline": "Lokale Dateiverarbeitung im Browser. Keine Uploads.",
+  "privacyAudit": "Datenschutzprüfung",
+  "privacyArchitecture": "Datenschutzarchitektur",
+  "offlineMode": "Offline-Modus",
+  "footerImage": "Bild",
+  "footerOrganize": "Organisieren",
+  "footerEdit": "Bearbeiten & Prüfen",
+  "footerConvert": "Konvertieren",
+  "footerSecurity": "Sicherheit",
+  "allPdfTools": "Alle PDF-Tools",
+  "allImageTools": "Alle Bild-Tools",
+  "studiosStayLocal": "20 lokale Studios · Dateien bleiben im Browser",
+  "howToTitle": "So funktioniert {tool} lokal",
+  "edgeCasesTitle": "Technische Details & Sonderfälle",
+  "faqTitle": "Häufige Fragen",
+  "relatedTools": "Verwandte Tools",
+  "useCasePresets": "Anwendungsvorlagen",
+  "primaryWorkspaces": "Primäre Arbeitsbereiche",
+  "allTools": "Alle Tools",
+  "quickPresets": "Schnellvorlagen",
+  "imageToolsLink": "Bild-Tools →",
+  "pdfToolsLink": "PDF-Tools →",
+  "pdfHubTitle": "Kostenlose Offline-PDF-Suite — lokale Tools | allmytools.app",
+  "pdfHubH1": "Komplette PDF-Suite — lokale Tools, keine Uploads",
+  "pdfHubDescription": "PDFs lokal zusammenfügen, teilen, komprimieren, scannen, OCR nutzen, Formulare ausfüllen, bearbeiten, signieren, schwärzen, vergleichen und verschlüsseln.",
+  "pdfHubLead": "Lokale PDF-Studios zum Organisieren, Konvertieren, OCR, für Formulare und Verschlüsselung. Dateien bleiben im Browser ohne Tageslimit.",
+  "imageHubTitle": "Lokale KI-Bildtools — ohne Upload | allmytools.app",
+  "imageHubH1": "KI-Bildstudio — native Auflösung, keine Uploads",
+  "imageHubDescription": "Hintergründe in nativem HD mit BiRefNet WebGPU entfernen, inklusive Haarmatting, Unschärfe, Konturen, Passfoto-Vorlagen und Bild-zu-PDF.",
+  "imageHubLead": "Hintergründe in nativem HD mit BiRefNet WebGPU entfernen, inklusive Haarmatting, Unschärfe, Konturen, Passfoto-Vorlagen und Bild-zu-PDF.",
+  "continueIn": "Weiter in:",
+  "opening": "Wird geöffnet…",
+  "cancel": "Abbrechen",
+  "selectPdf": "PDFs auswählen",
+  "selectImages": "Bilder auswählen",
+  "twoPdfsReady": "2 PDFs bereit",
+  "chooseAction": "Aktion wählen — 100 % lokal im Browser verarbeitet.",
+  "processedLocally": "Beliebiges lokales PDF-Studio wählen — 0 Bytes verlassen das Gerät.",
+  "openFile": "Öffnen",
+  "selectStudio": "Studio wählen",
+  "mergeIntoOne": "Zu 1 PDF zusammenfügen",
+  "compareSideBySide": "Unterschiede nebeneinander vergleichen",
+  "batchCompress": "Beide komprimieren",
+  "batchEncrypt": "Beide mit AES-256 verschlüsseln",
+  "openingBackground": "Hintergrund entfernen wird geöffnet…",
+  "openingImageToPdf": "Bild zu PDF wird geöffnet…",
+  "openingPdfToImage": "PDF zu Bild wird geöffnet…",
+  "openingMerge": "PDF zusammenfügen wird geöffnet…",
+  "unableToRoute": "Datei konnte nicht weitergeleitet werden.",
+  "categoryImage": "Bild",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Organisieren & Kombinieren",
+  "sectionOptimize": "Optimieren & Reparieren",
+  "sectionEdit": "Bearbeiten, Signieren, Schwärzen & Vergleichen",
+  "sectionConvert": "Von und zu PDF konvertieren",
+  "sectionScan": "Scannen, OCR & Formulare",
+  "sectionSecurity": "Sicherheit & Verschlüsselung",
+  "toolsCount": "{count} Tools",
+  "home": "Start",
+  "stepSelectTitle": "Datei auswählen oder ablegen",
+  "stepSelectBody": "Öffnen Sie eine Datei vom Gerät oder fügen Sie sie aus der Zwischenablage ein. Die Verarbeitung startet im Browser ohne Upload.",
+  "stepProcessTitle": "{tool} lokal ausführen",
+  "stepProcessBody": "Das Studio verarbeitet die Datei auf Ihrem Gerät mit WebGPU oder WebAssembly. Sie können das Ergebnis vor dem Export prüfen.",
+  "stepExportTitle": "Fertige Datei herunterladen",
+  "stepExportBody": "Speichern Sie das Ergebnis auf dem Gerät. Die Originaldatei verlässt den Browser nicht.",
+  "edgePrivacyTitle": "Dateien bleiben auf diesem Gerät",
+  "edgePrivacyBody": "Die Same-Origin-Verarbeitung hält Dokumente im Browserspeicher. Konto, Wasserzeichen oder Tageslimit sind nicht erforderlich.",
+  "edgeQualityTitle": "Volle Ausgabequalität",
+  "edgeQualityBody": "Exporte behalten native Auflösung und Dokumenttreue. Hardwaregrenzen gelten nur, wenn der Browser die Datei nicht halten kann.",
+  "qaFreeQ": "Ist dieses Tool in voller Qualität kostenlos?",
+  "qaFreeA": "Ja. Die Verarbeitung läuft auf Ihrem Gerät, ohne Credits, Wasserzeichen oder gesperrte HD-Exporte.",
+  "qaUploadQ": "Werden meine Dateien hochgeladen?",
+  "qaUploadA": "Nein. Lokale Studios behalten jedes Byte im Browser. Das Datenschutzsiegel bleibt bei 0 Bytes hochgeladen.",
+  "qaOfflineQ": "Funktioniert es offline?",
+  "qaOfflineA": "Nach dem ersten Besuch ist die Engine zwischengespeichert und das Studio kann ohne Netz laufen.",
+  "toggleTheme": "Helles/Dunkles Design wechseln",
+  "breadcrumbLabel": "Brotkrümelnavigation",
+  "primaryNav": "Hauptnavigation",
+  "reset": "Zurücksetzen",
+  "savedPrefix": "Gespeichert",
+  "benchTitle": "Lokale Browser-Engine vs. Cloud-Dienste",
+  "benchSubtitle": "Objektive technische Daten — keine Uploads, keine künstlichen Limits",
+  "benchPrivacyLabel": "Datei-Upload & Datenschutz",
+  "benchPrivacyNote": "Läuft strikt im Arbeitsspeicher des Browsers via WebGPU / WASM",
+  "benchLimitsLabel": "Tages- & Stapelgrenzen",
+  "benchLimitsValue": "Unbegrenzt",
+  "benchLimitsNote": "Keine Tageslimits, Login-Zwänge oder Wasserzeichen",
+  "benchQualityLabel": "Ausgabequalität",
+  "benchQualityValue": "Volle native Auflösung",
+  "benchQualityNote": "Keine Vorschau-Paywalls oder künstliche Herunterskalierung",
+  "benchOfflineLabel": "Offline & Werkzeugkette",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Funktioniert offline mit direkter Übergabe zwischen allen 20 Studios",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "Hintergrund entfernen (KI)",
+      "tagline": "Native Auflösung lokal mit WebGPU",
+      "h1": "Hintergrund in nativer Auflösung entfernen"
+    },
+    "pdf-merge": {
+      "name": "PDF zusammenfügen",
+      "tagline": "Visuelle Seitensortierung & Lesezeichen erhalten",
+      "h1": "PDF-Dateien zusammenfügen"
+    },
+    "pdf-split": {
+      "name": "PDF teilen",
+      "tagline": "Seitenbereiche, alle N Seiten oder nach MB",
+      "h1": "PDF kostenlos teilen"
+    },
+    "pdf-compress": {
+      "name": "PDF komprimieren",
+      "tagline": "QPDF verlustfrei & exaktes KB-Ziel",
+      "h1": "PDF auf exakte KB komprimieren"
+    },
+    "pdf-organize": {
+      "name": "PDF organisieren",
+      "tagline": "Drehen, sortieren und Seiten löschen",
+      "h1": "PDF-Seiten sortieren, drehen & löschen"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF in JPG / PNG",
+      "tagline": "Exakt 72 / 150 / 300 DPI lokal rendern",
+      "h1": "PDF in JPG, PNG & WebP umwandeln"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG in PDF",
+      "tagline": "Bis zu 50 Bilder mit A4 & Auto-EXIF",
+      "h1": "Bilder in PDF umwandeln"
+    },
+    "pdf-protect": {
+      "name": "PDF schützen (AES-256)",
+      "tagline": "Echte AES-256 R=6 Verschlüsselung im RAM",
+      "h1": "PDF mit Passwort schützen (AES-256)"
+    },
+    "pdf-unlock": {
+      "name": "PDF entsperren",
+      "tagline": "Sichere lokale Entschlüsselung ohne Upload",
+      "h1": "PDF-Passwort lokal entfernen"
+    },
+    "pdf-watermark": {
+      "name": "PDF Wasserzeichen",
+      "tagline": "Unicode-Text, PNG-Logo & Seitenzahlen",
+      "h1": "PDF Wasserzeichen & Seitenzahlen hinzufügen"
+    },
+    "pdf-sign": {
+      "name": "PDF unterschreiben",
+      "tagline": "Zeichnen, tippen oder Scan lokal einfügen",
+      "h1": "PDF elektronisch unterschreiben"
+    },
+    "pdf-edit": {
+      "name": "PDF bearbeiten",
+      "tagline": "Text, Weißabdeckung, Marker & Formulare",
+      "h1": "PDF bearbeiten & kommentieren"
+    },
+    "pdf-crop": {
+      "name": "PDF zuschneiden",
+      "tagline": "Visueller Zuschnitt & Auto-Randentfernung",
+      "h1": "PDF-Ränder verlustfrei zuschneiden"
+    },
+    "pdf-redact": {
+      "name": "PDF schwärzen",
+      "tagline": "PII-Scanner & unwiderrufliche Schwärzung",
+      "h1": "PDF dauerhaft schwärzen"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF in Markdown & Text",
+      "tagline": "Markdown, TXT, HTML, JSON & CSV-Tabellen",
+      "h1": "PDF in Markdown & Text umwandeln"
+    },
+    "pdf-compare": {
+      "name": "PDF vergleichen",
+      "tagline": "Pixel-Overlay-Diff & Textvergleich nebeneinander",
+      "h1": "PDF-Dateien vergleichen"
+    },
+    "pdf-repair": {
+      "name": "PDF reparieren & reduzieren",
+      "tagline": "QPDF-Reparatur, Formulare fixieren & Metadaten",
+      "h1": "PDF reparieren, reduzieren & prüfen"
+    },
+    "scan-to-pdf": {
+      "name": "Scan zu PDF",
+      "tagline": "Kamera und Fotos als mehrseitiges PDF",
+      "h1": "Dokumente zu PDF scannen"
+    },
+    "pdf-forms": {
+      "name": "PDF-Formulare",
+      "tagline": "Ausfüllen oder Felder erstellen",
+      "h1": "PDF-Formulare ausfüllen und erstellen"
+    },
+    "ocr-pdf": {
+      "name": "PDF OCR",
+      "tagline": "Scan-PDF in durchsuchbaren Text",
+      "h1": "PDF OCR für durchsuchbaren Text"
+    }
+  }
+}

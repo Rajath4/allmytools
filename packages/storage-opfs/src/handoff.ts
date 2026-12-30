@@ -201,8 +201,12 @@ export async function purgeExpiredHandoffs(maxAgeMs = TTL_MS): Promise<void> {
 }
 
 /** Convenience helper to navigate cleanly to another tool with zero-copy OPFS handoff. */
-export async function chainToTool(targetSlug: string, files: File[], sourceTool: string, langPrefix = ''): Promise<void> {
+export async function chainToTool(targetSlug: string, files: File[], sourceTool: string, destPath = ''): Promise<void> {
   const uuid = await writeHandoff(files, sourceTool);
-  const base = langPrefix ? `/${langPrefix}/${targetSlug}` : `/${targetSlug}`;
+  const base = destPath.startsWith('/')
+    ? destPath
+    : destPath
+      ? `/${destPath}/${targetSlug}`
+      : `/${targetSlug}`;
   window.location.href = `${base}?handoff=${encodeURIComponent(uuid)}`;
 }

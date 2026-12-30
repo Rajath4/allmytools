@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Instrumente pentru imagini și PDF care rămân pe dispozitiv.",
+  "heroSubtitle": "Rezoluție nativă · WebGPU și WASM locale · Zero încărcări",
+  "homeTitle": "Instrumente locale pentru imagini și PDF | allmytools.app",
+  "homeMetaDescription": "Utilitare locale în browser. Eliminați fundalul, îmbinați, comprimați, semnați, editați, cenzurați, comparați și criptați PDF fără încărcare.",
+  "searchPlaceholder": "Căutați instrumente…",
+  "privacyBadge": "0 B încărcați",
+  "dropzoneTitle": "Plasați o imagine sau un PDF aici, sau lipiți (Ctrl+V)",
+  "dropzoneSub": "Imaginile deschid Elimină fundal. Un PDF deschide orice studio. Două sau mai multe PDF se îmbină sau se compară.",
+  "ctaChoose": "Selectați fișiere",
+  "sampleImage": "Încercați imaginea exemplu",
+  "samplePdf": "Încercați PDF-ul exemplu",
+  "languageLabel": "Limbă",
+  "navImageTools": "Instrumente imagine",
+  "navPdfTools": "Instrumente PDF",
+  "footerTagline": "Procesare locală a fișierelor în browser. Zero încărcări.",
+  "privacyAudit": "Audit de confidențialitate",
+  "privacyArchitecture": "Arhitectură de confidențialitate",
+  "offlineMode": "Mod offline",
+  "footerImage": "Imagine",
+  "footerOrganize": "Organizare",
+  "footerEdit": "Editare și revizuire",
+  "footerConvert": "Conversie",
+  "footerSecurity": "Securitate",
+  "allPdfTools": "Toate instrumentele PDF",
+  "allImageTools": "Toate instrumentele imagine",
+  "studiosStayLocal": "20 de studiouri locale · Fișierele rămân în browser",
+  "howToTitle": "Cum funcționează {tool} local",
+  "edgeCasesTitle": "Detalii tehnice și cazuri limită",
+  "faqTitle": "Întrebări frecvente",
+  "relatedTools": "Instrumente asociate",
+  "useCasePresets": "Presetări de utilizare",
+  "primaryWorkspaces": "Spații de lucru principale",
+  "allTools": "Toate instrumentele",
+  "quickPresets": "Presetări rapide",
+  "imageToolsLink": "Instrumente imagine →",
+  "pdfToolsLink": "Instrumente PDF →",
+  "pdfHubTitle": "Suită PDF locală offline gratuită | allmytools.app",
+  "pdfHubH1": "Suită PDF completă — instrumente locale, zero încărcări",
+  "pdfHubDescription": "Îmbinați, împărțiți, comprimați, OCR, scanați, completați formulare, editați, semnați, cenzurați, comparați, reparați și criptați PDF local.",
+  "pdfHubLead": "Studiouri PDF locale pentru organizare, conversie, OCR, formulare și criptare. Fișierele rămân în browser fără limită zilnică.",
+  "imageHubTitle": "Instrumente AI locale pentru imagini | allmytools.app",
+  "imageHubH1": "Studio imagine AI — rezoluție nativă, zero încărcări",
+  "imageHubDescription": "Eliminați fundalul în HD nativ cu BiRefNet WebGPU, matting pentru păr, estompare, contururi, presetări pașaport și conversie imagine în PDF.",
+  "imageHubLead": "Eliminați fundalul în HD nativ cu BiRefNet WebGPU, matting pentru păr, estompare, contururi, presetări pașaport și conversie imagine în PDF.",
+  "continueIn": "Continuați în:",
+  "opening": "Se deschide…",
+  "cancel": "Anulare",
+  "selectPdf": "Selectați PDF",
+  "selectImages": "Selectați imagini",
+  "twoPdfsReady": "2 PDF pregătite",
+  "chooseAction": "Alegeți o acțiune — procesare 100% locală în browser.",
+  "processedLocally": "Alegeți orice studio PDF local — niciun octet nu părăsește dispozitivul.",
+  "openFile": "Deschideți",
+  "selectStudio": "Alegeți un studio",
+  "mergeIntoOne": "Îmbinați într-un PDF",
+  "compareSideBySide": "Comparați diferențele alăturat",
+  "batchCompress": "Comprimați ambele",
+  "batchEncrypt": "Criptați ambele cu AES-256",
+  "openingBackground": "Se deschide Elimină fundal…",
+  "openingImageToPdf": "Se deschide Imagine în PDF…",
+  "openingPdfToImage": "Se deschide PDF în imagine…",
+  "openingMerge": "Se deschide Îmbinare PDF…",
+  "unableToRoute": "Fișierul nu a putut fi direcționat.",
+  "categoryImage": "Imagine",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Organizare și combinare",
+  "sectionOptimize": "Optimizare și reparare",
+  "sectionEdit": "Editare, semnare, cenzurare și comparare",
+  "sectionConvert": "Conversie din și către PDF",
+  "sectionScan": "Scanare, OCR și formulare",
+  "sectionSecurity": "Securitate și criptare",
+  "toolsCount": "{count} instrumente",
+  "home": "Acasă",
+  "stepSelectTitle": "Selectați sau plasați fișierul",
+  "stepSelectBody": "Deschideți un fișier de pe dispozitiv sau lipiți din clipboard. Procesarea începe în browser fără încărcare.",
+  "stepProcessTitle": "Rulați {tool} local",
+  "stepProcessBody": "Studioul procesează fișierul pe dispozitiv cu WebGPU sau WebAssembly. Puteți verifica rezultatul înainte de export.",
+  "stepExportTitle": "Descărcați fișierul final",
+  "stepExportBody": "Salvați rezultatul pe dispozitiv. Fișierul original nu părăsește browserul.",
+  "edgePrivacyTitle": "Fișierele rămân pe acest dispozitiv",
+  "edgePrivacyBody": "Procesarea same-origin păstrează documentele în memoria browserului. Nu este nevoie de cont, filigran sau limită zilnică.",
+  "edgeQualityTitle": "Calitate completă a rezultatului",
+  "edgeQualityBody": "Exporturile păstrează rezoluția nativă și fidelitatea documentului. Limitele hardware se aplică doar dacă browserul nu poate ține fișierul.",
+  "qaFreeQ": "Este acest instrument gratuit la calitate completă?",
+  "qaFreeA": "Da. Procesarea rulează pe dispozitiv, fără credite, filigrane sau export HD blocat.",
+  "qaUploadQ": "Sunt încărcate fișierele mele?",
+  "qaUploadA": "Nu. Studiourile locale păstrează fiecare octet în browser. Insigna de confidențialitate rămâne la 0 B încărcați.",
+  "qaOfflineQ": "Funcționează offline?",
+  "qaOfflineA": "După prima vizită, motorul este memorat și studioul poate rula fără rețea.",
+  "toggleTheme": "Comută tema luminoasă/întunecată",
+  "breadcrumbLabel": "Navigare ierarhică",
+  "primaryNav": "Navigare principală",
+  "reset": "Resetează",
+  "savedPrefix": "Salvat",
+  "benchTitle": "Motor local în browser vs. servicii cloud",
+  "benchSubtitle": "Specificații tehnice obiective — zero încărcări, fără limite artificiale",
+  "benchPrivacyLabel": "Încărcare fișiere și confidențialitate",
+  "benchPrivacyNote": "Rulează strict în memoria browserului prin WebGPU / WASM",
+  "benchLimitsLabel": "Limite zilnice și în lot",
+  "benchLimitsValue": "Nelimitat",
+  "benchLimitsNote": "Fără cote zilnice, autentificare forțată sau filigrane",
+  "benchQualityLabel": "Fidelitate ieșire",
+  "benchQualityValue": "Nativă completă",
+  "benchQualityNote": "Fără previzualizări blocate sau reduceri artificiale",
+  "benchOfflineLabel": "Offline și înlănțuire unelte",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Funcționează offline cu transfer direct între toate cele 20 de studiouri",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "Eliminare fundal AI",
+      "tagline": "Decupaj la rezoluție nativă cu WebGPU BiRefNet, păr și pensulă de margini",
+      "h1": "Elimină fundalul imaginii"
+    },
+    "pdf-merge": {
+      "name": "Unește PDF",
+      "tagline": "Reordonare vizuală a paginilor cu păstrarea semnelor de carte",
+      "h1": "Unește fișiere PDF gratuit"
+    },
+    "pdf-split": {
+      "name": "Împarte PDF",
+      "tagline": "Intervale personalizate, fiecare N pagini sau după MB",
+      "h1": "Împarte PDF gratuit online"
+    },
+    "pdf-compress": {
+      "name": "Comprimă PDF",
+      "tagline": "QPDF fără pierderi și țintă exactă în KB",
+      "h1": "Comprimă PDF la KB exacte"
+    },
+    "pdf-organize": {
+      "name": "Organizează PDF",
+      "tagline": "Reordonare, rotire 90° și ștergere pagini",
+      "h1": "Organizează, rotește și șterge pagini PDF"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF în JPG / PNG",
+      "tagline": "Randare exactă 72 / 150 / 300 DPI",
+      "h1": "Convertește PDF în JPG, PNG și WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG în PDF",
+      "tagline": "Până la 50 de imagini cu A4 și auto-EXIF",
+      "h1": "Convertește imagini JPG și PNG în PDF"
+    },
+    "pdf-protect": {
+      "name": "Protejează PDF AES-256",
+      "tagline": "Criptare reală PDF 2.0 și curățare XMP",
+      "h1": "Protejează PDF cu parolă AES-256"
+    },
+    "pdf-unlock": {
+      "name": "Deblochează PDF",
+      "tagline": "Decriptare locală sigură în RAM",
+      "h1": "Deblochează PDF cu parolă"
+    },
+    "pdf-watermark": {
+      "name": "Filigran PDF",
+      "tagline": "Text Unicode, logo PNG și numere de pagină",
+      "h1": "Adaugă filigran și numere de pagină în PDF"
+    },
+    "pdf-sign": {
+      "name": "Semnează PDF",
+      "tagline": "Desenați, tastați sau scanați semnătura local",
+      "h1": "Semnează documente PDF gratuit"
+    },
+    "pdf-edit": {
+      "name": "Editează PDF",
+      "tagline": "Text, acoperire albă, evidențiere și formulare",
+      "h1": "Editează și adnotează fișiere PDF"
+    },
+    "pdf-crop": {
+      "name": "Decupează PDF",
+      "tagline": "Decupare vizuală și tăiere automată a marginilor",
+      "h1": "Decupează pagini și margini PDF"
+    },
+    "pdf-redact": {
+      "name": "Cenzurează PDF",
+      "tagline": "Detectare locală a datelor personale și ștergere ireversibilă a pixelilor",
+      "h1": "Cenzurează și ascunde permanent datele din PDF"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF în Markdown și text",
+      "tagline": "Extrage Markdown, TXT, HTML, JSON și tabele CSV",
+      "h1": "Convertește PDF în Markdown și text"
+    },
+    "pdf-compare": {
+      "name": "Compară PDF",
+      "tagline": "Diferențe vizuale de pixeli și text alăturat",
+      "h1": "Compară două fișiere PDF"
+    },
+    "pdf-repair": {
+      "name": "Repară și aplatizează PDF",
+      "tagline": "Reparație QPDF, aplatizare și editor de metadate",
+      "h1": "Repară, aplatizează și inspectează PDF"
+    },
+    "scan-to-pdf": {
+      "name": "Scanare în PDF",
+      "tagline": "Cameră și fotografii către PDF multipagină",
+      "h1": "Scanează documente în PDF"
+    },
+    "pdf-forms": {
+      "name": "Formulare PDF",
+      "tagline": "Completați sau creați câmpuri interactive",
+      "h1": "Completează și creează formulare PDF"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "PDF scanat către text căutabil",
+      "h1": "OCR PDF către text selectabil"
+    }
+  }
+}

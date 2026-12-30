@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Zana za picha na PDF zinazobaki kwenye kifaa chako.",
+  "heroSubtitle": "Ubora asilia · WebGPU na WASM za ndani · Hakuna upakiaji",
+  "homeTitle": "Zana za bure za picha na PDF za ndani | allmytools.app",
+  "homeMetaDescription": "Zana za kivinjari za ndani. Ondoa mandhari, unganisha, finya, saini, hariri, ficha, linganisha na usimbaji PDF bila kupakia.",
+  "searchPlaceholder": "Tafuta zana au mipangilio…",
+  "privacyBadge": "0 B zimepakiwa",
+  "dropzoneTitle": "Dondosha picha au PDF hapa, au bandika (Ctrl+V)",
+  "dropzoneSub": "Picha hufungua Ondoa Mandhari. PDF moja hufungua studio yoyote. PDF mbili au zaidi huunganishwa au kulinganishwa.",
+  "ctaChoose": "Chagua Faili",
+  "sampleImage": "Jaribu Picha ya Mfano",
+  "samplePdf": "Jaribu PDF ya Mfano",
+  "languageLabel": "Lugha",
+  "navImageTools": "Zana za Picha",
+  "navPdfTools": "Zana za PDF",
+  "footerTagline": "Uchakataji wa faili wa ndani kwenye kivinjari. Hakuna upakiaji.",
+  "privacyAudit": "Ukaguzi wa Faragha",
+  "privacyArchitecture": "Muundo wa Faragha",
+  "offlineMode": "Hali ya Nje ya Mtandao",
+  "footerImage": "Picha",
+  "footerOrganize": "Panga",
+  "footerEdit": "Hariri na Kagua",
+  "footerConvert": "Badilisha",
+  "footerSecurity": "Usalama",
+  "allPdfTools": "Zana Zote za PDF",
+  "allImageTools": "Zana Zote za Picha",
+  "studiosStayLocal": "Studio 20 za ndani · Faili hubaki kwenye kivinjari",
+  "howToTitle": "Jinsi {tool} inavyofanya kazi ndani",
+  "edgeCasesTitle": "Maelezo ya kiufundi na hali maalum",
+  "faqTitle": "Maswali yanayoulizwa mara kwa mara",
+  "relatedTools": "Zana Zinazohusiana",
+  "useCasePresets": "Mipangilio ya Matumizi",
+  "primaryWorkspaces": "Nafasi Kuu za Kazi",
+  "allTools": "Zana Zote",
+  "quickPresets": "Mipangilio ya Haraka",
+  "imageToolsLink": "Zana za Picha →",
+  "pdfToolsLink": "Zana za PDF →",
+  "pdfHubTitle": "Suite ya PDF ya Ndani Nje ya Mtandao | allmytools.app",
+  "pdfHubH1": "Suite Kamili ya PDF — Zana za Ndani, Hakuna Upakiaji",
+  "pdfHubDescription": "Unganisha, gawanya, finya, OCR, changanua, jaza fomu, hariri, saini, ficha, linganisha, rekebisha na usimbaji PDF ndani.",
+  "pdfHubLead": "Studio za PDF za ndani za kupanga, kubadilisha, OCR, fomu na usimbaji. Faili hubaki kwenye kivinjari bila kikomo cha kila siku.",
+  "imageHubTitle": "Zana za Picha za AI za Ndani Bure | allmytools.app",
+  "imageHubH1": "Studio ya Picha ya AI — Ubora Asilia, Hakuna Upakiaji",
+  "imageHubDescription": "Ondoa mandhari kwa HD kamili kwa BiRefNet WebGPU, kukata nywele, ukungu, muhtasari wa stika, mipangilio ya pasipoti na picha hadi PDF.",
+  "imageHubLead": "Ondoa mandhari kwa HD kamili kwa BiRefNet WebGPU, kukata nywele, ukungu, muhtasari wa stika, mipangilio ya pasipoti na picha hadi PDF.",
+  "continueIn": "Endelea katika:",
+  "opening": "Inafungua…",
+  "cancel": "Ghairi",
+  "selectPdf": "Chagua PDF",
+  "selectImages": "Chagua Picha",
+  "twoPdfsReady": "PDF 2 ziko tayari",
+  "chooseAction": "Chagua kitendo — huchakatwa 100% ndani kwenye kivinjari.",
+  "processedLocally": "Chagua studio yoyote ya PDF ya ndani — baiti 0 hazitoki kwenye kifaa.",
+  "openFile": "Fungua",
+  "selectStudio": "Chagua studio",
+  "mergeIntoOne": "Unganisha kuwa PDF 1",
+  "compareSideBySide": "Linganisha tofauti pembeni",
+  "batchCompress": "Finya zote mbili",
+  "batchEncrypt": "Simba zote mbili kwa AES-256",
+  "openingBackground": "Inafungua Ondoa Mandhari…",
+  "openingImageToPdf": "Inafungua Picha hadi PDF…",
+  "openingPdfToImage": "Inafungua PDF hadi Picha…",
+  "openingMerge": "Inafungua Unganisha PDF…",
+  "unableToRoute": "Faili haikuweza kuelekezwa.",
+  "categoryImage": "Picha",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Panga na Unganisha",
+  "sectionOptimize": "Boresha na Rekebisha",
+  "sectionEdit": "Hariri, Saini, Ficha na Linganisha",
+  "sectionConvert": "Badilisha Kutoka na Kwenda PDF",
+  "sectionScan": "Changanua, OCR na Fomu",
+  "sectionSecurity": "Usalama na Usimbaji",
+  "toolsCount": "zana {count}",
+  "home": "Nyumbani",
+  "stepSelectTitle": "Chagua au dondosha faili",
+  "stepSelectBody": "Fungua faili kutoka kifaa au bandika kutoka ubao wa kunakili. Uchakataji huanza kwenye kivinjari bila kupakia.",
+  "stepProcessTitle": "Endesha {tool} ndani",
+  "stepProcessBody": "Studio huchakata faili kwenye kifaa chako kwa WebGPU au WebAssembly. Unaweza kukagua matokeo kabla ya kuhamisha.",
+  "stepExportTitle": "Pakua faili iliyokamilika",
+  "stepExportBody": "Hifadhi matokeo kwenye kifaa. Faili asilia haitoki kwenye kivinjari.",
+  "edgePrivacyTitle": "Faili hubaki kwenye kifaa hiki",
+  "edgePrivacyBody": "Uchakataji wa asili moja huweka hati kwenye kumbukumbu ya kivinjari. Akaunti, alama ya maji au kikomo cha kila siku hazihitajiki.",
+  "edgeQualityTitle": "Ubora kamili wa matokeo",
+  "edgeQualityBody": "Uhamishaji huhifadhi ubora asilia na uaminifu wa hati. Vikomo vya maunzi hutumika tu kivinjari kisipoweza kushikilia faili.",
+  "qaFreeQ": "Je, zana hii ni bure kwa ubora kamili?",
+  "qaFreeA": "Ndiyo. Uchakataji unaendeshwa kwenye kifaa chako, kwa hivyo hakuna mikopo, alama za maji au uhamishaji wa HD uliofungwa.",
+  "qaUploadQ": "Je, faili zangu zinapakiwa?",
+  "qaUploadA": "Hapana. Studio za ndani huweka kila baiti kwenye kivinjari. Beji ya faragha hubaki 0 B zimepakiwa.",
+  "qaOfflineQ": "Je, inafanya kazi nje ya mtandao?",
+  "qaOfflineA": "Baada ya ziara ya kwanza kuhifadhi injini, studio inaweza kuendeshwa bila mtandao.",
+  "toggleTheme": "Badilisha mandhari ya mwanga/giza",
+  "breadcrumbLabel": "Njia ya uelekezaji",
+  "primaryNav": "Urambazaji mkuu",
+  "reset": "Weka upya",
+  "savedPrefix": "Imehifadhiwa",
+  "benchTitle": "Injini ya Kivinjari cha Ndani dhidi ya Huduma za Wingu",
+  "benchSubtitle": "Maelezo halisi ya kiufundi — hakuna upakiaji, hakuna vikomo bandia",
+  "benchPrivacyLabel": "Upakiaji wa Faili na Faragha",
+  "benchPrivacyNote": "Huendeshwa pekee kwenye kumbukumbu ya kivinjari kupitia WebGPU / WASM",
+  "benchLimitsLabel": "Vikomo vya Kila Siku na Kundi",
+  "benchLimitsValue": "Bila kikomo",
+  "benchLimitsNote": "Hakuna kikomo cha kila siku, kuingia kwa lazima au alama ya maji",
+  "benchQualityLabel": "Ubora wa Matokeo",
+  "benchQualityValue": "Ubora Kamili Asilia",
+  "benchQualityNote": "Hakuna kizuizi cha malipo au upunguzaji bandia wa ubora",
+  "benchOfflineLabel": "Nje ya Mtandao na Mnyororo",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Inafanya kazi nje ya mtandao na uhamishaji wa moja kwa moja kati ya studio 20",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "Kiondoa Mandhari cha AI",
+      "tagline": "Ukataji wa azimio asilia kwa WebGPU BiRefNet, nywele na brashi ya kingo",
+      "h1": "Ondoa mandhari ya picha"
+    },
+    "pdf-merge": {
+      "name": "Unganisha PDF",
+      "tagline": "Kupanga kurasa kwa kuona na kuhifadhi alamisho",
+      "h1": "Unganisha faili za PDF bure"
+    },
+    "pdf-split": {
+      "name": "Gawanya PDF",
+      "tagline": "Masafa maalum, kila kurasa N au kwa MB",
+      "h1": "Gawanya PDF bure mtandaoni"
+    },
+    "pdf-compress": {
+      "name": "Finya PDF",
+      "tagline": "QPDF bila hasara na lengo sahihi la KB",
+      "h1": "Finya PDF hadi KB sahihi"
+    },
+    "pdf-organize": {
+      "name": "Panga PDF",
+      "tagline": "Kupanga, kuzungusha 90° na kufuta kurasa",
+      "h1": "Panga, zungusha na futa kurasa za PDF"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF hadi JPG / PNG",
+      "tagline": "Utoaji sahihi wa 72 / 150 / 300 DPI",
+      "h1": "Badilisha PDF kuwa JPG, PNG na WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG hadi PDF",
+      "tagline": "Hadi picha 50 zenye A4 na EXIF otomatiki",
+      "h1": "Badilisha picha za JPG na PNG kuwa PDF"
+    },
+    "pdf-protect": {
+      "name": "Linda PDF AES-256",
+      "tagline": "Usimbaji fiche halisi wa PDF 2.0 na usafishaji wa XMP",
+      "h1": "Linda PDF kwa nenosiri la AES-256"
+    },
+    "pdf-unlock": {
+      "name": "Fungua PDF",
+      "tagline": "Usimbuaji salama wa ndani kwenye RAM",
+      "h1": "Fungua PDF kwa nenosiri"
+    },
+    "pdf-watermark": {
+      "name": "Alama ya Maji PDF",
+      "tagline": "Maandishi ya Unicode, nembo ya PNG na nambari za kurasa",
+      "h1": "Ongeza alama ya maji na nambari za kurasa kwenye PDF"
+    },
+    "pdf-sign": {
+      "name": "Saini PDF",
+      "tagline": "Chora, andika au changanua saini ndani ya kifaa",
+      "h1": "Saini hati za PDF bure"
+    },
+    "pdf-edit": {
+      "name": "Hariri PDF",
+      "tagline": "Maandishi, kufunika, kuangazia na fomu",
+      "h1": "Hariri na weka maelezo kwenye faili za PDF"
+    },
+    "pdf-crop": {
+      "name": "Kata PDF",
+      "tagline": "Ukataji wa kuona na kupunguza kingo kiotomatiki",
+      "h1": "Kata kurasa na kingo za PDF"
+    },
+    "pdf-redact": {
+      "name": "Ficha PDF",
+      "tagline": "Utambuzi wa data binafsi ndani na kufuta pikseli bila kurudi",
+      "h1": "Ficha data ya PDF kabisa"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF hadi Markdown na Maandishi",
+      "tagline": "Kutoa Markdown, TXT, HTML, JSON na majedwali ya CSV",
+      "h1": "Badilisha PDF kuwa Markdown na maandishi"
+    },
+    "pdf-compare": {
+      "name": "Linganisha PDF",
+      "tagline": "Tofauti za pikseli na maandishi kando kando",
+      "h1": "Linganisha faili mbili za PDF"
+    },
+    "pdf-repair": {
+      "name": "Rekebisha na Sawazisha PDF",
+      "tagline": "Ukarabati wa QPDF, kusawazisha na kihariri cha metadata",
+      "h1": "Rekebisha, sawazisha na kagua PDF"
+    },
+    "scan-to-pdf": {
+      "name": "Changanua hadi PDF",
+      "tagline": "Kamera na picha kuwa PDF ya kurasa nyingi",
+      "h1": "Changanua hati kuwa PDF"
+    },
+    "pdf-forms": {
+      "name": "Fomu za PDF",
+      "tagline": "Jaza au unda sehemu shirikishi",
+      "h1": "Jaza na unda fomu za PDF"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "PDF iliyochanganuliwa kuwa maandishi yanayotafutika",
+      "h1": "OCR PDF kuwa maandishi yanayochaguliwa"
+    }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Image and PDF tools that stay on your device.",
+  "heroSubtitle": "Native resolution · Local WebGPU and WASM · Zero uploads",
+  "homeTitle": "Free Local Image & PDF Tools | allmytools.app",
+  "homeMetaDescription": "Local-first browser utilities. Remove image backgrounds, merge, compress, sign, edit, redact, compare, and encrypt PDFs with zero uploads.",
+  "searchPlaceholder": "Search tools or presets…",
+  "privacyBadge": "0 B Uploaded",
+  "dropzoneTitle": "Drop an image or PDF here, or paste (Ctrl+V)",
+  "dropzoneSub": "Images open Background Remover. One PDF opens any studio. Two or more PDFs merge or compare.",
+  "ctaChoose": "Select Files",
+  "sampleImage": "Try Sample Image",
+  "samplePdf": "Try Sample PDF",
+  "languageLabel": "Language",
+  "navImageTools": "Image Tools",
+  "navPdfTools": "PDF Tools",
+  "footerTagline": "Local browser file processing. Zero uploads.",
+  "privacyAudit": "Privacy Audit",
+  "privacyArchitecture": "Privacy Architecture",
+  "offlineMode": "Offline Mode",
+  "footerImage": "Image",
+  "footerOrganize": "Organize",
+  "footerEdit": "Edit & Review",
+  "footerConvert": "Convert",
+  "footerSecurity": "Security",
+  "allPdfTools": "All PDF Tools",
+  "allImageTools": "All Image Tools",
+  "studiosStayLocal": "20 local studios · Files stay in the browser",
+  "howToTitle": "How {tool} works locally",
+  "edgeCasesTitle": "Technical details & edge cases",
+  "faqTitle": "Frequently asked questions",
+  "relatedTools": "Related Tools",
+  "useCasePresets": "Use-Case Presets",
+  "primaryWorkspaces": "Primary Workspaces",
+  "allTools": "All Tools",
+  "quickPresets": "Quick Presets",
+  "imageToolsLink": "Image Tools →",
+  "pdfToolsLink": "PDF Tools →",
+  "pdfHubTitle": "Free Offline PDF Suite — Local Tools | allmytools.app",
+  "pdfHubH1": "Complete PDF Suite — Local Tools, Zero Uploads",
+  "pdfHubDescription": "Merge, split, compress, OCR, scan, fill forms, edit, sign, redact, compare, repair, and encrypt PDFs locally.",
+  "pdfHubLead": "Local PDF studios for organize, convert, OCR, forms, and encryption. Files stay in the browser with no daily task caps.",
+  "imageHubTitle": "Free Local AI Image Tools — No Upload | allmytools.app",
+  "imageHubH1": "AI Image Studio — Native Resolution, Zero Uploads",
+  "imageHubDescription": "Remove backgrounds in full HD with WebGPU BiRefNet AI, hair matting, bokeh blur, sticker outlines, passport presets, and Image-to-PDF conversion.",
+  "imageHubLead": "Remove backgrounds in full HD with WebGPU BiRefNet AI, hair matting, bokeh blur, sticker outlines, passport presets, and Image-to-PDF conversion.",
+  "continueIn": "Continue in:",
+  "opening": "Opening…",
+  "cancel": "Cancel",
+  "selectPdf": "Select PDFs",
+  "selectImages": "Select Images",
+  "twoPdfsReady": "2 PDFs ready",
+  "chooseAction": "Choose an action — processed 100% locally in your browser.",
+  "processedLocally": "Select any local PDF studio — 0 bytes leave your device.",
+  "openFile": "Open",
+  "selectStudio": "Choose a studio",
+  "mergeIntoOne": "Merge into 1 PDF",
+  "compareSideBySide": "Compare Side-by-Side Diff",
+  "batchCompress": "Batch Compress Both",
+  "batchEncrypt": "Batch Encrypt AES-256",
+  "openingBackground": "Opening Background Remover…",
+  "openingImageToPdf": "Opening Image to PDF…",
+  "openingPdfToImage": "Opening PDF to Image…",
+  "openingMerge": "Opening Merge PDF…",
+  "unableToRoute": "Unable to route file.",
+  "categoryImage": "Image",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Organize & Combine",
+  "sectionOptimize": "Optimize & Repair",
+  "sectionEdit": "Edit, Sign, Redact & Compare",
+  "sectionConvert": "Convert To & From PDF",
+  "sectionScan": "Scan, OCR & Forms",
+  "sectionSecurity": "Security & Encryption",
+  "toolsCount": "{count} tools",
+  "home": "Home",
+  "stepSelectTitle": "Select or drop your file",
+  "stepSelectBody": "Open a file from your device or paste from the clipboard. Processing starts in the browser with zero uploads.",
+  "stepProcessTitle": "Run {tool} locally",
+  "stepProcessBody": "The studio processes the file on your device with WebGPU or WebAssembly. You can inspect the result before export.",
+  "stepExportTitle": "Download the finished file",
+  "stepExportBody": "Save the output to your device. The original file never leaves the browser.",
+  "edgePrivacyTitle": "Files stay on this device",
+  "edgePrivacyBody": "Strict same-origin processing keeps documents in browser memory. No account, watermark, or daily task cap is required.",
+  "edgeQualityTitle": "Full output quality",
+  "edgeQualityBody": "Exports keep native resolution and document fidelity. Hardware safety guards apply only when a browser cannot hold the file.",
+  "qaFreeQ": "Is this tool free at full quality?",
+  "qaFreeA": "Yes. Processing runs on your device, so there are no credits, watermarks, or locked HD exports.",
+  "qaUploadQ": "Are my files uploaded?",
+  "qaUploadA": "No. Local studios keep every byte in the browser. The privacy badge stays at 0 B uploaded.",
+  "qaOfflineQ": "Does it work offline?",
+  "qaOfflineA": "After the first visit caches the engine, the studio can run without a network connection.",
+  "toggleTheme": "Toggle Light/Dark theme",
+  "breadcrumbLabel": "Breadcrumb",
+  "primaryNav": "Primary navigation",
+  "reset": "Reset",
+  "savedPrefix": "Saved",
+  "benchTitle": "Local Browser Engine vs. Cloud Services",
+  "benchSubtitle": "Objective technical specifications — zero uploads, zero artificial limits",
+  "benchPrivacyLabel": "File Upload & Privacy",
+  "benchPrivacyNote": "Executes strictly in browser memory via WebGPU / WASM",
+  "benchLimitsLabel": "Daily Task & Batch Limits",
+  "benchLimitsValue": "Unlimited",
+  "benchLimitsNote": "No daily caps, login prompts, or watermarks",
+  "benchQualityLabel": "Output Fidelity",
+  "benchQualityValue": "Full Native",
+  "benchQualityNote": "Zero preview-only paywalls or artificial downscaling",
+  "benchOfflineLabel": "Offline & Cross-Tool Chain",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Works offline with zero-copy handoff across all 20 studios",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "AI Background Remover",
+      "tagline": "Native-resolution cutouts with WebGPU BiRefNet, hair matting, and edge brush",
+      "h1": "AI Background Remover"
+    },
+    "pdf-merge": {
+      "name": "Merge PDF",
+      "tagline": "Visual cross-file page reorder, images-as-pages & bookmark remap",
+      "h1": "Merge PDF Files"
+    },
+    "pdf-split": {
+      "name": "Split PDF",
+      "tagline": "Custom ranges, every N pages, max MB chunks & visual scissors",
+      "h1": "Split PDF"
+    },
+    "pdf-compress": {
+      "name": "Compress PDF",
+      "tagline": "QPDF lossless, Balanced 150 DPI & Target-KB binary search",
+      "h1": "Compress PDF to Exact KB"
+    },
+    "pdf-organize": {
+      "name": "Organize / Rotate / Delete",
+      "tagline": "Reorder, rotate 90°/180°/270°, duplicate & bulk delete pages",
+      "h1": "Organize PDF Pages"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF to JPG / PNG / WebP",
+      "tagline": "Vector pages rendered off-thread at exact 72 / 150 / 300 DPI",
+      "h1": "Convert PDF to JPG, PNG & WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "Image to PDF",
+      "tagline": "Up to 50 JPG/PNG/WebP/AVIF photos with auto-EXIF & A4 sizing",
+      "h1": "Convert Images to PDF"
+    },
+    "pdf-protect": {
+      "name": "Protect PDF (AES-256)",
+      "tagline": "True PDF 2.0 AES-256 R=6 encryption & XMP metadata scrubbing",
+      "h1": "Protect PDF with AES-256"
+    },
+    "pdf-unlock": {
+      "name": "Unlock PDF",
+      "tagline": "Decrypt bank statements locally & auto-repair malformed XRef",
+      "h1": "Unlock Password-Protected PDF"
+    },
+    "pdf-watermark": {
+      "name": "Watermark & Page Numbers",
+      "tagline": "Unicode text/logo watermarks, live preview & Page X of Y",
+      "h1": "Watermark PDF & Add Page Numbers"
+    },
+    "pdf-sign": {
+      "name": "Sign PDF (e-Sign)",
+      "tagline": "Draw, type, or scan signatures (auto paper cleanup) & date stamps",
+      "h1": "Sign PDF Electronically"
+    },
+    "pdf-edit": {
+      "name": "Edit & Annotate PDF",
+      "tagline": "Add text, whiteout cover-ups, highlight, draw, shapes & fill forms",
+      "h1": "Edit & Annotate PDF"
+    },
+    "pdf-crop": {
+      "name": "Crop PDF & Trim Margins",
+      "tagline": "8-handle visual crop box, auto-trim whitespace & lossless CropBox",
+      "h1": "Crop PDF & Trim Margins"
+    },
+    "pdf-redact": {
+      "name": "Redact PDF (Permanent)",
+      "tagline": "Local PII auto-detector & irreversible pixel-burn sanitization",
+      "h1": "Permanently Redact PDF"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF to Markdown & Text",
+      "tagline": "LLM-ready Markdown, Plain Text, HTML, JSON & CSV tables locally",
+      "h1": "Convert PDF to Markdown & Text"
+    },
+    "pdf-compare": {
+      "name": "Compare PDF (Visual Diff)",
+      "tagline": "Pixel overlay diff, side-by-side sync & LCS text diff report",
+      "h1": "Compare PDF Documents"
+    },
+    "pdf-repair": {
+      "name": "Repair, Flatten & Inspect PDF",
+      "tagline": "QPDF XRef repair, form/page flatten & Info/XMP metadata editor",
+      "h1": "Repair, Flatten & Inspect PDF"
+    },
+    "scan-to-pdf": {
+      "name": "Scan to PDF",
+      "tagline": "Camera capture, auto-crop, and multi-page PDF",
+      "h1": "Scan Documents to PDF"
+    },
+    "pdf-forms": {
+      "name": "PDF Forms",
+      "tagline": "Fill AcroForms on the page or create interactive fields",
+      "h1": "Fill and Create PDF Forms"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "Searchable PDFs with word-positioned multi-language OCR",
+      "h1": "OCR PDF to Searchable Text"
+    }
+  }
+}

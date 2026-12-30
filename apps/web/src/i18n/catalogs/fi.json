@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Kuva- ja PDF-työkalut, jotka pysyvät laitteellasi.",
+  "heroSubtitle": "Natiivi resoluutio · Paikallinen WebGPU ja WASM · Ei latauksia",
+  "homeTitle": "Ilmaiset paikalliset kuva- ja PDF-työkalut | allmytools.app",
+  "homeMetaDescription": "Paikalliset selaintyökalut. Poista tausta, yhdistä, pakkaa, allekirjoita, muokkaa, peitä, vertaa ja salaa PDF ilman latausta.",
+  "searchPlaceholder": "Hae työkaluja…",
+  "privacyBadge": "0 t ladattu",
+  "dropzoneTitle": "Pudota kuva tai PDF tähän tai liitä (Ctrl+V)",
+  "dropzoneSub": "Kuvat avaavat taustan poiston. Yksi PDF avaa minkä tahansa studion. Kaksi tai useampi PDF yhdistetään tai verrataan.",
+  "ctaChoose": "Valitse tiedostot",
+  "sampleImage": "Kokeile esimerkkikuvaa",
+  "samplePdf": "Kokeile esimerkki-PDF:ää",
+  "languageLabel": "Kieli",
+  "navImageTools": "Kuvatyökalut",
+  "navPdfTools": "PDF-työkalut",
+  "footerTagline": "Paikallinen tiedostojen käsittely selaimessa. Ei latauksia.",
+  "privacyAudit": "Tietosuoja-auditointi",
+  "privacyArchitecture": "Tietosuoja-arkkitehtuuri",
+  "offlineMode": "Offline-tila",
+  "footerImage": "Kuva",
+  "footerOrganize": "Järjestä",
+  "footerEdit": "Muokkaa ja tarkista",
+  "footerConvert": "Muunna",
+  "footerSecurity": "Suojaus",
+  "allPdfTools": "Kaikki PDF-työkalut",
+  "allImageTools": "Kaikki kuvatyökalut",
+  "studiosStayLocal": "20 paikallista studiota · Tiedostot pysyvät selaimessa",
+  "howToTitle": "Miten {tool} toimii paikallisesti",
+  "edgeCasesTitle": "Tekniset tiedot ja erikoistapaukset",
+  "faqTitle": "Usein kysytyt kysymykset",
+  "relatedTools": "Liittyvät työkalut",
+  "useCasePresets": "Käyttötapausesiasetukset",
+  "primaryWorkspaces": "Ensisijaiset työtilat",
+  "allTools": "Kaikki työkalut",
+  "quickPresets": "Pika-asetukset",
+  "imageToolsLink": "Kuvatyökalut →",
+  "pdfToolsLink": "PDF-työkalut →",
+  "pdfHubTitle": "Ilmainen paikallinen offline-PDF-paketti | allmytools.app",
+  "pdfHubH1": "Täysi PDF-paketti — paikalliset työkalut, ei latauksia",
+  "pdfHubDescription": "Yhdistä, jaa, pakkaa, OCR, skannaa, täytä lomakkeita, muokkaa, allekirjoita, peitä, vertaa, korjaa ja salaa PDF paikallisesti.",
+  "pdfHubLead": "Paikalliset PDF-studiot järjestämiseen, muuntamiseen, OCR:ään, lomakkeisiin ja salaukseen. Tiedostot pysyvät selaimessa ilman päivärajaa.",
+  "imageHubTitle": "Ilmaiset paikalliset tekoälykuvatyökalut | allmytools.app",
+  "imageHubH1": "Tekoälykuvastudio — natiivi resoluutio, ei latauksia",
+  "imageHubDescription": "Poista tausta täydessä HD:ssä BiRefNet WebGPU:lla, hiusten mattauksella, sumennuksella, tarrareunuksella, passiasetuksilla ja kuva-PDF-muunnoksella.",
+  "imageHubLead": "Poista tausta täydessä HD:ssä BiRefNet WebGPU:lla, hiusten mattauksella, sumennuksella, tarrareunuksella, passiasetuksilla ja kuva-PDF-muunnoksella.",
+  "continueIn": "Jatka kohteessa:",
+  "opening": "Avataan…",
+  "cancel": "Peruuta",
+  "selectPdf": "Valitse PDF",
+  "selectImages": "Valitse kuvat",
+  "twoPdfsReady": "2 PDF valmiina",
+  "chooseAction": "Valitse toiminto — käsittely 100 % paikallisesti selaimessa.",
+  "processedLocally": "Valitse mikä tahansa paikallinen PDF-studio — 0 tavua ei poistu laitteelta.",
+  "openFile": "Avaa",
+  "selectStudio": "Valitse studio",
+  "mergeIntoOne": "Yhdistä 1 PDF:ksi",
+  "compareSideBySide": "Vertaa eroja rinnakkain",
+  "batchCompress": "Pakkaa molemmat",
+  "batchEncrypt": "Salaa molemmat AES-256:lla",
+  "openingBackground": "Avataan taustan poisto…",
+  "openingImageToPdf": "Avataan kuva PDF:ksi…",
+  "openingPdfToImage": "Avataan PDF kuvaksi…",
+  "openingMerge": "Avataan PDF:n yhdistäminen…",
+  "unableToRoute": "Tiedostoa ei voitu ohjata.",
+  "categoryImage": "Kuva",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Järjestä ja yhdistä",
+  "sectionOptimize": "Optimoi ja korjaa",
+  "sectionEdit": "Muokkaa, allekirjoita, peitä ja vertaa",
+  "sectionConvert": "Muunna PDF:stä ja PDF:ksi",
+  "sectionScan": "Skannaa, OCR ja lomakkeet",
+  "sectionSecurity": "Suojaus ja salaus",
+  "toolsCount": "{count} työkalua",
+  "home": "Etusivu",
+  "stepSelectTitle": "Valitse tai pudota tiedosto",
+  "stepSelectBody": "Avaa tiedosto laitteelta tai liitä leikepöydältä. Käsittely alkaa selaimessa ilman latausta.",
+  "stepProcessTitle": "Suorita {tool} paikallisesti",
+  "stepProcessBody": "Studio käsittelee tiedoston laitteellasi WebGPU:lla tai WebAssemblyllä. Voit tarkistaa tuloksen ennen vientiä.",
+  "stepExportTitle": "Lataa valmis tiedosto",
+  "stepExportBody": "Tallenna tulos laitteelle. Alkuperäinen tiedosto ei poistu selaimesta.",
+  "edgePrivacyTitle": "Tiedostot pysyvät tällä laitteella",
+  "edgePrivacyBody": "Saman alkuperän käsittely pitää asiakirjat selaimen muistissa. Tiliä, vesileimaa tai päivärajaa ei tarvita.",
+  "edgeQualityTitle": "Täysi tulosteen laatu",
+  "edgeQualityBody": "Viennit säilyttävät natiivin resoluution ja asiakirjan tarkkuuden. Laiterajat pätevät vain, jos selain ei pysty pitämään tiedostoa.",
+  "qaFreeQ": "Onko tämä työkalu ilmainen täydellä laadulla?",
+  "qaFreeA": "Kyllä. Käsittely tapahtuu laitteellasi, joten krediittejä, vesileimoja tai lukittua HD-vientiä ei ole.",
+  "qaUploadQ": "Ladataanko tiedostoni?",
+  "qaUploadA": "Ei. Paikalliset studiot pitävät jokaisen tavun selaimessa. Tietosuojamerkki pysyy 0 t ladattu -arvossa.",
+  "qaOfflineQ": "Toimiiko se offline-tilassa?",
+  "qaOfflineA": "Ensimmäisen käynnin jälkeen moottori välimuistitetaan ja studio voi toimia ilman verkkoa.",
+  "toggleTheme": "Vaihda vaalea/tumma teema",
+  "breadcrumbLabel": "Murupolku",
+  "primaryNav": "Päänavigointi",
+  "reset": "Nollaa",
+  "savedPrefix": "Tallennettu",
+  "benchTitle": "Paikallinen selainmoottori vs. pilvipalvelut",
+  "benchSubtitle": "Objektiiviset tekniset tiedot — ei latauksia, ei keinotekoisia rajoja",
+  "benchPrivacyLabel": "Tiedostojen lataus ja tietosuoja",
+  "benchPrivacyNote": "Suoritetaan täysin selaimen muistissa WebGPU / WASM:lla",
+  "benchLimitsLabel": "Päivittäiset ja erärajat",
+  "benchLimitsValue": "Rajaton",
+  "benchLimitsNote": "Ei päiväkiintiöitä, pakollista kirjautumista tai vesileimoja",
+  "benchQualityLabel": "Tulosteen laatu",
+  "benchQualityValue": "Täysi natiiviresoluutio",
+  "benchQualityNote": "Ei maksullista esikatselurajaa tai keinotekoista heikennystä",
+  "benchOfflineLabel": "Offline ja työkaluketju",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Toimii offline-tilassa ja siirtää suoraan kaikkien 20 studion välillä",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "Tekoälytaustanpoisto",
+      "tagline": "Natiiviresoluution leikkaus WebGPU BiRefNetillä, hiusten mattauksella ja reunaharjalla",
+      "h1": "Poista kuvan tausta"
+    },
+    "pdf-merge": {
+      "name": "Yhdistä PDF",
+      "tagline": "Sivujen visuaalinen järjestely ja kirjanmerkkien säilytys",
+      "h1": "Yhdistä PDF-tiedostot ilmaiseksi"
+    },
+    "pdf-split": {
+      "name": "Jaa PDF",
+      "tagline": "Mukautetut alueet, joka N. sivu tai MB:n mukaan",
+      "h1": "Jaa PDF ilmaiseksi verkossa"
+    },
+    "pdf-compress": {
+      "name": "Pakkaa PDF",
+      "tagline": "Häviötön QPDF ja tarkka KB-tavoite",
+      "h1": "Pakkaa PDF tarkkaan KB-kokoon"
+    },
+    "pdf-organize": {
+      "name": "Järjestä PDF",
+      "tagline": "Järjestely, 90° kierto ja sivujen poisto",
+      "h1": "Järjestä, kierrä ja poista PDF-sivuja"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF JPG / PNG -muotoon",
+      "tagline": "Tarkka 72 / 150 / 300 DPI -renderöinti",
+      "h1": "Muunna PDF JPG-, PNG- ja WebP-muotoon"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG PDF-muotoon",
+      "tagline": "Enintään 50 kuvaa A4:llä ja automaattisella EXIF:llä",
+      "h1": "Muunna JPG- ja PNG-kuvat PDF:ksi"
+    },
+    "pdf-protect": {
+      "name": "Suojaa PDF AES-256",
+      "tagline": "Aito PDF 2.0 -salaus ja XMP-siivous",
+      "h1": "Suojaa PDF AES-256-salasanalla"
+    },
+    "pdf-unlock": {
+      "name": "Avaa PDF",
+      "tagline": "Turvallinen paikallinen purku RAM-muistissa",
+      "h1": "Avaa PDF salasanalla"
+    },
+    "pdf-watermark": {
+      "name": "PDF-vesileima",
+      "tagline": "Unicode-teksti, PNG-logo ja sivunumerot",
+      "h1": "Lisää vesileima ja sivunumerot PDF:ään"
+    },
+    "pdf-sign": {
+      "name": "Allekirjoita PDF",
+      "tagline": "Piirrä, kirjoita tai skannaa allekirjoitus paikallisesti",
+      "h1": "Allekirjoita PDF-asiakirjat ilmaiseksi"
+    },
+    "pdf-edit": {
+      "name": "Muokkaa PDF",
+      "tagline": "Teksti, peitto, korostus ja lomakkeet",
+      "h1": "Muokkaa ja merkitse PDF-tiedostoja"
+    },
+    "pdf-crop": {
+      "name": "Rajaa PDF",
+      "tagline": "Visuaalinen rajaus ja automaattinen reunojen leikkaus",
+      "h1": "Rajaa PDF-sivuja ja reunuksia"
+    },
+    "pdf-redact": {
+      "name": "Peitä PDF",
+      "tagline": "Paikallinen henkilötietojen tunnistus ja pysyvä pikselien poisto",
+      "h1": "Peitä ja piilota PDF-tiedot pysyvästi"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF Markdowniksi ja tekstiksi",
+      "tagline": "Markdown-, TXT-, HTML-, JSON- ja CSV-taulukoiden poiminta",
+      "h1": "Muunna PDF Markdowniksi ja tekstiksi"
+    },
+    "pdf-compare": {
+      "name": "Vertaa PDF",
+      "tagline": "Pikselien visuaalinen ero ja teksti rinnakkain",
+      "h1": "Vertaa kahta PDF-tiedostoa"
+    },
+    "pdf-repair": {
+      "name": "Korjaa ja litistä PDF",
+      "tagline": "QPDF-korjaus, litistys ja metatietoeditori",
+      "h1": "Korjaa, litistä ja tarkista PDF"
+    },
+    "scan-to-pdf": {
+      "name": "Skannaa PDF:ksi",
+      "tagline": "Kamera ja kuvat monisivuiseksi PDF:ksi",
+      "h1": "Skannaa asiakirjat PDF:ksi"
+    },
+    "pdf-forms": {
+      "name": "PDF-lomakkeet",
+      "tagline": "Täytä tai luo vuorovaikutteisia kenttiä",
+      "h1": "Täytä ja luo PDF-lomakkeita"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "Skannattu PDF haettavaksi tekstiksi",
+      "h1": "OCR PDF valittavaksi tekstiksi"
+    }
+  }
+}

@@ -1,8 +1,43 @@
-import { useRef, useState, useEffect } from 'preact/hooks';
+import { createContext } from 'preact';
+import { useContext, useRef, useState, useEffect } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import { formatBytes } from '@allmytools/core-shell/client';
 import { IconUpload } from './icons';
 import { WindowDropOverlay } from './WindowDropOverlay';
+
+export interface DropzoneLabels {
+  maxFile: string;
+  maxBatch: string;
+  offlineReady: string;
+  loadingSample: string;
+  titleOverride?: string;
+  subtitleOverride?: string;
+  ctaOverride?: string;
+  sampleOverride?: string;
+}
+
+const DEFAULT_DROPZONE_LABELS: DropzoneLabels = {
+  maxFile: 'Max {n} MB/file',
+  maxBatch: 'Up to {n} files',
+  offlineReady: 'Offline-ready',
+  loadingSample: 'Loading sample…',
+};
+
+export const DropzoneLabelsContext = createContext<DropzoneLabels>(DEFAULT_DROPZONE_LABELS);
+
+export function DropzoneLabelsProvider({
+  labels,
+  children,
+}: {
+  labels: DropzoneLabels;
+  children: ComponentChildren;
+}) {
+  return <DropzoneLabelsContext.Provider value={labels}>{children}</DropzoneLabelsContext.Provider>;
+}
+
+function fillCount(template: string, n: number): string {
+  return template.replaceAll('{n}', String(n));
+}
 
 export interface DropzoneProps {
   accept: string;
@@ -49,6 +84,7 @@ export function Dropzone({
   footerSlot,
   testId = 'smart-dropzone',
 }: DropzoneProps) {
+  const labels = useContext(DropzoneLabelsContext);
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragActive, setDragActive] = useState(false);
   const [loadingSample, setLoadingSample] = useState(false);
@@ -59,7 +95,11 @@ export function Dropzone({
     if (apple) setPasteKey('⌘V');
   }, []);
 
-  const displayTitle = title.replace(/Ctrl\+V/g, pasteKey);
+  const effectiveTitle = !embedded && labels.titleOverride ? labels.titleOverride : title;
+  const effectiveSubtitle = !embedded && labels.subtitleOverride ? labels.subtitleOverride : subtitle;
+  const effectiveCta = !embedded && labels.ctaOverride ? labels.ctaOverride : ctaLabel;
+  const effectiveSample = !embedded && labels.sampleOverride ? labels.sampleOverride : sampleLabel;
+  const displayTitle = effectiveTitle.replace(/Ctrl\+V/g, `\u2066${pasteKey}\u2069`);
 
   const validateAndEmit = (incoming: FileList | File[]) => {
     const arr = Array.from(incoming);
@@ -153,7 +193,7 @@ export function Dropzone({
           accept={accept}
           multiple={multiple}
           class="sr-only"
-          aria-label={ctaLabel}
+          aria-label={effectiveCta}
           onChange={(e) => {
             const input = e.currentTarget;
             if (input.files?.length) validateAndEmit(input.files);
@@ -174,7 +214,7 @@ export function Dropzone({
         <p class="max-w-lg text-base font-semibold tracking-tight text-ink sm:text-lg">
           {displayTitle}
         </p>
-        <p class="mt-1.5 max-w-md text-xs leading-relaxed text-ink-2 sm:text-[13px]">{subtitle}</p>
+        <p class="mt-1.5 max-w-md text-xs leading-relaxed text-ink-2 sm:text-[13px]">{effectiveSubtitle}</p>
 
         <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
           <button
@@ -183,7 +223,7 @@ export function Dropzone({
             class="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl bg-action px-6 py-2.5 text-sm font-semibold text-action-ink shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_2px_6px_rgba(0,0,0,0.14)] transition-all duration-100 hover:bg-action-hover active:scale-[0.99]"
           >
             <IconUpload size={15} />
-            <span>{ctaLabel}</span>
+            <span>{effectiveCta}</span>
           </button>
 
           {sampleUrl && (
@@ -193,11 +233,11 @@ export function Dropzone({
               onClick={() => handleSample(sampleUrl, sampleName)}
               class="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl border border-line-strong bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors duration-100 hover:border-ink/40 hover:bg-surface-subtle disabled:opacity-50"
             >
-              {loadingSample ? 'Loading sample…' : sampleLabel || 'Try Sample'}
+              {loadingSample ? labels.loadingSample : effectiveSample || 'Try Sample'}
             </button>
           )}
 
-          {secondarySampleUrl && (
+          {secondarySampleUrl && !(!embedded && labels.sampleOverride) && (
             <button
               type="button"
               disabled={loadingSample}
@@ -210,15 +250,15 @@ export function Dropzone({
         </div>
 
         <p class="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-ink-muted tabular-nums">
-          <span class="whitespace-nowrap">Max {maxFileSizeMB} MB/file</span>
+          <span class="whitespace-nowrap">{fillCount(labels.maxFile, maxFileSizeMB)}</span>
           {multiple && (
             <>
               <span aria-hidden="true">·</span>
-              <span class="whitespace-nowrap">Up to {maxBatchCount} files</span>
+              <span class="whitespace-nowrap">{fillCount(labels.maxBatch, maxBatchCount)}</span>
             </>
           )}
           <span aria-hidden="true">·</span>
-          <span class="whitespace-nowrap">Offline-ready</span>
+          <span class="whitespace-nowrap">{labels.offlineReady}</span>
         </p>
 
         {footerSlot && (

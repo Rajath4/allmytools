@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Công cụ ảnh và PDF ở lại trên thiết bị của bạn.",
+  "heroSubtitle": "Độ phân giải gốc · WebGPU và WASM cục bộ · Không tải lên",
+  "homeTitle": "Công cụ ảnh và PDF cục bộ miễn phí | allmytools.app",
+  "homeMetaDescription": "Tiện ích trình duyệt cục bộ. Xóa nền ảnh, ghép, nén, ký, sửa, che, so sánh và mã hóa PDF mà không tải lên.",
+  "searchPlaceholder": "Tìm công cụ hoặc preset…",
+  "privacyBadge": "0 B đã tải lên",
+  "dropzoneTitle": "Thả ảnh hoặc PDF vào đây, hoặc dán (Ctrl+V)",
+  "dropzoneSub": "Ảnh mở Xóa nền. Một PDF mở mọi studio. Hai PDF trở lên sẽ được ghép hoặc so sánh.",
+  "ctaChoose": "Chọn tệp",
+  "sampleImage": "Thử ảnh mẫu",
+  "samplePdf": "Thử PDF mẫu",
+  "languageLabel": "Ngôn ngữ",
+  "navImageTools": "Công cụ ảnh",
+  "navPdfTools": "Công cụ PDF",
+  "footerTagline": "Xử lý tệp cục bộ trên trình duyệt. Không tải lên.",
+  "privacyAudit": "Kiểm tra quyền riêng tư",
+  "privacyArchitecture": "Kiến trúc quyền riêng tư",
+  "offlineMode": "Chế độ ngoại tuyến",
+  "footerImage": "Ảnh",
+  "footerOrganize": "Sắp xếp",
+  "footerEdit": "Sửa và duyệt",
+  "footerConvert": "Chuyển đổi",
+  "footerSecurity": "Bảo mật",
+  "allPdfTools": "Tất cả công cụ PDF",
+  "allImageTools": "Tất cả công cụ ảnh",
+  "studiosStayLocal": "20 studio cục bộ · Tệp ở lại trình duyệt",
+  "howToTitle": "{tool} hoạt động cục bộ như thế nào",
+  "edgeCasesTitle": "Chi tiết kỹ thuật và trường hợp đặc biệt",
+  "faqTitle": "Câu hỏi thường gặp",
+  "relatedTools": "Công cụ liên quan",
+  "useCasePresets": "Preset theo nhu cầu",
+  "primaryWorkspaces": "Không gian làm việc chính",
+  "allTools": "Tất cả công cụ",
+  "quickPresets": "Preset nhanh",
+  "imageToolsLink": "Công cụ ảnh →",
+  "pdfToolsLink": "Công cụ PDF →",
+  "pdfHubTitle": "Bộ công cụ PDF ngoại tuyến cục bộ | allmytools.app",
+  "pdfHubH1": "Bộ PDF đầy đủ — công cụ cục bộ, không tải lên",
+  "pdfHubDescription": "Ghép, tách, nén, OCR, quét, điền biểu mẫu, sửa, ký, che, so sánh, sửa chữa và mã hóa PDF cục bộ.",
+  "pdfHubLead": "Studio PDF cục bộ để sắp xếp, chuyển đổi, OCR, biểu mẫu và mã hóa. Tệp ở lại trình duyệt, không giới hạn theo ngày.",
+  "imageHubTitle": "Công cụ ảnh AI cục bộ miễn phí | allmytools.app",
+  "imageHubH1": "Studio ảnh AI — độ phân giải gốc, không tải lên",
+  "imageHubDescription": "Xóa nền HD đầy đủ với BiRefNet WebGPU, tách tóc, làm mờ, viền sticker, preset hộ chiếu và chuyển ảnh sang PDF.",
+  "imageHubLead": "Xóa nền HD đầy đủ với BiRefNet WebGPU, tách tóc, làm mờ, viền sticker, preset hộ chiếu và chuyển ảnh sang PDF.",
+  "continueIn": "Tiếp tục với:",
+  "opening": "Đang mở…",
+  "cancel": "Hủy",
+  "selectPdf": "Chọn PDF",
+  "selectImages": "Chọn ảnh",
+  "twoPdfsReady": "2 PDF đã sẵn sàng",
+  "chooseAction": "Chọn thao tác — xử lý 100% cục bộ trên trình duyệt.",
+  "processedLocally": "Chọn bất kỳ studio PDF cục bộ — 0 byte rời thiết bị.",
+  "openFile": "Mở",
+  "selectStudio": "Chọn studio",
+  "mergeIntoOne": "Ghép thành 1 PDF",
+  "compareSideBySide": "So sánh khác biệt song song",
+  "batchCompress": "Nén cả hai",
+  "batchEncrypt": "Mã hóa cả hai AES-256",
+  "openingBackground": "Đang mở Xóa nền…",
+  "openingImageToPdf": "Đang mở Ảnh sang PDF…",
+  "openingPdfToImage": "Đang mở PDF sang ảnh…",
+  "openingMerge": "Đang mở Ghép PDF…",
+  "unableToRoute": "Không thể chuyển tệp.",
+  "categoryImage": "Ảnh",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Sắp xếp và kết hợp",
+  "sectionOptimize": "Tối ưu và sửa chữa",
+  "sectionEdit": "Sửa, ký, che và so sánh",
+  "sectionConvert": "Chuyển đổi từ và sang PDF",
+  "sectionScan": "Quét, OCR và biểu mẫu",
+  "sectionSecurity": "Bảo mật và mã hóa",
+  "toolsCount": "{count} công cụ",
+  "home": "Trang chủ",
+  "stepSelectTitle": "Chọn hoặc thả tệp",
+  "stepSelectBody": "Mở tệp từ thiết bị hoặc dán từ clipboard. Xử lý bắt đầu trên trình duyệt, không tải lên.",
+  "stepProcessTitle": "Chạy {tool} cục bộ",
+  "stepProcessBody": "Studio xử lý tệp trên thiết bị bằng WebGPU hoặc WebAssembly. Bạn có thể kiểm tra kết quả trước khi xuất.",
+  "stepExportTitle": "Tải tệp hoàn tất",
+  "stepExportBody": "Lưu kết quả vào thiết bị. Tệp gốc không rời trình duyệt.",
+  "edgePrivacyTitle": "Tệp ở lại thiết bị này",
+  "edgePrivacyBody": "Xử lý cùng nguồn giữ tài liệu trong bộ nhớ trình duyệt. Không cần tài khoản, watermark hay giới hạn theo ngày.",
+  "edgeQualityTitle": "Chất lượng đầu ra đầy đủ",
+  "edgeQualityBody": "Bản xuất giữ độ phân giải gốc và độ trung thực tài liệu. Giới hạn phần cứng chỉ áp dụng khi trình duyệt không chứa nổi tệp.",
+  "qaFreeQ": "Công cụ này có miễn phí ở chất lượng đầy đủ không?",
+  "qaFreeA": "Có. Xử lý chạy trên thiết bị nên không có tín dụng, watermark hay xuất HD bị khóa.",
+  "qaUploadQ": "Tệp của tôi có bị tải lên không?",
+  "qaUploadA": "Không. Studio cục bộ giữ mọi byte trong trình duyệt. Huy hiệu riêng tư giữ ở 0 B đã tải lên.",
+  "qaOfflineQ": "Có dùng ngoại tuyến được không?",
+  "qaOfflineA": "Sau lần truy cập đầu, engine được lưu cache và studio có thể chạy khi không có mạng.",
+  "toggleTheme": "Đổi giao diện sáng/tối",
+  "breadcrumbLabel": "Đường dẫn",
+  "primaryNav": "Điều hướng chính",
+  "reset": "Đặt lại",
+  "savedPrefix": "Đã lưu",
+  "benchTitle": "Công cụ trình duyệt cục bộ vs dịch vụ đám mây",
+  "benchSubtitle": "Thông số kỹ thuật khách quan — không tải lên, không giới hạn nhân tạo",
+  "benchPrivacyLabel": "Tải lên và quyền riêng tư",
+  "benchPrivacyNote": "Chạy hoàn toàn trong bộ nhớ trình duyệt qua WebGPU / WASM",
+  "benchLimitsLabel": "Giới hạn hằng ngày & hàng loạt",
+  "benchLimitsValue": "Không giới hạn",
+  "benchLimitsNote": "Không hạn mức ngày, bắt buộc đăng nhập hay hình mờ",
+  "benchQualityLabel": "Độ trung thực đầu ra",
+  "benchQualityValue": "Độ phân giải gốc",
+  "benchQualityNote": "Không tường phí xem trước hay giảm chất lượng",
+  "benchOfflineLabel": "Ngoại tuyến & chuyển tiếp",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Chạy ngoại tuyến và chuyển tệp trực tiếp giữa 20 studio",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "Xóa nền AI",
+      "tagline": "Cắt độ phân giải gốc với WebGPU BiRefNet, tách tóc và cọ cạnh",
+      "h1": "Xóa nền ảnh"
+    },
+    "pdf-merge": {
+      "name": "Ghép PDF",
+      "tagline": "Sắp xếp trang trực quan và giữ dấu trang",
+      "h1": "Ghép tệp PDF miễn phí"
+    },
+    "pdf-split": {
+      "name": "Tách PDF",
+      "tagline": "Phạm vi tùy chỉnh, mỗi N trang hoặc theo MB",
+      "h1": "Tách PDF miễn phí trực tuyến"
+    },
+    "pdf-compress": {
+      "name": "Nén PDF",
+      "tagline": "QPDF không mất dữ liệu và mục tiêu KB chính xác",
+      "h1": "Nén PDF về đúng KB"
+    },
+    "pdf-organize": {
+      "name": "Sắp xếp PDF",
+      "tagline": "Sắp xếp lại, xoay 90° và xóa trang",
+      "h1": "Sắp xếp, xoay và xóa trang PDF"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF sang JPG / PNG",
+      "tagline": "Kết xuất chính xác 72 / 150 / 300 DPI",
+      "h1": "Chuyển PDF sang JPG, PNG và WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG sang PDF",
+      "tagline": "Tối đa 50 ảnh với A4 và tự xoay EXIF",
+      "h1": "Chuyển ảnh JPG và PNG sang PDF"
+    },
+    "pdf-protect": {
+      "name": "Bảo vệ PDF AES-256",
+      "tagline": "Mã hóa PDF 2.0 thật và dọn XMP",
+      "h1": "Bảo vệ PDF bằng mật khẩu AES-256"
+    },
+    "pdf-unlock": {
+      "name": "Mở khóa PDF",
+      "tagline": "Giải mã cục bộ an toàn trong RAM",
+      "h1": "Mở khóa PDF bằng mật khẩu"
+    },
+    "pdf-watermark": {
+      "name": "Đóng dấu PDF",
+      "tagline": "Văn bản Unicode, logo PNG và số trang",
+      "h1": "Thêm dấu và số trang vào PDF"
+    },
+    "pdf-sign": {
+      "name": "Ký PDF",
+      "tagline": "Vẽ, gõ hoặc quét chữ ký cục bộ",
+      "h1": "Ký tài liệu PDF miễn phí"
+    },
+    "pdf-edit": {
+      "name": "Sửa PDF",
+      "tagline": "Văn bản, phủ trắng, tô sáng và biểu mẫu",
+      "h1": "Sửa và chú thích tệp PDF"
+    },
+    "pdf-crop": {
+      "name": "Cắt PDF",
+      "tagline": "Cắt trực quan và tự cắt lề",
+      "h1": "Cắt trang và lề PDF"
+    },
+    "pdf-redact": {
+      "name": "Che PDF",
+      "tagline": "Phát hiện PII cục bộ và xóa pixel không đảo ngược",
+      "h1": "Che và ẩn dữ liệu PDF vĩnh viễn"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF sang Markdown và văn bản",
+      "tagline": "Trích Markdown, TXT, HTML, JSON và bảng CSV",
+      "h1": "Chuyển PDF sang Markdown và văn bản"
+    },
+    "pdf-compare": {
+      "name": "So sánh PDF",
+      "tagline": "Khác biệt hình ảnh theo pixel và văn bản song song",
+      "h1": "So sánh hai tệp PDF"
+    },
+    "pdf-repair": {
+      "name": "Sửa và làm phẳng PDF",
+      "tagline": "Sửa QPDF, làm phẳng và trình sửa siêu dữ liệu",
+      "h1": "Sửa, làm phẳng và kiểm tra PDF"
+    },
+    "scan-to-pdf": {
+      "name": "Quét sang PDF",
+      "tagline": "Camera và ảnh thành PDF nhiều trang",
+      "h1": "Quét tài liệu sang PDF"
+    },
+    "pdf-forms": {
+      "name": "Biểu mẫu PDF",
+      "tagline": "Điền hoặc tạo trường tương tác",
+      "h1": "Điền và tạo biểu mẫu PDF"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "PDF quét thành văn bản tìm kiếm được",
+      "h1": "OCR PDF thành văn bản chọn được"
+    }
+  }
+}

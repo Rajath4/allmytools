@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Eines d’imatge i PDF que es queden al dispositiu.",
+  "heroSubtitle": "Resolució nativa · WebGPU i WASM locals · Zero pujades",
+  "homeTitle": "Eines locals d’imatge i PDF | allmytools.app",
+  "homeMetaDescription": "Utilitats locals al navegador. Elimineu fons, uniu, comprimiu, signeu, editeu, censureu, compareu i xifreu PDF sense pujar fitxers.",
+  "searchPlaceholder": "Cerca eines…",
+  "privacyBadge": "0 B pujats",
+  "dropzoneTitle": "Deixeu anar una imatge o un PDF aquí, o enganxeu (Ctrl+V)",
+  "dropzoneSub": "Les imatges obren Elimina el fons. Un PDF obre qualsevol estudi. Dos o més PDF s’uneixen o es comparen.",
+  "ctaChoose": "Selecciona fitxers",
+  "sampleImage": "Prova una imatge d’exemple",
+  "samplePdf": "Prova un PDF d’exemple",
+  "languageLabel": "Llengua",
+  "navImageTools": "Eines d’imatge",
+  "navPdfTools": "Eines PDF",
+  "footerTagline": "Processament local de fitxers al navegador. Zero pujades.",
+  "privacyAudit": "Auditoria de privadesa",
+  "privacyArchitecture": "Arquitectura de privadesa",
+  "offlineMode": "Mode fora de línia",
+  "footerImage": "Imatge",
+  "footerOrganize": "Organitza",
+  "footerEdit": "Edita i revisa",
+  "footerConvert": "Converteix",
+  "footerSecurity": "Seguretat",
+  "allPdfTools": "Totes les eines PDF",
+  "allImageTools": "Totes les eines d’imatge",
+  "studiosStayLocal": "20 estudis locals · Els fitxers es queden al navegador",
+  "howToTitle": "Com funciona {tool} en local",
+  "edgeCasesTitle": "Detalls tècnics i casos límit",
+  "faqTitle": "Preguntes freqüents",
+  "relatedTools": "Eines relacionades",
+  "useCasePresets": "Predefinits d’ús",
+  "primaryWorkspaces": "Espais de treball principals",
+  "allTools": "Totes les eines",
+  "quickPresets": "Predefinits ràpids",
+  "imageToolsLink": "Eines d’imatge →",
+  "pdfToolsLink": "Eines PDF →",
+  "pdfHubTitle": "Suite PDF local fora de línia gratuïta | allmytools.app",
+  "pdfHubH1": "Suite PDF completa — eines locals, zero pujades",
+  "pdfHubDescription": "Uniu, dividiu, comprimiu, feu OCR, escanegeu, ompliu formularis, editeu, signeu, censureu, compareu, repareu i xifreu PDF en local.",
+  "pdfHubLead": "Estudis PDF locals per organitzar, convertir, OCR, formularis i xifratge. Els fitxers es queden al navegador sense límit diari.",
+  "imageHubTitle": "Eines d’imatge IA locals — sense pujades | allmytools.app",
+  "imageHubH1": "Estudi d’imatge IA — resolució nativa, zero pujades",
+  "imageHubDescription": "Elimineu fons en HD natiu amb BiRefNet WebGPU, retall de cabell, desenfocament, contorns, predefinits de passaport i imatge a PDF.",
+  "imageHubLead": "Elimineu fons en HD natiu amb BiRefNet WebGPU, retall de cabell, desenfocament, contorns, predefinits de passaport i imatge a PDF.",
+  "continueIn": "Continua a:",
+  "opening": "S’està obrint…",
+  "cancel": "Cancel·la",
+  "selectPdf": "Selecciona PDF",
+  "selectImages": "Selecciona imatges",
+  "twoPdfsReady": "2 PDF a punt",
+  "chooseAction": "Trieu una acció — processat 100% en local al navegador.",
+  "processedLocally": "Trieu qualsevol estudi PDF local — cap byte surt del dispositiu.",
+  "openFile": "Obre",
+  "selectStudio": "Tria un estudi",
+  "mergeIntoOne": "Uneix en 1 PDF",
+  "compareSideBySide": "Compara les diferències costat a costat",
+  "batchCompress": "Comprimeix tots dos",
+  "batchEncrypt": "Xifra tots dos amb AES-256",
+  "openingBackground": "S’està obrint Elimina el fons…",
+  "openingImageToPdf": "S’està obrint Imatge a PDF…",
+  "openingPdfToImage": "S’està obrint PDF a imatge…",
+  "openingMerge": "S’està obrint Uneix PDF…",
+  "unableToRoute": "No s’ha pogut encaminar el fitxer.",
+  "categoryImage": "Imatge",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Organitza i combina",
+  "sectionOptimize": "Optimitza i repara",
+  "sectionEdit": "Edita, signa, censura i compara",
+  "sectionConvert": "Converteix des de i cap a PDF",
+  "sectionScan": "Escaneja, OCR i formularis",
+  "sectionSecurity": "Seguretat i xifratge",
+  "toolsCount": "{count} eines",
+  "home": "Inici",
+  "stepSelectTitle": "Seleccioneu o deixeu anar el fitxer",
+  "stepSelectBody": "Obriu un fitxer del dispositiu o enganxeu-lo del porta-retalls. El procés comença al navegador sense pujades.",
+  "stepProcessTitle": "Executeu {tool} en local",
+  "stepProcessBody": "L’estudi processa el fitxer al dispositiu amb WebGPU o WebAssembly. Podeu revisar el resultat abans d’exportar.",
+  "stepExportTitle": "Baixeu el fitxer acabat",
+  "stepExportBody": "Deseu el resultat al dispositiu. El fitxer original no surt del navegador.",
+  "edgePrivacyTitle": "Els fitxers es queden en aquest dispositiu",
+  "edgePrivacyBody": "El processament del mateix origen manté els documents a la memòria del navegador. No cal compte, filigrana ni límit diari.",
+  "edgeQualityTitle": "Qualitat de sortida completa",
+  "edgeQualityBody": "Les exportacions conserven la resolució nativa i la fidelitat del document. Els límits de maquinari només s’apliquen si el navegador no pot contenir el fitxer.",
+  "qaFreeQ": "Aquesta eina és gratuïta a qualitat completa?",
+  "qaFreeA": "Sí. El procés s’executa al dispositiu, sense crèdits, filigranes ni exportacions HD bloquejades.",
+  "qaUploadQ": "Es pugen els meus fitxers?",
+  "qaUploadA": "No. Els estudis locals conserven cada byte al navegador. La insígnia de privadesa es manté a 0 B pujats.",
+  "qaOfflineQ": "Funciona fora de línia?",
+  "qaOfflineA": "Després de la primera visita, el motor queda a la memòria cau i l’estudi pot funcionar sense xarxa.",
+  "toggleTheme": "Canvia el tema clar/fosc",
+  "breadcrumbLabel": "Fil d’Ariadna",
+  "primaryNav": "Navegació principal",
+  "reset": "Restableix",
+  "savedPrefix": "Desat",
+  "benchTitle": "Motor local del navegador vs. serveis al núvol",
+  "benchSubtitle": "Especificacions tècniques objectives — zero pujades, sense límits artificials",
+  "benchPrivacyLabel": "Pujada de fitxers i privadesa",
+  "benchPrivacyNote": "S’executa estrictament a la memòria del navegador via WebGPU / WASM",
+  "benchLimitsLabel": "Límits diaris i per lots",
+  "benchLimitsValue": "Il·limitat",
+  "benchLimitsNote": "Sense quotes diàries, inici de sessió obligatori ni marques d’aigua",
+  "benchQualityLabel": "Fidelitat de sortida",
+  "benchQualityValue": "Nativa completa",
+  "benchQualityNote": "Sense mur de pagament en vista prèvia ni reducció artificial",
+  "benchOfflineLabel": "Fora de línia i encadenat",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Funciona fora de línia amb pas directe entre els 20 estudis",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "Eliminador de fons IA",
+      "tagline": "Retall a resolució nativa amb WebGPU BiRefNet, cabell i pinzell de vores",
+      "h1": "Elimina el fons de la imatge"
+    },
+    "pdf-merge": {
+      "name": "Uneix PDF",
+      "tagline": "Reordenació visual de pàgines conservant els marcadors",
+      "h1": "Uneix fitxers PDF gratis"
+    },
+    "pdf-split": {
+      "name": "Divideix PDF",
+      "tagline": "Intervals personalitzats, cada N pàgines o per MB",
+      "h1": "Divideix PDF gratis en línia"
+    },
+    "pdf-compress": {
+      "name": "Comprimeix PDF",
+      "tagline": "QPDF sense pèrdua i objectiu exacte en KB",
+      "h1": "Comprimeix PDF a KB exactes"
+    },
+    "pdf-organize": {
+      "name": "Organitza PDF",
+      "tagline": "Reordenació, rotació de 90° i eliminació de pàgines",
+      "h1": "Organitza, gira i elimina pàgines PDF"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF a JPG / PNG",
+      "tagline": "Renderització exacta a 72 / 150 / 300 DPI",
+      "h1": "Converteix PDF a JPG, PNG i WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG a PDF",
+      "tagline": "Fins a 50 imatges amb A4 i auto-EXIF",
+      "h1": "Converteix imatges JPG i PNG a PDF"
+    },
+    "pdf-protect": {
+      "name": "Protegeix PDF AES-256",
+      "tagline": "Xifratge real PDF 2.0 i neteja XMP",
+      "h1": "Protegeix PDF amb contrasenya AES-256"
+    },
+    "pdf-unlock": {
+      "name": "Desbloqueja PDF",
+      "tagline": "Desxifratge local segur a la RAM",
+      "h1": "Desbloqueja PDF amb contrasenya"
+    },
+    "pdf-watermark": {
+      "name": "Marca d’aigua PDF",
+      "tagline": "Text Unicode, logotip PNG i números de pàgina",
+      "h1": "Afegeix marca d’aigua i números de pàgina al PDF"
+    },
+    "pdf-sign": {
+      "name": "Signa PDF",
+      "tagline": "Dibuixeu, escriviu o escanegeu la signatura localment",
+      "h1": "Signa documents PDF gratis"
+    },
+    "pdf-edit": {
+      "name": "Edita PDF",
+      "tagline": "Text, cobertura blanca, ressaltat i formularis",
+      "h1": "Edita i anota fitxers PDF"
+    },
+    "pdf-crop": {
+      "name": "Retalla PDF",
+      "tagline": "Retall visual i retall automàtic de marges",
+      "h1": "Retalla pàgines i marges PDF"
+    },
+    "pdf-redact": {
+      "name": "Censura PDF",
+      "tagline": "Detecció local de dades personals i esborrat irreversible de píxels",
+      "h1": "Censura i amaga permanentment les dades del PDF"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF a Markdown i text",
+      "tagline": "Extreu Markdown, TXT, HTML, JSON i taules CSV",
+      "h1": "Converteix PDF a Markdown i text"
+    },
+    "pdf-compare": {
+      "name": "Compara PDF",
+      "tagline": "Diferències visuals de píxels i text costat per costat",
+      "h1": "Compara dos fitxers PDF"
+    },
+    "pdf-repair": {
+      "name": "Repara i aplana PDF",
+      "tagline": "Reparació QPDF, aplanament i editor de metadades",
+      "h1": "Repara, aplana i inspecciona PDF"
+    },
+    "scan-to-pdf": {
+      "name": "Escaneja a PDF",
+      "tagline": "Càmera i fotos a PDF de diverses pàgines",
+      "h1": "Escaneja documents a PDF"
+    },
+    "pdf-forms": {
+      "name": "Formularis PDF",
+      "tagline": "Ompliu o creeu camps interactius",
+      "h1": "Omple i crea formularis PDF"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "PDF escanejat a text cercable",
+      "h1": "OCR PDF a text seleccionable"
+    }
+  }
+}

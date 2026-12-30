@@ -3,6 +3,9 @@ import ShellLayout from './ShellLayout.astro';
 import ToolStudioRouter from '../components/ToolStudioRouter';
 import {
   TOOL_REGISTRY,
+  getLocaleHomePath,
+  getLocalizedHubPath,
+  getLocalizedToolPath,
   getPresetBySlug,
   getPresetsForTool,
   getToolBySlug,
@@ -10,6 +13,8 @@ import {
   type PresetReferenceCard,
   type ToolManifest,
 } from '@allmytools/core-shell';
+import { I18N_STRINGS, tReplace } from '../i18n/dictionaries';
+import { dropzoneCaptions } from '../i18n/dropzone-captions';
 
 export interface Props {
   tool: ToolManifest;
@@ -48,35 +53,41 @@ const {
   breadcrumbLabel,
   lead,
   initialConfig,
-  howToTitle = `How ${tool.name} works locally`,
+  howToTitle,
   howToSteps,
-  edgeCasesTitle = 'Technical details & edge cases',
+  edgeCasesTitle,
   edgeCases,
   qa,
   referenceCard,
   relatedPresetSlugs,
 } = Astro.props;
 
-const hubPath = tool.category === 'image' ? '/image-tools' : '/pdf-tools';
-const hubName = tool.category === 'image' ? 'Image Tools' : 'PDF Tools';
+const t = I18N_STRINGS[locale] || I18N_STRINGS.en;
+const localized = locale !== 'en';
+const toolName = t.toolPrefix[tool.id]?.name || tool.name;
+const hubPath = getLocalizedHubPath(tool.category === 'image' ? 'image-tools' : 'pdf-tools', locale);
+const hubName = tool.category === 'image' ? t.navImageTools : t.navPdfTools;
+const homeHref = getLocaleHomePath(locale);
+const toolPath = (slug: string) => getLocalizedToolPath(slug, locale);
 
 const chainTools = tool.chainTargets
   .map((s) => getToolBySlug(s))
-  .filter((t): t is ToolManifest => Boolean(t));
+  .filter((item): item is ToolManifest => Boolean(item));
 
 const sameCategoryTools = TOOL_REGISTRY.filter(
-  (t) => t.category === tool.category && t.id !== tool.id && !chainTools.some((c) => c.id === t.id)
+  (item) => item.category === tool.category && item.id !== tool.id && !chainTools.some((c) => c.id === item.id)
 );
 const otherCategoryTools = TOOL_REGISTRY.filter(
-  (t) => t.category !== tool.category && t.id !== tool.id && !chainTools.some((c) => c.id === t.id)
+  (item) => item.category !== tool.category && item.id !== tool.id && !chainTools.some((c) => c.id === item.id)
 );
 
-// Balanced 4-card Related Tools grid: chain targets first, then same-category studios.
 const lateralTools = [...chainTools, ...sameCategoryTools, ...otherCategoryTools].slice(0, 4);
 
-const presetLinks = relatedPresetSlugs?.length
-  ? relatedPresetSlugs.map((s) => getPresetBySlug(s)).filter(Boolean).slice(0, 4)
-  : getPresetsForTool(tool.id);
+const presetLinks = localized
+  ? []
+  : relatedPresetSlugs?.length
+    ? relatedPresetSlugs.map((s) => getPresetBySlug(s)).filter(Boolean).slice(0, 4)
+    : getPresetsForTool(tool.id);
 
 const useBalancedSplit = presetLinks.length > 0 && presetLinks.length <= 4 && lateralTools.length >= 2;
 const bgPreloadImage =
@@ -114,7 +125,58 @@ const pdfBenchmarkCard: PresetReferenceCard | undefined =
       }
     : undefined;
 
-const effectiveReferenceCard = referenceCard || bgBenchmarkCard || pdfBenchmarkCard;
+const captions = dropzoneCaptions(locale);
+const isImageInputTool = tool.id === 'jpg-to-pdf' || tool.id === 'scan-to-pdf';
+const dropzoneOverrides =
+  localized && tool.id !== 'bg-remover'
+    ? {
+        title: isImageInputTool ? captions.dropImages : captions.dropFiles,
+        subtitle: lead || t.toolPrefix[tool.id]?.tagline || captions.processedLocally,
+        ctaLabel: isImageInputTool ? t.selectImages : t.selectPdf,
+        sampleLabel: isImageInputTool ? t.sampleImage : t.samplePdf,
+      }
+    : undefined;
+
+const localizedBenchmarkCard: PresetReferenceCard | undefined = localized
+  ? {
+      title: t.benchTitle,
+      subtitle: t.benchSubtitle,
+      rows: [
+        { label: t.benchPrivacyLabel, value: t.privacyBadge, note: t.benchPrivacyNote },
+        { label: t.benchLimitsLabel, value: t.benchLimitsValue, note: t.benchLimitsNote },
+        {
+          label: t.benchQualityLabel,
+          value: t.benchQualityValue,
+          note: t.benchQualityNote,
+        },
+        { label: t.benchOfflineLabel, value: t.benchOfflineValue, note: t.benchOfflineNote },
+      ],
+    }
+  : undefined;
+
+const effectiveReferenceCard = localized ? localizedBenchmarkCard : referenceCard || bgBenchmarkCard || pdfBenchmarkCard;
+const resolvedHowToTitle = howToTitle || (localized ? tReplace(t.howToTitle, { tool: toolName }) : `How ${tool.name} works locally`);
+const resolvedHowToSteps = localized
+  ? [
+      { title: t.stepSelectTitle, body: t.stepSelectBody },
+      { title: tReplace(t.stepProcessTitle, { tool: toolName }), body: t.stepProcessBody },
+      { title: t.stepExportTitle, body: t.stepExportBody },
+    ]
+  : howToSteps;
+const resolvedEdgeTitle = edgeCasesTitle || (localized ? t.edgeCasesTitle : 'Technical details & edge cases');
+const resolvedEdgeCases = localized
+  ? [
+      { title: t.edgePrivacyTitle, body: t.edgePrivacyBody },
+      { title: t.edgeQualityTitle, body: t.edgeQualityBody },
+    ]
+  : edgeCases;
+const resolvedQa = localized
+  ? [
+      { q: t.qaFreeQ, a: t.qaFreeA },
+      { q: t.qaUploadQ, a: t.qaUploadA },
+      { q: t.qaOfflineQ, a: t.qaOfflineA },
+    ]
+  : qa;
 ---
 
 <ShellLayout
@@ -128,24 +190,22 @@ const effectiveReferenceCard = referenceCard || bgBenchmarkCard || pdfBenchmarkC
   preloadImage={bgPreloadImage}
 >
   <div class="mx-auto max-w-7xl px-4 pt-6 pb-10 sm:px-6">
-    <!-- Breadcrumbs -->
-    <nav aria-label="Breadcrumb" class="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-ink-muted">
-      <a href={locale === 'en' ? '/' : `/${locale}`} class="hover:text-ink">allmytools.app</a>
+    <nav aria-label={t.breadcrumbLabel} class="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-ink-muted">
+      <a href={homeHref} class="hover:text-ink">allmytools.app</a>
       <span>/</span>
       <a href={hubPath} class="hover:text-ink">{hubName}</a>
       <span>/</span>
       {badge ? (
         <>
-          <a href={`/${tool.slug}`} class="hover:text-ink">{tool.shortName}</a>
+          <a href={toolPath(tool.slug)} class="hover:text-ink">{toolName}</a>
           <span>/</span>
           <span class="font-medium text-ink">{breadcrumbLabel || badge.replace(/^(TARGET|PRESET|FORMAT|MODE|PAGE SIZE|BG|AUTO-TRIM):\s*/i, '')}</span>
         </>
       ) : (
-        <span class="font-medium text-ink">{tool.shortName}</span>
+        <span class="font-medium text-ink">{toolName}</span>
       )}
     </nav>
 
-    <!-- Concise Enterprise Header -->
     <div class="mb-5">
       {badge && (
         <span class="mb-2 inline-flex items-center gap-1.5 rounded-md border border-accent/25 bg-accent-soft px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-accent-text">
@@ -154,21 +214,19 @@ const effectiveReferenceCard = referenceCard || bgBenchmarkCard || pdfBenchmarkC
         </span>
       )}
       <h1 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-[32px] sm:leading-[1.15]">{h1}</h1>
-      <p class="mt-1.5 max-w-2xl text-sm text-ink-2">{lead || tool.tagline}</p>
+      <p class="mt-1.5 max-w-2xl text-sm text-ink-2">{lead || t.toolPrefix[tool.id]?.tagline || tool.tagline}</p>
     </div>
 
-    <!-- Active Interactive Tool Island (Hydrates on first user intent) -->
-    <section aria-label={`${tool.name} workspace`} class="min-h-[340px]">
-      <ToolStudioRouter client:intent toolId={tool.id} initialConfig={initialConfig || tool.defaultConfig} />
+    <section aria-label={toolName} class="min-h-[340px]">
+      <ToolStudioRouter client:intent toolId={tool.id} initialConfig={initialConfig || tool.defaultConfig} captions={captions} dropzoneOverrides={dropzoneOverrides} />
     </section>
 
-    <!-- Below-the-fold Task Reference / Benchmark Specification Table -->
     {effectiveReferenceCard && (
       <section class="mt-12 rounded-xl border border-line bg-surface p-6">
         <h2 class="text-base font-semibold tracking-tight text-ink">{effectiveReferenceCard.title}</h2>
         <p class="mt-0.5 text-xs text-ink-muted">{effectiveReferenceCard.subtitle}</p>
         <div class="mt-4 overflow-x-auto rounded-lg border border-line">
-          <table class="w-full text-left text-xs">
+          <table class="w-full text-start text-xs">
             <tbody class="divide-y divide-line">
               {effectiveReferenceCard.rows.map((row) => (
                 <tr>
@@ -183,11 +241,10 @@ const effectiveReferenceCard = referenceCard || bgBenchmarkCard || pdfBenchmarkC
       </section>
     )}
 
-    <!-- 3-Step Local Workflow -->
     <section class="mt-12">
-      <h2 class="text-base font-semibold tracking-tight text-ink">{howToTitle}</h2>
+      <h2 class="text-base font-semibold tracking-tight text-ink">{resolvedHowToTitle}</h2>
       <div class="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-3">
-        {howToSteps.map((step, i) => (
+        {resolvedHowToSteps.map((step, i) => (
           <div class="rounded-xl border border-line bg-surface p-5">
             <span class="font-mono text-xs font-semibold text-accent-text tabular-nums">
               0{i + 1}
@@ -199,11 +256,10 @@ const effectiveReferenceCard = referenceCard || bgBenchmarkCard || pdfBenchmarkC
       </div>
     </section>
 
-    <!-- Balanced Full-Width Technical Capabilities -->
     <section class="mt-12">
-      <h2 class="text-base font-semibold tracking-tight text-ink">{edgeCasesTitle}</h2>
+      <h2 class="text-base font-semibold tracking-tight text-ink">{resolvedEdgeTitle}</h2>
       <div class="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-2">
-        {edgeCases.map((item) => (
+        {resolvedEdgeCases.map((item) => (
           <div class="rounded-xl border border-line bg-surface p-5">
             <h3 class="text-sm font-semibold text-ink">{item.title}</h3>
             <p class="mt-1.5 text-xs leading-relaxed text-ink-2">{item.body}</p>
@@ -212,11 +268,10 @@ const effectiveReferenceCard = referenceCard || bgBenchmarkCard || pdfBenchmarkC
       </div>
     </section>
 
-    <!-- Zero-JS FAQ accordion: visible HTML prose only -->
     <section class="mt-12">
-      <h2 class="text-base font-semibold tracking-tight text-ink">Frequently asked questions</h2>
+      <h2 class="text-base font-semibold tracking-tight text-ink">{localized ? t.faqTitle : 'Frequently asked questions'}</h2>
       <div class="mt-4 divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
-        {qa.map((item, idx) => (
+        {resolvedQa.map((item, idx) => (
           <details open={idx === 0} class="group">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle [&::-webkit-details-marker]:hidden">
               <span>{item.q}</span>
@@ -243,12 +298,11 @@ const effectiveReferenceCard = referenceCard || bgBenchmarkCard || pdfBenchmarkC
       </div>
     </section>
 
-    <!-- Symmetric Zero-Orphan Use-Case Preset & Tool Matrix -->
     <section class={`mt-12 border-t border-line pt-8 ${useBalancedSplit ? 'grid grid-cols-1 gap-6 md:grid-cols-2' : 'space-y-8'}`}>
       {presetLinks.length > 0 && (
         <div>
           <h2 class="mb-3 font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
-            Use-Case Presets
+            {t.useCasePresets}
           </h2>
           <div class={`grid grid-cols-1 gap-2.5 sm:grid-cols-2 ${useBalancedSplit ? '' : 'lg:grid-cols-3'}`}>
             {presetLinks.map((p) => (
@@ -258,7 +312,7 @@ const effectiveReferenceCard = referenceCard || bgBenchmarkCard || pdfBenchmarkC
               >
                 <span class="flex items-center justify-between gap-2 text-xs font-semibold text-ink group-hover:text-accent-text">
                   <span class="truncate">{p!.label}</span>
-                  <span class="shrink-0 text-ink-muted transition-transform duration-100 group-hover:translate-x-0.5 group-hover:text-accent-text">→</span>
+                  <span class="inline-block shrink-0 text-ink-muted transition-transform duration-100 group-hover:translate-x-0.5 group-hover:text-accent-text rtl:rotate-180 rtl:group-hover:-translate-x-0.5">→</span>
                 </span>
                 <span class="truncate font-mono text-[10px] text-ink-muted">
                   {p!.seo.badge.replace(/^(TARGET|PRESET|FORMAT|MODE|PAGE SIZE|BG|AUTO-TRIM):\s*/i, '')}
@@ -272,19 +326,19 @@ const effectiveReferenceCard = referenceCard || bgBenchmarkCard || pdfBenchmarkC
       {lateralTools.length > 0 && (
         <div>
           <h2 class="mb-3 font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
-            Related Tools
+            {t.relatedTools}
           </h2>
           <div class={`grid grid-cols-1 gap-2.5 sm:grid-cols-2 ${useBalancedSplit ? '' : 'lg:grid-cols-4'}`}>
             {lateralTools.map((lt) => (
               <a
-                href={`/${lt.slug}`}
+                href={toolPath(lt.slug)}
                 class="group flex flex-col justify-between gap-1 rounded-lg border border-line bg-surface px-3.5 py-3 transition-colors duration-100 hover:border-accent"
               >
                 <span class="flex items-center justify-between gap-2 text-xs font-semibold text-ink group-hover:text-accent-text">
-                  <span class="truncate">{lt.name}</span>
-                  <span class="shrink-0 text-ink-muted transition-transform duration-100 group-hover:translate-x-0.5 group-hover:text-accent-text">→</span>
+                  <span class="truncate">{t.toolPrefix[lt.id]?.name || lt.name}</span>
+                  <span class="inline-block shrink-0 text-ink-muted transition-transform duration-100 group-hover:translate-x-0.5 group-hover:text-accent-text rtl:rotate-180 rtl:group-hover:-translate-x-0.5">→</span>
                 </span>
-                <span class="truncate text-[11px] text-ink-muted">{lt.tagline}</span>
+                <span class="truncate text-[11px] text-ink-muted">{t.toolPrefix[lt.id]?.tagline || lt.tagline}</span>
               </a>
             ))}
           </div>

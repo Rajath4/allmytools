@@ -1,0 +1,211 @@
+{
+  "heroTitle": "影像與 PDF 工具，全部在您的裝置上完成。",
+  "heroSubtitle": "原生解析度 · 本機 WebGPU 與 WASM · 零上傳",
+  "homeTitle": "免費本機影像與 PDF 工具 | allmytools.app",
+  "homeMetaDescription": "本機優先的瀏覽器工具。去除圖片背景，合併、壓縮、簽署、編輯、塗黑、比較與加密 PDF，全程無需上傳。",
+  "searchPlaceholder": "搜尋工具或預設…",
+  "privacyBadge": "0 位元組已上傳",
+  "dropzoneTitle": "將影像或 PDF 拖放到此處，或貼上 (Ctrl+V)",
+  "dropzoneSub": "影像會開啟去背。單一 PDF 可進入任一工作室。兩個以上 PDF 可合併或比較。",
+  "ctaChoose": "選擇檔案",
+  "sampleImage": "試用範例圖片",
+  "samplePdf": "試用範例 PDF",
+  "languageLabel": "語言",
+  "navImageTools": "影像工具",
+  "navPdfTools": "PDF 工具",
+  "footerTagline": "在瀏覽器本機處理檔案。零上傳。",
+  "privacyAudit": "隱私稽核",
+  "privacyArchitecture": "隱私架構",
+  "offlineMode": "離線模式",
+  "footerImage": "影像",
+  "footerOrganize": "整理",
+  "footerEdit": "編輯與審閱",
+  "footerConvert": "轉換",
+  "footerSecurity": "安全性",
+  "allPdfTools": "全部 PDF 工具",
+  "allImageTools": "全部影像工具",
+  "studiosStayLocal": "20 個本機工作室 · 檔案留在瀏覽器中",
+  "howToTitle": "{tool} 如何在本機運作",
+  "edgeCasesTitle": "技術細節與邊界情況",
+  "faqTitle": "常見問題",
+  "relatedTools": "相關工具",
+  "useCasePresets": "情境預設",
+  "primaryWorkspaces": "主要工作區",
+  "allTools": "全部工具",
+  "quickPresets": "快速預設",
+  "imageToolsLink": "影像工具 →",
+  "pdfToolsLink": "PDF 工具 →",
+  "pdfHubTitle": "免費離線 PDF 套件 — 本機工具 | allmytools.app",
+  "pdfHubH1": "完整 PDF 套件 — 本機工具，零上傳",
+  "pdfHubDescription": "在瀏覽器本機免費合併、拆分、壓縮、OCR 辨識、掃描、填表、編輯、簽署、塗黑、比較、修復與加密 PDF，全程零上傳。",
+  "pdfHubLead": "用於整理、轉換、OCR、表單與加密的本機 PDF 工作室。檔案留在瀏覽器中，沒有每日次數限制。",
+  "imageHubTitle": "免費本機 AI 影像工具 — 無需上傳 | allmytools.app",
+  "imageHubH1": "AI 影像工作室 — 原生解析度，零上傳",
+  "imageHubDescription": "使用 WebGPU BiRefNet AI 以完整 HD 去背，支援髮絲去背、模糊、貼紙描邊、證件照預設與圖片轉 PDF。",
+  "imageHubLead": "使用 WebGPU BiRefNet AI 以完整 HD 去背，支援髮絲去背、模糊、貼紙描邊、證件照預設與圖片轉 PDF。",
+  "continueIn": "繼續使用：",
+  "opening": "正在開啟…",
+  "cancel": "取消",
+  "selectPdf": "選擇 PDF",
+  "selectImages": "選擇圖片",
+  "twoPdfsReady": "已準備 2 個 PDF",
+  "chooseAction": "選擇操作 — 全部在瀏覽器本機處理。",
+  "processedLocally": "選擇任意本機 PDF 工作室 — 0 位元組離開裝置。",
+  "openFile": "開啟",
+  "selectStudio": "選擇工作室",
+  "mergeIntoOne": "合併為 1 個 PDF",
+  "compareSideBySide": "並排比較差異",
+  "batchCompress": "批次壓縮兩個檔案",
+  "batchEncrypt": "批次 AES-256 加密",
+  "openingBackground": "正在開啟去背…",
+  "openingImageToPdf": "正在開啟圖片轉 PDF…",
+  "openingPdfToImage": "正在開啟 PDF 轉圖片…",
+  "openingMerge": "正在開啟合併 PDF…",
+  "unableToRoute": "無法路由該檔案。",
+  "categoryImage": "影像",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "整理與合併",
+  "sectionOptimize": "最佳化與修復",
+  "sectionEdit": "編輯、簽署、塗黑與比較",
+  "sectionConvert": "PDF 轉入與轉出",
+  "sectionScan": "掃描、OCR 與表單",
+  "sectionSecurity": "安全性與加密",
+  "toolsCount": "{count} 個工具",
+  "home": "首頁",
+  "stepSelectTitle": "選擇或拖放檔案",
+  "stepSelectBody": "從裝置開啟檔案，或從剪貼簿貼上。處理在瀏覽器中開始，全程零上傳。",
+  "stepProcessTitle": "在本機執行{tool}",
+  "stepProcessBody": "工作室使用 WebGPU 或 WebAssembly 在您的裝置上處理檔案。匯出前可以檢查結果。",
+  "stepExportTitle": "下載完成的檔案",
+  "stepExportBody": "將輸出儲存到裝置。原始檔案不會離開瀏覽器。",
+  "edgePrivacyTitle": "檔案留在本機",
+  "edgePrivacyBody": "嚴格的同源處理將文件保留在瀏覽器記憶體中。無需帳戶、浮水印或每日次數限制。",
+  "edgeQualityTitle": "完整輸出品質",
+  "edgeQualityBody": "匯出保持原生解析度與文件保真度。僅當瀏覽器無法容納檔案時才會啟用硬體安全限制。",
+  "qaFreeQ": "此工具是否免費且保持完整品質？",
+  "qaFreeA": "是。處理在您的裝置上執行，因此沒有積分、浮水印或鎖定的高畫質匯出。",
+  "qaUploadQ": "我的檔案會被上傳嗎？",
+  "qaUploadA": "不會。本機工作室將每個位元組保留在瀏覽器中。隱私標記保持為 0 位元組已上傳。",
+  "qaOfflineQ": "可以離線使用嗎？",
+  "qaOfflineA": "首次造訪快取引擎後，工作室可以在無網路時執行。",
+  "toggleTheme": "切換淺色/深色主題",
+  "breadcrumbLabel": "麵包屑導覽",
+  "primaryNav": "主導覽",
+  "reset": "重設",
+  "savedPrefix": "已儲存",
+  "benchTitle": "本機瀏覽器引擎與雲端服務比較",
+  "benchSubtitle": "客觀技術規格 — 零上傳、無人工限制",
+  "benchPrivacyLabel": "檔案上傳與隱私",
+  "benchPrivacyNote": "透過 WebGPU / WASM 嚴格在瀏覽器記憶體中執行",
+  "benchLimitsLabel": "每日次數與批次限制",
+  "benchLimitsValue": "無限制",
+  "benchLimitsNote": "無每日上限、強制登入或浮水印",
+  "benchQualityLabel": "輸出品質",
+  "benchQualityValue": "完整原生解析度",
+  "benchQualityNote": "無預覽付費牆或強制降質",
+  "benchOfflineLabel": "離線與工具串接",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "支援離線執行，20 個工作室之間零複製銜接",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "AI 去背",
+      "tagline": "使用 WebGPU BiRefNet 進行原生解析度去背、髮絲處理與邊緣筆刷",
+      "h1": "AI 去除圖片背景"
+    },
+    "pdf-merge": {
+      "name": "合併 PDF",
+      "tagline": "視覺化重排頁面並保留書籤",
+      "h1": "免費合併 PDF"
+    },
+    "pdf-split": {
+      "name": "拆分 PDF",
+      "tagline": "自訂範圍、每 N 頁或依 MB 拆分",
+      "h1": "免費線上拆分 PDF"
+    },
+    "pdf-compress": {
+      "name": "壓縮 PDF",
+      "tagline": "QPDF 無損壓縮與精確 KB 目標",
+      "h1": "將 PDF 壓縮到精確 KB"
+    },
+    "pdf-organize": {
+      "name": "整理 PDF",
+      "tagline": "重排、旋轉 90° 並刪除頁面",
+      "h1": "整理、旋轉和刪除 PDF 頁面"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF 轉 JPG / PNG",
+      "tagline": "依 72 / 150 / 300 DPI 精確轉譯",
+      "h1": "將 PDF 轉為 JPG、PNG 和 WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG 轉 PDF",
+      "tagline": "最多 50 張圖片，支援 A4 與自動 EXIF",
+      "h1": "將 JPG 和 PNG 圖片轉為 PDF"
+    },
+    "pdf-protect": {
+      "name": "保護 PDF AES-256",
+      "tagline": "真正的 PDF 2.0 加密並清除 XMP",
+      "h1": "用 AES-256 密碼保護 PDF"
+    },
+    "pdf-unlock": {
+      "name": "解鎖 PDF",
+      "tagline": "在記憶體中安全本機解密",
+      "h1": "用密碼解鎖 PDF"
+    },
+    "pdf-watermark": {
+      "name": "PDF 浮水印",
+      "tagline": "Unicode 文字、PNG 標誌和頁碼",
+      "h1": "為 PDF 加上浮水印和頁碼"
+    },
+    "pdf-sign": {
+      "name": "簽署 PDF",
+      "tagline": "本機繪製、輸入或掃描簽名",
+      "h1": "免費簽署 PDF 文件"
+    },
+    "pdf-edit": {
+      "name": "編輯 PDF",
+      "tagline": "文字、遮蓋、醒目提示和表單",
+      "h1": "編輯和註解 PDF 檔案"
+    },
+    "pdf-crop": {
+      "name": "裁剪 PDF",
+      "tagline": "視覺化裁剪並自動修邊",
+      "h1": "裁剪 PDF 頁面和邊界"
+    },
+    "pdf-redact": {
+      "name": "塗黑 PDF",
+      "tagline": "本機偵測個人資料並不可逆像素清除",
+      "h1": "永久塗黑並隱藏 PDF 中的資料"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF 轉 Markdown 和文字",
+      "tagline": "擷取 Markdown、TXT、HTML、JSON 和 CSV 表格",
+      "h1": "將 PDF 轉為 Markdown 和文字"
+    },
+    "pdf-compare": {
+      "name": "比較 PDF",
+      "tagline": "像素級視覺差異與並排文字比較",
+      "h1": "比較兩個 PDF 檔案"
+    },
+    "pdf-repair": {
+      "name": "修復並扁平化 PDF",
+      "tagline": "QPDF 修復、扁平化和中繼資料編輯",
+      "h1": "修復、扁平化並檢查 PDF"
+    },
+    "scan-to-pdf": {
+      "name": "掃描為 PDF",
+      "tagline": "相機和照片產生多頁 PDF",
+      "h1": "將文件掃描為 PDF"
+    },
+    "pdf-forms": {
+      "name": "PDF 表單",
+      "tagline": "填寫或建立互動欄位",
+      "h1": "填寫和建立 PDF 表單"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "將掃描 PDF 轉為可搜尋文字",
+      "h1": "OCR PDF 為可選文字"
+    }
+  }
+}

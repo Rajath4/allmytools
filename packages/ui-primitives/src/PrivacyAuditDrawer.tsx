@@ -236,7 +236,7 @@ export function PrivacyAuditPanel({ onClose }: { onClose?: () => void }) {
             Engine SHA-256 Checksums
           </h3>
           <div class="overflow-x-auto rounded-lg border border-line">
-            <table class="w-full text-left text-[11px]">
+            <table class="w-full text-start text-[11px]">
               <thead class="bg-surface-subtle text-ink-muted">
                 <tr>
                   <th class="px-3 py-2 font-semibold">Binary</th>
@@ -286,7 +286,7 @@ export function PrivacyAuditPanel({ onClose }: { onClose?: () => void }) {
             </button>
           </div>
           <div class="max-h-60 overflow-auto rounded-lg border border-line">
-            <table class="w-full text-left text-[11px]">
+            <table class="w-full text-start text-[11px]">
               <thead class="sticky top-0 bg-surface-subtle text-ink-muted">
                 <tr>
                   <th class="px-3 py-2 font-semibold">Resource</th>
@@ -360,7 +360,7 @@ export function PrivacyAuditDrawer({ open, onClose, embedded = false }: PrivacyA
         aria-label="Privacy Audit Drawer"
         data-testid="privacy-audit-drawer"
         onClick={(e) => e.stopPropagation()}
-        class="h-full w-full max-w-2xl border-l border-line-strong bg-surface shadow-2xl"
+        class="h-full w-full max-w-2xl border-s border-line-strong bg-surface shadow-2xl"
       >
         <PrivacyAuditPanel onClose={onClose} />
       </aside>

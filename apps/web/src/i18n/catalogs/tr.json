@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Cihazınızda kalan görsel ve PDF araçları.",
+  "heroSubtitle": "Yerel çözünürlük · Yerel WebGPU ve WASM · Yükleme yok",
+  "homeTitle": "Ücretsiz yerel görsel ve PDF araçları | allmytools.app",
+  "homeMetaDescription": "Yerel tarayıcı araçları. Arka planı kaldırın, PDF birleştirin, sıkıştırın, imzalayın, düzenleyin, karartın, karşılaştırın ve şifreleyin.",
+  "searchPlaceholder": "Araç veya ön ayar ara…",
+  "privacyBadge": "0 B yüklendi",
+  "dropzoneTitle": "Görsel veya PDF’yi buraya bırakın ya da yapıştırın (Ctrl+V)",
+  "dropzoneSub": "Görseller Arka Plan Kaldır’ı açar. Tek PDF herhangi bir stüdyoyu açar. İki veya daha fazla PDF birleştirilir ya da karşılaştırılır.",
+  "ctaChoose": "Dosya seç",
+  "sampleImage": "Örnek görseli dene",
+  "samplePdf": "Örnek PDF’yi dene",
+  "languageLabel": "Dil",
+  "navImageTools": "Görsel araçları",
+  "navPdfTools": "PDF araçları",
+  "footerTagline": "Tarayıcıda yerel dosya işleme. Yükleme yok.",
+  "privacyAudit": "Gizlilik denetimi",
+  "privacyArchitecture": "Gizlilik mimarisi",
+  "offlineMode": "Çevrimdışı mod",
+  "footerImage": "Görsel",
+  "footerOrganize": "Düzenle",
+  "footerEdit": "Düzenle ve incele",
+  "footerConvert": "Dönüştür",
+  "footerSecurity": "Güvenlik",
+  "allPdfTools": "Tüm PDF araçları",
+  "allImageTools": "Tüm görsel araçları",
+  "studiosStayLocal": "20 yerel stüdyo · Dosyalar tarayıcıda kalır",
+  "howToTitle": "{tool} yerelde nasıl çalışır",
+  "edgeCasesTitle": "Teknik ayrıntılar ve uç durumlar",
+  "faqTitle": "Sık sorulan sorular",
+  "relatedTools": "İlgili araçlar",
+  "useCasePresets": "Kullanım ön ayarları",
+  "primaryWorkspaces": "Birincil çalışma alanları",
+  "allTools": "Tüm araçlar",
+  "quickPresets": "Hızlı ön ayarlar",
+  "imageToolsLink": "Görsel araçları →",
+  "pdfToolsLink": "PDF araçları →",
+  "pdfHubTitle": "Ücretsiz çevrimdışı yerel PDF paketi | allmytools.app",
+  "pdfHubH1": "Tam PDF paketi — yerel araçlar, yükleme yok",
+  "pdfHubDescription": "PDF birleştirin, bölün, sıkıştırın, OCR yapın, tarayın, form doldurun, düzenleyin, imzalayın, karartın, karşılaştırın, onarın ve şifreleyin.",
+  "pdfHubLead": "Düzenleme, dönüştürme, OCR, form ve şifreleme için yerel PDF stüdyoları. Dosyalar tarayıcıda kalır, günlük sınır yoktur.",
+  "imageHubTitle": "Ücretsiz yerel yapay zekâ görsel araçları | allmytools.app",
+  "imageHubH1": "YZ görsel stüdyosu — yerel çözünürlük, yükleme yok",
+  "imageHubDescription": "BiRefNet WebGPU ile tam HD arka plan kaldırma, saç matı, bulanıklık, çıkartma konturu, pasaport ön ayarları ve görselden PDF.",
+  "imageHubLead": "BiRefNet WebGPU ile tam HD arka plan kaldırma, saç matı, bulanıklık, çıkartma konturu, pasaport ön ayarları ve görselden PDF.",
+  "continueIn": "Şurada devam et:",
+  "opening": "Açılıyor…",
+  "cancel": "İptal",
+  "selectPdf": "PDF seç",
+  "selectImages": "Görsel seç",
+  "twoPdfsReady": "2 PDF hazır",
+  "chooseAction": "Bir işlem seçin — tarayıcıda %100 yerel işlenir.",
+  "processedLocally": "Herhangi bir yerel PDF stüdyosu seçin — cihazdan 0 bayt çıkmaz.",
+  "openFile": "Aç",
+  "selectStudio": "Stüdyo seç",
+  "mergeIntoOne": "1 PDF’de birleştir",
+  "compareSideBySide": "Farkları yan yana karşılaştır",
+  "batchCompress": "İkisini de sıkıştır",
+  "batchEncrypt": "İkisini de AES-256 ile şifrele",
+  "openingBackground": "Arka plan kaldırma açılıyor…",
+  "openingImageToPdf": "Görselden PDF açılıyor…",
+  "openingPdfToImage": "PDF’den görsel açılıyor…",
+  "openingMerge": "PDF birleştirme açılıyor…",
+  "unableToRoute": "Dosya yönlendirilemedi.",
+  "categoryImage": "Görsel",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Düzenle ve birleştir",
+  "sectionOptimize": "İyileştir ve onar",
+  "sectionEdit": "Düzenle, imzala, karart ve karşılaştır",
+  "sectionConvert": "PDF’ye ve PDF’den dönüştür",
+  "sectionScan": "Tara, OCR ve formlar",
+  "sectionSecurity": "Güvenlik ve şifreleme",
+  "toolsCount": "{count} araç",
+  "home": "Ana sayfa",
+  "stepSelectTitle": "Dosyayı seçin veya bırakın",
+  "stepSelectBody": "Cihazdan dosya açın veya panodan yapıştırın. İşlem tarayıcıda başlar, yükleme olmaz.",
+  "stepProcessTitle": "{tool} aracını yerelde çalıştırın",
+  "stepProcessBody": "Stüdyo dosyayı WebGPU veya WebAssembly ile cihazınızda işler. Dışa aktarmadan önce sonucu inceleyebilirsiniz.",
+  "stepExportTitle": "Bitmiş dosyayı indirin",
+  "stepExportBody": "Çıktıyı cihaza kaydedin. Özgün dosya tarayıcıdan çıkmaz.",
+  "edgePrivacyTitle": "Dosyalar bu cihazda kalır",
+  "edgePrivacyBody": "Aynı kaynak işleme belgeleri tarayıcı belleğinde tutar. Hesap, filigran veya günlük sınır gerekmez.",
+  "edgeQualityTitle": "Tam çıktı kalitesi",
+  "edgeQualityBody": "Dışa aktarımlar yerel çözünürlüğü ve belge doğruluğunu korur. Donanım sınırları yalnızca tarayıcı dosyayı tutamazsa uygulanır.",
+  "qaFreeQ": "Bu araç tam kalitede ücretsiz mi?",
+  "qaFreeA": "Evet. İşlem cihazınızda çalışır; kredi, filigran veya kilitli HD dışa aktarma yoktur.",
+  "qaUploadQ": "Dosyalarım yükleniyor mu?",
+  "qaUploadA": "Hayır. Yerel stüdyolar her baytı tarayıcıda tutar. Gizlilik rozeti 0 B yüklendi olarak kalır.",
+  "qaOfflineQ": "Çevrimdışı çalışır mı?",
+  "qaOfflineA": "İlk ziyaret motoru önbelleğe aldıktan sonra stüdyo ağ olmadan çalışabilir.",
+  "toggleTheme": "Açık/koyu temayı değiştir",
+  "breadcrumbLabel": "İçerik haritası",
+  "primaryNav": "Ana gezinme",
+  "reset": "Sıfırla",
+  "savedPrefix": "Kaydedildi",
+  "benchTitle": "Yerel Tarayıcı Motoru ve Bulut Hizmetleri",
+  "benchSubtitle": "Nesnel teknik özellikler — yükleme yok, yapay sınır yok",
+  "benchPrivacyLabel": "Dosya Yükleme ve Gizlilik",
+  "benchPrivacyNote": "WebGPU / WASM ile yalnızca tarayıcı belleğinde çalışır",
+  "benchLimitsLabel": "Günlük Görev ve Toplu Sınır",
+  "benchLimitsValue": "Sınırsız",
+  "benchLimitsNote": "Günlük kota, zorunlu giriş veya filigran yok",
+  "benchQualityLabel": "Çıktı Kalitesi",
+  "benchQualityValue": "Tam Yerel Çözünürlük",
+  "benchQualityNote": "Ücretli önizleme sınırı veya yapay düşürme yok",
+  "benchOfflineLabel": "Çevrimdışı ve Araç Zinciri",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Çevrimdışı çalışır ve 20 stüdyo arasında doğrudan aktarım sağlar",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "YZ Arka Plan Kaldırıcı",
+      "tagline": "WebGPU BiRefNet ile yerel çözünürlük kesimi, saç matı ve kenar fırçası",
+      "h1": "Görsel arka planını kaldır"
+    },
+    "pdf-merge": {
+      "name": "PDF Birleştir",
+      "tagline": "Sayfaları görsel olarak sıralayın ve yer imlerini koruyun",
+      "h1": "PDF dosyalarını ücretsiz birleştir"
+    },
+    "pdf-split": {
+      "name": "PDF Böl",
+      "tagline": "Özel aralıklar, her N sayfa veya MB",
+      "h1": "PDF’yi ücretsiz çevrimiçi böl"
+    },
+    "pdf-compress": {
+      "name": "PDF Sıkıştır",
+      "tagline": "Kayıpsız QPDF ve tam KB hedefi",
+      "h1": "PDF’yi tam KB’ye sıkıştır"
+    },
+    "pdf-organize": {
+      "name": "PDF Düzenle",
+      "tagline": "Yeniden sırala, 90° döndür ve sayfa sil",
+      "h1": "PDF sayfalarını düzenle, döndür ve sil"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF’den JPG / PNG",
+      "tagline": "72 / 150 / 300 DPI tam işleme",
+      "h1": "PDF’yi JPG, PNG ve WebP’ye dönüştür"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG’den PDF",
+      "tagline": "A4 ve otomatik EXIF ile 50 görsele kadar",
+      "h1": "JPG ve PNG görselleri PDF’ye dönüştür"
+    },
+    "pdf-protect": {
+      "name": "PDF Koru AES-256",
+      "tagline": "Gerçek PDF 2.0 şifreleme ve XMP temizliği",
+      "h1": "PDF’yi AES-256 parolayla koru"
+    },
+    "pdf-unlock": {
+      "name": "PDF Kilidini Aç",
+      "tagline": "RAM’de güvenli yerel şifre çözme",
+      "h1": "PDF kilidini parolayla aç"
+    },
+    "pdf-watermark": {
+      "name": "PDF Filigran",
+      "tagline": "Unicode metin, PNG logo ve sayfa numarası",
+      "h1": "PDF’ye filigran ve sayfa numarası ekle"
+    },
+    "pdf-sign": {
+      "name": "PDF İmzala",
+      "tagline": "İmzayı yerelde çizin, yazın veya tarayın",
+      "h1": "PDF belgelerini ücretsiz imzala"
+    },
+    "pdf-edit": {
+      "name": "PDF Düzenleyici",
+      "tagline": "Metin, beyaz kapatma, vurgu ve formlar",
+      "h1": "PDF dosyalarını düzenle ve not ekle"
+    },
+    "pdf-crop": {
+      "name": "PDF Kırp",
+      "tagline": "Görsel kırpma ve otomatik kenar boşluğu",
+      "h1": "PDF sayfalarını ve kenar boşluklarını kırp"
+    },
+    "pdf-redact": {
+      "name": "PDF Karart",
+      "tagline": "Yerel PII tespiti ve geri alınamaz piksel silme",
+      "h1": "PDF verilerini kalıcı olarak karart ve gizle"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF’den Markdown ve Metin",
+      "tagline": "Markdown, TXT, HTML, JSON ve CSV tabloları çıkar",
+      "h1": "PDF’yi Markdown ve metne dönüştür"
+    },
+    "pdf-compare": {
+      "name": "PDF Karşılaştır",
+      "tagline": "Piksel görsel fark ve yan yana metin karşılaştırması",
+      "h1": "İki PDF dosyasını karşılaştır"
+    },
+    "pdf-repair": {
+      "name": "PDF Onar ve Düzleştir",
+      "tagline": "QPDF onarımı, düzleştirme ve meta veri düzenleyici",
+      "h1": "PDF onar, düzleştir ve incele"
+    },
+    "scan-to-pdf": {
+      "name": "Tara ve PDF",
+      "tagline": "Kamera ve fotoğraflardan çok sayfalı PDF",
+      "h1": "Belgeleri PDF’ye tara"
+    },
+    "pdf-forms": {
+      "name": "PDF Formları",
+      "tagline": "Etkileşimli alanları doldurun veya oluşturun",
+      "h1": "PDF formlarını doldur ve oluştur"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "Taranmış PDF’yi aranabilir metne dönüştür",
+      "h1": "OCR PDF’yi seçilebilir metne"
+    }
+  }
+}

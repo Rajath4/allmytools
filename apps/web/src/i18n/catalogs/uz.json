@@ -1,0 +1,211 @@
+{
+  "heroTitle": "Qurilmangizda qoladigan rasm va PDF vositalari.",
+  "heroSubtitle": "Asl aniqlik · Mahalliy WebGPU va WASM · Yuklashsiz",
+  "homeTitle": "Bepul mahalliy rasm va PDF vositalari | allmytools.app",
+  "homeMetaDescription": "Mahalliy brauzer vositalari. Rasm fonini o‘chiring, PDF-ni birlashtiring, siqing, imzolang, tahrirlang, yashiring, taqqoslang va shifrlang — yuklashsiz.",
+  "searchPlaceholder": "Vositalarni qidirish…",
+  "privacyBadge": "0 B yuklandi",
+  "dropzoneTitle": "Rasm yoki PDF faylni shu yerga tashlang yoki joylashtiring (Ctrl+V)",
+  "dropzoneSub": "Rasmlar Fonni o‘chirishni ochadi. Bitta PDF istalgan studiyani ochadi. Ikki yoki undan ortiq PDF birlashtiriladi yoki taqqoslanadi.",
+  "ctaChoose": "Fayllarni tanlash",
+  "sampleImage": "Namuna rasmni sinash",
+  "samplePdf": "Namuna PDF-ni sinash",
+  "languageLabel": "Til",
+  "navImageTools": "Rasm vositalari",
+  "navPdfTools": "PDF vositalari",
+  "footerTagline": "Brauzerda mahalliy fayl qayta ishlash. Yuklashsiz.",
+  "privacyAudit": "Maxfiylik auditi",
+  "privacyArchitecture": "Maxfiylik arxitekturasi",
+  "offlineMode": "Oflayn rejim",
+  "footerImage": "Rasm",
+  "footerOrganize": "Tartiblash",
+  "footerEdit": "Tahrir va ko‘rib chiqish",
+  "footerConvert": "O‘girish",
+  "footerSecurity": "Xavfsizlik",
+  "allPdfTools": "Barcha PDF vositalari",
+  "allImageTools": "Barcha rasm vositalari",
+  "studiosStayLocal": "20 mahalliy studiya · Fayllar brauzerda qoladi",
+  "howToTitle": "{tool} mahalliy qanday ishlaydi",
+  "edgeCasesTitle": "Texnik tafsilotlar va cheklovlar",
+  "faqTitle": "Ko‘p so‘raladigan savollar",
+  "relatedTools": "Tegishli vositalar",
+  "useCasePresets": "Foydalanish shablonlari",
+  "primaryWorkspaces": "Asosiy ish maydonlari",
+  "allTools": "Barcha vositalar",
+  "quickPresets": "Tezkor shablonlar",
+  "imageToolsLink": "Rasm vositalari →",
+  "pdfToolsLink": "PDF vositalari →",
+  "pdfHubTitle": "Bepul oflayn PDF to‘plami — mahalliy | allmytools.app",
+  "pdfHubH1": "To‘liq PDF to‘plami — mahalliy vositalar, yuklashsiz",
+  "pdfHubDescription": "PDF fayllarni mahalliy birlashtiring, bo‘ling, siqing, OCR qiling, skanerlang, shakllarni to‘ldiring, tahrirlang, imzolang, yashiring va shifrlang.",
+  "pdfHubLead": "Tartiblash, o‘girish, OCR, shakllar va shifrlash uchun mahalliy PDF studiyalar. Fayllar brauzerda qoladi, kunlik cheklov yo‘q.",
+  "imageHubTitle": "Bepul mahalliy AI rasm vositalari | allmytools.app",
+  "imageHubH1": "AI rasm studiyasi — asl aniqlik, yuklashsiz",
+  "imageHubDescription": "WebGPU BiRefNet orqali to‘liq HD fon o‘chirish, soch va chekka ishlovi, xiralashtirish, stiker konturi, pasport shablonlari va rasmni PDF-ga o‘girish.",
+  "imageHubLead": "WebGPU BiRefNet orqali to‘liq HD fon o‘chirish, soch va chekka ishlovi, xiralashtirish, stiker konturi, pasport shablonlari va rasmni PDF-ga o‘girish.",
+  "continueIn": "Davom etish:",
+  "opening": "Ochilmoqda…",
+  "cancel": "Bekor qilish",
+  "selectPdf": "PDF tanlash",
+  "selectImages": "Rasmlarni tanlash",
+  "twoPdfsReady": "2 ta PDF tayyor",
+  "chooseAction": "Amalni tanlang — brauzerda 100% mahalliy qayta ishlanadi.",
+  "processedLocally": "Istalgan mahalliy PDF studiyani tanlang — qurilmadan 0 bayt chiqadi.",
+  "openFile": "Ochish",
+  "selectStudio": "Studiyani tanlash",
+  "mergeIntoOne": "1 ta PDF-ga birlashtirish",
+  "compareSideBySide": "Farqlarni yonma-yon taqqoslash",
+  "batchCompress": "Ikkalasini siqish",
+  "batchEncrypt": "Ikkalasini AES-256 bilan shifrlash",
+  "openingBackground": "Fonni o‘chirish ochilmoqda…",
+  "openingImageToPdf": "Rasmni PDF-ga ochilmoqda…",
+  "openingPdfToImage": "PDF-ni rasmga ochilmoqda…",
+  "openingMerge": "PDF birlashtirish ochilmoqda…",
+  "unableToRoute": "Faylni yo‘naltirib bo‘lmadi.",
+  "categoryImage": "Rasm",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "Tartiblash va birlashtirish",
+  "sectionOptimize": "Optimallashtirish va tiklash",
+  "sectionEdit": "Tahrirlash, imzolash, yashirish va taqqoslash",
+  "sectionConvert": "PDF-dan va PDF-ga o‘girish",
+  "sectionScan": "Skanerlash, OCR va shakllar",
+  "sectionSecurity": "Xavfsizlik va shifrlash",
+  "toolsCount": "{count} ta vosita",
+  "home": "Bosh sahifa",
+  "stepSelectTitle": "Faylni tanlang yoki tashlang",
+  "stepSelectBody": "Qurilmadan fayl oching yoki buferdan joylashtiring. Qayta ishlash brauzerda yuklashsiz boshlanadi.",
+  "stepProcessTitle": "{tool} vositasini mahalliy ishga tushiring",
+  "stepProcessBody": "Studiya faylni qurilmangizda WebGPU yoki WebAssembly orqali qayta ishlaydi. Eksportdan oldin natijani tekshirishingiz mumkin.",
+  "stepExportTitle": "Tayyor faylni yuklab oling",
+  "stepExportBody": "Natijani qurilmangizga saqlang. Asl fayl brauzerdan chiqmaydi.",
+  "edgePrivacyTitle": "Fayllar shu qurilmada qoladi",
+  "edgePrivacyBody": "Bir xil manbali ishlov hujjatlarni brauzer xotirasida saqlaydi. Hisob, suv belgisi yoki kunlik cheklov talab qilinmaydi.",
+  "edgeQualityTitle": "To‘liq chiqish sifati",
+  "edgeQualityBody": "Eksport asl aniqlik va hujjat sifatini saqlaydi. Qurilma cheklovlari faqat brauzer faylni sig‘dira olmaganda qo‘llanadi.",
+  "qaFreeQ": "Bu vosita to‘liq sifatda bepulmi?",
+  "qaFreeA": "Ha. Qayta ishlash qurilmangizda ishlaydi, shuning uchun kredit, suv belgisi yoki yopiq HD eksport yo‘q.",
+  "qaUploadQ": "Fayllarim yuklanadimi?",
+  "qaUploadA": "Yo‘q. Mahalliy studiyalar har bir baytni brauzerda saqlaydi. Maxfiylik belgisi 0 B yuklandi holatida qoladi.",
+  "qaOfflineQ": "Oflayn ishlaydimi?",
+  "qaOfflineA": "Birinchi tashrif dvigatelni keshlagandan so‘ng studiya internetsiz ham ishlaydi.",
+  "toggleTheme": "Yorug‘/qorong‘i mavzuni almashtirish",
+  "breadcrumbLabel": "Yo‘l ko‘rsatkich",
+  "primaryNav": "Asosiy navigatsiya",
+  "reset": "Qayta tiklash",
+  "savedPrefix": "Saqlandi",
+  "benchTitle": "Mahalliy brauzer dvigateli va bulutli xizmatlar",
+  "benchSubtitle": "Aniq texnik xususiyatlar — yuklashsiz, sun’iy cheklovlarsiz",
+  "benchPrivacyLabel": "Fayl yuklash va maxfiylik",
+  "benchPrivacyNote": "WebGPU / WASM orqali faqat brauzer xotirasida ishlaydi",
+  "benchLimitsLabel": "Kunlik va to‘plam cheklovlari",
+  "benchLimitsValue": "Cheksiz",
+  "benchLimitsNote": "Kunlik kvota, majburiy kirish yoki suv belgisisiz",
+  "benchQualityLabel": "Chiqish sifati",
+  "benchQualityValue": "To‘liq asl aniqlik",
+  "benchQualityNote": "Pullik oldindan ko‘rish yoki sun’iy sifat pasayishi yo‘q",
+  "benchOfflineLabel": "Oflayn va vositalar zanjiri",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "Oflayn ishlaydi va barcha 20 studiya o‘rtasida to‘g‘ridan-to‘g‘ri uzatadi",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "AI fonni o‘chirish",
+      "tagline": "WebGPU BiRefNet orqali asl aniqlikda kesish, soch va chekka cho‘tkasi",
+      "h1": "Rasm fonini o‘chirish"
+    },
+    "pdf-merge": {
+      "name": "PDF birlashtirish",
+      "tagline": "Sahifalarni vizual tartiblash va xatcho‘plarni saqlash",
+      "h1": "PDF fayllarni birlashtirish"
+    },
+    "pdf-split": {
+      "name": "PDF bo‘lish",
+      "tagline": "Maxsus oraliqlar, har N sahifa yoki MB bo‘yicha",
+      "h1": "PDF faylni bo‘lish"
+    },
+    "pdf-compress": {
+      "name": "PDF siqish",
+      "tagline": "Yo‘qotishsiz QPDF va aniq KB maqsadi",
+      "h1": "PDF-ni aniq KB-gacha siqish"
+    },
+    "pdf-organize": {
+      "name": "PDF tartiblash",
+      "tagline": "Tartiblash, 90° burish va sahifalarni o‘chirish",
+      "h1": "PDF sahifalarini tartiblash, burish va o‘chirish"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF-dan JPG / PNG",
+      "tagline": "72 / 150 / 300 DPI aniq renderlash",
+      "h1": "PDF-ni JPG, PNG va WebP-ga o‘girish"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG-dan PDF",
+      "tagline": "A4 va avtomatik EXIF bilan 50 tagacha rasm",
+      "h1": "JPG va PNG rasmlarni PDF-ga o‘girish"
+    },
+    "pdf-protect": {
+      "name": "PDF himoyalash AES-256",
+      "tagline": "Haqiqiy PDF 2.0 shifrlash va XMP tozalash",
+      "h1": "PDF-ni AES-256 parol bilan himoyalash"
+    },
+    "pdf-unlock": {
+      "name": "PDF ochish",
+      "tagline": "Xotirada xavfsiz mahalliy deshifrlash",
+      "h1": "Parolli PDF-ni ochish"
+    },
+    "pdf-watermark": {
+      "name": "PDF suv belgisi",
+      "tagline": "Unicode matn, PNG logo va sahifa raqamlari",
+      "h1": "PDF-ga suv belgisi va sahifa raqami qo‘shish"
+    },
+    "pdf-sign": {
+      "name": "PDF imzolash",
+      "tagline": "Imzoni mahalliy chizing, yozing yoki skanerlang",
+      "h1": "PDF hujjatlarni elektron imzolash"
+    },
+    "pdf-edit": {
+      "name": "PDF tahrirlash",
+      "tagline": "Matn, oq qoplama, belgilash va shakllar",
+      "h1": "PDF fayllarni tahrirlash va izohlash"
+    },
+    "pdf-crop": {
+      "name": "PDF qirqish",
+      "tagline": "Vizual qirqish va chetlarni avtomatik kesish",
+      "h1": "PDF sahifalari va chetlarini qirqish"
+    },
+    "pdf-redact": {
+      "name": "PDF yashirish",
+      "tagline": "Mahalliy shaxsiy ma’lumotlarni aniqlash va qaytarib bo‘lmas pikselli o‘chirish",
+      "h1": "PDF ma’lumotlarini doimiy yashirish"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF-dan Markdown va matn",
+      "tagline": "Markdown, TXT, HTML, JSON va CSV jadvallarni ajratish",
+      "h1": "PDF-ni Markdown va matnga o‘girish"
+    },
+    "pdf-compare": {
+      "name": "PDF taqqoslash",
+      "tagline": "Piksel vizual farqlari va yonma-yon matn",
+      "h1": "Ikki PDF hujjatni taqqoslash"
+    },
+    "pdf-repair": {
+      "name": "PDF tiklash va tekislash",
+      "tagline": "QPDF tiklash, tekislash va metama’lumot muharriri",
+      "h1": "PDF-ni tiklash, tekislash va tekshirish"
+    },
+    "scan-to-pdf": {
+      "name": "Skanerlashdan PDF",
+      "tagline": "Kamera va rasmlardan ko‘p sahifali PDF",
+      "h1": "Hujjatlarni PDF-ga skanerlash"
+    },
+    "pdf-forms": {
+      "name": "PDF shakllar",
+      "tagline": "Interaktiv maydonlarni to‘ldiring yoki yarating",
+      "h1": "PDF shakllarni to‘ldirish va yaratish"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "tagline": "Skanerlangan PDF-ni qidiriladigan matnga aylantirish",
+      "h1": "OCR PDF: qidiriladigan matn yaratish"
+    }
+  }
+}

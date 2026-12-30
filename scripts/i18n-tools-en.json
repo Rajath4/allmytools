@@ -1,0 +1,102 @@
+[
+  [
+    "AI Background Remover",
+    "Native-resolution cutouts with WebGPU BiRefNet, hair matting, and edge brush",
+    "AI Background Remover"
+  ],
+  [
+    "Merge PDF",
+    "Visual cross-file page reorder, images-as-pages & bookmark remap",
+    "Merge PDF Files"
+  ],
+  [
+    "Split PDF",
+    "Custom ranges, every N pages, max MB chunks & visual scissors",
+    "Split PDF"
+  ],
+  [
+    "Compress PDF",
+    "QPDF lossless, Balanced 150 DPI & Target-KB binary search",
+    "Compress PDF to Exact KB"
+  ],
+  [
+    "Organize / Rotate / Delete",
+    "Reorder, rotate 90°/180°/270°, duplicate & bulk delete pages",
+    "Organize PDF Pages"
+  ],
+  [
+    "PDF to JPG / PNG / WebP",
+    "Vector pages rendered off-thread at exact 72 / 150 / 300 DPI",
+    "Convert PDF to JPG, PNG & WebP"
+  ],
+  [
+    "Image to PDF",
+    "Up to 50 JPG/PNG/WebP/AVIF photos with auto-EXIF & A4 sizing",
+    "Convert Images to PDF"
+  ],
+  [
+    "Protect PDF (AES-256)",
+    "True PDF 2.0 AES-256 R=6 encryption & XMP metadata scrubbing",
+    "Protect PDF with AES-256"
+  ],
+  [
+    "Unlock PDF",
+    "Decrypt bank statements locally & auto-repair malformed XRef",
+    "Unlock Password-Protected PDF"
+  ],
+  [
+    "Watermark & Page Numbers",
+    "Unicode text/logo watermarks, live preview & Page X of Y",
+    "Watermark PDF & Add Page Numbers"
+  ],
+  [
+    "Sign PDF (e-Sign)",
+    "Draw, type, or scan signatures (auto paper cleanup) & date stamps",
+    "Sign PDF Electronically"
+  ],
+  [
+    "Edit & Annotate PDF",
+    "Add text, whiteout cover-ups, highlight, draw, shapes & fill forms",
+    "Edit & Annotate PDF"
+  ],
+  [
+    "Crop PDF & Trim Margins",
+    "8-handle visual crop box, auto-trim whitespace & lossless CropBox",
+    "Crop PDF & Trim Margins"
+  ],
+  [
+    "Redact PDF (Permanent)",
+    "Local PII auto-detector & irreversible pixel-burn sanitization",
+    "Permanently Redact PDF"
+  ],
+  [
+    "PDF to Markdown & Text",
+    "LLM-ready Markdown, Plain Text, HTML, JSON & CSV tables locally",
+    "Convert PDF to Markdown & Text"
+  ],
+  [
+    "Compare PDF (Visual Diff)",
+    "Pixel overlay diff, side-by-side sync & LCS text diff report",
+    "Compare PDF Documents"
+  ],
+  [
+    "Repair, Flatten & Inspect PDF",
+    "QPDF XRef repair, form/page flatten & Info/XMP metadata editor",
+    "Repair, Flatten & Inspect PDF"
+  ],
+  [
+    "Scan to PDF",
+    "Camera capture, auto-crop, and multi-page PDF",
+    "Scan Documents to PDF"
+  ],
+  [
+    "PDF Forms",
+    "Fill AcroForms on the page or create interactive fields",
+    "Fill and Create PDF Forms"
+  ],
+  [
+    "OCR PDF",
+    "Searchable PDFs with word-positioned multi-language OCR",
+    "OCR PDF to Searchable Text"
+  ]
+]

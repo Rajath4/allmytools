@@ -1,0 +1,211 @@
+{
+  "heroTitle": "כלי תמונה ו-PDF שנשארים במכשיר שלכם.",
+  "heroSubtitle": "רזולוציה מקורית · WebGPU ו-WASM מקומיים · בלי העלאה",
+  "homeTitle": "כלי תמונה ו-PDF מקומיים בחינם | allmytools.app",
+  "homeMetaDescription": "כלי דפדפן מקומיים. הסירו רקע, מזגו, דחסו, חתמו, ערכו, השחירו, השוו והצפינו PDF בלי העלאה.",
+  "searchPlaceholder": "חיפוש כלים או הגדרות…",
+  "privacyBadge": "0 בתים הועלו",
+  "dropzoneTitle": "גררו תמונה או PDF לכאן, או הדביקו (Ctrl+V)",
+  "dropzoneSub": "תמונות פותחות הסרת רקע. PDF אחד פותח כל סטודיו. שני PDF או יותר ממוזגים או מושווים.",
+  "ctaChoose": "בחירת קבצים",
+  "sampleImage": "ניסיון תמונת דוגמה",
+  "samplePdf": "ניסיון PDF לדוגמה",
+  "languageLabel": "שפה",
+  "navImageTools": "כלי תמונה",
+  "navPdfTools": "כלי PDF",
+  "footerTagline": "עיבוד קבצים מקומי בדפדפן. בלי העלאה.",
+  "privacyAudit": "ביקורת פרטיות",
+  "privacyArchitecture": "ארכיטקטורת פרטיות",
+  "offlineMode": "מצב לא מקוון",
+  "footerImage": "תמונה",
+  "footerOrganize": "ארגון",
+  "footerEdit": "עריכה וסקירה",
+  "footerConvert": "המרה",
+  "footerSecurity": "אבטחה",
+  "allPdfTools": "כל כלי ה-PDF",
+  "allImageTools": "כל כלי התמונה",
+  "studiosStayLocal": "20 סטודיואים מקומיים · הקבצים נשארים בדפדפן",
+  "howToTitle": "איך {tool} עובד מקומית",
+  "edgeCasesTitle": "פרטים טכניים ומקרי קצה",
+  "faqTitle": "שאלות נפוצות",
+  "relatedTools": "כלים קשורים",
+  "useCasePresets": "הגדרות לפי שימוש",
+  "primaryWorkspaces": "סביבות עבודה ראשיות",
+  "allTools": "כל הכלים",
+  "quickPresets": "הגדרות מהירות",
+  "imageToolsLink": "כלי תמונה ←",
+  "pdfToolsLink": "כלי PDF ←",
+  "pdfHubTitle": "חבילת PDF לא מקוונת בחינם — כלים מקומיים | allmytools.app",
+  "pdfHubH1": "חבילת PDF מלאה — כלים מקומיים, בלי העלאה",
+  "pdfHubDescription": "מזגו, פצלו, דחסו, בצעו OCR, סרקו, מלאו טפסים, ערכו, חתמו, השחירו, השוו, תקנו והצפינו PDF באופן מקומי.",
+  "pdfHubLead": "סטודיואי PDF מקומיים לארגון, המרה, OCR, טפסים והצפנה. הקבצים נשארים בדפדפן בלי מכסה יומית.",
+  "imageHubTitle": "כלי תמונה מקומיים בבינה מלאכותית | allmytools.app",
+  "imageHubH1": "סטודיו תמונה בבינה מלאכותית — רזולוציה מקורית, בלי העלאה",
+  "imageHubDescription": "הסירו רקע ב-HD מלא עם BiRefNet WebGPU, כולל שיער, טשטוש, קווי מתאר למדבקה, הגדרות דרכון והמרת תמונה ל-PDF.",
+  "imageHubLead": "הסירו רקע ב-HD מלא עם BiRefNet WebGPU, כולל שיער, טשטוש, קווי מתאר למדבקה, הגדרות דרכון והמרת תמונה ל-PDF.",
+  "continueIn": "המשך ב:",
+  "opening": "פותח…",
+  "cancel": "ביטול",
+  "selectPdf": "בחירת PDF",
+  "selectImages": "בחירת תמונות",
+  "twoPdfsReady": "2 קובצי PDF מוכנים",
+  "chooseAction": "בחרו פעולה — העיבוד מתבצע במלואו בדפדפן.",
+  "processedLocally": "בחרו כל סטודיו PDF מקומי — אף בית לא עוזב את המכשיר.",
+  "openFile": "פתיחה",
+  "selectStudio": "בחירת סטודיו",
+  "mergeIntoOne": "מיזוג ל-PDF אחד",
+  "compareSideBySide": "השוואת הבדלים זה לצד זה",
+  "batchCompress": "דחיסת שני הקבצים",
+  "batchEncrypt": "הצפנת שני הקבצים ב-AES-256",
+  "openingBackground": "פותח הסרת רקע…",
+  "openingImageToPdf": "פותח תמונה ל-PDF…",
+  "openingPdfToImage": "פותח PDF לתמונה…",
+  "openingMerge": "פותח מיזוג PDF…",
+  "unableToRoute": "לא ניתן לנתב את הקובץ.",
+  "categoryImage": "תמונה",
+  "categoryPdf": "PDF",
+  "sectionOrganize": "ארגון ומיזוג",
+  "sectionOptimize": "אופטימיזציה ותיקון",
+  "sectionEdit": "עריכה, חתימה, השחרה והשוואה",
+  "sectionConvert": "המרה מ-PDF ואליו",
+  "sectionScan": "סריקה, OCR וטפסים",
+  "sectionSecurity": "אבטחה והצפנה",
+  "toolsCount": "{count} כלים",
+  "home": "בית",
+  "stepSelectTitle": "בחרו או גררו את הקובץ",
+  "stepSelectBody": "פתחו קובץ מהמכשיר או הדביקו מהלוח. העיבוד מתחיל בדפדפן בלי העלאה.",
+  "stepProcessTitle": "הפעילו את {tool} מקומית",
+  "stepProcessBody": "הסטודיו מעבד את הקובץ במכשיר עם WebGPU או WebAssembly. אפשר לבדוק את התוצאה לפני הייצוא.",
+  "stepExportTitle": "הורידו את הקובץ המוכן",
+  "stepExportBody": "שמרו את הפלט במכשיר. הקובץ המקורי לא עוזב את הדפדפן.",
+  "edgePrivacyTitle": "הקבצים נשארים במכשיר זה",
+  "edgePrivacyBody": "עיבוד מאותו מקור שומר מסמכים בזיכרון הדפדפן. אין צורך בחשבון, סימן מים או מכסה יומית.",
+  "edgeQualityTitle": "איכות פלט מלאה",
+  "edgeQualityBody": "הייצוא שומר על רזולוציה מקורית ונאמנות המסמך. מגבלות חומרה חלות רק כשהדפדפן לא יכול להחזיק את הקובץ.",
+  "qaFreeQ": "האם הכלי חינמי באיכות מלאה?",
+  "qaFreeA": "כן. העיבוד רץ במכשיר, ולכן אין קרדיטים, סימני מים או ייצוא HD נעול.",
+  "qaUploadQ": "האם הקבצים שלי מועלים?",
+  "qaUploadA": "לא. סטודיואים מקומיים שומרים כל בית בדפדפן. תג הפרטיות נשאר על 0 בתים שהועלו.",
+  "qaOfflineQ": "האם זה עובד במצב לא מקוון?",
+  "qaOfflineA": "אחרי שהביקור הראשון שומר את המנוע במטמון, הסטודיו יכול לרוץ בלי רשת.",
+  "toggleTheme": "החלפת מצב בהיר/כהה",
+  "breadcrumbLabel": "פירורי לחם",
+  "primaryNav": "ניווט ראשי",
+  "reset": "איפוס",
+  "savedPrefix": "נשמר",
+  "benchTitle": "מנוע דפדפן מקומי מול שירותי ענן",
+  "benchSubtitle": "מפרט טכני אובייקטיבי — בלי העלאה ובלי מגבלות מלאכותיות",
+  "benchPrivacyLabel": "העלאת קבצים ופרטיות",
+  "benchPrivacyNote": "רץ אך ורק בזיכרון הדפדפן דרך WebGPU / WASM",
+  "benchLimitsLabel": "מגבלות יומיות ואצווה",
+  "benchLimitsValue": "ללא הגבלה",
+  "benchLimitsNote": "בלי מכסות יומיות, התחברות כפויה או סימני מים",
+  "benchQualityLabel": "איכות פלט",
+  "benchQualityValue": "רזולוציה מקורית מלאה",
+  "benchQualityNote": "בלי חומות תשלום לתצוגה או הורדת איכות מלאכותית",
+  "benchOfflineLabel": "לא מקוון ושרשור כלים",
+  "benchOfflineValue": "PWA + OPFS",
+  "benchOfflineNote": "עובד ללא רשת עם העברה ישירה בין כל 20 הסטודיואים",
+  "toolPrefix": {
+    "bg-remover": {
+      "name": "הסרת רקע בבינה מלאכותית",
+      "tagline": "חיתוך ברזולוציה מקורית עם WebGPU BiRefNet, מטינג שיער ומברשת קצוות",
+      "h1": "הסרת רקע מתמונה"
+    },
+    "pdf-merge": {
+      "name": "מיזוג PDF",
+      "tagline": "סידור חזותי של עמודים ושמירת סימניות",
+      "h1": "מיזוג קובצי PDF בחינם"
+    },
+    "pdf-split": {
+      "name": "פיצול PDF",
+      "tagline": "טווחים מותאמים, כל N עמודים או לפי MB",
+      "h1": "פיצול PDF בחינם ברשת"
+    },
+    "pdf-compress": {
+      "name": "דחיסת PDF",
+      "tagline": "דחיסת QPDF ללא אובדן ויעד KB מדויק",
+      "h1": "דחיסת PDF לגודל KB מדויק"
+    },
+    "pdf-organize": {
+      "name": "סידור PDF",
+      "tagline": "סידור, סיבוב 90° ומחיקת עמודים",
+      "h1": "סידור, סיבוב ומחיקת עמודי PDF"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF ל-JPG / PNG",
+      "tagline": "רינדור מדויק ב-72 / 150 / 300 DPI",
+      "h1": "המרת PDF ל-JPG, PNG ו-WebP"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG ל-PDF",
+      "tagline": "עד 50 תמונות עם A4 וסיבוב EXIF אוטומטי",
+      "h1": "המרת תמונות JPG ו-PNG ל-PDF"
+    },
+    "pdf-protect": {
+      "name": "הגנת PDF AES-256",
+      "tagline": "הצפנת PDF 2.0 אמיתית וניקוי XMP",
+      "h1": "הגנת PDF בסיסמת AES-256"
+    },
+    "pdf-unlock": {
+      "name": "פתיחת PDF",
+      "tagline": "פענוח מקומי מאובטח ב-RAM",
+      "h1": "פתיחת PDF עם סיסמה"
+    },
+    "pdf-watermark": {
+      "name": "סימן מים ב-PDF",
+      "tagline": "טקסט Unicode, לוגו PNG ומספרי עמודים",
+      "h1": "הוספת סימן מים ומספרי עמודים ל-PDF"
+    },
+    "pdf-sign": {
+      "name": "חתימה על PDF",
+      "tagline": "ציירו, הקלידו או סרקו חתימה באופן מקומי",
+      "h1": "חתימה על מסמכי PDF בחינם"
+    },
+    "pdf-edit": {
+      "name": "עריכת PDF",
+      "tagline": "טקסט, כיסוי לבן, הדגשה וטפסים",
+      "h1": "עריכה והערות על קובצי PDF"
+    },
+    "pdf-crop": {
+      "name": "חיתוך PDF",
+      "tagline": "חיתוך חזותי וקיצוץ שוליים אוטומטי",
+      "h1": "חיתוך עמודי PDF ושוליים"
+    },
+    "pdf-redact": {
+      "name": "השחרת PDF",
+      "tagline": "זיהוי מידע אישי מקומי ומחיקת פיקסלים בלתי הפיכה",
+      "h1": "השחרה והסתרה קבועה של נתונים ב-PDF"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF ל-Markdown וטקסט",
+      "tagline": "חילוץ Markdown, TXT, HTML, JSON וטבלאות CSV",
+      "h1": "המרת PDF ל-Markdown וטקסט"
+    },
+    "pdf-compare": {
+      "name": "השוואת PDF",
+      "tagline": "הבדלי פיקסלים חזותיים והשוואת טקסט זה לצד זה",
+      "h1": "השוואת שני קובצי PDF"
+    },
+    "pdf-repair": {
+      "name": "תיקון ושיטוח PDF",
+      "tagline": "תיקון QPDF, שיטוח ועורך מטא-נתונים",
+      "h1": "תיקון, שיטוח ובדיקת PDF"
+    },
+    "scan-to-pdf": {
+      "name": "סריקה ל-PDF",
+      "tagline": "מצלמה ותמונות ל-PDF רב-עמודי",
+      "h1": "סריקת מסמכים ל-PDF"
+    },
+    "pdf-forms": {
+      "name": "טפסי PDF",
+      "tagline": "מילוי או יצירת שדות אינטראקטיביים",
+      "h1": "מילוי ויצירת טפסי PDF"
+    },
+    "ocr-pdf": {
+      "name": "OCR ל-PDF",
+      "tagline": "PDF סרוק לטקסט ניתן לחיפוש",
+      "h1": "OCR ל-PDF לטקסט ניתן לבחירה"
+    }
+  }
+}
