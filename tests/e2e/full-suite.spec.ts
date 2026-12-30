@@ -437,4 +437,184 @@ test.describe('allmytools.app — Full End-to-End Enterprise Suite & Visual Capt
     await expect(page.locator('body')).toContainText('2000 × 2000 px');
     await page.screenshot({ path: path.join(SHOTS_DIR, '08-mobile-390-amazon-preset.png'), fullPage: true });
   });
+
+  test('language dropdown switches end-to-end (0ms pre-hydration, post-hydration, all route tiers, Back/bfcache, stale-CSP fallback & mobile 390px)', async ({
+    page,
+    browser,
+  }) => {
+    const pageErrors: string[] = [];
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+
+    // 1. Pre-hydration (0ms on domcontentloaded before client:intent idle hydration)
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await Promise.all([
+      page.waitForURL(/\/es$/),
+      page.locator('#amt-lang-select').selectOption('/es'),
+    ]);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+    await expect(page.locator('#amt-lang-select')).toHaveValue('/es');
+    await expect(page.locator('h1')).toContainText('Herramientas');
+
+    // 2. Post-hydration homepage roundtrip: /es -> /ar (RTL) -> / (EN)
+    await page.waitForLoadState('networkidle');
+    await Promise.all([
+      page.waitForURL(/\/ar$/),
+      page.locator('#amt-lang-select').selectOption('/ar'),
+    ]);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('#amt-lang-select')).toHaveValue('/ar');
+
+    await Promise.all([
+      page.waitForURL((u) => u.pathname === '/'),
+      page.locator('#amt-lang-select').selectOption('/'),
+    ]);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+    await expect(page.locator('#amt-lang-select')).toHaveValue('/');
+
+    // 3. Hubs, core tools, presets, and trust pages
+    await page.goto('/pdf-tools', { waitUntil: 'networkidle' });
+    await Promise.all([
+      page.waitForURL(/\/de\/pdf-werkzeuge$/),
+      page.locator('#amt-lang-select').selectOption('/de/pdf-werkzeuge'),
+    ]);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+    await expect(page.locator('#amt-lang-select')).toHaveValue('/de/pdf-werkzeuge');
+    await Promise.all([
+      page.waitForURL(/\/pdf-tools$/),
+      page.locator('#amt-lang-select').selectOption('/pdf-tools'),
+    ]);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+    await page.goto('/image-tools', { waitUntil: 'networkidle' });
+    await Promise.all([
+      page.waitForURL(/\/fr\/outils-image$/),
+      page.locator('#amt-lang-select').selectOption('/fr/outils-image'),
+    ]);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+
+    await page.goto('/remove-background', { waitUntil: 'networkidle' });
+    await Promise.all([
+      page.waitForURL(/\/ja\/haikei-sakujo$/),
+      page.locator('#amt-lang-select').selectOption('/ja/haikei-sakujo'),
+    ]);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+    await Promise.all([
+      page.waitForURL(/\/es\/quitar-fondo$/),
+      page.locator('#amt-lang-select').selectOption('/es/quitar-fondo'),
+    ]);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await Promise.all([
+      page.waitForURL(/\/remove-background$/),
+      page.locator('#amt-lang-select').selectOption('/remove-background'),
+    ]);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+    await page.goto('/privacy-architecture', { waitUntil: 'networkidle' });
+    await Promise.all([
+      page.waitForURL(/\/zh$/),
+      page.locator('#amt-lang-select').selectOption('/zh'),
+    ]);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hans');
+
+    // 4. Browser Back button (bfcache / form-state sync): / -> /es -> Back -> / -> re-select /es
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await Promise.all([
+      page.waitForURL(/\/es$/),
+      page.locator('#amt-lang-select').selectOption('/es'),
+    ]);
+    await page.goBack({ waitUntil: 'domcontentloaded' });
+    await expect(page).toHaveURL((u) => u.pathname === '/');
+    await expect(page.locator('#amt-lang-select')).toHaveValue('/');
+    await Promise.all([
+      page.waitForURL(/\/es$/),
+      page.locator('#amt-lang-select').selectOption('/es'),
+    ]);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+
+    // 5. Dual-layer resilience: even if inline <head> script is blocked by a stale CSP header,
+    // ShellChromeIsland (external 'self' JS) still switches languages cleanly (both hydrated & pre-hydration)
+    const staleCtx = await browser.newContext({
+      baseURL: new URL(page.url()).origin,
+      serviceWorkers: 'block',
+      viewport: { width: 1440, height: 900 },
+    });
+    try {
+      const stalePage = await staleCtx.newPage();
+      const staleErrors: string[] = [];
+      stalePage.on('pageerror', (err) => staleErrors.push(err.message));
+
+      const blockedRoute = async (route: import('@playwright/test').Route) => {
+        const res = await route.fetch();
+        const headers = { ...res.headers() };
+        const cspKey = Object.keys(headers).find((k) => k.toLowerCase() === 'content-security-policy');
+        if (cspKey && headers[cspKey]) {
+          const html = await res.text();
+          const firstInline =
+            html.match(/<script(?![^>]*src=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/i)?.[1] || '';
+          const crypto = await import('node:crypto');
+          const firstHash = `'sha256-${crypto.createHash('sha256').update(firstInline, 'utf8').digest('base64')}'`;
+          expect(headers[cspKey]).toContain(firstHash);
+          headers[cspKey] = headers[cspKey].replace(firstHash, '');
+          await route.fulfill({ status: res.status(), headers, body: html });
+          return;
+        }
+        await route.fulfill({ response: res });
+      };
+
+      const homeUrlMatcher = (u: URL) => u.pathname === '/';
+      await stalePage.route(homeUrlMatcher, blockedRoute);
+
+      // 5a. Hydrated fallback under stale CSP
+      await stalePage.goto('/', { waitUntil: 'networkidle' });
+      const hadEarly = await stalePage.evaluate(() => Boolean((window as unknown as { __AMT_EARLY__?: unknown }).__AMT_EARLY__));
+      expect(hadEarly).toBe(false);
+      await stalePage.locator('#amt-lang-select').focus();
+      await stalePage.waitForTimeout(300);
+      await Promise.all([
+        stalePage.waitForURL(/\/de$/),
+        stalePage.locator('#amt-lang-select').selectOption('/de'),
+      ]);
+      await expect(stalePage.locator('html')).toHaveAttribute('lang', 'de');
+
+      // 5b. Immediate pre-hydration selection under stale CSP (initSel.value !== cur recovery)
+      await stalePage.goto('/', { waitUntil: 'domcontentloaded' });
+      await Promise.all([
+        stalePage.waitForURL(/\/fr$/),
+        stalePage.locator('#amt-lang-select').selectOption('/fr'),
+      ]);
+      await expect(stalePage.locator('html')).toHaveAttribute('lang', 'fr');
+      expect(staleErrors).toEqual([]);
+    } finally {
+      await staleCtx.close();
+    }
+
+    // 6. Mobile 390x844 touch viewport: selector visible, unobstructed, switches cleanly
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const unobstructed = await page.evaluate(() => {
+      const sel = document.getElementById('amt-lang-select');
+      if (!sel) return false;
+      const r = sel.getBoundingClientRect();
+      const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return top === sel || sel.contains(top);
+    });
+    expect(unobstructed).toBe(true);
+    await Promise.all([
+      page.waitForURL(/\/es$/),
+      page.locator('#amt-lang-select').selectOption('/es'),
+    ]);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await Promise.all([
+      page.waitForURL(/\/ar$/),
+      page.locator('#amt-lang-select').selectOption('/ar'),
+    ]);
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+    expect(pageErrors).toEqual([]);
+  });
 });

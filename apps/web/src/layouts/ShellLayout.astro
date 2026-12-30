@@ -97,7 +97,7 @@ const hrefOf = (id: string) => {
 
     <!-- <0.5KB inline anti-FOUC theme + early-intent capture bootstrapper -->
     <script is:inline>
-      (function(){var s=null;try{s=localStorage.getItem('amt-theme')}catch(e){}var d=s?s==='dark':matchMedia('(prefers-color-scheme:dark)').matches,h=document.documentElement;h.classList.toggle('dark',d);h.dataset.theme=d?'dark':'light';var w=window.__AMT_EARLY__={files:[],cmdK:false,audit:false};addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();w.cmdK=true}});addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-amt-action]');if(!b)return;var a=b.getAttribute('data-amt-action');if(a==='audit')w.audit=true;if(a==='cmdk')w.cmdK=true},{capture:true});addEventListener('change',function(e){var el=e.target;if(el&&el.hasAttribute&&el.hasAttribute('data-amt-lang')&&el.value){location.href=el.value}},{capture:true})})();
+      (function(){var s=null;try{s=localStorage.getItem('amt-theme')}catch(e){}var d=s?s==='dark':matchMedia('(prefers-color-scheme:dark)').matches,h=document.documentElement;h.classList.toggle('dark',d);h.dataset.theme=d?'dark':'light';var w=window.__AMT_EARLY__={files:[],cmdK:false,audit:false,nav:false};addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();w.cmdK=true}});addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-amt-action]');if(!b)return;var a=b.getAttribute('data-amt-action');if(a==='audit')w.audit=true;if(a==='cmdk')w.cmdK=true},{capture:true});addEventListener('change',function(e){var el=e.target;if(el&&el.hasAttribute&&el.hasAttribute('data-amt-lang')&&el.value&&!w.nav){w.nav=true;location.assign(el.value)}},{capture:true});addEventListener('pageshow',function(e){if(e.persisted){w.nav=false;var sel=document.getElementById('amt-lang-select');if(sel){var cur=sel.getAttribute('data-amt-current');if(cur)sel.value=cur}}})})();
     </script>
 
     {jsonLd && (
@@ -180,6 +180,8 @@ const hrefOf = (id: string) => {
           <select
             id="amt-lang-select"
             data-amt-lang
+            data-amt-current={getLocaleSwitchPath(canonicalPath, locale)}
+            autocomplete="off"
             class="h-8 w-[5.25rem] max-w-[5.25rem] cursor-pointer truncate rounded-lg border border-line bg-surface px-1.5 font-mono text-[11px] font-medium text-ink-2 transition-colors duration-100 hover:border-line-strong hover:text-ink sm:w-auto sm:max-w-[11rem] sm:px-2"
           >
             {SUPPORTED_LOCALES.map((code) => (

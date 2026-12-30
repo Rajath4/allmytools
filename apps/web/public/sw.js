@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'amt-shell-v2';
-const RUNTIME_CACHE = 'amt-runtime-v2';
+const SHELL_CACHE = 'amt-shell-v3';
+const RUNTIME_CACHE = 'amt-runtime-v3';
 const CORE_PRECACHE = ['/', '/pdf-tools', '/image-tools', '/offline-mode', '/privacy-architecture', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

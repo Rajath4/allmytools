@@ -70,12 +70,54 @@ export default function ShellChromeIsland({ localePrefix = '' }: ShellChromeIsla
       }
     };
 
+    const getNavType = () =>
+      (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type;
+
+    const syncLangSelect = () => {
+      const sel = document.getElementById('amt-lang-select') as HTMLSelectElement | null;
+      const cur = sel?.getAttribute('data-amt-current');
+      if (sel && cur) sel.value = cur;
+    };
+
+    const onLang = (e: Event) => {
+      const sel = e.target as HTMLSelectElement | null;
+      if (!sel || sel.getAttribute('data-amt-lang') === null || !sel.value) return;
+      const early = (window as unknown as { __AMT_EARLY__?: { nav?: boolean } }).__AMT_EARLY__;
+      if (early?.nav) return;
+      if (early) early.nav = true;
+      window.location.assign(sel.value);
+    };
+
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (e.persisted || getNavType() === 'back_forward') {
+        const early = (window as unknown as { __AMT_EARLY__?: { nav?: boolean } }).__AMT_EARLY__;
+        if (early) early.nav = false;
+        syncLangSelect();
+      }
+    };
+
+    // Sync after Back/Forward form restoration, or honor a pre-hydration selection if inline capture did not navigate
+    const initSel = document.getElementById('amt-lang-select') as HTMLSelectElement | null;
+    if (initSel) {
+      const cur = initSel.getAttribute('data-amt-current');
+      const early = (window as unknown as { __AMT_EARLY__?: { nav?: boolean } }).__AMT_EARLY__;
+      if (getNavType() === 'back_forward') {
+        syncLangSelect();
+      } else if (cur && initSel.value && initSel.value !== cur && !early?.nav) {
+        if (early) early.nav = true;
+        window.location.assign(initSel.value);
+      }
+    }
     window.addEventListener('keydown', onKey);
+    window.addEventListener('pageshow', onPageShow);
     document.addEventListener('click', onClick);
+    document.addEventListener('change', onLang, true);
 
     return () => {
       window.removeEventListener('keydown', onKey);
+      window.removeEventListener('pageshow', onPageShow);
       document.removeEventListener('click', onClick);
+      document.removeEventListener('change', onLang, true);
     };
   }, []);
 
