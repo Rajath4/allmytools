@@ -1,16 +1,16 @@
 # Organic Growth, Search Engine & LLM Distribution Playbook — allmytools.app
 
-This playbook complements the technical SEO, performance, and AI-discovery infrastructure already shipped inside the repository (`1,332` indexed pages, `56` locales, `42` precision presets, `llms.txt`, `llms-full.txt`, `tools-catalog.json`, `opensearch.xml`, and `IndexNow`).
+This playbook complements the technical SEO, performance, and AI-discovery infrastructure already shipped inside the repository (`1,345` indexed pages, `56` locales + crawlable `/languages` hub, `42` precision presets, `4` objective cloud-vs-local comparisons, `6` technical guides, `/feed.xml`, `llms.txt`, `llms-full.txt`, `tools-catalog.json`, `opensearch.xml`, and `IndexNow`).
 
 ## 1. Day-0 Post-Deploy Automated Indexing (2 minutes)
 
 Right after deploying to Cloudflare (`pnpm run deploy`):
 
 ```bash
-# Dry-run verify all 1,332 canonical URLs + verification key file
+# Dry-run verify all 1,345 canonical URLs + verification key file
 pnpm run indexnow:dry-run
 
-# Push all 1,332 URLs instantly to Bing, Yandex, Naver, Seznam & ChatGPT Search
+# Push all 1,345 URLs instantly to Bing, Yandex, Naver, Seznam & ChatGPT Search
 pnpm run indexnow
 ```
 

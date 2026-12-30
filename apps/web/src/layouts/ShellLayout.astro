@@ -101,6 +101,7 @@ const hrefOf = (id: string) => {
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="search" type="application/opensearchdescription+xml" title={SITE_NAME} href="/opensearch.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} Guides & Benchmarks`} href="/feed.xml" />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     {effectivePreloadImages.map((imgHref) => (
       <link rel="preload" as="image" type="image/webp" href={imgHref} fetchpriority="high" />
@@ -242,6 +243,9 @@ const hrefOf = (id: string) => {
             </button>
             <a href="/privacy-architecture" class="inline-flex min-h-[34px] items-center rounded-lg border border-line bg-canvas px-3 py-1.5 text-xs font-medium text-ink-2 transition-colors duration-100 hover:border-line-strong hover:text-ink">{t.privacyArchitecture}</a>
             <a href="/offline-mode" class="inline-flex min-h-[34px] items-center rounded-lg border border-line bg-canvas px-3 py-1.5 text-xs font-medium text-ink-2 transition-colors duration-100 hover:border-line-strong hover:text-ink">{t.offlineMode}</a>
+            <a href="/guides" class="inline-flex min-h-[34px] items-center rounded-lg border border-line bg-canvas px-3 py-1.5 text-xs font-medium text-ink-2 transition-colors duration-100 hover:border-line-strong hover:text-ink">Guides</a>
+            <a href="/alternatives" class="inline-flex min-h-[34px] items-center rounded-lg border border-line bg-canvas px-3 py-1.5 text-xs font-medium text-ink-2 transition-colors duration-100 hover:border-line-strong hover:text-ink">Alternatives</a>
+            <a href="/languages" class="inline-flex min-h-[34px] items-center rounded-lg border border-line bg-canvas px-3 py-1.5 text-xs font-medium text-ink-2 transition-colors duration-100 hover:border-line-strong hover:text-ink">56 Languages</a>
           </div>
         </div>
 

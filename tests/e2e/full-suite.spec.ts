@@ -452,14 +452,32 @@ test.describe('allmytools.app — Full End-to-End Enterprise Suite & Visual Capt
     for (const [endpoint, needle] of [
       ['/llms.txt', 'llms-full.txt'],
       ['/llms-full.txt', 'Compress PDF to 300KB'],
-      ['/tools-catalog.json', '"schemaVersion": "1.0"'],
+      ['/tools-catalog.json', '"schemaVersion": "1.1"'],
       ['/opensearch.xml', 'OpenSearchDescription'],
       ['/.well-known/security.txt', 'privacy-architecture'],
       ['/sitemap-core.xml', 'xmlns:image='],
+      ['/sitemap-guides.xml', '/guides/compress-pdf-for-visa-and-job-portals'],
+      ['/feed.xml', '<rss version="2.0"'],
     ]) {
       const resp = await page.request.get(endpoint);
       expect(resp.status(), endpoint).toBe(200);
       expect(await resp.text(), endpoint).toContain(needle);
+    }
+
+    // Verify Enterprise Alternatives, Guides & 56-Language Directory pages + capture screenshots
+    for (const [route, headingNeedle, shot] of [
+      ['/languages', 'All 56 Native Languages', '25-languages-dir.png'],
+      ['/alternatives', 'Local-First Alternatives', ''],
+      ['/remove-bg-alternative', 'Free remove.bg Alternative', '26-remove-bg-alternative.png'],
+      ['/ilovepdf-alternative', 'Free iLovePDF Alternative', ''],
+      ['/guides', 'Engineering & Specification Guides', ''],
+      ['/guides/compress-pdf-for-visa-and-job-portals', 'Compress PDFs to 100KB–2MB', '27-guide-compress-visa.png'],
+    ]) {
+      const res = await page.goto(route, { waitUntil: 'networkidle' });
+      expect(res?.status(), route).toBe(200);
+      await expect(page.locator('h1')).toContainText(headingNeedle);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+      if (shot) await page.screenshot({ path: path.join(SHOTS_DIR, shot), fullPage: true });
     }
   });
 

@@ -242,6 +242,15 @@ function buildOrganizationEntity(): Record<string, unknown> {
     name: SITE_NAME,
     alternateName: 'allmytools',
     url: `${SITE_URL}/`,
+    description:
+      'Local-first browser utility platform for AI background removal and PDF engineering using WebGPU and WebAssembly with zero file uploads.',
+    knowsAbout: [
+      'WebGPU AI Image Segmentation',
+      'Client-Side PDF Engineering',
+      'WebAssembly Document Security',
+      'Offline Browser OCR',
+      'Zero-Upload Privacy Architecture',
+    ],
     logo: {
       '@type': 'ImageObject',
       url: buildCanonicalUrl('/icons/apple-touch-icon.png'),
@@ -362,6 +371,7 @@ export function buildWebPageJsonLd(opts: {
   url: string;
   breadcrumbs: Array<{ name: string; url: string }>;
   locale?: string;
+  speakableSelectors?: string[];
 }): Record<string, unknown> {
   const canonical = buildCanonicalUrl(opts.url);
   return {
@@ -377,6 +387,58 @@ export function buildWebPageJsonLd(opts: {
         inLanguage: opts.locale || 'en',
         isPartOf: { '@id': `${SITE_URL}/#website` },
         publisher: { '@id': ORGANIZATION_ID },
+        ...(opts.speakableSelectors?.length
+          ? { speakable: { '@type': 'SpeakableSpecification', cssSelector: opts.speakableSelectors } }
+          : {}),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: opts.breadcrumbs.map((crumb, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: crumb.name,
+          item: buildCanonicalUrl(crumb.url),
+        })),
+      },
+    ],
+  };
+}
+
+export function buildArticleJsonLd(opts: {
+  headline: string;
+  description: string;
+  url: string;
+  image: string;
+  datePublished: string;
+  dateModified: string;
+  breadcrumbs: Array<{ name: string; url: string }>;
+  about?: string[];
+  locale?: string;
+}): Record<string, unknown> {
+  const canonical = buildCanonicalUrl(opts.url);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildOrganizationEntity(),
+      {
+        '@type': 'TechArticle',
+        '@id': `${canonical}#article`,
+        headline: opts.headline,
+        description: opts.description,
+        url: canonical,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+        image: buildCanonicalUrl(opts.image),
+        datePublished: opts.datePublished,
+        dateModified: opts.dateModified,
+        inLanguage: opts.locale || 'en',
+        author: { '@id': ORGANIZATION_ID },
+        publisher: { '@id': ORGANIZATION_ID },
+        proficiencyLevel: 'Beginner',
+        ...(opts.about?.length ? { about: opts.about } : {}),
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['h1', '.amt-summary'],
+        },
       },
       {
         '@type': 'BreadcrumbList',

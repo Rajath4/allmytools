@@ -1,10 +1,12 @@
 import type { APIRoute } from 'astro';
 import {
+  ALTERNATIVE_PAGES,
   HUB_DEFINITIONS,
   LOCALE_META,
   PRESET_DEFINITIONS,
   SITE_URL,
   SUPPORTED_LOCALES,
+  TECHNICAL_GUIDES,
   TOOL_REGISTRY,
   TRUST_PAGES,
   buildCanonicalUrl,
@@ -12,6 +14,16 @@ import {
 } from '@allmytools/core-shell';
 
 export const GET: APIRoute = () => {
+  const totalIndexed =
+    HUB_DEFINITIONS.length +
+    TOOL_REGISTRY.length +
+    PRESET_DEFINITIONS.length +
+    TRUST_PAGES.length +
+    3 + // /languages, /alternatives, /guides
+    ALTERNATIVE_PAGES.length +
+    TECHNICAL_GUIDES.length +
+    (SUPPORTED_LOCALES.length - 1) * 23;
+
   const lines: string[] = [
     '# allmytools.app — Complete Technical & Product Reference (llms-full.txt)',
     '',
@@ -23,16 +35,32 @@ export const GET: APIRoute = () => {
     '- **Cryptographic Binary Integrity:** Every ONNX AI model (`BiRefNet Lite FP16`, `ORMBG q8`) and WASM runtime (`QPDF 12.4.4`, `pdfjs-dist`, `Tesseract WASM`) is verified against build-time SHA-256 digests using `crypto.subtle.digest` and cached in local OPFS.',
     '- **No Freemium Downgrades or Shadow Paywalls:** Full native resolution (4K+) background cutouts (no 500px preview cap), up to 50-image batch ZIP export, unlimited PDF operations (no 2-tasks/day limit), zero watermarks, and zero forced sign-ups.',
     '- **Offline-Ready PWA & Cross-Tool Chaining:** Works in Airplane Mode after first load and chains outputs between tools via zero-copy OPFS handoffs (e.g., Scan to PDF -> OCR PDF -> Compress PDF to 200KB -> Protect AES-256).',
-    `- **Global Reach (${SUPPORTED_LOCALES.length} Languages):** Native UI, RTL typography (Arabic, Persian, Urdu, Hebrew), and localized verb-first URLs across ${SUPPORTED_LOCALES.length} languages (${SUPPORTED_LOCALES.length * 23 + PRESET_DEFINITIONS.length + TRUST_PAGES.length - 22} indexed URLs).`,
+    `- **Global Reach (${SUPPORTED_LOCALES.length} Languages):** Native UI, RTL typography (Arabic, Persian, Urdu, Hebrew), and localized verb-first URLs across ${SUPPORTED_LOCALES.length} languages (${totalIndexed} indexed URLs).`,
     '',
     '## Hubs & Trust Pages',
     '',
     ...HUB_DEFINITIONS.map((h) => `- **${h.name}** (${buildCanonicalUrl(h.path)}): ${h.metaDescription}`),
     ...TRUST_PAGES.map((tr) => `- **${tr.name}** (${buildCanonicalUrl(tr.path)}): ${tr.metaDescription}`),
+    `- **56 Languages Directory** (${SITE_URL}/languages): Crawlable index of all 56 native market homepages and category hubs`,
+    `- **Local-First Alternatives Hub** (${SITE_URL}/alternatives): Side-by-side cloud vs browser-local benchmarks`,
+    `- **Technical & Format Guides Hub** (${SITE_URL}/guides): Authoritative 2026 specification references`,
     '',
-    `## All ${TOOL_REGISTRY.length} Core Browser Studios`,
+    `## Objective Cloud vs. Local Comparisons (${ALTERNATIVE_PAGES.length})`,
     '',
   ];
+
+  for (const alt of ALTERNATIVE_PAGES) {
+    lines.push(`### allmytools.app vs ${alt.incumbentName} — ${buildCanonicalUrl(`/${alt.slug}`)}`);
+    lines.push(alt.summary);
+    for (const row of alt.rows) {
+      lines.push(`- **${row.criterion}:** allmytools.app = ${row.allmytools} | ${alt.incumbentName} = ${row.incumbent} (${row.whyItMatters})`);
+    }
+    lines.push(`- **When ${alt.incumbentName} still fits:** ${alt.whenIncumbentFits}`);
+    lines.push('');
+  }
+
+  lines.push(`## All ${TOOL_REGISTRY.length} Core Browser Studios`);
+  lines.push('');
 
   for (const tool of TOOL_REGISTRY) {
     lines.push(`### ${tool.name} — ${buildCanonicalUrl(`/${tool.slug}`)}`);
@@ -58,6 +86,18 @@ export const GET: APIRoute = () => {
     lines.push(`- **Overview:** ${preset.seo.metaDescription}`);
     for (const row of preset.seo.referenceCard.rows) {
       lines.push(`- **${row.label}:** ${row.value}${row.note ? ` (${row.note})` : ''}`);
+    }
+    lines.push('');
+  }
+
+  lines.push(`## Authoritative Technical & Format Guides (${TECHNICAL_GUIDES.length})`);
+  lines.push('');
+
+  for (const guide of TECHNICAL_GUIDES) {
+    lines.push(`### ${guide.h1} — ${buildCanonicalUrl(`/guides/${guide.slug}`)}`);
+    lines.push(guide.summary);
+    for (const [c1, c2, c3] of guide.specTable.rows) {
+      lines.push(`- **${c1}:** ${c2} — ${c3}`);
     }
     lines.push('');
   }

@@ -1,11 +1,13 @@
 import type { APIRoute } from 'astro';
 import {
+  ALTERNATIVE_PAGES,
   HUB_DEFINITIONS,
   LOCALE_META,
   PRESET_DEFINITIONS,
   SITE_NAME,
   SITE_URL,
   SUPPORTED_LOCALES,
+  TECHNICAL_GUIDES,
   TOOL_REGISTRY,
   TRUST_PAGES,
   buildCanonicalUrl,
@@ -13,7 +15,7 @@ import {
 
 export const GET: APIRoute = () => {
   const payload = {
-    schemaVersion: '1.0',
+    schemaVersion: '1.1',
     name: SITE_NAME,
     url: `${SITE_URL}/`,
     tagline: 'Local-first browser image and PDF utilities — 0 bytes uploaded.',
@@ -34,9 +36,11 @@ export const GET: APIRoute = () => {
     },
     discovery: {
       sitemapIndex: `${SITE_URL}/sitemap-index.xml`,
+      rssFeed: `${SITE_URL}/feed.xml`,
       llmsTxt: `${SITE_URL}/llms.txt`,
       llmsFullTxt: `${SITE_URL}/llms-full.txt`,
       openSearch: `${SITE_URL}/opensearch.xml`,
+      languagesDirectory: `${SITE_URL}/languages`,
       searchUrlTemplate: `${SITE_URL}/?q={search_term_string}`,
     },
     hubs: HUB_DEFINITIONS.map((h) => ({
@@ -70,6 +74,23 @@ export const GET: APIRoute = () => {
       description: p.seo.metaDescription,
       defaultConfig: p.defaultConfig,
       specs: p.seo.referenceCard.rows,
+    })),
+    alternatives: ALTERNATIVE_PAGES.map((a) => ({
+      slug: a.slug,
+      incumbent: a.incumbentName,
+      category: a.category,
+      url: buildCanonicalUrl(`/${a.slug}`),
+      summary: a.summary,
+      primaryStudioUrl: buildCanonicalUrl(a.primaryCta.href),
+    })),
+    guides: TECHNICAL_GUIDES.map((g) => ({
+      slug: g.slug,
+      category: g.category,
+      title: g.h1,
+      url: buildCanonicalUrl(`/guides/${g.slug}`),
+      description: g.metaDescription,
+      dateModified: g.dateModified,
+      primaryStudioUrl: buildCanonicalUrl(g.primaryCta.href),
     })),
     trust: TRUST_PAGES.map((tr) => ({
       slug: tr.slug,

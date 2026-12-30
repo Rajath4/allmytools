@@ -196,6 +196,33 @@ export function buildCommandPaletteIndexLite(
       group: 'Trust',
       keywords: ['offline-mode', 'offline', 'opfs', 'pwa', 'cache'],
       icon: 'lock',
+    },
+    {
+      id: 'hub:guides',
+      title: 'Technical & Format Guides',
+      subtitle: '/guides',
+      href: '/guides',
+      group: 'Trust',
+      keywords: ['guides', 'visa', 'passport', 'amazon', 'redaction', 'ocr', 'aes-256', 'how-to'],
+      icon: 'markdown',
+    },
+    {
+      id: 'hub:alternatives',
+      title: 'Local Alternatives (vs remove.bg, iLovePDF, Smallpdf)',
+      subtitle: '/alternatives',
+      href: '/alternatives',
+      group: 'Trust',
+      keywords: ['alternatives', 'compare', 'remove.bg', 'ilovepdf', 'smallpdf', 'adobe', 'acrobat'],
+      icon: 'compare',
+    },
+    {
+      id: 'hub:languages',
+      title: '56 Languages Directory',
+      subtitle: '/languages',
+      href: '/languages',
+      group: 'Hubs',
+      keywords: ['languages', 'i18n', 'translate', 'international', 'rtl'],
+      icon: 'organize',
     }
   );
 

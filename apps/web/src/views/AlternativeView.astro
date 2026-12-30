@@ -1,0 +1,173 @@
+---
+import ShellLayout from '../layouts/ShellLayout.astro';
+import {
+  ALTERNATIVE_PAGES,
+  buildWebPageJsonLd,
+  type AlternativePageDef,
+} from '@allmytools/core-shell';
+
+interface Props {
+  alt: AlternativePageDef;
+}
+
+const { alt } = Astro.props;
+const canonicalPath = `/${alt.slug}`;
+const otherAlts = ALTERNATIVE_PAGES.filter((a) => a.slug !== alt.slug);
+
+const jsonLd = buildWebPageJsonLd({
+  name: alt.h1,
+  description: alt.metaDescription,
+  url: canonicalPath,
+  speakableSelectors: ['h1', '.amt-summary'],
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Alternatives', url: '/alternatives' },
+    { name: `vs ${alt.incumbentName}`, url: canonicalPath },
+  ],
+});
+---
+
+<ShellLayout
+  title={alt.title}
+  description={alt.metaDescription}
+  canonicalPath={canonicalPath}
+  ogImage={alt.ogImage}
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-ink-muted">
+      <a href="/" class="hover:text-ink">allmytools.app</a>
+      <span>/</span>
+      <a href="/alternatives" class="hover:text-ink">Alternatives</a>
+      <span>/</span>
+      <span class="font-medium text-ink">vs {alt.incumbentName}</span>
+    </nav>
+
+    <header class="max-w-3xl">
+      <span class="inline-flex items-center gap-1.5 rounded-md border border-accent/25 bg-accent-soft px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-accent-text">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+        OBJECTIVE TECHNICAL COMPARISON
+      </span>
+      <h1 class="mt-2.5 text-2xl font-bold tracking-[-0.025em] text-ink sm:text-[34px] sm:leading-[1.12]">
+        {alt.h1}
+      </h1>
+      <p class="amt-summary mt-3 text-sm leading-relaxed text-ink-2">
+        {alt.summary}
+      </p>
+      <div class="mt-5 flex flex-wrap gap-2.5">
+        <a
+          href={alt.primaryCta.href}
+          class="inline-flex min-h-[40px] items-center rounded-xl bg-action px-5 py-2 text-xs font-semibold text-action-ink transition-colors hover:bg-action-hover"
+        >
+          {alt.primaryCta.label} →
+        </a>
+        <a
+          href={alt.secondaryCta.href}
+          class="inline-flex min-h-[40px] items-center rounded-xl border border-line-strong bg-surface px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-accent hover:text-accent-text"
+        >
+          {alt.secondaryCta.label}
+        </a>
+      </div>
+    </header>
+
+    <section class="mt-10 rounded-xl border border-line bg-surface p-6">
+      <h2 class="text-base font-semibold tracking-tight text-ink">
+        Feature &amp; Architecture Comparison: allmytools.app vs {alt.incumbentName}
+      </h2>
+      <p class="mt-1 text-xs text-ink-muted">
+        Side-by-side factual specification matrix — local browser compute vs cloud upload processing
+      </p>
+      <div class="mt-4 overflow-x-auto rounded-lg border border-line">
+        <table class="w-full text-start text-xs">
+          <thead class="bg-surface-subtle text-ink-muted">
+            <tr>
+              <th class="px-4 py-3 font-semibold">Criterion</th>
+              <th class="px-4 py-3 font-semibold text-ink">allmytools.app (Local)</th>
+              <th class="px-4 py-3 font-semibold">{alt.incumbentName} (Cloud)</th>
+              <th class="px-4 py-3 font-semibold">Practical Impact</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {alt.rows.map((row) => (
+              <tr>
+                <th class="bg-surface-subtle/60 px-4 py-3 font-semibold text-ink">{row.criterion}</th>
+                <td class="px-4 py-3 font-mono font-semibold text-verified-text">{row.allmytools}</td>
+                <td class="px-4 py-3 text-ink-2">{row.incumbent}</td>
+                <td class="px-4 py-3 text-ink-2">{row.whyItMatters}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-base font-semibold tracking-tight text-ink">When allmytools.app is the stronger fit</h2>
+      <div class="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-3">
+        {alt.whenToSwitch.map((item) => (
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <h3 class="text-sm font-semibold text-ink">{item.title}</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-2">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-8 rounded-xl border border-line bg-surface-subtle p-5">
+      <h2 class="text-sm font-semibold text-ink">When {alt.incumbentName} may still fit</h2>
+      <p class="mt-1.5 text-xs leading-relaxed text-ink-2">{alt.whenIncumbentFits}</p>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-base font-semibold tracking-tight text-ink">Try the local studios directly</h2>
+      <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {alt.recommendedTools.map((tool) => (
+          <a
+            href={tool.href}
+            class="group flex flex-col justify-between rounded-xl border border-line bg-surface p-4 transition-colors duration-100 hover:border-accent"
+          >
+            <span class="flex items-center justify-between gap-2 text-sm font-semibold text-ink group-hover:text-accent-text">
+              <span>{tool.label}</span>
+              <span class="text-ink-muted transition-transform duration-100 group-hover:translate-x-0.5 group-hover:text-accent-text">→</span>
+            </span>
+            <span class="mt-1 text-xs text-ink-2">{tool.note}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-base font-semibold tracking-tight text-ink">Frequently asked questions</h2>
+      <div class="mt-4 divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
+        {alt.qa.map((item, idx) => (
+          <details open={idx === 0} class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle [&::-webkit-details-marker]:hidden">
+              <span>{item.q}</span>
+              <svg class="faq-chevron shrink-0 text-ink-muted transition-transform duration-150" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <div class="px-5 pb-4 text-xs leading-relaxed text-ink-2">{item.a}</div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-10 border-t border-line pt-8">
+      <h2 class="mb-3 font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
+        More Comparisons
+      </h2>
+      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        {otherAlts.map((other) => (
+          <a
+            href={`/${other.slug}`}
+            class="group flex items-center justify-between rounded-lg border border-line bg-surface px-4 py-3 text-xs font-semibold text-ink transition-colors hover:border-accent hover:text-accent-text"
+          >
+            <span>vs {other.incumbentName}</span>
+            <span class="text-ink-muted group-hover:text-accent-text">→</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </article>
+</ShellLayout>

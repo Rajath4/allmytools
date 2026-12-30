@@ -7,6 +7,7 @@ export const GET: APIRoute = () => {
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap><loc>${SITE_URL}/sitemap-core.xml</loc><lastmod>${lastmod}</lastmod></sitemap>
   <sitemap><loc>${SITE_URL}/sitemap-presets.xml</loc><lastmod>${lastmod}</lastmod></sitemap>
+  <sitemap><loc>${SITE_URL}/sitemap-guides.xml</loc><lastmod>${lastmod}</lastmod></sitemap>
   <sitemap><loc>${SITE_URL}/sitemap-i18n.xml</loc><lastmod>${lastmod}</lastmod></sitemap>
 </sitemapindex>`;
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });

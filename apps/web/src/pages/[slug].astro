@@ -1,11 +1,14 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
+import AlternativeView from '../views/AlternativeView.astro';
 import {
+  ALTERNATIVE_PAGES,
   PRESET_DEFINITIONS,
   TOOL_REGISTRY,
   buildWebApplicationJsonLd,
   getToolById,
   getToolHreflangAlternates,
+  type AlternativePageDef,
   type ToolManifest,
   type ToolPreset,
 } from '@allmytools/core-shell';
@@ -19,63 +22,74 @@ export function getStaticPaths() {
     params: { slug: preset.slug },
     props: { kind: 'preset' as const, preset, tool: getToolById(preset.parentToolId)! },
   }));
-  return [...toolPaths, ...presetPaths];
+  const alternativePaths = ALTERNATIVE_PAGES.map((alt) => ({
+    params: { slug: alt.slug },
+    props: { kind: 'alternative' as const, alt },
+  }));
+  return [...toolPaths, ...presetPaths, ...alternativePaths];
 }
 
 type Props =
   | { kind: 'tool'; tool: ToolManifest }
-  | { kind: 'preset'; preset: ToolPreset; tool: ToolManifest };
+  | { kind: 'preset'; preset: ToolPreset; tool: ToolManifest }
+  | { kind: 'alternative'; alt: AlternativePageDef };
 
 const props = Astro.props as Props;
-const tool = props.tool;
-const hubPath = tool.category === 'image' ? '/image-tools' : '/pdf-tools';
-const hubName = tool.category === 'image' ? 'Image Tools' : 'PDF Tools';
-
+const isAlternative = props.kind === 'alternative';
+const tool = isAlternative ? undefined : props.tool;
 const isPreset = props.kind === 'preset';
 const preset = isPreset ? props.preset : undefined;
 
-const canonicalPath = isPreset ? `/${preset!.slug}` : `/${tool.slug}`;
-const ogImage = tool.id === 'bg-remover' ? '/og-remove-bg.jpg' : '/og-pdf-tools.jpg';
-const jsonLd = buildWebApplicationJsonLd({
-  name: isPreset ? preset!.label : tool.name,
-  description: isPreset ? preset!.seo.metaDescription : tool.description,
-  url: canonicalPath,
-  category: tool.category,
-  featureList: tool.seo.highlights,
-  screenshot: ogImage,
-  breadcrumbs: isPreset
-    ? [
-        { name: 'Home', url: '/' },
-        { name: hubName, url: hubPath },
-        { name: tool.name, url: `/${tool.slug}` },
-        { name: preset!.label, url: canonicalPath },
-      ]
-    : [
-        { name: 'Home', url: '/' },
-        { name: hubName, url: hubPath },
-        { name: tool.name, url: canonicalPath },
-      ],
-});
+const hubPath = tool ? (tool.category === 'image' ? '/image-tools' : '/pdf-tools') : '/pdf-tools';
+const hubName = tool ? (tool.category === 'image' ? 'Image Tools' : 'PDF Tools') : 'PDF Tools';
+const canonicalPath = tool ? (isPreset ? `/${preset!.slug}` : `/${tool.slug}`) : '';
+const ogImage = tool?.id === 'bg-remover' ? '/og-remove-bg.jpg' : '/og-pdf-tools.jpg';
+const jsonLd = tool
+  ? buildWebApplicationJsonLd({
+      name: isPreset ? preset!.label : tool.name,
+      description: isPreset ? preset!.seo.metaDescription : tool.description,
+      url: canonicalPath,
+      category: tool.category,
+      featureList: tool.seo.highlights,
+      screenshot: ogImage,
+      breadcrumbs: isPreset
+        ? [
+            { name: 'Home', url: '/' },
+            { name: hubName, url: hubPath },
+            { name: tool.name, url: `/${tool.slug}` },
+            { name: preset!.label, url: canonicalPath },
+          ]
+        : [
+            { name: 'Home', url: '/' },
+            { name: hubName, url: hubPath },
+            { name: tool.name, url: canonicalPath },
+          ],
+    })
+  : undefined;
 ---
 
-<ToolLayout
-  tool={tool}
-  title={isPreset ? preset!.seo.title : tool.seo.title}
-  h1={isPreset ? preset!.seo.h1 : tool.seo.h1}
-  description={isPreset ? preset!.seo.metaDescription : tool.seo.metaDescription}
-  canonicalPath={canonicalPath}
-  hreflangAlternates={isPreset ? [] : getToolHreflangAlternates(tool.slug)}
-  jsonLd={jsonLd}
-  ogImage={ogImage}
-  badge={isPreset ? preset!.seo.badge : undefined}
-  breadcrumbLabel={isPreset ? preset!.shortLabel : undefined}
-  lead={isPreset ? preset!.seo.lead : undefined}
-  initialConfig={isPreset ? preset!.defaultConfig : undefined}
-  howToTitle={isPreset ? preset!.seo.howToTitle : undefined}
-  howToSteps={isPreset ? preset!.seo.howToSteps : tool.seo.howToSteps}
-  edgeCasesTitle={isPreset ? preset!.seo.edgeCasesTitle : undefined}
-  edgeCases={isPreset ? preset!.seo.edgeCases : tool.seo.edgeCases}
-  qa={isPreset ? preset!.seo.qa : tool.seo.qa}
-  referenceCard={isPreset ? preset!.seo.referenceCard : undefined}
-  relatedPresetSlugs={isPreset ? preset!.relatedPresets : undefined}
-/>
+{isAlternative ? (
+  <AlternativeView alt={props.alt} />
+) : tool && (
+  <ToolLayout
+    tool={tool}
+    title={isPreset ? preset!.seo.title : tool.seo.title}
+    h1={isPreset ? preset!.seo.h1 : tool.seo.h1}
+    description={isPreset ? preset!.seo.metaDescription : tool.seo.metaDescription}
+    canonicalPath={canonicalPath}
+    hreflangAlternates={isPreset ? [] : getToolHreflangAlternates(tool.slug)}
+    jsonLd={jsonLd}
+    ogImage={ogImage}
+    badge={isPreset ? preset!.seo.badge : undefined}
+    breadcrumbLabel={isPreset ? preset!.shortLabel : undefined}
+    lead={isPreset ? preset!.seo.lead : undefined}
+    initialConfig={isPreset ? preset!.defaultConfig : undefined}
+    howToTitle={isPreset ? preset!.seo.howToTitle : undefined}
+    howToSteps={isPreset ? preset!.seo.howToSteps : tool.seo.howToSteps}
+    edgeCasesTitle={isPreset ? preset!.seo.edgeCasesTitle : undefined}
+    edgeCases={isPreset ? preset!.seo.edgeCases : tool.seo.edgeCases}
+    qa={isPreset ? preset!.seo.qa : tool.seo.qa}
+    referenceCard={isPreset ? preset!.seo.referenceCard : undefined}
+    relatedPresetSlugs={isPreset ? preset!.relatedPresets : undefined}
+  />
+)}

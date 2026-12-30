@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
+  ALTERNATIVE_PAGES,
   HUB_DEFINITIONS,
   LOCALIZED_SLUGS,
   PRESET_DEFINITIONS,
   LOCALE_META,
   SUPPORTED_LOCALES,
+  TECHNICAL_GUIDES,
   TOOL_REGISTRY,
   TRUST_PAGES,
+  buildArticleJsonLd,
   buildCommandPaletteIndex,
   buildLocalizedToolDescription,
   buildLocalizedToolTitle,
@@ -198,8 +201,45 @@ describe('ToolRegistry & SEO Blueprint Compliance', () => {
     for (const index of [buildCommandPaletteIndex(), buildCommandPaletteIndexLite()]) {
       expect(index.filter((i) => i.group === 'Tools')).toHaveLength(20);
       expect(index.filter((i) => i.group === 'Presets')).toHaveLength(42);
-      expect(index.filter((i) => i.group === 'Hubs')).toHaveLength(3);
-      expect(index.filter((i) => i.group === 'Trust')).toHaveLength(2);
+      expect(index.filter((i) => i.group === 'Hubs')).toHaveLength(4);
+      expect(index.filter((i) => i.group === 'Trust')).toHaveLength(4);
+    }
+  });
+
+  it('validates all alternative comparison pages and technical guides for SERP limits & TechArticle schema', () => {
+    expect(ALTERNATIVE_PAGES).toHaveLength(4);
+    expect(TECHNICAL_GUIDES).toHaveLength(6);
+    for (const alt of ALTERNATIVE_PAGES) {
+      expect(alt.title.length, `alt ${alt.slug}`).toBeLessThanOrEqual(60);
+      expect(alt.metaDescription.length, `alt ${alt.slug}`).toBeGreaterThanOrEqual(70);
+      expect(alt.metaDescription.length, `alt ${alt.slug}`).toBeLessThanOrEqual(160);
+      expect(alt.rows.length).toBeGreaterThanOrEqual(5);
+      expect(alt.qa.length).toBeGreaterThanOrEqual(2);
+    }
+    for (const guide of TECHNICAL_GUIDES) {
+      expect(guide.title.length, `guide ${guide.slug}`).toBeLessThanOrEqual(60);
+      expect(guide.metaDescription.length, `guide ${guide.slug}`).toBeGreaterThanOrEqual(70);
+      expect(guide.metaDescription.length, `guide ${guide.slug}`).toBeLessThanOrEqual(160);
+      expect(guide.specTable.rows.length).toBeGreaterThanOrEqual(4);
+      const artLd = JSON.stringify(
+        buildArticleJsonLd({
+          headline: guide.h1,
+          description: guide.metaDescription,
+          url: `/guides/${guide.slug}`,
+          image: guide.ogImage,
+          datePublished: guide.datePublished,
+          dateModified: guide.dateModified,
+          about: guide.about,
+          breadcrumbs: [
+            { name: 'Home', url: '/' },
+            { name: 'Guides', url: '/guides' },
+            { name: guide.h1, url: `/guides/${guide.slug}` },
+          ],
+        })
+      );
+      expect(artLd).toContain('"TechArticle"');
+      expect(artLd).toContain('"SpeakableSpecification"');
+      expect(artLd).not.toContain('FAQPage');
     }
   });
 });

@@ -9,7 +9,7 @@ const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const ENDPOINT = process.env.INDEXNOW_ENDPOINT || 'https://api.indexnow.org/indexnow';
 const DRY_RUN = process.argv.includes('--dry-run');
 
-const SITEMAPS = ['sitemap-core.xml', 'sitemap-presets.xml', 'sitemap-i18n.xml'];
+const SITEMAPS = ['sitemap-core.xml', 'sitemap-presets.xml', 'sitemap-guides.xml', 'sitemap-i18n.xml'];
 
 if (!fs.existsSync(DIST_DIR)) {
   console.error('[indexnow] apps/web/dist/ not found. Run `pnpm run build` first.');

@@ -98,16 +98,19 @@ const headersContent = `/*
   Cache-Control: public, max-age=31536000, immutable
   Cross-Origin-Resource-Policy: cross-origin
   X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex, nofollow
 
 /wasm/*
   Cache-Control: public, max-age=31536000, immutable
   Cross-Origin-Resource-Policy: cross-origin
   X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex, nofollow
 
 /ort/*
   Cache-Control: public, max-age=31536000, immutable
   Cross-Origin-Resource-Policy: cross-origin
   X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex, nofollow
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
@@ -115,10 +118,26 @@ const headersContent = `/*
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+  X-Robots-Tag: noindex, nofollow
 
 /samples/*
   Cache-Control: public, max-age=31536000, immutable
   X-Content-Type-Options: nosniff
+
+/samples/sample-document.pdf
+  X-Robots-Tag: noindex, nofollow
+
+/samples/sample-locked.pdf
+  X-Robots-Tag: noindex, nofollow
+
+/samples/sample-scanned.pdf
+  X-Robots-Tag: noindex, nofollow
+
+/samples/sample-form.pdf
+  X-Robots-Tag: noindex, nofollow
+
+/samples/sample-appendix.pdf
+  X-Robots-Tag: noindex, nofollow
 
 /icons/*
   Cache-Control: public, max-age=31536000, immutable
@@ -171,7 +190,13 @@ const headersContent = `/*
 /sitemap-presets.xml
   Cache-Control: public, max-age=3600
 
+/sitemap-guides.xml
+  Cache-Control: public, max-age=3600
+
 /sitemap-i18n.xml
+  Cache-Control: public, max-age=3600
+
+/feed.xml
   Cache-Control: public, max-age=3600
 
 /sw.js

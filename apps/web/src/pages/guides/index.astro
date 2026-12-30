@@ -1,0 +1,84 @@
+---
+import ShellLayout from '../../layouts/ShellLayout.astro';
+import { TECHNICAL_GUIDES, buildHubItemListJsonLd } from '@allmytools/core-shell';
+
+const title = 'Technical & Format Guides — Local Tools | allmytools.app';
+const description =
+  '2026 engineering & specification guides for PDF portal compression, permanent redaction, passport photos, marketplace specs, offline OCR, and AES-256.';
+
+const jsonLd = buildHubItemListJsonLd({
+  name: 'allmytools.app Technical & Format Guides',
+  description,
+  url: '/guides',
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Guides', url: '/guides' },
+  ],
+  items: TECHNICAL_GUIDES.map((g) => ({
+    name: g.h1,
+    url: `/guides/${g.slug}`,
+    description: g.metaDescription,
+  })),
+});
+---
+
+<ShellLayout title={title} description={description} canonicalPath="/guides" jsonLd={jsonLd}>
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mb-3 flex items-center gap-1.5 text-xs text-ink-muted">
+      <a href="/" class="hover:text-ink">allmytools.app</a>
+      <span>/</span>
+      <span class="font-medium text-ink">Guides</span>
+    </nav>
+
+    <div class="max-w-3xl">
+      <h1 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-[34px] sm:leading-[1.12]">
+        Engineering &amp; Specification Guides
+      </h1>
+      <p class="amt-summary mt-2 text-sm leading-relaxed text-ink-2">
+        Concrete 2026 standards, pixel &amp; byte tables, and local-first security workflows—backed directly by zero-upload browser studios.
+      </p>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {TECHNICAL_GUIDES.map((guide) => (
+        <article class="flex flex-col justify-between rounded-xl border border-line bg-surface p-5 transition-colors duration-100 hover:border-line-strong">
+          <div>
+            <div class="flex items-center justify-between gap-2 font-mono text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
+              <span>{guide.category}</span>
+              <span>{guide.readTime}</span>
+            </div>
+            <h2 class="mt-2 text-base font-semibold tracking-tight text-ink">
+              <a href={`/guides/${guide.slug}`} class="hover:text-accent-text">
+                {guide.h1}
+              </a>
+            </h2>
+            <p class="mt-2 text-xs leading-relaxed text-ink-2">{guide.metaDescription}</p>
+          </div>
+          <div class="mt-4 flex items-center justify-between border-t border-line pt-3 text-xs">
+            <a href={`/guides/${guide.slug}`} class="font-semibold text-accent-text hover:underline">
+              Read guide →
+            </a>
+            <a href={guide.primaryCta.href} class="text-ink-2 hover:text-ink">
+              Open studio
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <section class="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-surface p-6">
+      <div>
+        <h2 class="text-sm font-semibold text-ink">Comparing local tools vs cloud SaaS?</h2>
+        <p class="mt-1 text-xs text-ink-2">
+          See side-by-side benchmarks against remove.bg, iLovePDF, Smallpdf, and Adobe Acrobat Online.
+        </p>
+      </div>
+      <a
+        href="/alternatives"
+        class="rounded-lg bg-action px-4 py-2 text-xs font-semibold text-action-ink transition-colors hover:bg-action-hover"
+      >
+        View Benchmarks →
+      </a>
+    </section>
+  </div>
+</ShellLayout>

@@ -1,0 +1,86 @@
+---
+import ShellLayout from '../layouts/ShellLayout.astro';
+import { ALTERNATIVE_PAGES, buildHubItemListJsonLd } from '@allmytools/core-shell';
+
+const title = 'Local-First Alternatives to Cloud Tools | allmytools.app';
+const description =
+  'Objective comparisons of allmytools.app vs remove.bg, iLovePDF, Smallpdf, and Adobe Acrobat Online: full HD output, unlimited tasks, 0 bytes uploaded.';
+
+const jsonLd = buildHubItemListJsonLd({
+  name: 'Local-First Alternatives to Cloud Image & PDF Utilities',
+  description,
+  url: '/alternatives',
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Alternatives', url: '/alternatives' },
+  ],
+  items: ALTERNATIVE_PAGES.map((a) => ({
+    name: `allmytools.app vs ${a.incumbentName}`,
+    url: `/${a.slug}`,
+    description: a.metaDescription,
+  })),
+});
+---
+
+<ShellLayout title={title} description={description} canonicalPath="/alternatives" jsonLd={jsonLd}>
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mb-3 flex items-center gap-1.5 text-xs text-ink-muted">
+      <a href="/" class="hover:text-ink">allmytools.app</a>
+      <span>/</span>
+      <span class="font-medium text-ink">Alternatives</span>
+    </nav>
+
+    <div class="max-w-3xl">
+      <h1 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-[34px] sm:leading-[1.12]">
+        Local-First Alternatives to Cloud File Tools
+      </h1>
+      <p class="amt-summary mt-2 text-sm leading-relaxed text-ink-2">
+        Cloud PDF and image sites pay metered server bills—which leads to 500px preview paywalls, 2-tasks-per-day limits, login walls, and remote file uploads. Compare how browser-local WebGPU &amp; WebAssembly execution eliminates every cap cleanly.
+      </p>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+      {ALTERNATIVE_PAGES.map((alt) => (
+        <article class="flex flex-col justify-between rounded-xl border border-line bg-surface p-6 transition-colors duration-100 hover:border-line-strong">
+          <div>
+            <span class="inline-block rounded bg-surface-subtle px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
+              {alt.category === 'image' ? 'AI Image Comparison' : 'PDF Suite Comparison'}
+            </span>
+            <h2 class="mt-2.5 text-lg font-semibold tracking-tight text-ink">
+              <a href={`/${alt.slug}`} class="hover:text-accent-text">
+                allmytools.app vs {alt.incumbentName}
+              </a>
+            </h2>
+            <p class="mt-2 text-xs leading-relaxed text-ink-2">{alt.summary}</p>
+          </div>
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4">
+            <a href={`/${alt.slug}`} class="text-xs font-semibold text-accent-text hover:underline">
+              Read full benchmark →
+            </a>
+            <a
+              href={alt.primaryCta.href}
+              class="rounded-lg border border-line-strong bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-accent hover:text-accent-text"
+            >
+              {alt.primaryCta.label}
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <section class="mt-10 rounded-xl border border-line bg-surface p-6">
+      <h2 class="text-base font-semibold tracking-tight text-ink">Verify the zero-upload guarantee yourself</h2>
+      <p class="mt-1.5 max-w-3xl text-xs leading-relaxed text-ink-2">
+        Unlike server-hosted utilities that ask you to trust a deletion promise, every single tool on allmytools.app runs strictly in browser RAM under a hardened SHA-256 Content-Security-Policy. Open the Privacy Audit drawer or DevTools Network tab on any page to inspect 0 bytes uploaded in real time.
+      </p>
+      <div class="mt-4 flex flex-wrap gap-2.5">
+        <a href="/privacy-architecture" class="rounded-lg bg-action px-4 py-2 text-xs font-semibold text-action-ink hover:bg-action-hover">
+          Inspect Privacy Architecture
+        </a>
+        <a href="/guides" class="rounded-lg border border-line-strong bg-surface-subtle px-4 py-2 text-xs font-semibold text-ink hover:border-accent hover:text-accent-text">
+          Read Technical Guides
+        </a>
+      </div>
+    </section>
+  </div>
+</ShellLayout>

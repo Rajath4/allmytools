@@ -85,6 +85,22 @@ const REQUIRED_EN_ROUTES = [
   '/remove-background-ebay',
 ];
 
+const REQUIRED_GROWTH_ROUTES = [
+  '/languages',
+  '/alternatives',
+  '/remove-bg-alternative',
+  '/ilovepdf-alternative',
+  '/smallpdf-alternative',
+  '/adobe-acrobat-alternative',
+  '/guides',
+  '/guides/compress-pdf-for-visa-and-job-portals',
+  '/guides/permanent-pdf-redaction-security',
+  '/guides/passport-photo-requirements-by-country',
+  '/guides/ecommerce-product-photo-specifications',
+  '/guides/offline-pdf-ocr-searchable-documents',
+  '/guides/pdf-aes-256-encryption-guide',
+];
+
 function loadLocalizedSlugs() {
   const source = fs.readFileSync(path.join(ROOT, 'packages/core-shell/src/localized-slugs.ts'), 'utf8');
   const start = source.indexOf('export const LOCALIZED_SLUGS');
@@ -115,7 +131,9 @@ const REQUIRED_SITEMAPS = [
   'sitemap-index.xml',
   'sitemap-core.xml',
   'sitemap-presets.xml',
+  'sitemap-guides.xml',
   'sitemap-i18n.xml',
+  'feed.xml',
   'robots.txt',
   'llms.txt',
   'llms-full.txt',
@@ -134,8 +152,10 @@ function routeFile(route) {
   return path.join(DIST_DIR, route.slice(1), 'index.html');
 }
 
+const ALL_EN_ROUTES = [...REQUIRED_EN_ROUTES, ...REQUIRED_GROWTH_ROUTES];
+
 // 1. Verify all canonical EN routes + localized i18n routes + sitemaps exist
-for (const r of [...REQUIRED_EN_ROUTES, ...REQUIRED_I18N_ROUTES]) {
+for (const r of [...ALL_EN_ROUTES, ...REQUIRED_I18N_ROUTES]) {
   if (!fs.existsSync(routeFile(r))) errors.push(`Missing route HTML: ${r}`);
 }
 for (const sm of REQUIRED_SITEMAPS) {
@@ -146,7 +166,7 @@ for (const sm of REQUIRED_SITEMAPS) {
 let maxHtmlGz = 0;
 let worstHtmlRoute = '';
 const seenTitles = new Map();
-for (const r of [...REQUIRED_EN_ROUTES, ...REQUIRED_I18N_ROUTES]) {
+for (const r of [...ALL_EN_ROUTES, ...REQUIRED_I18N_ROUTES]) {
   const f = routeFile(r);
   if (!fs.existsSync(f)) continue;
   const html = fs.readFileSync(f, 'utf8');
@@ -282,7 +302,7 @@ if (fs.existsSync(i18nSitemapPath)) {
 }
 
 console.log('=== allmytools.app CI Budget Report ===');
-console.log(`EN Routes verified : ${REQUIRED_EN_ROUTES.length}`);
+console.log(`EN Routes verified : ${ALL_EN_ROUTES.length}`);
 console.log(`i18n Routes verified: ${REQUIRED_I18N_ROUTES.length}`);
 console.log(`Worst HTML (gz)    : ${(maxHtmlGz / 1024).toFixed(2)} KB / 18.00 KB (${worstHtmlRoute})`);
 console.log(`Worst CSS (gz)     : ${(maxCssGz / 1024).toFixed(2)} KB / 14.00 KB (${worstCssFile})`);
