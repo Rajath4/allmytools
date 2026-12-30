@@ -10,6 +10,38 @@
   "background_color": "#0a0a09",
   "theme_color": "#141413",
   "categories": ["utilities", "productivity", "photo"],
+  "shortcuts": [
+    {
+      "name": "Remove Background",
+      "short_name": "Remove BG",
+      "url": "/remove-background",
+      "description": "Full-resolution AI background remover (0 bytes uploaded)"
+    },
+    {
+      "name": "Compress PDF",
+      "short_name": "Compress PDF",
+      "url": "/compress-pdf",
+      "description": "Shrink PDF to exact KB target locally"
+    },
+    {
+      "name": "Merge PDF",
+      "short_name": "Merge PDF",
+      "url": "/merge-pdf",
+      "description": "Combine and reorder PDF pages offline"
+    },
+    {
+      "name": "Sign PDF",
+      "short_name": "Sign PDF",
+      "url": "/sign-pdf",
+      "description": "Draw, type, or scan signatures locally"
+    },
+    {
+      "name": "OCR PDF",
+      "short_name": "OCR PDF",
+      "url": "/ocr-pdf",
+      "description": "Make scanned PDFs searchable offline"
+    }
+  ],
   "icons": [
     {
       "src": "/icons/icon.svg",

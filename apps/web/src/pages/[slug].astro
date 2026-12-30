@@ -35,7 +35,7 @@ const isPreset = props.kind === 'preset';
 const preset = isPreset ? props.preset : undefined;
 
 const canonicalPath = isPreset ? `/${preset!.slug}` : `/${tool.slug}`;
-const ogImage = tool.id === 'bg-remover' ? '/og-remove-bg.jpg' : '/og-card.jpg';
+const ogImage = tool.id === 'bg-remover' ? '/og-remove-bg.jpg' : '/og-pdf-tools.jpg';
 const jsonLd = buildWebApplicationJsonLd({
   name: isPreset ? preset!.label : tool.name,
   description: isPreset ? preset!.seo.metaDescription : tool.description,

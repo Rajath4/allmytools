@@ -25,12 +25,12 @@ import { buildCommandPaletteIndexLite } from '@allmytools/core-shell/client';
 import { I18N_STRINGS } from '../../apps/web/src/i18n/dictionaries';
 
 describe('ToolRegistry & SEO Blueprint Compliance', () => {
-  it('ships exactly 55 canonical English routes (3 hubs + 20 tools + 30 presets + 2 trust)', () => {
+  it('ships exactly 67 canonical English routes (3 hubs + 20 tools + 42 presets + 2 trust)', () => {
     expect(HUB_DEFINITIONS).toHaveLength(3);
     expect(TOOL_REGISTRY).toHaveLength(20);
-    expect(PRESET_DEFINITIONS).toHaveLength(30);
+    expect(PRESET_DEFINITIONS).toHaveLength(42);
     expect(TRUST_PAGES).toHaveLength(2);
-    expect(getAllCanonicalEnglishRoutes()).toHaveLength(55);
+    expect(getAllCanonicalEnglishRoutes()).toHaveLength(67);
   });
 
   it('ships localized home, hub, and tool routes across all 55 non-English markets', () => {
@@ -197,7 +197,7 @@ describe('ToolRegistry & SEO Blueprint Compliance', () => {
   it('indexes all routes into both full and slim client Command Palette indices with zero orphan tools', () => {
     for (const index of [buildCommandPaletteIndex(), buildCommandPaletteIndexLite()]) {
       expect(index.filter((i) => i.group === 'Tools')).toHaveLength(20);
-      expect(index.filter((i) => i.group === 'Presets')).toHaveLength(30);
+      expect(index.filter((i) => i.group === 'Presets')).toHaveLength(42);
       expect(index.filter((i) => i.group === 'Hubs')).toHaveLength(3);
       expect(index.filter((i) => i.group === 'Trust')).toHaveLength(2);
     }

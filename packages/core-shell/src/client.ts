@@ -80,6 +80,18 @@ export const PRESET_LITE_LIST: PresetLiteMeta[] = [
   { slug: 'flatten-pdf', parentToolId: 'pdf-repair', label: 'Flatten PDF Forms & Pages', shortLabel: 'Flatten PDF', badge: 'MODE: FLATTEN PDF' },
   { slug: 'edit-pdf-metadata', parentToolId: 'pdf-repair', label: 'Edit & Scrub PDF Metadata', shortLabel: 'PDF Metadata', badge: 'MODE: METADATA & XMP' },
   { slug: 'pdf-to-text', parentToolId: 'pdf-to-markdown', label: 'PDF to Plain Text (.TXT)', shortLabel: 'PDF to TXT', badge: 'FORMAT: PLAIN TEXT (.TXT)' },
+  { slug: 'compress-pdf-to-300kb', parentToolId: 'pdf-compress', label: 'Compress PDF to 300KB', shortLabel: 'To 300KB', badge: 'TARGET: <= 300 KB' },
+  { slug: 'compress-pdf-to-2mb', parentToolId: 'pdf-compress', label: 'Compress PDF to 2MB', shortLabel: 'To 2MB', badge: 'TARGET: <= 2 MB' },
+  { slug: 'split-pdf-by-size', parentToolId: 'pdf-split', label: 'Split PDF by File Size (MB)', shortLabel: 'Split by MB', badge: 'MODE: SPLIT BY MAX MB' },
+  { slug: 'pdf-to-html', parentToolId: 'pdf-to-markdown', label: 'PDF to Semantic HTML', shortLabel: 'PDF to HTML', badge: 'FORMAT: SEMANTIC HTML' },
+  { slug: 'pdf-to-json', parentToolId: 'pdf-to-markdown', label: 'PDF to Structured JSON', shortLabel: 'PDF to JSON', badge: 'FORMAT: STRUCTURED JSON' },
+  { slug: 'make-pdf-searchable', parentToolId: 'ocr-pdf', label: 'Make PDF Searchable (OCR)', shortLabel: 'Searchable PDF', badge: 'MODE: SEARCHABLE OCR LAYER' },
+  { slug: 'create-fillable-pdf', parentToolId: 'pdf-forms', label: 'Create Fillable PDF Form', shortLabel: 'Create Form', badge: 'MODE: CREATE ACROFORM FIELDS' },
+  { slug: 'fill-pdf-form', parentToolId: 'pdf-forms', label: 'Fill PDF Form Online', shortLabel: 'Fill Form', badge: 'MODE: WYSIWYG FORM FILL' },
+  { slug: 'scan-receipts-to-pdf', parentToolId: 'scan-to-pdf', label: 'Scan Receipts to PDF', shortLabel: 'Scan Receipts', badge: 'FILTER: CRISP B&W + AUTO-CROP' },
+  { slug: 'webp-to-pdf', parentToolId: 'jpg-to-pdf', label: 'WebP to PDF Converter', shortLabel: 'WebP to PDF', badge: 'FORMAT: WEBP -> PDF' },
+  { slug: 'jpg-to-pdf-letter', parentToolId: 'jpg-to-pdf', label: 'JPG to PDF (US Letter)', shortLabel: 'JPG to Letter', badge: 'PAGE SIZE: US LETTER (8.5×11")' },
+  { slug: 'remove-background-ebay', parentToolId: 'bg-remover', label: 'eBay Product Photo Studio', shortLabel: 'eBay White BG', badge: 'EBAY 2000×2000 · PURE #FFFFFF' },
 ];
 
 export function getToolLiteById(id: string): ToolLiteMeta | undefined {

@@ -436,6 +436,31 @@ test.describe('allmytools.app — Full End-to-End Enterprise Suite & Visual Capt
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
     await expect(page.locator('body')).toContainText('2000 × 2000 px');
     await page.screenshot({ path: path.join(SHOTS_DIR, '08-mobile-390-amazon-preset.png'), fullPage: true });
+
+    // Verify new Wave-2 presets + LLM/Search ecosystem endpoints return 200 with valid content
+    await page.setViewportSize({ width: 1440, height: 900 });
+    for (const [presetRoute, expectedBadge] of [
+      ['/compress-pdf-to-300kb', 'TARGET: <= 300 KB'],
+      ['/make-pdf-searchable', 'SEARCHABLE OCR LAYER'],
+      ['/create-fillable-pdf', 'CREATE ACROFORM FIELDS'],
+      ['/remove-background-ebay', 'EBAY 2000×2000'],
+    ]) {
+      const res = await page.goto(presetRoute, { waitUntil: 'domcontentloaded' });
+      expect(res?.status()).toBe(200);
+      await expect(page.locator('body')).toContainText(expectedBadge);
+    }
+    for (const [endpoint, needle] of [
+      ['/llms.txt', 'llms-full.txt'],
+      ['/llms-full.txt', 'Compress PDF to 300KB'],
+      ['/tools-catalog.json', '"schemaVersion": "1.0"'],
+      ['/opensearch.xml', 'OpenSearchDescription'],
+      ['/.well-known/security.txt', 'privacy-architecture'],
+      ['/sitemap-core.xml', 'xmlns:image='],
+    ]) {
+      const resp = await page.request.get(endpoint);
+      expect(resp.status(), endpoint).toBe(200);
+      expect(await resp.text(), endpoint).toContain(needle);
+    }
   });
 
   test('language dropdown switches end-to-end (0ms pre-hydration, post-hydration, all route tiers, Back/bfcache, stale-CSP fallback & mobile 390px)', async ({

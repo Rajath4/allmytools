@@ -18,6 +18,8 @@
     "generate:samples": "node scripts/generate-samples.mjs",
     "sync:r2": "node scripts/sync-r2-models.mjs",
     "check:budgets": "node scripts/check-budgets.mjs",
+    "indexnow": "node scripts/submit-indexnow.mjs",
+    "indexnow:dry-run": "node scripts/submit-indexnow.mjs --dry-run",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "typecheck": "turbo run typecheck",

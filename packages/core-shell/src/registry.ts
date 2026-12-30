@@ -91,6 +91,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       { slug: 'remove-background-youtube-thumbnail', defaultConfig: { bgTab: 'gradient', gradientId: 'indigo', outlineEnabled: true, outlineSize: 10, shadowPreset: 'elevated', cropPreset: 'youtube', format: 'png' }, seoKey: 'preset.bg_youtube' },
       { slug: 'remove-background-instagram', defaultConfig: { bgTab: 'gradient', gradientId: 'sunset', cropPreset: 'instagram', shadowPreset: 'soft', format: 'png' }, seoKey: 'preset.bg_instagram' },
       { slug: 'remove-background-black', defaultConfig: { background: '#0f172a', format: 'jpg' }, seoKey: 'preset.bg_black' },
+      { slug: 'remove-background-ebay', defaultConfig: { background: '#ffffff', cropPreset: 'amazon', paddingPct: 8, format: 'jpg' }, seoKey: 'preset.bg_ebay' },
     ],
   },
   {
@@ -188,6 +189,10 @@ export const TOOL_REGISTRY: ToolManifest[] = [
         { q: 'Can I extract just one chapter?', a: 'Yes, enter its range (e.g. 4-9) and download as a single PDF without unzipping.' },
       ],
     },
+    presets: [
+      { slug: 'extract-pdf-pages', defaultConfig: { mode: 'extract' }, seoKey: 'preset.extract_pages' },
+      { slug: 'split-pdf-by-size', defaultConfig: { mode: 'max-mb' }, seoKey: 'preset.split_by_size' },
+    ],
   },
   {
     id: 'pdf-compress',
@@ -243,8 +248,10 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       { slug: 'compress-pdf-to-50kb', defaultConfig: { mode: 'target-kb', targetKB: 50 }, seoKey: 'preset.compress_50kb' },
       { slug: 'compress-pdf-to-100kb', defaultConfig: { mode: 'target-kb', targetKB: 100 }, seoKey: 'preset.compress_100kb' },
       { slug: 'compress-pdf-to-200kb', defaultConfig: { mode: 'target-kb', targetKB: 200 }, seoKey: 'preset.compress_200kb' },
+      { slug: 'compress-pdf-to-300kb', defaultConfig: { mode: 'target-kb', targetKB: 300, stripMetadata: true, linearize: true }, seoKey: 'preset.compress_300kb' },
       { slug: 'compress-pdf-to-500kb', defaultConfig: { mode: 'target-kb', targetKB: 500 }, seoKey: 'preset.compress_500kb' },
       { slug: 'compress-pdf-to-1mb', defaultConfig: { mode: 'target-kb', targetKB: 1024 }, seoKey: 'preset.compress_1mb' },
+      { slug: 'compress-pdf-to-2mb', defaultConfig: { mode: 'target-kb', targetKB: 2048, stripMetadata: true, linearize: true }, seoKey: 'preset.compress_2mb' },
     ],
   },
   {
@@ -383,6 +390,8 @@ export const TOOL_REGISTRY: ToolManifest[] = [
     presets: [
       { slug: 'png-to-pdf', defaultConfig: { pageSize: 'fit', marginPt: 0 }, seoKey: 'preset.png_to_pdf' },
       { slug: 'jpg-to-pdf-a4', defaultConfig: { pageSize: 'a4', marginPt: 24 }, seoKey: 'preset.jpg_to_pdf_a4' },
+      { slug: 'jpg-to-pdf-letter', defaultConfig: { pageSize: 'letter', orientation: 'auto', marginPt: 24 }, seoKey: 'preset.jpg_to_pdf_letter' },
+      { slug: 'webp-to-pdf', defaultConfig: { pageSize: 'a4', orientation: 'auto', marginPt: 24 }, seoKey: 'preset.webp_to_pdf' },
     ],
   },
   {
@@ -739,7 +748,11 @@ export const TOOL_REGISTRY: ToolManifest[] = [
         { q: 'Does it work on password-protected PDFs?', a: 'Yes—enter your password locally in RAM to unlock and extract without uploading.' },
       ],
     },
-    presets: [{ slug: 'pdf-to-text', defaultConfig: { format: 'txt' }, seoKey: 'preset.pdf_to_text' }],
+    presets: [
+      { slug: 'pdf-to-text', defaultConfig: { format: 'txt' }, seoKey: 'preset.pdf_to_text' },
+      { slug: 'pdf-to-html', defaultConfig: { format: 'html' }, seoKey: 'preset.pdf_to_html' },
+      { slug: 'pdf-to-json', defaultConfig: { format: 'json' }, seoKey: 'preset.pdf_to_json' },
+    ],
   },
   {
     id: 'pdf-compare',
@@ -879,6 +892,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
         { q: 'Can I make my scanned PDF searchable?', a: 'Yes. After exporting, click Continue in OCR PDF for instant zero-copy handoff to add a word-positioned searchable text layer.' },
       ],
     },
+    presets: [{ slug: 'scan-receipts-to-pdf', defaultConfig: { filter: 'bw', autoCrop: true }, seoKey: 'preset.scan_receipts' }],
   },
   {
     id: 'pdf-forms',
@@ -921,6 +935,10 @@ export const TOOL_REGISTRY: ToolManifest[] = [
         { q: 'Should I flatten the form before sending?', a: 'Enable Flatten after fill when submitting final applications so recipients see locked text that cannot be accidentally modified.' },
       ],
     },
+    presets: [
+      { slug: 'create-fillable-pdf', defaultConfig: { mode: 'create' }, seoKey: 'preset.create_fillable_pdf' },
+      { slug: 'fill-pdf-form', defaultConfig: { mode: 'fill' }, seoKey: 'preset.fill_pdf_form' },
+    ],
   },
   {
     id: 'ocr-pdf',
@@ -963,6 +981,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
         { q: 'Can I OCR bilingual documents offline?', a: 'Yes. Choose both a primary and secondary language from 7 self-hosted packs (English, Spanish, German, French, Portuguese, Hindi, Japanese) with zero cloud uploads.' },
       ],
     },
+    presets: [{ slug: 'make-pdf-searchable', defaultConfig: { lang: 'eng', dpi: 220, forceOcr: false }, seoKey: 'preset.make_pdf_searchable' }],
   },
 ];
 

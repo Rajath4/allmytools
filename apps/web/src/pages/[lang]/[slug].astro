@@ -54,7 +54,7 @@ const canonicalPath = tool ? getLocalizedToolPath(tool.slug, lang) : '';
 const title = tool ? buildLocalizedToolTitle(loc?.name || tool.name, lang) : '';
 const h1 = tool ? loc?.h1 || tool.seo.h1 : '';
 const description = tool ? buildLocalizedToolDescription(h1, loc?.tagline || tool.tagline, lang) : '';
-const ogImage = tool?.id === 'bg-remover' ? '/og-remove-bg.jpg' : '/og-card.jpg';
+const ogImage = tool?.id === 'bg-remover' ? '/og-remove-bg.jpg' : '/og-pdf-tools.jpg';
 const jsonLd = tool
   ? buildWebApplicationJsonLd({
       name: loc?.name || tool.name,

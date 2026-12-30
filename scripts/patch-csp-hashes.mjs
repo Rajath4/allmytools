@@ -132,6 +132,10 @@ const headersContent = `/*
   Cache-Control: public, max-age=86400
   X-Content-Type-Options: nosniff
 
+/og-pdf-tools.jpg
+  Cache-Control: public, max-age=86400
+  X-Content-Type-Options: nosniff
+
 /favicon.ico
   Cache-Control: public, max-age=31536000, immutable
   X-Content-Type-Options: nosniff
@@ -140,6 +144,19 @@ const headersContent = `/*
   Cache-Control: public, max-age=86400
 
 /llms.txt
+  Cache-Control: public, max-age=86400
+
+/llms-full.txt
+  Cache-Control: public, max-age=86400
+
+/tools-catalog.json
+  Cache-Control: public, max-age=86400
+  Access-Control-Allow-Origin: *
+
+/opensearch.xml
+  Cache-Control: public, max-age=86400
+
+/.well-known/security.txt
   Cache-Control: public, max-age=86400
 
 /robots.txt

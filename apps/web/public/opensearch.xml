@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>allmytools.app</ShortName>
+  <Description>Search 20 local-first AI image &amp; PDF studios and 42 precision presets — zero uploads.</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <OutputEncoding>UTF-8</OutputEncoding>
+  <Image width="32" height="32" type="image/x-icon">https://allmytools.app/favicon.ico</Image>
+  <Image width="180" height="180" type="image/png">https://allmytools.app/icons/apple-touch-icon.png</Image>
+  <Url type="text/html" method="get" template="https://allmytools.app/?q={searchTerms}" />
+  <Url type="application/opensearchdescription+xml" rel="self" template="https://allmytools.app/opensearch.xml" />
+</OpenSearchDescription>

@@ -71,6 +71,18 @@ const REQUIRED_EN_ROUTES = [
   '/flatten-pdf',
   '/edit-pdf-metadata',
   '/pdf-to-text',
+  '/compress-pdf-to-300kb',
+  '/compress-pdf-to-2mb',
+  '/split-pdf-by-size',
+  '/pdf-to-html',
+  '/pdf-to-json',
+  '/make-pdf-searchable',
+  '/create-fillable-pdf',
+  '/fill-pdf-form',
+  '/scan-receipts-to-pdf',
+  '/webp-to-pdf',
+  '/jpg-to-pdf-letter',
+  '/remove-background-ebay',
 ];
 
 function loadLocalizedSlugs() {
@@ -104,6 +116,15 @@ const REQUIRED_SITEMAPS = [
   'sitemap-core.xml',
   'sitemap-presets.xml',
   'sitemap-i18n.xml',
+  'robots.txt',
+  'llms.txt',
+  'llms-full.txt',
+  'tools-catalog.json',
+  'opensearch.xml',
+  '.well-known/security.txt',
+  'og-card.jpg',
+  'og-remove-bg.jpg',
+  'og-pdf-tools.jpg',
 ];
 
 const errors = [];

@@ -240,6 +240,7 @@ function buildOrganizationEntity(): Record<string, unknown> {
     '@type': 'Organization',
     '@id': ORGANIZATION_ID,
     name: SITE_NAME,
+    alternateName: 'allmytools',
     url: `${SITE_URL}/`,
     logo: {
       '@type': 'ImageObject',
@@ -271,6 +272,7 @@ export function buildWebSiteJsonLd(
         '@type': 'WebSite',
         '@id': `${pageUrl}#website`,
         name: SITE_NAME,
+        alternateName: 'allmytools',
         url: pageUrl,
         inLanguage,
         publisher: { '@id': ORGANIZATION_ID },
@@ -333,6 +335,11 @@ export function buildWebApplicationJsonLd(opts: {
           '@type': 'Offer',
           price: '0',
           priceCurrency: 'USD',
+          availability: 'https://schema.org/InStock',
+        },
+        softwareHelp: {
+          '@type': 'WebPage',
+          url: buildCanonicalUrl('/privacy-architecture'),
         },
         publisher: { '@id': ORGANIZATION_ID },
       },
