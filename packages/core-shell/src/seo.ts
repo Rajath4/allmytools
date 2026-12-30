@@ -133,17 +133,17 @@ const LOCALIZED_TITLE_SHORT_SUFFIX: Record<string, string> = {
 };
 
 const LOCALIZED_DESC_TAIL: Record<string, string> = {
-  zh: '在浏览器本地处理。零上传。',
+  zh: '在浏览器本地处理，零上传、无水印、可离线使用。',
   es: 'Procesamiento local en el navegador. Cero subidas.',
   ar: 'معالجة محلية في المتصفح. بدون رفع.',
   id: 'Diproses lokal di browser. Tanpa unggahan.',
   pt: 'Processamento local no navegador. Zero uploads.',
   fr: 'Traitement local dans le navigateur. Zéro envoi.',
-  ja: 'ブラウザ内でローカル処理。アップロードなし。',
+  ja: 'ブラウザ内でローカル処理。アップロード不要・透かしなし・オフライン対応。',
   ru: 'Локальная обработка в браузере. Без загрузки.',
   de: 'Lokale Verarbeitung im Browser. Keine Uploads.',
   hi: 'ब्राउज़र में लोकल प्रोसेसिंग। शून्य अपलोड।',
-  ko: '브라우저에서 로컬 처리. 업로드 없음.',
+  ko: '브라우저에서 로컬 처리. 업로드 없음, 워터마크 없음, 오프라인 지원.',
   it: 'Elaborazione locale nel browser. Zero caricamenti.',
   tr: 'Tarayıcıda yerel işleme. Yükleme yok.',
   vi: 'Xử lý cục bộ trên trình duyệt. Không tải lên.',
@@ -151,7 +151,7 @@ const LOCALIZED_DESC_TAIL: Record<string, string> = {
   th: 'ประมวลผลในเบราว์เซอร์ ไม่มีการอัปโหลด',
   pl: 'Lokalne przetwarzanie w przeglądarce. Bez wysyłania.',
   nl: 'Lokale verwerking in de browser. Geen uploads.',
-  'zh-tw': '在瀏覽器本機處理。零上傳。',
+  'zh-tw': '在瀏覽器本機處理，零上傳、無浮水印、可離線使用。',
   ms: 'Diproses secara setempat dalam pelayar. Tiada muat naik.',
   uk: 'Локальна обробка в браузері. Без завантаження.',
   fa: 'پردازش محلی در مرورگر. بدون آپلود.',
@@ -233,6 +233,23 @@ export function buildLocalizedToolDescription(h1: string, tagline: string, local
   return `${shorter.slice(0, 157).trimEnd()}…`;
 }
 
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+
+function buildOrganizationEntity(): Record<string, unknown> {
+  return {
+    '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
+    name: SITE_NAME,
+    url: `${SITE_URL}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: buildCanonicalUrl('/icons/apple-touch-icon.png'),
+      width: 180,
+      height: 180,
+    },
+  };
+}
+
 export function buildWebSiteJsonLd(
   itemList: Array<{ name: string; url: string }>,
   opts?: {
@@ -249,12 +266,14 @@ export function buildWebSiteJsonLd(
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      buildOrganizationEntity(),
       {
         '@type': 'WebSite',
         '@id': `${pageUrl}#website`,
         name: SITE_NAME,
         url: pageUrl,
         inLanguage,
+        publisher: { '@id': ORGANIZATION_ID },
         description:
           opts?.description ||
           'Enterprise-grade, local-first browser utility platform. Remove image backgrounds with WebGPU AI and edit, merge, compress, and encrypt PDFs with zero uploads.',
@@ -288,6 +307,7 @@ export function buildWebApplicationJsonLd(opts: {
   url: string;
   breadcrumbs: Array<{ name: string; url: string }>;
   locale?: string;
+  category?: 'image' | 'pdf';
   featureList?: string[];
   screenshot?: string;
 }): Record<string, unknown> {
@@ -295,12 +315,14 @@ export function buildWebApplicationJsonLd(opts: {
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      buildOrganizationEntity(),
       {
         '@type': 'WebApplication',
         name: opts.name,
         description: opts.description,
         url: canonical,
         applicationCategory: 'UtilitiesApplication',
+        ...(opts.category ? { applicationSubCategory: opts.category === 'image' ? 'Image Editing' : 'PDF Utilities' } : {}),
         operatingSystem: 'Any (WebGPU / WebAssembly Browser)',
         browserRequirements: 'Requires JavaScript and WebAssembly. WebGPU optional for hardware acceleration.',
         inLanguage: opts.locale || 'en',
@@ -312,11 +334,42 @@ export function buildWebApplicationJsonLd(opts: {
           price: '0',
           priceCurrency: 'USD',
         },
-        publisher: {
-          '@type': 'Organization',
-          name: SITE_NAME,
-          url: `${SITE_URL}/`,
-        },
+        publisher: { '@id': ORGANIZATION_ID },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: opts.breadcrumbs.map((crumb, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: crumb.name,
+          item: buildCanonicalUrl(crumb.url),
+        })),
+      },
+    ],
+  };
+}
+
+export function buildWebPageJsonLd(opts: {
+  name: string;
+  description: string;
+  url: string;
+  breadcrumbs: Array<{ name: string; url: string }>;
+  locale?: string;
+}): Record<string, unknown> {
+  const canonical = buildCanonicalUrl(opts.url);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildOrganizationEntity(),
+      {
+        '@type': 'WebPage',
+        '@id': `${canonical}#webpage`,
+        name: opts.name,
+        description: opts.description,
+        url: canonical,
+        inLanguage: opts.locale || 'en',
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        publisher: { '@id': ORGANIZATION_ID },
       },
       {
         '@type': 'BreadcrumbList',
@@ -342,11 +395,13 @@ export function buildHubItemListJsonLd(opts: {
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      buildOrganizationEntity(),
       {
         '@type': 'CollectionPage',
         name: opts.name,
         url: buildCanonicalUrl(opts.url),
         inLanguage: opts.locale || 'en',
+        publisher: { '@id': ORGANIZATION_ID },
         ...(opts.description ? { description: opts.description } : {}),
       },
       {

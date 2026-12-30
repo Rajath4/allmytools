@@ -3,8 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "sideEffects": false,
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./CommandPalette": "./src/CommandPalette.tsx",
+    "./PrivacyAuditDrawer": "./src/PrivacyAuditDrawer.tsx",
+    "./Dropzone": "./src/Dropzone.tsx",
+    "./AlertBanner": "./src/AlertBanner.tsx",
+    "./icons": "./src/icons.tsx"
   },
   "dependencies": {
     "@allmytools/core-shell": "workspace:*",

@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
-import { chainToTool } from '@allmytools/storage-opfs';
-import { AlertBanner, Dropzone, DropzoneLabelsProvider, type DropzoneLabels } from '@allmytools/ui-primitives';
+import { AlertBanner } from '@allmytools/ui-primitives/AlertBanner';
+import { Dropzone, DropzoneLabelsProvider, type DropzoneLabels } from '@allmytools/ui-primitives/Dropzone';
 
 export interface DropzoneCopy {
   twoPdfsReady: string;
@@ -105,6 +105,7 @@ export default function UniversalDropzoneIsland({
   const resolvedDestLabels = destLabels || readBodyJson('amtNames');
 
   const go = async (slug: string, files: File[], source: string) => {
+    const { chainToTool } = await import('@allmytools/storage-opfs');
     await chainToTool(slug, files, source, destPath(slug, toolPaths, langPrefix));
   };
 

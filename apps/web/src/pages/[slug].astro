@@ -40,6 +40,7 @@ const jsonLd = buildWebApplicationJsonLd({
   name: isPreset ? preset!.label : tool.name,
   description: isPreset ? preset!.seo.metaDescription : tool.description,
   url: canonicalPath,
+  category: tool.category,
   featureList: tool.seo.highlights,
   screenshot: ogImage,
   breadcrumbs: isPreset

@@ -26,6 +26,7 @@ export interface Props {
   jsonLd?: Record<string, unknown>;
   ogImage?: string;
   preloadImage?: string;
+  preloadImages?: string[];
   robots?: string;
 }
 
@@ -38,8 +39,12 @@ const {
   jsonLd,
   ogImage = '/og-card.jpg',
   preloadImage,
+  preloadImages,
   robots = 'index, follow, max-image-preview:large, max-snippet:-1',
 } = Astro.props;
+
+const isLocalized = locale !== 'en';
+const effectivePreloadImages = preloadImages?.length ? preloadImages : preloadImage ? [preloadImage] : [];
 
 const canonical = buildCanonicalUrl(canonicalPath);
 const ogImageUrl = buildCanonicalUrl(ogImage);
@@ -73,7 +78,8 @@ const hrefOf = (id: string) => {
       <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
     ))}
     <meta name="robots" content={robots} />
-    <meta name="theme-color" content="#141413" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f6f3" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a09" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content={meta.ogLocale} />
@@ -93,7 +99,9 @@ const hrefOf = (id: string) => {
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
-    {preloadImage && <link rel="preload" as="image" type="image/webp" href={preloadImage} fetchpriority="high" />}
+    {effectivePreloadImages.map((imgHref) => (
+      <link rel="preload" as="image" type="image/webp" href={imgHref} fetchpriority="high" />
+    ))}
 
     <!-- <0.5KB inline anti-FOUC theme + early-intent capture bootstrapper -->
     <script is:inline>
@@ -107,15 +115,15 @@ const hrefOf = (id: string) => {
   <body
     class="flex min-h-screen flex-col bg-canvas text-ink"
     data-amt-locale={locale}
-    data-amt-paths={JSON.stringify(buildToolPathMap(locale))}
-    data-amt-names={JSON.stringify(Object.fromEntries(TOOL_REGISTRY.map((tool) => [tool.slug, t.toolPrefix[tool.id]?.name || tool.shortName])))}
-    data-amt-taglines={JSON.stringify(Object.fromEntries(TOOL_REGISTRY.map((tool) => [tool.slug, t.toolPrefix[tool.id]?.tagline || tool.tagline])))}
-    data-amt-palette={JSON.stringify({ ...paletteCopy(locale), placeholder: t.searchPlaceholder, privacyPage: t.privacyArchitecture, offlinePage: t.offlineMode, pdfHub: t.navPdfTools, imageHub: t.navImageTools, homeHub: t.home })}
-    data-amt-continue={t.continueIn}
-    data-amt-opening={t.opening}
-    data-amt-reset={t.reset}
-    data-amt-saved={t.savedPrefix}
-    data-amt-uploaded={t.privacyBadge}
+    data-amt-paths={isLocalized ? JSON.stringify(buildToolPathMap(locale)) : undefined}
+    data-amt-names={isLocalized ? JSON.stringify(Object.fromEntries(TOOL_REGISTRY.map((tool) => [tool.slug, t.toolPrefix[tool.id]?.name || tool.shortName]))) : undefined}
+    data-amt-taglines={isLocalized ? JSON.stringify(Object.fromEntries(TOOL_REGISTRY.map((tool) => [tool.slug, t.toolPrefix[tool.id]?.tagline || tool.tagline]))) : undefined}
+    data-amt-palette={isLocalized ? JSON.stringify({ ...paletteCopy(locale), placeholder: t.searchPlaceholder, privacyPage: t.privacyArchitecture, offlinePage: t.offlineMode, pdfHub: t.navPdfTools, imageHub: t.navImageTools, homeHub: t.home }) : undefined}
+    data-amt-continue={isLocalized ? t.continueIn : undefined}
+    data-amt-opening={isLocalized ? t.opening : undefined}
+    data-amt-reset={isLocalized ? t.reset : undefined}
+    data-amt-saved={isLocalized ? t.savedPrefix : undefined}
+    data-amt-uploaded={isLocalized ? t.privacyBadge : undefined}
   >
     <!-- Sticky Top Bar (52px) -->
     <header class="sticky top-0 z-40 h-[52px] border-b border-line bg-canvas/92 backdrop-blur-md">

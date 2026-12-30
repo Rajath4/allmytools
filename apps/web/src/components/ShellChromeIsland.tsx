@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
-import { CommandPalette, PrivacyAuditDrawer } from '@allmytools/ui-primitives';
-import { purgeExpiredHandoffs } from '@allmytools/storage-opfs';
+import type { ComponentType } from 'preact';
+import type { CommandPaletteProps } from '@allmytools/ui-primitives/CommandPalette';
+import type { PrivacyAuditDrawerProps } from '@allmytools/ui-primitives/PrivacyAuditDrawer';
 
 export interface ShellChromeIslandProps {
   localePrefix?: string;
@@ -10,6 +11,8 @@ export default function ShellChromeIsland({ localePrefix = '' }: ShellChromeIsla
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [auditOpen, setAuditOpen] = useState(false);
   const [paletteQuery, setPaletteQuery] = useState('');
+  const [PaletteComp, setPaletteComp] = useState<ComponentType<CommandPaletteProps> | null>(null);
+  const [AuditComp, setAuditComp] = useState<ComponentType<PrivacyAuditDrawerProps> | null>(null);
 
   const toggleTheme = () => {
     const html = document.documentElement;
@@ -23,14 +26,50 @@ export default function ShellChromeIsland({ localePrefix = '' }: ShellChromeIsla
     }
   };
 
+  // Lazy-load CommandPalette chunk strictly on first ⌘K / Search click / ?q=
+  useEffect(() => {
+    if (!paletteOpen || PaletteComp) return;
+    let active = true;
+    import('@allmytools/ui-primitives/CommandPalette')
+      .then((m) => {
+        if (active) setPaletteComp(() => m.CommandPalette);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [paletteOpen, PaletteComp]);
+
+  // Lazy-load PrivacyAuditDrawer chunk strictly on first Privacy Audit click
+  useEffect(() => {
+    if (!auditOpen || AuditComp) return;
+    let active = true;
+    import('@allmytools/ui-primitives/PrivacyAuditDrawer')
+      .then((m) => {
+        if (active) setAuditComp(() => m.PrivacyAuditDrawer);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [auditOpen, AuditComp]);
+
   useEffect(() => {
     // Register offline-first Service Worker quietly
     if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
 
-    // Purge expired transient OPFS handoff slots (>15 min)
-    purgeExpiredHandoffs().catch(() => {});
+    // Purge expired transient OPFS handoff slots (>15 min) only if an amt-handoff directory exists
+    const purgeTimer = window.setTimeout(() => {
+      if (!navigator.storage?.getDirectory) return;
+      navigator.storage
+        .getDirectory()
+        .then((root) => root.getDirectoryHandle('amt-handoff', { create: false }))
+        .then(() => import('@allmytools/storage-opfs'))
+        .then((m) => m.purgeExpiredHandoffs())
+        .catch(() => {});
+    }, 1500);
 
     // Honor any early intents captured before hydration finished
     const win = window as unknown as { __AMT_EARLY__?: { cmdK?: boolean; audit?: boolean } };
@@ -114,6 +153,7 @@ export default function ShellChromeIsland({ localePrefix = '' }: ShellChromeIsla
     document.addEventListener('change', onLang, true);
 
     return () => {
+      window.clearTimeout(purgeTimer);
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('pageshow', onPageShow);
       document.removeEventListener('click', onClick);
@@ -123,15 +163,19 @@ export default function ShellChromeIsland({ localePrefix = '' }: ShellChromeIsla
 
   return (
     <>
-      <CommandPalette
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        onOpenPrivacyAudit={() => setAuditOpen(true)}
-        onToggleTheme={toggleTheme}
-        localePrefix={localePrefix}
-        initialQuery={paletteQuery}
-      />
-      <PrivacyAuditDrawer open={auditOpen} onClose={() => setAuditOpen(false)} />
+      {paletteOpen && PaletteComp && (
+        <PaletteComp
+          open={paletteOpen}
+          onClose={() => setPaletteOpen(false)}
+          onOpenPrivacyAudit={() => setAuditOpen(true)}
+          onToggleTheme={toggleTheme}
+          localePrefix={localePrefix}
+          initialQuery={paletteQuery}
+        />
+      )}
+      {auditOpen && AuditComp && (
+        <AuditComp open={auditOpen} onClose={() => setAuditOpen(false)} />
+      )}
     </>
   );
 }

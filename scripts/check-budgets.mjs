@@ -121,9 +121,10 @@ for (const sm of REQUIRED_SITEMAPS) {
   if (!fs.existsSync(path.join(DIST_DIR, sm))) errors.push(`Missing sitemap: ${sm}`);
 }
 
-// 2. Check HTML gzip budgets, zero render-blocking external JS, canonical, and zero FAQPage schema
+// 2. Check HTML gzip budgets, zero render-blocking external JS, canonical, JSON-LD, unique titles, and zero FAQPage schema
 let maxHtmlGz = 0;
 let worstHtmlRoute = '';
+const seenTitles = new Map();
 for (const r of [...REQUIRED_EN_ROUTES, ...REQUIRED_I18N_ROUTES]) {
   const f = routeFile(r);
   if (!fs.existsSync(f)) continue;
@@ -146,6 +147,18 @@ for (const r of [...REQUIRED_EN_ROUTES, ...REQUIRED_I18N_ROUTES]) {
     }
     if (!headMatch[1].includes('<link rel="canonical"')) {
       errors.push(`Missing canonical link on ${r}`);
+    }
+    const titleMatch = headMatch[1].match(/<title>([\s\S]*?)<\/title>/i);
+    const title = titleMatch?.[1]?.trim() || '';
+    if (!title) {
+      errors.push(`Missing <title> on ${r}`);
+    } else if (seenTitles.has(title)) {
+      errors.push(`Duplicate <title> "${title}" on ${r} and ${seenTitles.get(title)}`);
+    } else {
+      seenTitles.set(title, r);
+    }
+    if (!headMatch[1].includes('application/ld+json')) {
+      errors.push(`Missing JSON-LD structured data on ${r}`);
     }
   }
 
@@ -195,6 +208,9 @@ if (fs.existsSync(astroDir)) {
       // Enforce <= 35 KB gz on UI islands and ToolStudioRouter; prevent multi-locale dictionary leaks into client JS
       if ((file.startsWith('ToolStudioRouter') || file.startsWith('Studio.') || file.startsWith('ShellChromeIsland') || file.startsWith('UniversalDropzoneIsland')) && gz > LIMITS.islandGzBytes) {
         errors.push(`UI island chunk exceeded 35 KB gz budget on ${file}: ${(gz / 1024).toFixed(2)} KB gz`);
+      }
+      if ((file.startsWith('ShellChromeIsland') || file.startsWith('UniversalDropzoneIsland') || file.startsWith('ToolStudioRouter')) && /import\s[^"']*["']\.\/worker[^"']*["']/.test(buf.toString('utf8'))) {
+        errors.push(`Entry island ${file} statically imports a heavy worker bundle`);
       }
       if (file.startsWith('ToolStudioRouter')) {
         const text = buf.toString('utf8');

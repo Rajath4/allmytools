@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { ComponentType } from 'preact';
-import { DropzoneLabelsProvider, type DropzoneLabels } from '@allmytools/ui-primitives';
+import { DropzoneLabelsProvider, type DropzoneLabels } from '@allmytools/ui-primitives/Dropzone';
 import { EN_DROPZONE_CAPTIONS, type DropzoneCaptions } from '../i18n/dropzone-en';
 
 export interface DropzoneOverrides {
@@ -96,7 +96,7 @@ export default function ToolStudioRouter({
     const specAfter = isProduct ? '/samples/specimen-product-after.webp' : '/samples/specimen-portrait-after.webp';
     return (
       <div class="shadow-workbench grid grid-cols-1 overflow-hidden rounded-2xl border border-line bg-surface lg:grid-cols-12">
-        <div class="bg-workbench-grid flex min-h-[276px] flex-col items-center justify-center px-6 py-9 text-center sm:px-9 lg:col-span-7">
+        <div class="bg-workbench-grid flex min-h-[256px] flex-col items-center justify-center p-6 text-center sm:p-9 lg:col-span-7">
           <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-surface-subtle text-ink">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -115,11 +115,19 @@ export default function ToolStudioRouter({
               {captions.selectImages}
             </span>
           </div>
+          <div class="mt-5 flex min-h-[34px] items-center justify-center gap-2 text-xs text-ink-muted">
+            <span class="font-medium">{captions.trySample}</span>
+          </div>
+          <p class="mt-4 font-mono text-[11px] text-ink-muted tabular-nums">
+            {captions.offlineReady}
+          </p>
         </div>
         <div class="flex flex-col justify-between border-t border-line bg-surface lg:col-span-5 lg:border-t-0 lg:border-s">
-          <div class="flex items-center justify-between border-b border-line px-4 py-2.5">
+          <div class="flex min-h-[45px] items-center justify-between gap-2 border-b border-line px-4 py-2">
             <span class="font-mono text-[10px] font-semibold tracking-wider text-ink-muted uppercase">{captions.realLocalOutput}</span>
-            <span class="font-mono text-[11px] text-ink-muted">{isProduct ? captions.product : captions.portrait}</span>
+            <span class="inline-flex rounded-md border border-line bg-surface-subtle p-0.5 text-[11px] font-medium">
+              <span class="rounded bg-surface px-2.5 py-0.5 font-semibold text-ink shadow-xs">{isProduct ? captions.product : captions.portrait}</span>
+            </span>
           </div>
           <div class="bg-checkerboard relative aspect-[4/3] w-full overflow-hidden">
             <img src={specAfter} alt={captions.cutoutPreview} width="640" height="480" class="absolute inset-0 h-full w-full object-cover" fetchpriority="high" decoding="async" />
@@ -128,7 +136,7 @@ export default function ToolStudioRouter({
             </div>
             <div class="pointer-events-none absolute top-0 bottom-0 left-[52%] w-0.5 -translate-x-1/2 bg-accent" />
           </div>
-          <div class="flex items-center justify-between border-t border-line px-4 py-2.5 text-[11px] text-ink-muted">
+          <div class="flex min-h-[44px] items-center justify-between border-t border-line px-4 py-2 text-[11px] text-ink-muted">
             <span>{isProduct ? captions.studioContour : captions.hairEdges}</span>
             <span class="font-mono text-verified-text">{captions.localEngine}</span>
           </div>

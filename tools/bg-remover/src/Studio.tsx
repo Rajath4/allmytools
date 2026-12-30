@@ -113,10 +113,67 @@ const SOLID_SWATCHES = [
 ];
 
 const EXTRA_SAMPLES = [
-  { id: 'portrait', label: 'Portrait', ariaLabel: 'Try Sample Portrait', url: '/samples/sample-portrait.jpg', name: 'sample-portrait.jpg' },
-  { id: 'product', label: 'Product', ariaLabel: 'Try Sample Product', url: '/samples/sample-product.jpg', name: 'sample-product.jpg' },
-  { id: 'pet', label: 'Pet', ariaLabel: 'Try Sample Pet', url: '/samples/sample-pet.jpg', name: 'sample-pet.jpg' },
+  { id: 'portrait', label: 'Portrait', ariaLabel: 'Try Sample Portrait', url: '/samples/sample-portrait.jpg', thumbUrl: '/samples/sample-portrait-thumb.webp', name: 'sample-portrait.jpg' },
+  { id: 'product', label: 'Product', ariaLabel: 'Try Sample Product', url: '/samples/sample-product.jpg', thumbUrl: '/samples/sample-product-thumb.webp', name: 'sample-product.jpg' },
+  { id: 'pet', label: 'Pet', ariaLabel: 'Try Sample Pet', url: '/samples/sample-pet.jpg', thumbUrl: '/samples/sample-pet-thumb.webp', name: 'sample-pet.jpg' },
 ] as const;
+
+/** Lightweight main-thread hardware WebGPU check (zero worker download on idle landing visits). */
+async function probeHardwareWebGpuLite(): Promise<{ webgpu: boolean; gpuLabel: string }> {
+  if (typeof navigator === 'undefined' || !('gpu' in navigator)) {
+    return { webgpu: false, gpuLabel: 'WASM SIMD' };
+  }
+  try {
+    const gpu = (
+      navigator as Navigator & {
+        gpu: {
+          requestAdapter: (opts?: { powerPreference?: string }) => Promise<{
+            isFallbackAdapter?: boolean;
+            info?: { vendor?: string; architecture?: string; description?: string };
+          } | null>;
+        };
+      }
+    ).gpu;
+    const adapter = await Promise.race([
+      gpu.requestAdapter({ powerPreference: 'high-performance' }),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 1500)),
+    ]);
+    if (!adapter) return { webgpu: false, gpuLabel: 'WASM SIMD' };
+    const info = adapter.info || {};
+    const combined = `${info.vendor || ''} ${info.architecture || ''} ${info.description || ''}`.toLowerCase();
+    const isSoftware =
+      Boolean(adapter.isFallbackAdapter) ||
+      combined.includes('swiftshader') ||
+      combined.includes('llvmpipe') ||
+      combined.includes('software') ||
+      combined.includes('microsoft basic render') ||
+      combined.includes('subzero');
+    if (isSoftware) return { webgpu: false, gpuLabel: 'WASM SIMD' };
+    const vendor = info.vendor ? info.vendor.charAt(0).toUpperCase() + info.vendor.slice(1) : '';
+    return { webgpu: true, gpuLabel: vendor ? `WebGPU (${vendor})` : 'WebGPU' };
+  } catch {
+    return { webgpu: false, gpuLabel: 'WASM SIMD' };
+  }
+}
+
+async function hasCachedBgModelInOpfs(): Promise<boolean> {
+  if (typeof navigator === 'undefined' || !navigator.storage?.getDirectory) return false;
+  try {
+    const root = await navigator.storage.getDirectory();
+    const modelsDir = await root.getDirectoryHandle('amt-models', { create: false });
+    for (const fileName of ['birefnet-lite-fp16.onnx', 'ormbg-q8.onnx']) {
+      try {
+        await modelsDir.getFileHandle(fileName, { create: false });
+        return true;
+      } catch {
+        // not cached yet
+      }
+    }
+  } catch {
+    // no OPFS models dir yet
+  }
+  return false;
+}
 
 const SPECIMEN_BACKDROPS = [
   { id: 'alpha', label: 'Transparent checkerboard', cls: 'bg-checkerboard', bg: undefined },
@@ -351,6 +408,7 @@ function composeOutputCanvas(item: ProcessedItem, opts: ComposeOptions): HTMLCan
 
 export default function BgRemoverStudio({ initialConfig, captions }: BgRemoverStudioProps) {
   const rpcRef = useRef<WorkerRpcClient | null>(null);
+  const probedWebGpuRef = useRef<boolean | null>(null);
   const customBgInputRef = useRef<HTMLInputElement>(null);
   const outlineCacheRef = useRef<{ key: string; mask: Uint8ClampedArray } | null>(null);
   const prevSplitUrlRef = useRef<string | null>(null);
@@ -456,31 +514,36 @@ export default function BgRemoverStudio({ initialConfig, captions }: BgRemoverSt
   };
 
   useEffect(() => {
-    // Probe real hardware WebGPU inside worker (rejects slow SwiftShader fallback adapters)
-    const rpc = ensureRpc();
-    rpc
-      .call<{ webgpu: boolean; gpuLabel: string; recommendedModel: ResolvedModelId }>('probeCapabilities', {})
-      .then((cap) => {
+    let cancelled = false;
+    // Zero-download main-thread WebGPU probe; spawn the 421 KB ONNX worker strictly on demand
+    // (or silently pre-warm only for returning visitors who already have an ONNX model cached in OPFS).
+    probeHardwareWebGpuLite()
+      .then(async (cap) => {
+        if (cancelled) return;
+        probedWebGpuRef.current = cap.webgpu;
         setTelemetryLabel(
           cap.webgpu
             ? `${cap.gpuLabel} · ${captions?.birefnetReady || 'BiRefNet Ready'}`
             : `${captions?.localEngine || 'Local Engine'} · ${captions?.ormbgReady || 'ORMBG Ready'}`
         );
-        // Zero-network silent pre-warm if model is already cached in OPFS (instant ~2s first cutout)
+        const cached = await hasCachedBgModelInOpfs();
+        if (cancelled || !cached) return;
         window.setTimeout(() => {
-          rpc
+          if (cancelled) return;
+          ensureRpc()
             .call<{ warmed: boolean; modelId?: ResolvedModelId; verifiedEngine?: RemoveBgResult['verifiedEngine'] }>('warmIfCached', {})
             .then((warm) => {
-              if (warm.warmed && warm.verifiedEngine) {
+              if (!cancelled && warm.warmed && warm.verifiedEngine) {
                 recordVerifiedEngine(warm.verifiedEngine);
                 const label = warm.modelId === 'birefnet-lite-fp16' ? 'BiRefNet Warm' : 'ORMBG Warm';
                 setTelemetryLabel(`${cap.webgpu ? cap.gpuLabel : 'Local Engine'} · ${label}`);
               }
             })
             .catch(() => {});
-        }, 350);
+        }, 600);
       })
       .catch(() => {
+        if (cancelled) return;
         const profile = detectDeviceProfile();
         setTelemetryLabel(profile.supportsWebGPU ? 'WebGPU Ready' : 'Local Engine Ready');
       });
@@ -499,6 +562,7 @@ export default function BgRemoverStudio({ initialConfig, captions }: BgRemoverSt
     }
 
     return () => {
+      cancelled = true;
       if (prevSplitUrlRef.current) URL.revokeObjectURL(prevSplitUrlRef.current);
       if (prevCutoutUrlRef.current && prevCutoutUrlRef.current !== prevSplitUrlRef.current) {
         URL.revokeObjectURL(prevCutoutUrlRef.current);
@@ -687,13 +751,15 @@ export default function BgRemoverStudio({ initialConfig, captions }: BgRemoverSt
   ) => {
     const isSafari = detectDeviceProfile().isSafari;
     const rpc = ensureRpc();
+    const effectiveModel: BgModelPreference =
+      chosenModel === 'auto' && probedWebGpuRef.current === false ? 'ormbg-q8' : chosenModel;
     const buffer = await file.arrayBuffer();
     const res = await rpc.call<RemoveBgResult>(
       'removeBackground',
       {
         imageBytes: buffer,
         mimeType: file.type || 'image/jpeg',
-        modelId: chosenModel,
+        modelId: effectiveModel,
         isSafari,
         edgeSnap,
       },
@@ -1078,7 +1144,7 @@ export default function BgRemoverStudio({ initialConfig, captions }: BgRemoverSt
                       onClick={() => handleLoadSampleUrl(s.url, s.name)}
                       class="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-surface-subtle px-2.5 py-1 text-xs font-medium text-ink transition-colors duration-100 hover:border-accent hover:bg-surface"
                     >
-                      <img src={s.url} alt="" class="h-5 w-5 rounded-xs object-cover" loading="lazy" />
+                      <img src={s.thumbUrl} alt="" width="20" height="20" class="h-5 w-5 rounded-xs object-cover" decoding="async" />
                       <span>{label}</span>
                     </button>
                     );
@@ -1090,7 +1156,7 @@ export default function BgRemoverStudio({ initialConfig, captions }: BgRemoverSt
 
           {/* Right Integrated Output Proof Pane (5/12) — true 4:3 full-bleed real model output */}
           <div class="flex flex-col justify-between border-t border-line bg-surface lg:col-span-5 lg:border-t-0 lg:border-l">
-            <div class="flex items-center justify-between gap-2 border-b border-line px-4 py-2.5">
+            <div class="flex min-h-[45px] items-center justify-between gap-2 border-b border-line px-4 py-2">
               <span class="font-mono text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
                 {captions?.realLocalOutput || 'Real Local Output'}
               </span>
@@ -1129,7 +1195,7 @@ export default function BgRemoverStudio({ initialConfig, captions }: BgRemoverSt
               />
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-[11px]">
+            <div class="flex min-h-[44px] flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-2 text-[11px]">
               <div class="flex items-center gap-1.5" title="Test real cutout edge fidelity against different backgrounds">
                 <span class="font-mono text-[10px] font-medium text-ink-muted uppercase">{captions?.bgLabel || 'Bg'}</span>
                 {SPECIMEN_BACKDROPS.map((bd) => {

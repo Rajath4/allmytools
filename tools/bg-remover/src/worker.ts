@@ -86,7 +86,10 @@ async function probeHardwareWebGpu(): Promise<GpuCapability> {
       }
     ).gpu;
 
-    const adapter = await gpu.requestAdapter({ powerPreference: 'high-performance' });
+    const withTimeout = <T,>(p: Promise<T>, ms: number): Promise<T | null> =>
+      Promise.race([p, new Promise<null>((resolve) => setTimeout(() => resolve(null), ms))]);
+
+    const adapter = await withTimeout(gpu.requestAdapter({ powerPreference: 'high-performance' }), 2000);
     if (!adapter) {
       cachedGpuCap = { supported: false, label: 'WASM SIMD' };
       return cachedGpuCap;
@@ -109,7 +112,11 @@ async function probeHardwareWebGpu(): Promise<GpuCapability> {
 
     // Listen to GPU device resets so we recover seamlessly to ORMBG WASM
     try {
-      const device = await adapter.requestDevice();
+      const device = await withTimeout(adapter.requestDevice(), 2000);
+      if (!device) {
+        cachedGpuCap = { supported: false, label: 'WASM SIMD' };
+        return cachedGpuCap;
+      }
       device.lost.then(() => {
         forceWasmFallback = true;
         cachedGpuCap = { supported: false, label: 'WASM SIMD (Recovered)' };
@@ -133,12 +140,12 @@ async function probeHardwareWebGpu(): Promise<GpuCapability> {
 async function resolveTargetModel(
   requested: BgModelPreference
 ): Promise<{ modelId: ResolvedModelId; provider: 'webgpu' | 'wasm'; gpuLabel: string; fallbackNote?: string }> {
-  const gpu = await probeHardwareWebGpu();
-
   if (requested === 'ormbg-q8') {
     // ORMBG q8 uses MaxPool ceil_mode=1 not yet supported by ORT WebGPU EP -> route straight to WASM SIMD
     return { modelId: 'ormbg-q8', provider: 'wasm', gpuLabel: 'WASM SIMD' };
   }
+
+  const gpu = await probeHardwareWebGpu();
 
   if (gpu.supported) {
     // Hardware WebGPU available -> run SOTA MIT BiRefNet Lite FP16 (2.2s, razor-sharp hair/fur/spokes!)

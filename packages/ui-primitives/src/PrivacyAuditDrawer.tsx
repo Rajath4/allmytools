@@ -227,7 +227,9 @@ export function PrivacyAuditPanel({ onClose }: { onClose?: () => void }) {
               ))}
             </ul>
           ) : null}
-          {opfs && <p class="mt-2 text-[11px] text-ink-muted">{opfs.evictionRiskNote}</p>}
+          <p class="mt-2 min-h-[16px] text-[11px] text-ink-muted">
+            {opfs ? opfs.evictionRiskNote : 'Checking persistent local storage…'}
+          </p>
         </div>
 
         {/* SHA-256 Binary Verification */}
@@ -285,7 +287,7 @@ export function PrivacyAuditPanel({ onClose }: { onClose?: () => void }) {
               Refresh
             </button>
           </div>
-          <div class="max-h-60 overflow-auto rounded-lg border border-line">
+          <div class="h-60 overflow-auto rounded-lg border border-line">
             <table class="w-full text-start text-[11px]">
               <thead class="sticky top-0 bg-surface-subtle text-ink-muted">
                 <tr>

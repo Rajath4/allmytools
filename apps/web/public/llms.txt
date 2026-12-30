@@ -12,40 +12,67 @@ allmytools.app is a privacy-first utility platform. Every listed tool executes w
 
 ## Core tools
 
-- [Remove Background](https://allmytools.app/remove-background): Native-resolution AI cutouts
-- [Merge PDF](https://allmytools.app/merge-pdf)
-- [Split PDF](https://allmytools.app/split-pdf)
-- [Compress PDF](https://allmytools.app/compress-pdf): Exact Target-KB compression
-- [Organize PDF](https://allmytools.app/organize-pdf)
-- [PDF to JPG](https://allmytools.app/pdf-to-jpg)
-- [JPG to PDF](https://allmytools.app/jpg-to-pdf)
-- [Protect PDF](https://allmytools.app/protect-pdf): PDF 2.0 AES-256
-- [Unlock PDF](https://allmytools.app/unlock-pdf)
-- [Watermark PDF](https://allmytools.app/watermark-pdf)
-- [Sign PDF](https://allmytools.app/sign-pdf)
-- [Edit PDF](https://allmytools.app/edit-pdf)
-- [Crop PDF](https://allmytools.app/crop-pdf)
-- [Redact PDF](https://allmytools.app/redact-pdf)
-- [PDF to Markdown](https://allmytools.app/pdf-to-markdown)
-- [Compare PDF](https://allmytools.app/compare-pdf)
-- [Repair PDF](https://allmytools.app/repair-pdf)
-- [Scan to PDF](https://allmytools.app/scan-to-pdf)
-- [PDF Forms](https://allmytools.app/pdf-forms)
-- [OCR PDF](https://allmytools.app/ocr-pdf)
+- [Remove Background](https://allmytools.app/remove-background): Native-resolution AI cutouts with BiRefNet WebGPU & ORMBG WASM
+- [Merge PDF](https://allmytools.app/merge-pdf): Cross-file page reorder & bookmark preservation
+- [Split PDF](https://allmytools.app/split-pdf): Custom ranges, every N pages, max MB & scissors
+- [Compress PDF](https://allmytools.app/compress-pdf): QPDF lossless & exact Target-KB binary search
+- [Organize PDF](https://allmytools.app/organize-pdf): Reorder, rotate 90°/180°/270° & delete pages
+- [PDF to JPG](https://allmytools.app/pdf-to-jpg): Render pages at 72/150/300 DPI or extract embedded images
+- [JPG to PDF](https://allmytools.app/jpg-to-pdf): Batch image-to-PDF with EXIF rotation & A4/Letter sizing
+- [Protect PDF](https://allmytools.app/protect-pdf): True PDF 2.0 AES-256 R=6 encryption & XMP scrub
+- [Unlock PDF](https://allmytools.app/unlock-pdf): Local in-memory PDF decryption
+- [Watermark PDF](https://allmytools.app/watermark-pdf): Unicode text, PNG logos & Page X of Y numbering
+- [Sign PDF](https://allmytools.app/sign-pdf): Draw, type, or scan signatures with paper cleanup
+- [Edit PDF](https://allmytools.app/edit-pdf): Text, whiteout, highlights, shapes & AcroForms
+- [Crop PDF](https://allmytools.app/crop-pdf): Interactive crop box & auto-trim whitespace
+- [Redact PDF](https://allmytools.app/redact-pdf): Local PII detection & irreversible pixel burn
+- [PDF to Markdown](https://allmytools.app/pdf-to-markdown): Extract Markdown, TXT, HTML, JSON & CSV tables
+- [Compare PDF](https://allmytools.app/compare-pdf): Pixel overlay diff & LCS text diff
+- [Repair PDF](https://allmytools.app/repair-pdf): QPDF XRef repair, form flatten & XMP metadata editor
+- [Scan to PDF](https://allmytools.app/scan-to-pdf): Camera capture, auto-crop & document enhancement
+- [PDF Forms](https://allmytools.app/pdf-forms): Fill AcroForms on-page or create fillable fields
+- [OCR PDF](https://allmytools.app/ocr-pdf): Multi-language local OCR with invisible searchable text layer
 
-## High-intent presets
+## High-intent presets (PDF)
 
 - [Compress PDF to 50KB](https://allmytools.app/compress-pdf-to-50kb)
 - [Compress PDF to 100KB](https://allmytools.app/compress-pdf-to-100kb)
 - [Compress PDF to 200KB](https://allmytools.app/compress-pdf-to-200kb)
-- [Passport photo background](https://allmytools.app/remove-background-passport)
-- [Amazon product photo](https://allmytools.app/remove-background-amazon)
-- [Transparent background maker](https://allmytools.app/transparent-background-maker)
+- [Compress PDF to 500KB](https://allmytools.app/compress-pdf-to-500kb)
+- [Compress PDF to 1MB](https://allmytools.app/compress-pdf-to-1mb)
+- [PDF to PNG](https://allmytools.app/pdf-to-png)
+- [PDF to WebP](https://allmytools.app/pdf-to-webp)
+- [PNG to PDF](https://allmytools.app/png-to-pdf)
+- [JPG to PDF A4](https://allmytools.app/jpg-to-pdf-a4)
+- [Rotate PDF](https://allmytools.app/rotate-pdf)
+- [Delete PDF Pages](https://allmytools.app/delete-pdf-pages)
+- [Add Page Numbers](https://allmytools.app/add-page-numbers)
+- [Merge PDF Offline](https://allmytools.app/merge-pdf-offline)
+- [Extract PDF Pages](https://allmytools.app/extract-pdf-pages)
+- [Flatten PDF](https://allmytools.app/flatten-pdf)
+- [Edit PDF Metadata](https://allmytools.app/edit-pdf-metadata)
+- [PDF to Plain Text](https://allmytools.app/pdf-to-text)
+
+## High-intent presets (Image)
+
+- [Native HD Background Remover](https://allmytools.app/remove-background-hd-free)
+- [White Background Maker](https://allmytools.app/remove-background-white)
+- [Black Background Maker](https://allmytools.app/remove-background-black)
+- [Passport Photo Background](https://allmytools.app/remove-background-passport)
+- [Amazon Product Photo (2000px)](https://allmytools.app/remove-background-amazon)
+- [Shopify Product Photo Studio](https://allmytools.app/remove-background-shopify)
+- [LinkedIn Headshot Studio](https://allmytools.app/remove-background-linkedin)
+- [YouTube Thumbnail Cutout](https://allmytools.app/remove-background-youtube-thumbnail)
+- [Instagram Square Cutout](https://allmytools.app/remove-background-instagram)
+- [Transparent Background Maker](https://allmytools.app/transparent-background-maker)
+- [Blur Photo Background (Bokeh)](https://allmytools.app/blur-photo-background)
+- [Change Photo Background](https://allmytools.app/change-photo-background)
+- [Add White Outline & Sticker Border](https://allmytools.app/add-outline-to-image)
 
 ## Trust
 
-- [Privacy architecture](https://allmytools.app/privacy-architecture)
-- [Offline mode](https://allmytools.app/offline-mode)
+- [Privacy architecture](https://allmytools.app/privacy-architecture): Strict SHA-256 CSP, OPFS verification & zero-egress audit
+- [Offline mode](https://allmytools.app/offline-mode): PWA caching & local model management
 
 ## Multilingual availability (56 languages)
 
@@ -54,5 +81,7 @@ All hubs and 20 core tools are available natively in 56 languages (English at ro
 ## Optional
 
 - [Sitemap](https://allmytools.app/sitemap-index.xml)
+- [Core sitemap](https://allmytools.app/sitemap-core.xml)
+- [Presets sitemap](https://allmytools.app/sitemap-presets.xml)
 - [Localized sitemap](https://allmytools.app/sitemap-i18n.xml)
 - [Robots](https://allmytools.app/robots.txt)

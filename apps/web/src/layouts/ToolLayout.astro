@@ -90,11 +90,11 @@ const presetLinks = localized
     : getPresetsForTool(tool.id);
 
 const useBalancedSplit = presetLinks.length > 0 && presetLinks.length <= 4 && lateralTools.length >= 2;
-const bgPreloadImage =
+const bgPreloadImages =
   tool.id === 'bg-remover'
     ? initialConfig?.cropPreset === 'amazon'
-      ? '/samples/specimen-product-before.webp'
-      : '/samples/specimen-portrait-before.webp'
+      ? ['/samples/specimen-product-after.webp', '/samples/specimen-product-before.webp']
+      : ['/samples/specimen-portrait-after.webp', '/samples/specimen-portrait-before.webp']
     : undefined;
 
 const bgBenchmarkCard: PresetReferenceCard | undefined =
@@ -187,7 +187,7 @@ const resolvedQa = localized
   hreflangAlternates={hreflangAlternates}
   jsonLd={jsonLd}
   ogImage={ogImage || (tool.id === 'bg-remover' ? '/og-remove-bg.jpg' : '/og-card.jpg')}
-  preloadImage={bgPreloadImage}
+  preloadImages={bgPreloadImages}
 >
   <div class="mx-auto max-w-7xl px-4 pt-6 pb-10 sm:px-6">
     <nav aria-label={t.breadcrumbLabel} class="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-ink-muted">

@@ -178,7 +178,7 @@
       "h1": "Sladd og skjul PDF-data permanent"
     },
     "pdf-to-markdown": {
-      "name": "PDF til Markdown og tekst",
+      "name": "Konverter PDF til Markdown",
       "tagline": "Trekk ut Markdown, TXT, HTML, JSON og CSV-tabeller",
       "h1": "Konverter PDF til Markdown og tekst"
     },

@@ -87,6 +87,7 @@ const cameraHeaderBlocks = loadScanCameraPaths()
   .join('\n\n');
 
 const headersContent = `/*
+  Cache-Control: public, max-age=0, must-revalidate
   Content-Security-Policy: ${csp};
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
@@ -140,6 +141,21 @@ const headersContent = `/*
 
 /llms.txt
   Cache-Control: public, max-age=86400
+
+/robots.txt
+  Cache-Control: public, max-age=3600
+
+/sitemap-index.xml
+  Cache-Control: public, max-age=3600
+
+/sitemap-core.xml
+  Cache-Control: public, max-age=3600
+
+/sitemap-presets.xml
+  Cache-Control: public, max-age=3600
+
+/sitemap-i18n.xml
+  Cache-Control: public, max-age=3600
 
 /sw.js
   Cache-Control: no-cache, must-revalidate

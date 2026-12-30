@@ -1,12 +1,21 @@
 ---
 import ShellLayout from '../layouts/ShellLayout.astro';
 import OfflineTrustIsland from '../components/OfflineTrustIsland';
-import { TRUST_PAGES } from '@allmytools/core-shell';
+import { TRUST_PAGES, buildWebPageJsonLd } from '@allmytools/core-shell';
 
 const page = TRUST_PAGES.find((p) => p.slug === 'offline-mode')!;
+const jsonLd = buildWebPageJsonLd({
+  name: page.h1,
+  description: page.metaDescription,
+  url: page.path,
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Offline Mode', url: page.path },
+  ],
+});
 ---
 
-<ShellLayout title={page.title} description={page.metaDescription} canonicalPath={page.path}>
+<ShellLayout title={page.title} description={page.metaDescription} canonicalPath={page.path} jsonLd={jsonLd}>
   <div class="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6">
     <div>
       <nav aria-label="Breadcrumb" class="mb-3 text-xs text-ink-muted">
