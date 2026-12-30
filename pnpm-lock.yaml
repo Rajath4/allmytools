@@ -32,6 +32,9 @@ importers:
       '@allmytools/jpg-to-pdf':
         specifier: workspace:*
         version: link:../../tools/jpg-to-pdf
+      '@allmytools/ocr-pdf':
+        specifier: workspace:*
+        version: link:../../tools/ocr-pdf
       '@allmytools/pdf-compare':
         specifier: workspace:*
         version: link:../../tools/pdf-compare
@@ -44,6 +47,9 @@ importers:
       '@allmytools/pdf-edit':
         specifier: workspace:*
         version: link:../../tools/pdf-edit
+      '@allmytools/pdf-forms':
+        specifier: workspace:*
+        version: link:../../tools/pdf-forms
       '@allmytools/pdf-merge':
         specifier: workspace:*
         version: link:../../tools/pdf-merge
@@ -80,6 +86,9 @@ importers:
       '@allmytools/pdf-watermark':
         specifier: workspace:*
         version: link:../../tools/pdf-watermark
+      '@allmytools/scan-to-pdf':
+        specifier: workspace:*
+        version: link:../../tools/scan-to-pdf
       '@allmytools/storage-opfs':
         specifier: workspace:*
         version: link:../../packages/storage-opfs
@@ -109,7 +118,7 @@ importers:
         version: 1.0.0
       astro:
         specifier: ^7.5.3
-        version: 7.5.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+        version: 7.5.4(@types/node@26.6.12)(esbuild@0.28.2)(idb-keyval@6.3.0)(jiti@2.7.0)(yaml@2.9.1)
       fflate:
         specifier: ^0.8.2
         version: 0.8.4
@@ -205,6 +214,36 @@ importers:
         specifier: '>=10'
         version: 11.3.0(preact-render-to-string@6.8.4)
 
+  tools/ocr-pdf:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/pdf-shared-engine':
+        specifier: workspace:*
+        version: link:../pdf-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      '@allmytools/worker-bridge':
+        specifier: workspace:*
+        version: link:../../packages/worker-bridge
+      '@pdf-lib/fontkit':
+        specifier: ^1.1.1
+        version: 1.1.1
+      '@preact/signals':
+        specifier: '>=1'
+        version: 2.12.0(preact@11.3.0)
+      preact:
+        specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+      tesseract.js:
+        specifier: ^6.0.1
+        version: 6.0.1
+
   tools/pdf-compare:
     dependencies:
       '@allmytools/core-shell':
@@ -278,6 +317,30 @@ importers:
         version: 11.3.0(preact-render-to-string@6.8.4)
 
   tools/pdf-edit:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/pdf-shared-engine':
+        specifier: workspace:*
+        version: link:../pdf-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      '@allmytools/worker-bridge':
+        specifier: workspace:*
+        version: link:../../packages/worker-bridge
+      '@preact/signals':
+        specifier: '>=1'
+        version: 2.12.0(preact@11.3.0)
+      preact:
+        specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/pdf-forms:
     dependencies:
       '@allmytools/core-shell':
         specifier: workspace:*
@@ -566,6 +629,30 @@ importers:
         version: 11.3.0(preact-render-to-string@6.8.4)
 
   tools/pdf-watermark:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/pdf-shared-engine':
+        specifier: workspace:*
+        version: link:../pdf-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      '@allmytools/worker-bridge':
+        specifier: workspace:*
+        version: link:../../packages/worker-bridge
+      '@preact/signals':
+        specifier: '>=1'
+        version: 2.12.0(preact@11.3.0)
+      preact:
+        specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/scan-to-pdf:
     dependencies:
       '@allmytools/core-shell':
         specifier: workspace:*
@@ -2172,6 +2259,9 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
+  bmp-js@0.1.0:
+    resolution: {integrity: sha512-vHdS19CnY3hwiNdkaqk93DvjVLfbEcI8mys4UjuWrlX1haDmroo8o4xCzh4wD6DGV6HxRCyauwhHRqMTfERtjw==}
+
   boolbase@1.0.0:
     resolution: {integrity: sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==}
 
@@ -2475,6 +2565,9 @@ packages:
   http-cache-semantics@4.3.0:
     resolution: {integrity: sha512-M5t5LlJpS1UHMjvwRQVdFHvPISGeLAxNcrWuJkeGh0KxsqCHZ1O3NXZU/8x7cD0BDcGW8kapxMKTvwlqrNkHkA==}
 
+  idb-keyval@6.3.0:
+    resolution: {integrity: sha512-um+2dgAWmYsu615EXpWVwSmapJhON0G43t3Ka/EVaohzPQXSMqKEqeDK/oIW3Ow+BXaF2PvSc+oBTFp793A5Ow==}
+
   iron-webcrypto@1.2.2:
     resolution: {integrity: sha512-vZ/7btuGd6tR4dqG3jofweqKdhv6MdTStoLGYlBDosMAOXjYYEMQnbqIcwWsE2ToWh2kZ9yTf8NpR/JWuaTqwA==}
 
@@ -2486,6 +2579,9 @@ packages:
   is-plain-obj@4.1.0:
     resolution: {integrity: sha512-+Pgi+vMuUNkJyExiMBt5IlFoMyKnr5zhJ4Uspz58WOhBF5QoIZkFyNHIbBAtHwzVAgk5RtndVNsDRN61/mmDqg==}
     engines: {node: '>=12'}
+
+  is-url@1.2.4:
+    resolution: {integrity: sha512-ITvGim8FhRiYe4IQ5uHSkj7pVaPDrCTkNd3yq3cV7iZAcJdHTUMPMEHcqSOy9xZ9qFenQCvi+2wjH9a1nXqHww==}
 
   jiti@2.7.0:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
@@ -2674,6 +2770,15 @@ packages:
   node-fetch-native@1.6.7:
     resolution: {integrity: sha512-g9yhqoedzIUm0nTnTqAQvueMPVOuIY16bqgAJJC8XOOubYFNwz6IER9qs0Gq2Xd0+CecCKFjtdDTMA4u4xG06Q==}
 
+  node-fetch@2.7.0:
+    resolution: {integrity: sha512-c4FRfUm/dbcWZ7U+1Wq0AwCyFL+3nt2bEw05wfxSz+DWpWsitgmSgYmy2dQdWyKC1694ELPqMs/YzUSNozLt8A==}
+    engines: {node: 4.x || >=6.0.0}
+    peerDependencies:
+      encoding: ^0.1.0
+    peerDependenciesMeta:
+      encoding:
+        optional: true
+
   node-html-better-parser@1.5.9:
     resolution: {integrity: sha512-z1I5UINMezJXYL9cH3h0a9KBth2G978gSLlfkpQ+CQzzVHVQy9gpARgm9eDsz1O4gn1HtgUqjdAIYxKFZm6uHQ==}
 
@@ -2712,6 +2817,10 @@ packages:
 
   onnxruntime-web@1.31.1:
     resolution: {integrity: sha512-5GeH+bWQ+HxM10z7erGlsWqryrwMbSvm/1tkIsKTT48g0fI19VXVVC435t4t7VsPdSQeS7NmuZPXrQ73k82URw==}
+
+  opencollective-postinstall@2.0.3:
+    resolution: {integrity: sha512-8AV/sCtuzUeTo8gQK5qDZzARrulB3egtLzFgteqB2tcT4Mw7B8Kt7JcDHmltjz6FOAHsvTevk70gZEbhM4ZS9Q==}
+    hasBin: true
 
   p-limit@7.3.3:
     resolution: {integrity: sha512-SKgVvDU5TNIxQ4r30U75BNLC6a+6GOEjngrk/ysM5+Zu3oJuk1SC5ApzIzY/7PjCEjoVPMWJ0zho/4QUiEB7TQ==}
@@ -2806,6 +2915,9 @@ packages:
   readdirp@5.1.1:
     resolution: {integrity: sha512-Kko+Y5XQ6fM+Ce3dq3m9YGxnacYZYl9cA1wZjaF3Vbry2L3i1qVg8+CAgNPsXRArPMUMCaOR7oa9Nqntc43JKA==}
     engines: {node: '>= 20.19.0'}
+
+  regenerator-runtime@0.13.11:
+    resolution: {integrity: sha512-kY1AZVr2Ra+t+piVaJ4gxaFaReZVH40AKNo7UCX6W+dEwBo/2oZJzqfuN1qLq1oL45o56cPaTXELwrTh8Fpggg==}
 
   regex-recursion@6.0.2:
     resolution: {integrity: sha512-0YCaSCq2VRIebiaUviZNs0cBz1kg5kVS2UKUfNIx8YVs1cN3AV7NTctO5FOKBA+UT2BPJIWZauYHPqJODG50cg==}
@@ -2932,6 +3044,12 @@ packages:
     resolution: {integrity: sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA==}
     engines: {node: '>=6'}
 
+  tesseract.js-core@6.1.2:
+    resolution: {integrity: sha512-pv4GjmramjdObhDyR1q85Td8X60Puu/lGQn7Kw2id05LLgHhAcWgnz6xSdMCSxBMWjQDmMyDXPTC2aqADdpiow==}
+
+  tesseract.js@6.0.1:
+    resolution: {integrity: sha512-/sPvMvrCtgxnNRCjbTYbr7BRu0yfWDsMZQ2a/T5aN/L1t8wUQN6tTWv6p6FwzpoEBA0jrN2UD2SX4QQFRdoDbA==}
+
   tiny-inflate@1.0.3:
     resolution: {integrity: sha512-pkY1fj1cKHb2seWDy0B16HeWyczlJA9/WW3u3c4z/NiWDsO3DOU5D7nhTLE9CF0yXv/QZFY7sEJmj24dK+Rrqw==}
 
@@ -2967,6 +3085,9 @@ packages:
   tinyspy@4.0.6:
     resolution: {integrity: sha512-u8KszXvGfU68hVcZpRHKG28T0krMuv2G5nDhiHaMLen/gIuFEgIJhaJuO69qjnXg5paSrbPMFfx3brNuN8eVSg==}
     engines: {node: '>=14.0.0'}
+
+  tr46@0.0.3:
+    resolution: {integrity: sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw==}
 
   trim-lines@3.0.1:
     resolution: {integrity: sha512-kRj8B+YHZCc9kQYdWfJB2/oUl9rA99qbowYYBtr4ui4mZyAQ2JpvVBd/6U2YloATfqBhBTSMhTpgBHtU0Mf3Rg==}
@@ -3237,6 +3358,15 @@ packages:
       jsdom:
         optional: true
 
+  wasm-feature-detect@1.10.1:
+    resolution: {integrity: sha512-+wz9+WpMKgQ7H1tm41nJbFwAvwX4DqY0jNY8Blw5Qe6hHg1yhCJ+AqU0R4lgX7p3pyo8irYIl1+mMNoBwSj2Zg==}
+
+  webidl-conversions@3.0.1:
+    resolution: {integrity: sha512-2JAn3z8AR6rjK8Sm8orRC0h/bcl/DqL7tRPdGZ4I1CjdF+EaMLmYxBHyXuKL849eucPFhvBoxMsflfOb8kxaeQ==}
+
+  whatwg-url@5.0.0:
+    resolution: {integrity: sha512-saE57nupxk6v3HY35+jzBwYa0rKSy0XR8JSxZPwgLr7ys0IBzhGviA1/TUGJLmSVqs8pb9AnvICXEuOHLprYTw==}
+
   why-is-node-running@2.3.0:
     resolution: {integrity: sha512-hUrmaWBdVDcxvYqnyh09zunKzROWjbZTiNy8dBEjkS7ehEDQibXJ7XvlmtbwuTclUiIyN+CyXQD4Vmko8fNm8w==}
     engines: {node: '>=8'}
@@ -3287,6 +3417,9 @@ packages:
 
   zimmerframe@1.1.5:
     resolution: {integrity: sha512-msJxIvYDYcoNL+PJsu+7qmpDWsYmAxTY+2TNYXXF0hzBzBk0BMecOqDOG/EckUoKCuKwObfbugIl8QpqHDXeFA==}
+
+  zlibjs@0.3.1:
+    resolution: {integrity: sha512-+J9RrgTKOmlxFSDHo0pI1xM6BLVUv+o0ZT9ANtCxGkjIVCCUdx9alUF8Gm+dGLKbkkkidWIHFDZHDMpfITt4+w==}
 
   zod@4.6.6:
     resolution: {integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==}
@@ -4582,7 +4715,7 @@ snapshots:
 
   assertion-error@2.0.1: {}
 
-  astro@7.5.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1):
+  astro@7.5.4(@types/node@26.6.12)(esbuild@0.28.2)(idb-keyval@6.3.0)(jiti@2.7.0)(yaml@2.9.1):
     dependencies:
       '@astrojs/compiler-rs': 0.6.0
       '@astrojs/internal-helpers': 0.14.1
@@ -4630,7 +4763,7 @@ snapshots:
       tinyps: 0.5.2
       ultrahtml: 1.7.0
       unifont: 1.1.0
-      unstorage: 1.17.6
+      unstorage: 1.17.6(idb-keyval@6.3.0)
       verkit: 0.5.0
       vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
       vitefu: 1.1.4(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -4681,6 +4814,8 @@ snapshots:
   bail@2.0.2: {}
 
   baseline-browser-mapping@2.11.46: {}
+
+  bmp-js@0.1.0: {}
 
   boolbase@1.0.0: {}
 
@@ -4967,11 +5102,15 @@ snapshots:
 
   http-cache-semantics@4.3.0: {}
 
+  idb-keyval@6.3.0: {}
+
   iron-webcrypto@1.2.2: {}
 
   is-docker@4.0.0: {}
 
   is-plain-obj@4.1.0: {}
+
+  is-url@1.2.4: {}
 
   jiti@2.7.0: {}
 
@@ -5130,6 +5269,10 @@ snapshots:
 
   node-fetch-native@1.6.7: {}
 
+  node-fetch@2.7.0:
+    dependencies:
+      whatwg-url: 5.0.0
+
   node-html-better-parser@1.5.9:
     dependencies:
       html-entities: 2.6.3
@@ -5175,6 +5318,8 @@ snapshots:
       onnxruntime-common: 1.31.1
       platform: 1.3.6
       protobufjs: 7.6.6
+
+  opencollective-postinstall@2.0.3: {}
 
   p-limit@7.3.3:
     dependencies:
@@ -5249,6 +5394,8 @@ snapshots:
   radix3@1.1.2: {}
 
   readdirp@5.1.1: {}
+
+  regenerator-runtime@0.13.11: {}
 
   regex-recursion@6.0.2:
     dependencies:
@@ -5494,6 +5641,22 @@ snapshots:
 
   tapable@2.3.6: {}
 
+  tesseract.js-core@6.1.2: {}
+
+  tesseract.js@6.0.1:
+    dependencies:
+      bmp-js: 0.1.0
+      idb-keyval: 6.3.0
+      is-url: 1.2.4
+      node-fetch: 2.7.0
+      opencollective-postinstall: 2.0.3
+      regenerator-runtime: 0.13.11
+      tesseract.js-core: 6.1.2
+      wasm-feature-detect: 1.10.1
+      zlibjs: 0.3.1
+    transitivePeerDependencies:
+      - encoding
+
   tiny-inflate@1.0.3: {}
 
   tinybench@2.9.0: {}
@@ -5516,6 +5679,8 @@ snapshots:
   tinyrainbow@2.0.0: {}
 
   tinyspy@4.0.6: {}
+
+  tr46@0.0.3: {}
 
   trim-lines@3.0.1: {}
 
@@ -5589,7 +5754,7 @@ snapshots:
       unist-util-is: 6.0.1
       unist-util-visit-parents: 6.1.0
 
-  unstorage@1.17.6:
+  unstorage@1.17.6(idb-keyval@6.3.0):
     dependencies:
       anymatch: 3.1.3
       chokidar: 5.0.0
@@ -5599,6 +5764,8 @@ snapshots:
       node-fetch-native: 1.6.7
       ofetch: 1.5.1
       ufo: 1.6.4
+    optionalDependencies:
+      idb-keyval: 6.3.0
 
   update-browserslist-db@1.4.1(browserslist@4.30.0):
     dependencies:
@@ -5724,6 +5891,15 @@ snapshots:
       - tsx
       - yaml
 
+  wasm-feature-detect@1.10.1: {}
+
+  webidl-conversions@3.0.1: {}
+
+  whatwg-url@5.0.0:
+    dependencies:
+      tr46: 0.0.3
+      webidl-conversions: 3.0.1
+
   why-is-node-running@2.3.0:
     dependencies:
       siginfo: 2.0.0
@@ -5785,6 +5961,8 @@ snapshots:
       youch-core: 0.3.3
 
   zimmerframe@1.1.5: {}
+
+  zlibjs@0.3.1: {}
 
   zod@4.6.6: {}
 

@@ -111,7 +111,10 @@ export interface ToolManifest {
     | 'redact'
     | 'markdown'
     | 'compare'
-    | 'repair';
+    | 'repair'
+    | 'scan'
+    | 'forms'
+    | 'ocr';
   engines: EngineAsset[];
   chainTargets: string[];
   defaultConfig?: Record<string, unknown>;

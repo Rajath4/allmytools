@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'apps/web/public');
@@ -19,13 +20,22 @@ function sha256File(filePath) {
 }
 
 function findPackageDir(pkgName) {
-  const candidate = path.join(ROOT, 'apps/web/node_modules', pkgName);
-  if (fs.existsSync(candidate)) {
-    return fs.realpathSync(candidate);
+  const candidates = [
+    path.join(ROOT, 'apps/web/node_modules', pkgName),
+    path.join(ROOT, 'node_modules', pkgName),
+    path.join(ROOT, 'tools/ocr-pdf/node_modules', pkgName),
+  ];
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) return fs.realpathSync(candidate);
   }
-  const rootCandidate = path.join(ROOT, 'node_modules', pkgName);
-  if (fs.existsSync(rootCandidate)) {
-    return fs.realpathSync(rootCandidate);
+  const pnpmDir = path.join(ROOT, 'node_modules/.pnpm');
+  if (fs.existsSync(pnpmDir)) {
+    const prefix = `${pkgName.replace('/', '+')}@`;
+    for (const entry of fs.readdirSync(pnpmDir)) {
+      if (!entry.startsWith(prefix) && entry !== pkgName) continue;
+      const nested = path.join(pnpmDir, entry, 'node_modules', pkgName);
+      if (fs.existsSync(nested)) return fs.realpathSync(nested);
+    }
   }
   throw new Error(`Could not locate package: ${pkgName}`);
 }
@@ -111,6 +121,113 @@ checksums['qpdf-core-js'] = {
   sizeBytes: fs.statSync(path.join(WASM_OUT, 'qpdf-core.js')).size,
   license: 'Apache-2.0',
 };
+
+// 4. Copy Tesseract.js worker/core and self-host language packs (zero third-party OCR CDN)
+const tessOut = path.join(WASM_OUT, 'tesseract');
+ensureDir(tessOut);
+try {
+  const tessDir = findPackageDir('tesseract.js');
+  const tessCoreDir = (() => {
+    try {
+      return findPackageDir('tesseract.js-core');
+    } catch {
+      return path.join(tessDir, '..', 'tesseract.js-core');
+    }
+  })();
+  const tessFiles = [
+    [path.join(tessDir, 'dist', 'worker.min.js'), 'worker.min.js'],
+    [path.join(tessCoreDir, 'tesseract-core-simd-lstm.wasm.js'), 'tesseract-core-simd-lstm.wasm.js'],
+    [path.join(tessCoreDir, 'tesseract-core-simd-lstm.wasm'), 'tesseract-core-simd-lstm.wasm'],
+    [path.join(tessCoreDir, 'tesseract-core-lstm.wasm.js'), 'tesseract-core-lstm.wasm.js'],
+    [path.join(tessCoreDir, 'tesseract-core-lstm.wasm'), 'tesseract-core-lstm.wasm'],
+  ];
+  for (const [src, name] of tessFiles) {
+    if (fs.existsSync(src)) fs.copyFileSync(src, path.join(tessOut, name));
+  }
+} catch (err) {
+  console.warn(`[copy-runtime-assets] Tesseract runtime copy skipped: ${err.message}`);
+}
+
+const tessLangs = ['eng', 'spa', 'deu', 'fra', 'por', 'hin', 'jpn'];
+for (const lang of tessLangs) {
+  const destGz = path.join(tessOut, `${lang}.traineddata.gz`);
+  if (fs.existsSync(destGz)) continue;
+  const urls = [
+    `https://cdn.jsdelivr.net/npm/@tesseract.js-data/${lang}/4.0.0_best_int/${lang}.traineddata.gz`,
+    `https://github.com/tesseract-ocr/tessdata_fast/raw/main/${lang}.traineddata`,
+  ];
+  let saved = false;
+  for (const url of urls) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const buf = Buffer.from(await res.arrayBuffer());
+      fs.writeFileSync(destGz, url.endsWith('.gz') ? buf : zlib.gzipSync(buf, { level: 9 }));
+      saved = true;
+      break;
+    } catch {
+      // try next mirror
+    }
+  }
+  if (!saved) console.warn(`[copy-runtime-assets] Could not fetch Tesseract language pack: ${lang}`);
+}
+
+const tessWorker = path.join(tessOut, 'worker.min.js');
+if (fs.existsSync(tessWorker)) {
+  checksums['tesseract-worker'] = {
+    name: 'worker.min.js',
+    url: '/wasm/tesseract/worker.min.js',
+    sha256: sha256File(tessWorker),
+    sizeBytes: fs.statSync(tessWorker).size,
+    license: 'Apache-2.0',
+  };
+}
+const tessCore = path.join(tessOut, 'tesseract-core-simd-lstm.wasm');
+if (fs.existsSync(tessCore)) {
+  checksums['tesseract-core-simd-lstm'] = {
+    name: 'tesseract-core-simd-lstm.wasm',
+    url: '/wasm/tesseract/tesseract-core-simd-lstm.wasm',
+    sha256: sha256File(tessCore),
+    sizeBytes: fs.statSync(tessCore).size,
+    license: 'Apache-2.0',
+  };
+}
+
+const fontsOut = path.join(WASM_OUT, 'fonts');
+ensureDir(fontsOut);
+const fontDownloads = [
+  {
+    dest: 'NotoSansDevanagari-Regular.ttf',
+    urls: [
+      'https://github.com/notofonts/devanagari/raw/main/fonts/NotoSansDevanagari/full/ttf/NotoSansDevanagari-Regular.ttf',
+      'https://github.com/googlefonts/noto-fonts/raw/main/hinted/ttf/NotoSansDevanagari/NotoSansDevanagari-Regular.ttf',
+    ],
+  },
+  {
+    dest: 'NotoSansJP-Regular.otf',
+    urls: [
+      'https://github.com/notofonts/noto-cjk/raw/main/Sans/SubsetOTF/JP/NotoSansJP-Regular.otf',
+      'https://github.com/notofonts/noto-cjk/raw/main/Sans/OTF/Japanese/NotoSansCJKjp-Regular.otf',
+    ],
+  },
+];
+for (const font of fontDownloads) {
+  const dest = path.join(fontsOut, font.dest);
+  if (fs.existsSync(dest) && fs.statSync(dest).size > 10_000) continue;
+  let saved = false;
+  for (const url of font.urls) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      fs.writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
+      saved = true;
+      break;
+    } catch {
+      // try next mirror
+    }
+  }
+  if (!saved) console.warn(`[copy-runtime-assets] Could not fetch OCR font: ${font.dest}`);
+}
 
 // Write generated TypeScript checksum module
 const lines = [

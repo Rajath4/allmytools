@@ -26,6 +26,8 @@ const SINGLE_PDF_DESTS = [
   { slug: 'unlock-pdf', label: 'Unlock PDF' },
   { slug: 'pdf-to-jpg', label: 'PDF to Image' },
   { slug: 'pdf-to-markdown', label: 'PDF to Markdown' },
+  { slug: 'ocr-pdf', label: 'OCR PDF' },
+  { slug: 'pdf-forms', label: 'PDF Forms' },
   { slug: 'repair-pdf', label: 'Repair / Flatten' },
 ];
 

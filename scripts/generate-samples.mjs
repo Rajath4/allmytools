@@ -410,5 +410,143 @@ async function generateSamplePdfs() {
   }
 }
 
+async function generateScanFormSamples() {
+  // 1. Realistic slightly shadowed desk photo of a colored-header document (for Scan to PDF)
+  const pageW = 1400;
+  const pageH = 1860;
+  const pageCanvas = createCanvas(pageW, pageH);
+  const pctx = pageCanvas.getContext('2d');
+  // Warm walnut desk backdrop
+  pctx.fillStyle = '#3b332b';
+  pctx.fillRect(0, 0, pageW, pageH);
+  // Subtle lighting gradient across desk + page
+  pctx.save();
+  pctx.beginPath();
+  pctx.moveTo(135, 130);
+  pctx.lineTo(1285, 105);
+  pctx.lineTo(1310, 1745);
+  pctx.lineTo(105, 1720);
+  pctx.closePath();
+  const paperGrad = pctx.createLinearGradient(110, 110, 1300, 1740);
+  paperGrad.addColorStop(0, '#faf8f2');
+  paperGrad.addColorStop(0.7, '#f1ede4');
+  paperGrad.addColorStop(1, '#ded7c8');
+  pctx.fillStyle = paperGrad;
+  pctx.fill();
+  pctx.clip();
+
+  // Accent header strip + colored stamp to showcase Magic Color preservation
+  pctx.fillStyle = '#c83e14';
+  pctx.fillRect(180, 210, 1020, 12);
+  pctx.fillStyle = '#181816';
+  pctx.font = 'bold 54px sans-serif';
+  pctx.fillText('SCAN SAMPLE PAGE', 180, 305);
+  pctx.fillStyle = '#474742';
+  pctx.font = '28px sans-serif';
+  pctx.fillText('Invoice #INV-2026-0418   |   Date: 2026-09-14', 180, 370);
+  pctx.fillStyle = '#181816';
+  pctx.font = '32px sans-serif';
+  pctx.fillText('Local camera and photo scans convert to PDF.', 180, 460);
+  pctx.fillText('Invoice total 128.40 USD', 180, 525);
+  pctx.fillText('No cloud relay. Zero uploads.', 180, 590);
+  pctx.fillText('Contact: billing@example.com', 180, 655);
+  // Blue signature accent
+  pctx.strokeStyle = '#1d4ed8';
+  pctx.lineWidth = 5;
+  pctx.beginPath();
+  pctx.moveTo(190, 820);
+  pctx.bezierCurveTo(260, 745, 340, 870, 430, 795);
+  pctx.bezierCurveTo(490, 755, 540, 835, 620, 790);
+  pctx.stroke();
+  pctx.restore();
+  const scanPhotoJpeg = pageCanvas.toBuffer('image/jpeg', { quality: 0.9 });
+  fs.writeFileSync(path.join(SAMPLES_DIR, 'sample-document-page.jpg'), scanPhotoJpeg);
+
+  // 2. Clean 2-page scanned PDF for OCR PDF testing (high-DPI crisp scanned text)
+  const makeOcrPage = (title, lines) => {
+    const c = createCanvas(1240, 1754);
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#f8f7f3';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = '#141413';
+    ctx.font = 'bold 52px sans-serif';
+    ctx.fillText(title, 96, 170);
+    ctx.fillStyle = '#c83e14';
+    ctx.fillRect(96, 200, 1048, 5);
+    ctx.fillStyle = '#1a1a18';
+    ctx.font = '32px sans-serif';
+    lines.forEach((line, idx) => {
+      ctx.fillText(line, 96, 290 + idx * 64);
+    });
+    return c.toBuffer('image/jpeg', { quality: 0.9 });
+  };
+  const ocrPage1 = makeOcrPage('SCAN SAMPLE PAGE', [
+    'Invoice Reference: INV-2026-0418',
+    'Local camera and photo scans convert to searchable PDF.',
+    'Invoice total 128.40 USD',
+    'Payment terms: Net 30 days via wire transfer.',
+    'No cloud relay. Zero uploads.',
+  ]);
+  const ocrPage2 = makeOcrPage('APPENDIX SUMMARY', [
+    'Page two demonstrates multi-page browser OCR.',
+    'Each word receives an invisible aligned text layer.',
+    'Search and copy text directly in any PDF viewer.',
+  ]);
+  const scanDoc = await PDFDocument.create();
+  for (const jpg of [ocrPage1, ocrPage2]) {
+    const img = await scanDoc.embedJpg(jpg);
+    const p = scanDoc.addPage([595.28, 841.89]);
+    p.drawImage(img, { x: 0, y: 0, width: 595.28, height: 841.89 });
+  }
+  fs.writeFileSync(path.join(SAMPLES_DIR, 'sample-scanned.pdf'), await scanDoc.save());
+
+  // 3. Rich interactive AcroForm sample showcasing text, dropdown, radio, checkbox & multiline
+  const formDoc = await PDFDocument.create();
+  const formPage = formDoc.addPage([595.28, 841.89]);
+  const formFont = await formDoc.embedFont(StandardFonts.Helvetica);
+  const formBold = await formDoc.embedFont(StandardFonts.HelveticaBold);
+  formPage.drawText('Vendor Onboarding & Intake Form', { x: 56, y: 775, size: 20, font: formBold, color: rgb(0.08, 0.08, 0.07) });
+  formPage.drawText('Complete all fields below and return a signed or flattened PDF copy.', { x: 56, y: 752, size: 10, font: formFont, color: rgb(0.35, 0.35, 0.32) });
+
+  formPage.drawText('Full Name *', { x: 56, y: 706, size: 11, font: formBold });
+  formPage.drawText('Work Email *', { x: 56, y: 660, size: 11, font: formBold });
+  formPage.drawText('Department', { x: 56, y: 614, size: 11, font: formBold });
+  formPage.drawText('Service Tier', { x: 56, y: 564, size: 11, font: formBold });
+  formPage.drawText('Standard', { x: 186, y: 564, size: 10.5, font: formFont });
+  formPage.drawText('Enterprise', { x: 294, y: 564, size: 10.5, font: formFont });
+  formPage.drawText('Notes / Special Instructions', { x: 56, y: 516, size: 11, font: formBold });
+  formPage.drawText('I confirm the details above are accurate', { x: 84, y: 398, size: 11, font: formFont });
+
+  const form = formDoc.getForm();
+  const nameField = form.createTextField('full_name');
+  nameField.enableRequired();
+  nameField.addToPage(formPage, { x: 162, y: 698, width: 340, height: 24, font: formFont, borderColor: rgb(0.6, 0.6, 0.58), backgroundColor: rgb(0.98, 0.98, 0.97) });
+
+  const emailField = form.createTextField('email');
+  emailField.enableRequired();
+  emailField.addToPage(formPage, { x: 162, y: 652, width: 340, height: 24, font: formFont, borderColor: rgb(0.6, 0.6, 0.58), backgroundColor: rgb(0.98, 0.98, 0.97) });
+
+  const deptField = form.createDropdown('department');
+  deptField.addOptions(['Engineering', 'Design', 'Operations', 'Legal', 'Finance']);
+  deptField.select('Engineering');
+  deptField.addToPage(formPage, { x: 162, y: 606, width: 220, height: 24, font: formFont, borderColor: rgb(0.6, 0.6, 0.58), backgroundColor: rgb(0.98, 0.98, 0.97) });
+
+  const tierField = form.createRadioGroup('service_tier');
+  tierField.addOptionToPage('Standard', formPage, { x: 162, y: 560, width: 16, height: 16, borderColor: rgb(0.4, 0.4, 0.38) });
+  tierField.addOptionToPage('Enterprise', formPage, { x: 270, y: 560, width: 16, height: 16, borderColor: rgb(0.4, 0.4, 0.38) });
+  tierField.select('Enterprise');
+
+  const notesField = form.createTextField('notes');
+  notesField.enableMultiline();
+  notesField.addToPage(formPage, { x: 56, y: 432, width: 446, height: 74, font: formFont, borderColor: rgb(0.6, 0.6, 0.58), backgroundColor: rgb(0.98, 0.98, 0.97) });
+
+  const subscribe = form.createCheckBox('subscribe');
+  subscribe.addToPage(formPage, { x: 56, y: 394, width: 18, height: 18, borderColor: rgb(0.4, 0.4, 0.38), backgroundColor: rgb(0.98, 0.98, 0.97) });
+  fs.writeFileSync(path.join(SAMPLES_DIR, 'sample-form.pdf'), await formDoc.save());
+
+  console.log('[generate-samples] Wrote sample-document-page.jpg, sample-scanned.pdf, sample-form.pdf');
+}
+
 generateSamplePortrait();
 await generateSamplePdfs();
+await generateScanFormSamples();

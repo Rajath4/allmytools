@@ -24,6 +24,9 @@ const LOADERS: Record<string, () => Promise<{ default: ComponentType<{ initialCo
   'pdf-to-markdown': () => import('@allmytools/pdf-to-markdown'),
   'pdf-compare': () => import('@allmytools/pdf-compare'),
   'pdf-repair': () => import('@allmytools/pdf-repair'),
+  'scan-to-pdf': () => import('@allmytools/scan-to-pdf'),
+  'pdf-forms': () => import('@allmytools/pdf-forms'),
+  'ocr-pdf': () => import('@allmytools/ocr-pdf'),
 };
 
 export default function ToolStudioRouter({ toolId, initialConfig }: ToolStudioRouterProps) {

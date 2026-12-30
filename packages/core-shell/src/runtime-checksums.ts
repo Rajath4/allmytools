@@ -47,5 +47,19 @@ export const RUNTIME_CHECKSUMS: Record<string, RuntimeAssetChecksum> = {
     "sha256": "59d28dd577657878bc2217ee76892eb02f8e806a75113ee72581baaab76475bb",
     "sizeBytes": 66848,
     "license": "Apache-2.0"
+  },
+  "tesseract-worker": {
+    "name": "worker.min.js",
+    "url": "/wasm/tesseract/worker.min.js",
+    "sha256": "38645599043239c0eb6db08a6504a92dcdc292200535f3e9339cd77c4443b842",
+    "sizeBytes": 111162,
+    "license": "Apache-2.0"
+  },
+  "tesseract-core-simd-lstm": {
+    "name": "tesseract-core-simd-lstm.wasm",
+    "url": "/wasm/tesseract/tesseract-core-simd-lstm.wasm",
+    "sha256": "187d76742dfc0d8929f0b49a619f145bb6370730776c7bd0d3e20c6b2098808d",
+    "sizeBytes": 2871377,
+    "license": "Apache-2.0"
   }
 };

@@ -6,6 +6,7 @@ import {
   PDFDropdown,
   PDFName,
   PDFNumber,
+  PDFOptionList,
   PDFRadioGroup,
   PDFRawStream,
   PDFTextField,
@@ -13,12 +14,24 @@ import {
 import { unzlibSync } from 'fflate';
 import { extractBookmarks } from './bookmark-remapper';
 
+export interface PdfFormWidgetRect {
+  pageIndex: number;
+  xPct: number;
+  yPct: number;
+  wPct: number;
+  hPct: number;
+  optionLabel?: string;
+}
+
 export interface PdfFormFieldInfo {
   name: string;
-  kind: 'text' | 'checkbox' | 'dropdown' | 'radio' | 'other';
+  kind: 'text' | 'checkbox' | 'dropdown' | 'radio' | 'list' | 'other';
   value: string | boolean;
   options?: string[];
   multiline?: boolean;
+  required?: boolean;
+  readOnly?: boolean;
+  widgets?: PdfFormWidgetRect[];
 }
 
 export interface PdfMetadataFields {
@@ -95,41 +108,148 @@ export async function inspectPdfDocument(bytes: Uint8Array): Promise<PdfDiagnost
 
   const bookmarksCount = extractBookmarks(doc).length;
 
+  // Map page references and annotation widget references for exact on-page form overlays
+  const pageIndexByRef = new Map<string, number>();
+  const annotPageByRef = new Map<string, number>();
+  pages.forEach((p, idx) => {
+    pageIndexByRef.set(p.ref.toString(), idx);
+    const annots = p.node.lookup(PDFName.of('Annots'));
+    if (annots instanceof PDFArray) {
+      for (let i = 0; i < annots.size(); i++) {
+        const ref = annots.get(i);
+        if (ref) annotPageByRef.set(ref.toString(), idx);
+      }
+    }
+  });
+
+  const extractWidgets = (
+    field: PDFTextField | PDFCheckBox | PDFDropdown | PDFRadioGroup | PDFOptionList,
+    options?: string[]
+  ): PdfFormWidgetRect[] => {
+    const out: PdfFormWidgetRect[] = [];
+    try {
+      const widgets = field.acroField.getWidgets();
+      widgets.forEach((w, idx) => {
+        const pRef = w.P()?.toString();
+        let pageIndex = pRef ? pageIndexByRef.get(pRef) : undefined;
+        if (pageIndex === undefined) {
+          const wRef = doc.context.getObjectRef(w.dict);
+          if (wRef) pageIndex = annotPageByRef.get(wRef.toString());
+        }
+        if (pageIndex === undefined) pageIndex = 0;
+        const page = pages[pageIndex];
+        if (!page) return;
+        const crop = page.getCropBox();
+        const rot = ((page.getRotation().angle % 360) + 360) % 360;
+        const rect = w.getRectangle();
+        const cx = crop.x || 0;
+        const cy = crop.y || 0;
+        const cw = Math.max(1, crop.width);
+        const ch = Math.max(1, crop.height);
+        const rx = rect.x - cx;
+        const ry = rect.y - cy;
+        let xPct: number;
+        let yPct: number;
+        let wPct: number;
+        let hPct: number;
+        if (rot === 90) {
+          xPct = (ry / ch) * 100;
+          yPct = (rx / cw) * 100;
+          wPct = (rect.height / ch) * 100;
+          hPct = (rect.width / cw) * 100;
+        } else if (rot === 180) {
+          xPct = ((cw - rx - rect.width) / cw) * 100;
+          yPct = (ry / ch) * 100;
+          wPct = (rect.width / cw) * 100;
+          hPct = (rect.height / ch) * 100;
+        } else if (rot === 270) {
+          xPct = ((ch - ry - rect.height) / ch) * 100;
+          yPct = ((cw - rx - rect.width) / cw) * 100;
+          wPct = (rect.height / ch) * 100;
+          hPct = (rect.width / cw) * 100;
+        } else {
+          xPct = (rx / cw) * 100;
+          yPct = ((ch - ry - rect.height) / ch) * 100;
+          wPct = (rect.width / cw) * 100;
+          hPct = (rect.height / ch) * 100;
+        }
+        out.push({
+          pageIndex,
+          xPct: Math.max(0, Math.min(99, xPct)),
+          yPct: Math.max(0, Math.min(99, yPct)),
+          wPct: Math.max(1, Math.min(100, wPct)),
+          hPct: Math.max(1, Math.min(100, hPct)),
+          optionLabel: options?.[idx],
+        });
+      });
+    } catch {
+      // ignore malformed widgets
+    }
+    return out;
+  };
+
   // Inspect AcroForm fields
   const formFields: PdfFormFieldInfo[] = [];
   try {
     const form = doc.getForm();
     for (const field of form.getFields()) {
       const name = field.getName();
+      const required = (() => { try { return field.isRequired(); } catch { return false; } })();
+      const readOnly = (() => { try { return field.isReadOnly(); } catch { return false; } })();
       if (field instanceof PDFTextField) {
         formFields.push({
           name,
           kind: 'text',
           value: field.getText() || '',
           multiline: field.isMultiline(),
+          required,
+          readOnly,
+          widgets: extractWidgets(field),
         });
       } else if (field instanceof PDFCheckBox) {
         formFields.push({
           name,
           kind: 'checkbox',
           value: field.isChecked(),
+          required,
+          readOnly,
+          widgets: extractWidgets(field),
         });
       } else if (field instanceof PDFDropdown) {
+        const opts = field.getOptions();
         formFields.push({
           name,
           kind: 'dropdown',
           value: field.getSelected()[0] || '',
-          options: field.getOptions(),
+          options: opts,
+          required,
+          readOnly,
+          widgets: extractWidgets(field),
+        });
+      } else if (field instanceof PDFOptionList) {
+        const opts = field.getOptions();
+        formFields.push({
+          name,
+          kind: 'list',
+          value: field.getSelected()[0] || '',
+          options: opts,
+          required,
+          readOnly,
+          widgets: extractWidgets(field),
         });
       } else if (field instanceof PDFRadioGroup) {
+        const opts = field.getOptions();
         formFields.push({
           name,
           kind: 'radio',
           value: field.getSelected() || '',
-          options: field.getOptions(),
+          options: opts,
+          required,
+          readOnly,
+          widgets: extractWidgets(field, opts),
         });
       } else {
-        formFields.push({ name, kind: 'other', value: '' });
+        formFields.push({ name, kind: 'other', value: '', required, readOnly });
       }
     }
   } catch {
@@ -318,11 +438,17 @@ export function applyFormFieldValues(
           if (val) field.check();
           else field.uncheck();
           updated++;
-        } else if (field instanceof PDFDropdown && typeof val === 'string' && val) {
-          field.select(val);
+        } else if (field instanceof PDFDropdown && typeof val === 'string') {
+          if (val) field.select(val);
+          else field.clear();
           updated++;
-        } else if (field instanceof PDFRadioGroup && typeof val === 'string' && val) {
-          field.select(val);
+        } else if (field instanceof PDFOptionList && typeof val === 'string') {
+          if (val) field.select(val);
+          else field.clear();
+          updated++;
+        } else if (field instanceof PDFRadioGroup && typeof val === 'string') {
+          if (val) field.select(val);
+          else field.clear();
           updated++;
         }
       } catch {

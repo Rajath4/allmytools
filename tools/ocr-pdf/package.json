@@ -1,0 +1,17 @@
+{
+  "name": "@allmytools/ocr-pdf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/Studio.tsx", "./manifest": "./manifest.ts", "./engine": "./src/ocr-engine.ts" },
+  "dependencies": {
+    "@allmytools/core-shell": "workspace:*",
+    "@allmytools/pdf-shared-engine": "workspace:*",
+    "@allmytools/storage-opfs": "workspace:*",
+    "@allmytools/ui-primitives": "workspace:*",
+    "@allmytools/worker-bridge": "workspace:*",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "tesseract.js": "^6.0.1"
+  },
+  "peerDependencies": { "preact": ">=10", "@preact/signals": ">=1" }
+}

@@ -29,7 +29,7 @@ Every Phase 2 tool plugs into `tools/<id>/` following `.agents/skills/add-new-to
 - **Developer Workbench** (`/json-formatter`, `/regex-tester`, `/jwt-decoder`, `/hash-generator`): Zero-dependency pure-TypeScript tools for JSON/YAML/CSV/SQL formatting, Base64, regex testing, JWT inspection, and Web Crypto hashing.
 
 ### 5. High-Value Hybrid / Server-Assisted Candidates (Only Where Server Logic Truly Adds Value)
-- **Pixel-Faithful Office ↔ PDF Suite** (`/word-to-pdf`, `/excel-to-pdf`, `/ppt-to-pdf`, `/pdf-to-word`): When native LibreOffice / headless layout engines deliver materially higher typography and table fidelity than browser-only parsers, execute in an isolated, ephemeral, zero-retention first-party server container (`executionMode: 'server'` or `'hybrid'`) with explicit pre-upload **Cloud-Assisted · Zero-Retention** disclosure.
+- **Pixel-Faithful Office ↔ PDF, HTML-to-PDF, and ISO PDF/A** are deferred. Browser reconstruction cannot match iLovePDF/Adobe/Smallpdf fidelity, and Cloudflare Workers Free cannot run LibreOffice or headless Chromium at $0 (Containers require Workers Paid; Browser Run is quota-capped and paid at scale). Do not ship weak local fallbacks for these catalog slots.
 - **Heavy Multi-GB AI & Media Pipelines** (e.g., 4K AI video/image upscaling or long-form transcription exceeding browser WebGPU VRAM): Keep fast local inference as the default (`executionMode: 'hybrid'`) and offer opt-in zero-retention cloud compute only when the user explicitly opts in for workloads beyond device limits.
 
 ### 6. Optional Desktop Pro Companion

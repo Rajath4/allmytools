@@ -18,15 +18,15 @@ import {
 } from '@allmytools/core-shell';
 
 describe('ToolRegistry & SEO Blueprint Compliance', () => {
-  it('ships exactly 52 canonical English routes (3 hubs + 17 tools + 30 presets + 2 trust)', () => {
+  it('ships exactly 55 canonical English routes (3 hubs + 20 tools + 30 presets + 2 trust)', () => {
     expect(HUB_DEFINITIONS).toHaveLength(3);
-    expect(TOOL_REGISTRY).toHaveLength(17);
+    expect(TOOL_REGISTRY).toHaveLength(20);
     expect(PRESET_DEFINITIONS).toHaveLength(30);
     expect(TRUST_PAGES).toHaveLength(2);
-    expect(getAllCanonicalEnglishRoutes()).toHaveLength(52);
+    expect(getAllCanonicalEnglishRoutes()).toHaveLength(55);
   });
 
-  it('ships 108 localized routes across 6 global markets', () => {
+  it('ships 126 localized routes across 6 global markets', () => {
     const langs = Object.keys(LOCALIZED_SLUGS);
     expect(langs).toEqual(['es', 'de', 'fr', 'pt', 'hi', 'ja']);
     let count = 0;
@@ -38,7 +38,7 @@ describe('ToolRegistry & SEO Blueprint Compliance', () => {
         count++;
       }
     }
-    expect(count).toBe(108);
+    expect(count).toBe(126);
     expect(getLocalizedToolPath('remove-background', 'es')).toBe('/es/quitar-fondo');
     expect(getLocalizedToolPath('remove-background', 'de')).toBe('/de/hintergrund-entfernen');
     expect(getLocalizedToolPath('remove-background', 'fr')).toBe('/fr/supprimer-fond');
@@ -136,7 +136,7 @@ describe('ToolRegistry & SEO Blueprint Compliance', () => {
 
   it('indexes all routes into Command Palette with zero orphan tools', () => {
     const index = buildCommandPaletteIndex();
-    expect(index.filter((i) => i.group === 'Tools')).toHaveLength(17);
+    expect(index.filter((i) => i.group === 'Tools')).toHaveLength(20);
     expect(index.filter((i) => i.group === 'Presets')).toHaveLength(30);
     expect(index.filter((i) => i.group === 'Hubs')).toHaveLength(3);
     expect(index.filter((i) => i.group === 'Trust')).toHaveLength(2);

@@ -9,6 +9,8 @@ apps/web/public/ort/*.wasm
 apps/web/public/ort/*.mjs
 apps/web/public/wasm/*.wasm
 apps/web/public/wasm/pdf.worker.mjs
+apps/web/public/wasm/tesseract/
+apps/web/public/wasm/fonts/
 playwright-report/
 test-results/
 coverage/

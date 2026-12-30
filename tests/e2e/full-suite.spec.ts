@@ -168,7 +168,7 @@ test.describe('allmytools.app — Full End-to-End Enterprise Suite & Visual Capt
 
     // 1. /pdf-tools Hub Light & Dark visual capture
     await page.goto('/pdf-tools', { waitUntil: 'networkidle' });
-    await expect(page.locator('h1')).toContainText('16 Local Tools');
+    await expect(page.locator('h1')).toContainText('Local Tools');
     await expect(page.locator('body')).toContainText('Sign PDF');
     await expect(page.locator('body')).toContainText('Redact PDF');
     await expect(page.locator('body')).toContainText('Compare PDF');
@@ -270,6 +270,93 @@ test.describe('allmytools.app — Full End-to-End Enterprise Suite & Visual Capt
     await page.goto('/pdf-tools', { waitUntil: 'networkidle' });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
     await page.screenshot({ path: path.join(SHOTS_DIR, '14-mobile-390-pdf-hub.png'), fullPage: true });
+  });
+
+  test('scan, forms, and OCR studios export real files & searchable text layers', async ({ page }) => {
+    test.setTimeout(240_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+
+    // 1. PDF Forms: on-page WYSIWYG fill + drag-to-place new field + export
+    await page.goto('/pdf-forms', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /Try Sample Form/i }).click();
+    await expect(page.getByTestId('pdf-forms-download-btn')).toBeVisible({ timeout: 25_000 });
+    const formStage = page.getByTestId('pdf-forms-stage');
+    // Verify WYSIWYG on-page interactive input renders over the PDF stage and fills cleanly
+    const onPageName = formStage.locator('input[aria-label="full_name"]');
+    await expect(onPageName).toBeVisible({ timeout: 10_000 });
+    await onPageName.fill('Ada Lovelace');
+    await page.screenshot({ path: path.join(SHOTS_DIR, '15-pdf-forms-fill.png') });
+
+    await page.getByRole('button', { name: /Add Fields/i }).click();
+    const formBox = await formStage.boundingBox();
+    expect(formBox).toBeTruthy();
+    await page.mouse.move(formBox!.x + 70, formBox!.y + 250);
+    await page.mouse.down();
+    await page.mouse.move(formBox!.x + 280, formBox!.y + 286, { steps: 8 });
+    await page.mouse.up();
+    await expect(page.locator('aside')).toContainText('full_name_1');
+    const [formDl] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByTestId('pdf-forms-download-btn').click(),
+    ]);
+    expect(formDl.suggestedFilename().toLowerCase()).toContain('.pdf');
+    const formSavedPath = await formDl.path();
+    expect(formSavedPath && fs.statSync(formSavedPath).size).toBeGreaterThan(2000);
+
+    // 2. OCR PDF: multi-page recognition + visual word overlay + prove exported PDF is truly searchable
+    await page.goto('/ocr-pdf', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /Try Sample Scan/i }).click();
+    await expect(page.getByTestId('ocr-pdf-download-btn')).toBeVisible({ timeout: 25_000 });
+    const [ocrDl] = await Promise.all([
+      page.waitForEvent('download', { timeout: 180_000 }),
+      page.getByTestId('ocr-pdf-download-btn').click(),
+    ]);
+    expect(ocrDl.suggestedFilename().toLowerCase()).toContain('.pdf');
+    await expect(page.locator('textarea')).toHaveValue(/SCAN SAMPLE PAGE/i, { timeout: 10_000 });
+    await expect(page.locator('textarea')).toHaveValue(/APPENDIX SUMMARY/i, { timeout: 10_000 });
+    // Prove word-positioned boxes were extracted from Tesseract v6 blocks (not 0 words!)
+    await expect(page.getByRole('button', { name: /Word Boxes \(\d+\)/i })).toBeVisible({ timeout: 10_000 });
+    await page.screenshot({ path: path.join(SHOTS_DIR, '16-ocr-pdf-result.png') });
+
+    // Chain the OCR'd PDF straight into PDF-to-Markdown to prove the invisible PDF text layer is truly extractable!
+    await page.getByTestId('chain-to-pdf-to-markdown').click();
+    await page.waitForURL(/\/pdf-to-markdown\?handoff=/, { timeout: 25_000 });
+    await expect(page.locator('textarea')).toHaveValue(/SCAN SAMPLE PAGE|Invoice total/i, { timeout: 25_000 });
+
+    // 3. Scan to PDF: auto-crop + interactive 4-corner manual crop + Magic Color + export
+    await page.goto('/scan-to-pdf', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /Try Sample Scan/i }).click();
+    await expect(page.getByTestId('scan-to-pdf-download-btn')).toBeVisible({ timeout: 25_000 });
+    await expect(page.locator('body')).toContainText(/Auto-Cropped/i);
+    await page.getByTestId('scan-crop-btn-0').click();
+    await expect(page.getByTestId('scan-crop-editor')).toBeVisible({ timeout: 10_000 });
+    await page.screenshot({ path: path.join(SHOTS_DIR, '17-scan-to-pdf-crop.png') });
+    await page.getByTestId('scan-apply-crop-btn').click();
+    await expect(page.getByTestId('scan-crop-editor')).toBeHidden({ timeout: 10_000 });
+    const [scanDl] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByTestId('scan-to-pdf-download-btn').click(),
+    ]);
+    expect(scanDl.suggestedFilename()).toContain('.pdf');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: path.join(SHOTS_DIR, '18-scan-to-pdf-result.png') });
+
+    // Mobile 390px overflow check across the 3 new studios
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const [route, shot] of [
+      ['/scan-to-pdf', '19-mobile-390-scan.png'],
+      ['/pdf-forms', '20-mobile-390-forms.png'],
+      ['/ocr-pdf', '21-mobile-390-ocr.png'],
+    ]) {
+      await page.goto(route, { waitUntil: 'networkidle' });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+      await page.screenshot({ path: path.join(SHOTS_DIR, shot), fullPage: true });
+    }
+
+    for (const gone of ['/pdf-to-word', '/word-to-pdf', '/html-to-pdf', '/pdf-to-pdfa', '/pdf-to-excel']) {
+      const res = await page.goto(gone, { waitUntil: 'domcontentloaded' });
+      expect(res?.status()).toBe(404);
+    }
   });
 
   test('localized routes, hreflang tags & Mobile 390px zero-overflow audit', async ({ page }) => {

@@ -32,6 +32,9 @@ export const TOOL_LITE_LIST: ToolLiteMeta[] = [
   { id: 'pdf-to-markdown', slug: 'pdf-to-markdown', name: 'PDF to Markdown & Text', shortName: 'PDF to Markdown', icon: 'markdown', maxFileSizeMB: 250, mobileMaxFileSizeMB: 80, maxBatchCount: 1, chainTargets: [] },
   { id: 'pdf-compare', slug: 'compare-pdf', name: 'Compare PDF (Visual Diff)', shortName: 'Compare PDF', icon: 'compare', maxFileSizeMB: 250, mobileMaxFileSizeMB: 80, maxBatchCount: 2, chainTargets: [] },
   { id: 'pdf-repair', slug: 'repair-pdf', name: 'Repair, Flatten & Inspect PDF', shortName: 'Repair & Flatten', icon: 'repair', maxFileSizeMB: 250, mobileMaxFileSizeMB: 80, maxBatchCount: 1, chainTargets: ['compress-pdf', 'protect-pdf', 'merge-pdf'] },
+  { id: 'scan-to-pdf', slug: 'scan-to-pdf', name: 'Scan to PDF', shortName: 'Scan to PDF', icon: 'scan', maxFileSizeMB: 50, mobileMaxFileSizeMB: 25, maxBatchCount: 50, chainTargets: ['ocr-pdf', 'compress-pdf', 'jpg-to-pdf'] },
+  { id: 'pdf-forms', slug: 'pdf-forms', name: 'PDF Forms', shortName: 'PDF Forms', icon: 'forms', maxFileSizeMB: 250, mobileMaxFileSizeMB: 80, maxBatchCount: 1, chainTargets: ['sign-pdf', 'edit-pdf', 'protect-pdf'] },
+  { id: 'ocr-pdf', slug: 'ocr-pdf', name: 'OCR PDF', shortName: 'OCR PDF', icon: 'ocr', maxFileSizeMB: 120, mobileMaxFileSizeMB: 40, maxBatchCount: 1, chainTargets: ['pdf-to-markdown', 'compress-pdf', 'pdf-forms'] },
 ];
 
 export function getToolLiteById(id: string): ToolLiteMeta | undefined {

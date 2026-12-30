@@ -6,6 +6,7 @@ test.describe('Zero-Upload Cryptographic Egress & Strict CSP Verification', () =
   test('processes real image (ORMBG q8 ONNX) and real PDFs with 0 uploads, 0 3rd-party calls, and 0 CSP violations', async ({
     page,
   }) => {
+    test.setTimeout(240_000);
     const violations: string[] = [];
     const badRequests: string[] = [];
     const consoleErrors: string[] = [];
@@ -111,7 +112,24 @@ test.describe('Zero-Upload Cryptographic Egress & Strict CSP Verification', () =
 
     // 4b. Verify new flagship PDF studios also have 0 uploads, 0 3rd-party calls, 0 CSP violations
     await page.goto('/pdf-tools', { waitUntil: 'networkidle' });
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('16 Local Tools');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Local Tools');
+
+    await page.goto('/scan-to-pdf', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /Try Sample Scan/i }).click();
+    await expect(page.getByTestId('scan-to-pdf-download-btn')).toBeVisible({ timeout: 25_000 });
+
+    await page.goto('/pdf-forms', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /Try Sample Form/i }).click();
+    await expect(page.getByTestId('pdf-forms-download-btn')).toBeVisible({ timeout: 25_000 });
+
+    await page.goto('/ocr-pdf', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /Try Sample Scan/i }).click();
+    await expect(page.getByTestId('ocr-pdf-download-btn')).toBeVisible({ timeout: 25_000 });
+    const [ocrDownload] = await Promise.all([
+      page.waitForEvent('download', { timeout: 180_000 }),
+      page.getByTestId('ocr-pdf-download-btn').click(),
+    ]);
+    expect(ocrDownload.suggestedFilename().toLowerCase()).toContain('.pdf');
 
     await page.goto('/pdf-to-markdown', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: /Try Sample Report/i }).click();

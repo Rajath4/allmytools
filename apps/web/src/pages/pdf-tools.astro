@@ -41,6 +41,12 @@ const sections: Array<{ id: string; title: string; subtitle: string; toolIds: st
     toolIds: ['pdf-to-jpg', 'jpg-to-pdf', 'pdf-to-markdown'],
   },
   {
+    id: 'archive',
+    title: 'Scan, OCR & Forms',
+    subtitle: 'Camera capture with 4-corner perspective crop, word-aligned searchable OCR, and interactive AcroForm filling & design.',
+    toolIds: ['scan-to-pdf', 'ocr-pdf', 'pdf-forms'],
+  },
+  {
     id: 'security',
     title: 'Security & Encryption',
     subtitle: 'PDF 2.0 AES-256 (R=6) encryption, owner-lock removal, and batch password decryption strictly inside local RAM.',
@@ -77,7 +83,7 @@ const benchmarkRows = [
       <div>
         <h1 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-[34px] sm:leading-[1.12]">{hub.h1}</h1>
         <p class="mt-2 max-w-3xl text-sm text-ink-2">
-          16 local WebAssembly PDF studios. Files stay in the browser, with native output fidelity and no daily task caps.
+          Local PDF studios for organize, convert, OCR, forms, and encryption. Files stay in the browser with no daily task caps.
         </p>
       </div>
       <div class="flex flex-wrap gap-1.5 text-xs">
@@ -104,7 +110,7 @@ const benchmarkRows = [
       />
     </section>
 
-    <!-- Categorized 16-Tool Directory -->
+    <!-- Categorized PDF Tool Directory -->
     <div class="mt-12 space-y-10">
       {sections.map((sec) => {
         const list = sec.toolIds.map((id) => byId.get(id)).filter((t): t is ToolManifest => Boolean(t));

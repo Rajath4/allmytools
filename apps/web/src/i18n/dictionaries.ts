@@ -62,6 +62,9 @@ export const I18N_STRINGS: Record<LocaleCode, LocalizedStrings> = {
       'pdf-to-markdown': { name: 'PDF a Markdown y Texto', tagline: 'Extrae Markdown, TXT, HTML, JSON y tablas CSV', h1: 'Convertir PDF a Markdown y Texto — Local' },
       'pdf-compare': { name: 'Comparar PDF', tagline: 'Diferencias visuales por píxeles y texto lado a lado', h1: 'Comparar Dos Archivos PDF — Sin Subidas' },
       'pdf-repair': { name: 'Reparar y Aplanar PDF', tagline: 'Reparación QPDF, aplanado y editor de metadatos', h1: 'Reparar, Aplanar e Inspeccionar PDF — Local' },
+      'scan-to-pdf': { name: 'Escanear a PDF', tagline: 'Cámara y fotos a PDF multipágina', h1: 'Escanear documentos a PDF — Local' },
+      'pdf-forms': { name: 'Formularios PDF', tagline: 'Rellenar o crear campos interactivos', h1: 'Rellenar y Crear Formularios PDF' },
+      'ocr-pdf': { name: 'OCR PDF', tagline: 'PDF escaneado a texto buscable', h1: 'OCR PDF a texto seleccionable — Local' },
     },
   },
   de: {
@@ -95,6 +98,9 @@ export const I18N_STRINGS: Record<LocaleCode, LocalizedStrings> = {
       'pdf-to-markdown': { name: 'PDF in Markdown & Text', tagline: 'Markdown, TXT, HTML, JSON & CSV-Tabellen', h1: 'PDF in Markdown & Text umwandeln — Lokal' },
       'pdf-compare': { name: 'PDF vergleichen', tagline: 'Pixel-Overlay-Diff & Textvergleich nebeneinander', h1: 'PDF-Dateien vergleichen — Ohne Upload' },
       'pdf-repair': { name: 'PDF reparieren & reduzieren', tagline: 'QPDF-Reparatur, Formulare fixieren & Metadaten', h1: 'PDF reparieren, reduzieren & prüfen — Lokal' },
+      'scan-to-pdf': { name: 'Scan zu PDF', tagline: 'Kamera und Fotos als mehrseitiges PDF', h1: 'Dokumente zu PDF scannen — Lokal' },
+      'pdf-forms': { name: 'PDF-Formulare', tagline: 'Ausfüllen oder Felder erstellen', h1: 'PDF-Formulare ausfüllen und erstellen' },
+      'ocr-pdf': { name: 'PDF OCR', tagline: 'Scan-PDF in durchsuchbaren Text', h1: 'PDF OCR für durchsuchbaren Text — Lokal' },
     },
   },
   fr: {
@@ -128,6 +134,9 @@ export const I18N_STRINGS: Record<LocaleCode, LocalizedStrings> = {
       'pdf-to-markdown': { name: 'PDF en Markdown & Texte', tagline: 'Markdown, TXT, HTML, JSON et tableaux CSV', h1: 'Convertir un PDF en Markdown et Texte — Local' },
       'pdf-compare': { name: 'Comparer PDF', tagline: 'Diff visuel par pixels et comparaison de texte', h1: 'Comparer deux fichiers PDF — Sans envoi' },
       'pdf-repair': { name: 'Réparer & Aplatir PDF', tagline: 'Réparation QPDF, aplatissement et métadonnées', h1: 'Réparer, aplatir et inspecter un PDF — Local' },
+      'scan-to-pdf': { name: 'Scanner en PDF', tagline: 'Caméra et photos vers PDF multipage', h1: 'Scanner des documents en PDF — Local' },
+      'pdf-forms': { name: 'Formulaires PDF', tagline: 'Remplir ou créer des champs', h1: 'Remplir et créer des formulaires PDF' },
+      'ocr-pdf': { name: 'OCR PDF', tagline: 'PDF scanné vers texte sélectionnable', h1: 'OCR PDF vers texte sélectionnable — Local' },
     },
   },
   pt: {
@@ -161,6 +170,9 @@ export const I18N_STRINGS: Record<LocaleCode, LocalizedStrings> = {
       'pdf-to-markdown': { name: 'PDF para Markdown', tagline: 'Markdown, TXT, HTML, JSON e tabelas CSV', h1: 'Converter PDF para Markdown e Texto — Local' },
       'pdf-compare': { name: 'Comparar PDF', tagline: 'Diff visual por pixels e texto lado a lado', h1: 'Comparar Dois PDFs — Sem Upload' },
       'pdf-repair': { name: 'Reparar e Achatar PDF', tagline: 'Reparo QPDF, achatamento e editor de metadados', h1: 'Reparar, Achatar e Inspecionar PDF — Local' },
+      'scan-to-pdf': { name: 'Digitalizar para PDF', tagline: 'Câmera e fotos para PDF multipágina', h1: 'Digitalizar documentos para PDF — Local' },
+      'pdf-forms': { name: 'Formulários PDF', tagline: 'Preencher ou criar campos', h1: 'Preencher e Criar Formulários PDF' },
+      'ocr-pdf': { name: 'OCR PDF', tagline: 'PDF digitalizado para texto pesquisável', h1: 'OCR PDF para texto selecionável — Local' },
     },
   },
   hi: {
@@ -194,6 +206,9 @@ export const I18N_STRINGS: Record<LocaleCode, LocalizedStrings> = {
       'pdf-to-markdown': { name: 'PDF से Markdown / टेक्स्ट', tagline: 'Markdown, TXT, HTML, JSON और CSV टेबल', h1: 'PDF को Markdown और टेक्स्ट में बदलें' },
       'pdf-compare': { name: 'PDF तुलना (Compare)', tagline: 'पिक्सेल डिफ़ ओवरले और साइड-बाय-साइड टेक्स्ट', h1: 'दो PDF फाइलों की तुलना करें — लोकल' },
       'pdf-repair': { name: 'PDF रिपेयर और फ्लैटन', tagline: 'QPDF रिपेयर, फॉर्म फ्लैटन और मेटाडेटा', h1: 'PDF रिपेयर, फ्लैटन और जांचें — लोकल' },
+      'scan-to-pdf': { name: 'स्कैन से PDF', tagline: 'कैमरा और फ़ोटो से बहु-पृष्ठ PDF', h1: 'दस्तावेज़ स्कैन कर PDF बनाएं — लोकल' },
+      'pdf-forms': { name: 'PDF फ़ॉर्म', tagline: 'भरें या इंटरैक्टिव फ़ील्ड बनाएँ', h1: 'PDF फ़ॉर्म भरें और बनाएँ' },
+      'ocr-pdf': { name: 'OCR PDF', tagline: 'स्कैन PDF को खोज योग्य टेक्स्ट बनाएँ', h1: 'OCR PDF से चयन योग्य टेक्स्ट — लोकल' },
     },
   },
   ja: {
@@ -227,6 +242,9 @@ export const I18N_STRINGS: Record<LocaleCode, LocalizedStrings> = {
       'pdf-to-markdown': { name: 'PDF→Markdown/テキスト', tagline: 'AI向けMarkdown・TXT・HTML・JSON・CSV抽出', h1: 'PDFをMarkdown・テキストに変換 — ローカル' },
       'pdf-compare': { name: 'PDF 差分比較', tagline: 'ピクセル差分ヒートマップ＆テキスト比較', h1: '2つのPDFを比較・差分検出 — ローカル' },
       'pdf-repair': { name: 'PDF 修復・フラット化', tagline: 'QPDF構造修復・フォーム固定・メタデータ編集', h1: 'PDF修復・フラット化・解析 — ローカル' },
+      'scan-to-pdf': { name: 'スキャン to PDF', tagline: 'カメラと写真から複数ページPDF', h1: '書類をスキャンしてPDF化 — ローカル' },
+      'pdf-forms': { name: 'PDFフォーム', tagline: '入力またはフィールド作成', h1: 'PDFフォームの入力と作成' },
+      'ocr-pdf': { name: 'OCR PDF', tagline: 'スキャンPDFを検索可能な文字へ', h1: 'OCRでPDFを検索可能に — ローカル' },
     },
   },
 };

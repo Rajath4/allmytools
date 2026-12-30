@@ -25,9 +25,11 @@ const MIME = {
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
   '.ttf': 'font/ttf',
+  '.otf': 'font/otf',
   '.wasm': 'application/wasm',
   '.onnx': 'application/octet-stream',
   '.pdf': 'application/pdf',
+  '.csv': 'text/csv; charset=utf-8',
 };
 
 function parseHeadersFile(headersPath) {

@@ -117,6 +117,27 @@ const headersContent = `/*
 /convert-video*
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
+
+/scan-to-pdf*
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
+
+/es/escanear-a-pdf*
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
+
+/de/scan-zu-pdf*
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
+
+/fr/scanner-en-pdf*
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
+
+/pt/digitalizar-para-pdf*
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
+
+/hi/scan-to-pdf*
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
+
+/ja/scan-to-pdf*
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
 `;
 
 fs.writeFileSync(HEADERS_OUT, headersContent);

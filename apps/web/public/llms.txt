@@ -7,7 +7,7 @@ allmytools.app is a privacy-first utility platform. Every listed tool executes w
 ## Hubs
 
 - [Home](https://allmytools.app/): Universal dropzone plus the full tool catalog
-- [PDF Tools](https://allmytools.app/pdf-tools): 16 local PDF studios
+- [PDF Tools](https://allmytools.app/pdf-tools): 19 local PDF studios
 - [Image Tools](https://allmytools.app/image-tools): Background removal and image-to-PDF
 
 ## Core tools
@@ -29,6 +29,9 @@ allmytools.app is a privacy-first utility platform. Every listed tool executes w
 - [PDF to Markdown](https://allmytools.app/pdf-to-markdown)
 - [Compare PDF](https://allmytools.app/compare-pdf)
 - [Repair PDF](https://allmytools.app/repair-pdf)
+- [Scan to PDF](https://allmytools.app/scan-to-pdf)
+- [PDF Forms](https://allmytools.app/pdf-forms)
+- [OCR PDF](https://allmytools.app/ocr-pdf)
 
 ## High-intent presets
 

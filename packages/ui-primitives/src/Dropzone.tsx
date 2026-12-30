@@ -103,8 +103,11 @@ export function Dropzone({
       const res = await fetch(url);
       if (!res.ok) throw new Error(`Failed to load sample (${res.status})`);
       const blob = await res.blob();
-      const file = new File([blob], name || url.split('/').pop() || 'sample', {
-        type: blob.type || (url.endsWith('.pdf') ? 'application/pdf' : 'image/jpeg'),
+      const fileName = name || url.split('/').pop() || 'sample';
+      const lower = fileName.toLowerCase();
+      const fallbackType = lower.endsWith('.pdf') ? 'application/pdf' : 'image/jpeg';
+      const file = new File([blob], fileName, {
+        type: blob.type && blob.type !== 'application/octet-stream' ? blob.type : fallbackType,
       });
       onFiles([file]);
     } catch (err) {
