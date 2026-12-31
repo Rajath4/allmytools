@@ -236,6 +236,36 @@
       "name": "Favicon Oluşturucu",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Favicon Oluşturucu"
+    },
+    "image-watermark-collage": {
+      "name": "Resim Filigran ve Kolaj",
+      "tagline": "Toplu filigran, macOS ekran çerçevesi ve kolaj",
+      "h1": "Resim Filigran ve Kolaj"
+    },
+    "image-privacy-blur": {
+      "name": "Yüz Bulanıklaştır ve Sansür",
+      "tagline": "Kalıcı pikselleştirme, bulanıklaştırma ve EXIF silme",
+      "h1": "Yüz Bulanıklaştır ve Sansür"
+    },
+    "image-to-text": {
+      "name": "Resimden Metin OCR",
+      "tagline": "7 dilde çevrimdışı OCR, kelime kutuları ve fiş",
+      "h1": "Resimden Metin OCR"
+    },
+    "image-to-svg": {
+      "name": "Resimden SVG Vektör",
+      "tagline": "Bézier SVG vektörleştirici, sıkıştırıcı ve TSX",
+      "h1": "Resimden SVG Vektör"
+    },
+    "image-upscale": {
+      "name": "Resim Büyüt 2×/4×",
+      "tagline": "2×/4× süper çözünürlük, gürültü azaltma ve 300 DPI",
+      "h1": "Resim Büyüt 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Sihirli Silgi Fotoğraf",
+      "tagline": "Fotoğraftan nesne, yazı ve lekeleri HD silin",
+      "h1": "Sihirli Silgi Fotoğraf"
     }
   }
 }

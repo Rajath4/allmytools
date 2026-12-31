@@ -236,6 +236,36 @@
       "name": "Generator Favicona",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Generator Favicona"
+    },
+    "image-watermark-collage": {
+      "name": "Vodeni Žig i Kolaž",
+      "tagline": "Skupni vodeni žigovi, macOS okviri i kolaži",
+      "h1": "Vodeni Žig i Kolaž"
+    },
+    "image-privacy-blur": {
+      "name": "Zamuti Lica i Tablice",
+      "tagline": "Nepovratna pikselizacija, zamućenje i EXIF",
+      "h1": "Zamuti Lica i Tablice"
+    },
+    "image-to-text": {
+      "name": "Slika u Tekst OCR",
+      "tagline": "Izvanmrežni OCR 7 jezika, okviri riječi i računi",
+      "h1": "Slika u Tekst OCR"
+    },
+    "image-to-svg": {
+      "name": "Slika u SVG Vektor",
+      "tagline": "Bézier SVG vektorizacija, minifier i React TSX",
+      "h1": "Slika u SVG Vektor"
+    },
+    "image-upscale": {
+      "name": "Povećaj Sliku 2×/4×",
+      "tagline": "2×/4× super-rezolucija, uklanjanje šuma 300 DPI",
+      "h1": "Povećaj Sliku 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Čarobna Gumica Slika",
+      "tagline": "Uklonite objekte, tekst i mrlje u punom HD-u",
+      "h1": "Čarobna Gumica Slika"
     }
   }
 }

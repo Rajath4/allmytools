@@ -236,6 +236,36 @@
       "name": "Favicon & PWA Icon Generator",
       "tagline": "Multi-size favicon.ico (16/32/48), Apple 180px, maskable 512px & HTML",
       "h1": "Favicon & PWA App Icon Generator"
+    },
+    "image-watermark-collage": {
+      "name": "Watermark, Screenshot Frame & Collage",
+      "tagline": "Tiled text/logo watermarks, macOS screenshot beautifier & photo grids",
+      "h1": "Watermark, Frame & Stitch Images Locally"
+    },
+    "image-privacy-blur": {
+      "name": "Blur Faces, Plates & Censor Photo",
+      "tagline": "Irreversible pixelation, Gaussian blur, solid redact & auto EXIF wipe",
+      "h1": "Blur Faces, License Plates & Censor Photos"
+    },
+    "image-to-text": {
+      "name": "Image to Text (Local OCR)",
+      "tagline": "7-language offline Tesseract SIMD OCR, word boxes & receipt fields",
+      "h1": "Extract Text from Images Locally (OCR)"
+    },
+    "image-to-svg": {
+      "name": "Image to SVG Vectorizer & Optimizer",
+      "tagline": "Multi-color & B&W Bézier SVG tracer, SVG minifier & React TSX export",
+      "h1": "Convert Images to Clean SVG & React TSX"
+    },
+    "image-upscale": {
+      "name": "Upscale Image 2× / 4×",
+      "tagline": "Tiled 2×/4× super-resolution, JPEG denoise, edge clarity & 300 DPI",
+      "h1": "Upscale Images 2× & 4× Locally"
+    },
+    "magic-eraser": {
+      "name": "Magic Eraser (Object & Blemish Remover)",
+      "tagline": "Brush-erase objects, text, dust & wires via Telea FMM inpainting",
+      "h1": "Remove Objects, Text & Blemishes Locally"
     }
   }
 }

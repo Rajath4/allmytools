@@ -236,6 +236,36 @@
       "name": "ファビコン作成",
       "tagline": "マルチサイズ favicon.ico、Apple 180px、PWA アイコンを一括生成",
       "h1": "Favicon・PWA アイコン生成ツール"
+    },
+    "image-watermark-collage": {
+      "name": "画像透かし・枠・コラージュ",
+      "tagline": "一括透かし、macOSフレーム装飾、写真結合",
+      "h1": "画像透かし・枠・コラージュ"
+    },
+    "image-privacy-blur": {
+      "name": "顔ぼかし・モザイク処理",
+      "tagline": "不可逆モザイク、ぼかし、黒塗り＋EXIF削除",
+      "h1": "顔ぼかし・モザイク処理"
+    },
+    "image-to-text": {
+      "name": "画像文字起こし OCR",
+      "tagline": "7言語オフラインOCR、文字枠、レシート抽出",
+      "h1": "画像文字起こし OCR"
+    },
+    "image-to-svg": {
+      "name": "画像SVGベクター変換",
+      "tagline": "ベジェSVG変換、SVG軽量化、React TSX",
+      "h1": "画像SVGベクター変換"
+    },
+    "image-upscale": {
+      "name": "画像高画質拡大 2×/4×",
+      "tagline": "タイル2×/4×超解像、ノイズ除去、300 DPI",
+      "h1": "画像高画質拡大 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "写真マジック消しゴム",
+      "tagline": "不要物・文字・ホコリを原寸HDで自然消去",
+      "h1": "写真マジック消しゴム"
     }
   }
 }

@@ -236,6 +236,36 @@
       "name": "Faviconi generaator",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Faviconi generaator"
+    },
+    "image-watermark-collage": {
+      "name": "Vesimärk ja Kollaaž",
+      "tagline": "Hulgivesimärgid, macOS ekraaniraamid ja kollaažid",
+      "h1": "Vesimärk ja Kollaaž"
+    },
+    "image-privacy-blur": {
+      "name": "Ähmasta Näod ja Numbrid",
+      "tagline": "Pöördumatu pikseliseerimine, hägu ja EXIF puhastus",
+      "h1": "Ähmasta Näod ja Numbrid"
+    },
+    "image-to-text": {
+      "name": "Pilt Tekstiks OCR",
+      "tagline": "Võrguühenduseta OCR 7 keeles, sõnakastid ja tšekid",
+      "h1": "Pilt Tekstiks OCR"
+    },
+    "image-to-svg": {
+      "name": "Pilt SVG-vektoriks",
+      "tagline": "Bézier SVG-vektoriseerimine, optimeerija ja TSX",
+      "h1": "Pilt SVG-vektoriks"
+    },
+    "image-upscale": {
+      "name": "Suurenda Pilti 2×/4×",
+      "tagline": "2×/4× supereraldusvõime, müravähendus ja 300 DPI",
+      "h1": "Suurenda Pilti 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Maagiline Kustutaja Foto",
+      "tagline": "Eemalda objektid, tekst ja plekid täis-HD-s",
+      "h1": "Maagiline Kustutaja Foto"
     }
   }
 }

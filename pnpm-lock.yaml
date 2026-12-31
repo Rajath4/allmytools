@@ -44,15 +44,33 @@ importers:
       '@allmytools/image-exif':
         specifier: workspace:*
         version: link:../../tools/image-exif
+      '@allmytools/image-privacy-blur':
+        specifier: workspace:*
+        version: link:../../tools/image-privacy-blur
       '@allmytools/image-resize':
         specifier: workspace:*
         version: link:../../tools/image-resize
       '@allmytools/image-shared-engine':
         specifier: workspace:*
         version: link:../../tools/image-shared-engine
+      '@allmytools/image-to-svg':
+        specifier: workspace:*
+        version: link:../../tools/image-to-svg
+      '@allmytools/image-to-text':
+        specifier: workspace:*
+        version: link:../../tools/image-to-text
+      '@allmytools/image-upscale':
+        specifier: workspace:*
+        version: link:../../tools/image-upscale
+      '@allmytools/image-watermark-collage':
+        specifier: workspace:*
+        version: link:../../tools/image-watermark-collage
       '@allmytools/jpg-to-pdf':
         specifier: workspace:*
         version: link:../../tools/jpg-to-pdf
+      '@allmytools/magic-eraser':
+        specifier: workspace:*
+        version: link:../../tools/magic-eraser
       '@allmytools/ocr-pdf':
         specifier: workspace:*
         version: link:../../tools/ocr-pdf
@@ -318,6 +336,24 @@ importers:
         specifier: '>=10'
         version: 11.3.0(preact-render-to-string@6.8.4)
 
+  tools/image-privacy-blur:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/image-shared-engine':
+        specifier: workspace:*
+        version: link:../image-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.0.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
   tools/image-resize:
     dependencies:
       '@allmytools/core-shell':
@@ -351,6 +387,81 @@ importers:
         specifier: ^0.8.2
         version: 0.8.4
 
+  tools/image-to-svg:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/image-shared-engine':
+        specifier: workspace:*
+        version: link:../image-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.0.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/image-to-text:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.0.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
+      tesseract.js:
+        specifier: ^6.0.1
+        version: 6.0.1
+
+  tools/image-upscale:
+    dependencies:
+      '@allmytools/ai-runtime':
+        specifier: workspace:*
+        version: link:../../packages/ai-runtime
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/image-shared-engine':
+        specifier: workspace:*
+        version: link:../image-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.0.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/image-watermark-collage:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/image-shared-engine':
+        specifier: workspace:*
+        version: link:../image-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.0.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
   tools/jpg-to-pdf:
     dependencies:
       '@allmytools/core-shell':
@@ -373,6 +484,24 @@ importers:
         version: 2.12.0(preact@11.3.0)
       preact:
         specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/magic-eraser:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/image-shared-engine':
+        specifier: workspace:*
+        version: link:../image-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.0.0
         version: 11.3.0(preact-render-to-string@6.8.4)
 
   tools/ocr-pdf:

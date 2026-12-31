@@ -236,6 +236,36 @@
       "name": "파비콘 생성기",
       "tagline": "멀티사이즈 favicon.ico, Apple 180px 및 PWA 아이콘 팩 생성",
       "h1": "Favicon 및 PWA 아이콘 생성기"
+    },
+    "image-watermark-collage": {
+      "name": "이미지 워터마크·콜라주",
+      "tagline": "일괄 워터마크, macOS 캡처 프레임, 사진 합치기",
+      "h1": "이미지 워터마크·콜라주"
+    },
+    "image-privacy-blur": {
+      "name": "얼굴 모자이크·블러",
+      "tagline": "복구 불가 모자이크·블러·검열 및 EXIF 삭제",
+      "h1": "얼굴 모자이크·블러"
+    },
+    "image-to-text": {
+      "name": "이미지 텍스트 OCR",
+      "tagline": "7개 언어 오프라인 OCR, 단어 박스, 영수증",
+      "h1": "이미지 텍스트 OCR"
+    },
+    "image-to-svg": {
+      "name": "이미지 SVG 벡터 변환",
+      "tagline": "베지어 SVG 벡터화, SVG 경량화, React TSX",
+      "h1": "이미지 SVG 벡터 변환"
+    },
+    "image-upscale": {
+      "name": "이미지 업스케일 2×/4×",
+      "tagline": "타일 기반 2×/4× 초해상도, 노이즈 제거",
+      "h1": "이미지 업스케일 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "사진 매직 지우개",
+      "tagline": "원본 해상도로 개체·텍스트·잡티 자연 제거",
+      "h1": "사진 매직 지우개"
     }
   }
 }

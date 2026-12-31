@@ -236,6 +236,36 @@
       "name": "Kitengeneza Favicon",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Kitengeneza Favicon"
+    },
+    "image-watermark-collage": {
+      "name": "Alama ya Maji na Kolaji",
+      "tagline": "Alama za maji kwa wingi, fremu macOS na kolaji",
+      "h1": "Alama ya Maji na Kolaji"
+    },
+    "image-privacy-blur": {
+      "name": "Ficha Nyuso na Namba",
+      "tagline": "Ukungu wa kudumu, pikseli na kufuta EXIF",
+      "h1": "Ficha Nyuso na Namba"
+    },
+    "image-to-text": {
+      "name": "Picha hadi Maandishi OCR",
+      "tagline": "OCR bila mtandao lugha 7, visanduku na risiti",
+      "h1": "Picha hadi Maandishi OCR"
+    },
+    "image-to-svg": {
+      "name": "Picha hadi SVG Vekta",
+      "tagline": "Uchoraji wa SVG Bézier, kubana na React TSX",
+      "h1": "Picha hadi SVG Vekta"
+    },
+    "image-upscale": {
+      "name": "Kuza Picha 2×/4×",
+      "tagline": "Ukuzaji 2×/4× wazi, kuondoa chenga na 300 DPI",
+      "h1": "Kuza Picha 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Kifutio cha Picha HD",
+      "tagline": "Ondoa vitu, maandishi na madoa kwa ubora kamili",
+      "h1": "Kifutio cha Picha HD"
     }
   }
 }

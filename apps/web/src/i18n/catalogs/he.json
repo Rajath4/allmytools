@@ -236,6 +236,36 @@
       "name": "יוצר Favicon",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "יוצר Favicon"
+    },
+    "image-watermark-collage": {
+      "name": "סימן מים וקולאז׳ תמונות",
+      "tagline": "סימני מים באצווה, מסגרות macOS וקולאז׳",
+      "h1": "סימן מים וקולאז׳ תמונות"
+    },
+    "image-privacy-blur": {
+      "name": "טשטוש פנים ולוחיות",
+      "tagline": "פיקסול בלתי הפיך, טשטוש וניקוי EXIF אוטומטי",
+      "h1": "טשטוש פנים ולוחיות"
+    },
+    "image-to-text": {
+      "name": "תמונה לטקסט OCR",
+      "tagline": "OCR מקומי ב-7 שפות, מסגרות מילים וקבלות",
+      "h1": "תמונה לטקסט OCR"
+    },
+    "image-to-svg": {
+      "name": "תמונה ל-SVG וקטורי",
+      "tagline": "וקטוריזציית Bézier ל-SVG, כיווץ ו-React TSX",
+      "h1": "תמונה ל-SVG וקטורי"
+    },
+    "image-upscale": {
+      "name": "הגדלת תמונה 2×/4×",
+      "tagline": "הגדלת 2×/4× באריחים, הפחתת רעש ו-300 DPI",
+      "h1": "הגדלת תמונה 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "מחק קסם לתמונות",
+      "tagline": "מחיקת עצמים, טקסט ופגמים ברזולוציה מלאה",
+      "h1": "מחק קסם לתמונות"
     }
   }
 }

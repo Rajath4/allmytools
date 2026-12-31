@@ -236,6 +236,36 @@
       "name": "Générateur Favicon",
       "tagline": "Pack favicon.ico multi-tailles, icône Apple 180px et manifeste PWA",
       "h1": "Générateur de Favicon et icônes PWA"
+    },
+    "image-watermark-collage": {
+      "name": "Filigrane et Collage Photo",
+      "tagline": "Filigranes en lot, cadres macOS et collages",
+      "h1": "Filigrane et Collage Photo"
+    },
+    "image-privacy-blur": {
+      "name": "Flouter Visages et Plaques",
+      "tagline": "Pixellisation irréversible, flou et purge EXIF",
+      "h1": "Flouter Visages et Plaques"
+    },
+    "image-to-text": {
+      "name": "Image en Texte OCR",
+      "tagline": "OCR hors ligne 7 langues, cadres et reçus",
+      "h1": "Image en Texte OCR"
+    },
+    "image-to-svg": {
+      "name": "Image en SVG Vecteur",
+      "tagline": "Vectorisation Bézier SVG, minifieur et TSX",
+      "h1": "Image en SVG Vecteur"
+    },
+    "image-upscale": {
+      "name": "Agrandir Image 2×/4×",
+      "tagline": "Super-résolution 2×/4× par tuiles et 300 DPI",
+      "h1": "Agrandir Image 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Gomme Magique Photo",
+      "tagline": "Effacez objets, textes et défauts en HD locale",
+      "h1": "Gomme Magique Photo"
     }
   }
 }

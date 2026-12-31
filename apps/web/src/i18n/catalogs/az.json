@@ -236,6 +236,36 @@
       "name": "Favicon yaradıcı",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Favicon yaradıcı"
+    },
+    "image-watermark-collage": {
+      "name": "Su Nişanı və Kolaj",
+      "tagline": "Toplu su nişanı, macOS çərçivəsi və kolaj",
+      "h1": "Su Nişanı və Kolaj"
+    },
+    "image-privacy-blur": {
+      "name": "Üzləri Bulanlaşdır",
+      "tagline": "Geri qaytarılmaz pikselləmə, bulanıqlıq və EXIF",
+      "h1": "Üzləri Bulanlaşdır"
+    },
+    "image-to-text": {
+      "name": "Şəkildən Mətn OCR",
+      "tagline": "7 dildə oflayn OCR, söz çərçivələri və qəbzlər",
+      "h1": "Şəkildən Mətn OCR"
+    },
+    "image-to-svg": {
+      "name": "Şəkildən SVG Vektor",
+      "tagline": "Bézier SVG vektorlaşdırma, optimallaşdırma və TSX",
+      "h1": "Şəkildən SVG Vektor"
+    },
+    "image-upscale": {
+      "name": "Şəkli Böyüt 2×/4×",
+      "tagline": "2×/4× super-keyfiyyət, səs-küy azaldıcı və 300 DPI",
+      "h1": "Şəkli Böyüt 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Sehrli Pozan Foto",
+      "tagline": "Fotodan obyekt, mətn və ləkələri HD silin",
+      "h1": "Sehrli Pozan Foto"
     }
   }
 }

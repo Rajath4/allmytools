@@ -27,7 +27,13 @@ export const EN_TOOL_SLUGS = [
   "resize-image",
   "crop-image",
   "exif-viewer",
-  "favicon-generator"
+  "favicon-generator",
+  "watermark-image",
+  "blur-faces",
+  "image-to-text",
+  "image-to-svg",
+  "upscale-image",
+  "remove-object-from-photo"
 ] as const;
 
 export const EN_HUB_SLUGS = [
@@ -67,7 +73,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "redimensionar-imagen",
     "crop-image": "recortar-imagen",
     "exif-viewer": "visor-exif",
-    "favicon-generator": "generador-favicon"
+    "favicon-generator": "generador-favicon",
+    "watermark-image": "marca-agua-imagen",
+    "blur-faces": "difuminar-caras",
+    "image-to-text": "imagen-a-texto",
+    "image-to-svg": "imagen-a-svg",
+    "upscale-image": "ampliar-imagen",
+    "remove-object-from-photo": "borrar-objetos-foto"
   },
   "de": {
     "remove-background": "hintergrund-entfernen",
@@ -97,7 +109,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "bild-groesse-aendern",
     "crop-image": "bild-zuschneiden",
     "exif-viewer": "exif-anzeigen",
-    "favicon-generator": "favicon-erstellen"
+    "favicon-generator": "favicon-erstellen",
+    "watermark-image": "bild-wasserzeichen",
+    "blur-faces": "gesichter-verpixeln",
+    "image-to-text": "bild-zu-text",
+    "image-to-svg": "bild-zu-svg",
+    "upscale-image": "bild-vergroessern",
+    "remove-object-from-photo": "objekte-entfernen-foto"
   },
   "fr": {
     "remove-background": "supprimer-fond",
@@ -127,7 +145,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "redimensionner-image",
     "crop-image": "rogner-image",
     "exif-viewer": "lecteur-exif",
-    "favicon-generator": "generateur-favicon"
+    "favicon-generator": "generateur-favicon",
+    "watermark-image": "filigrane-image",
+    "blur-faces": "flouter-visages",
+    "image-to-text": "image-en-texte",
+    "image-to-svg": "image-en-svg",
+    "upscale-image": "agrandir-image",
+    "remove-object-from-photo": "gomme-magique-photo"
   },
   "pt": {
     "remove-background": "remover-fundo",
@@ -157,7 +181,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "redimensionar-imagem",
     "crop-image": "cortar-imagem",
     "exif-viewer": "visualizador-exif",
-    "favicon-generator": "gerador-favicon"
+    "favicon-generator": "gerador-favicon",
+    "watermark-image": "marca-dagua-imagem",
+    "blur-faces": "borrar-rostos",
+    "image-to-text": "imagem-para-texto",
+    "image-to-svg": "imagem-para-svg",
+    "upscale-image": "ampliar-imagem",
+    "remove-object-from-photo": "remover-objetos-foto"
   },
   "hi": {
     "remove-background": "background-hataye",
@@ -187,7 +217,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "image-resize-kare",
     "crop-image": "image-crop-kare",
     "exif-viewer": "exif-dekhe",
-    "favicon-generator": "favicon-banaye"
+    "favicon-generator": "favicon-banaye",
+    "watermark-image": "photo-watermark",
+    "blur-faces": "chehra-blur",
+    "image-to-text": "photo-se-text",
+    "image-to-svg": "photo-se-svg",
+    "upscale-image": "photo-upscale",
+    "remove-object-from-photo": "photo-object-hataye"
   },
   "ja": {
     "remove-background": "haikei-sakujo",
@@ -217,7 +253,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "gazou-risaizu",
     "crop-image": "gazou-torimingu",
     "exif-viewer": "exif-kakunin",
-    "favicon-generator": "favicon-sakusei"
+    "favicon-generator": "favicon-sakusei",
+    "watermark-image": "gazou-sukashi",
+    "blur-faces": "kao-bokashi",
+    "image-to-text": "gazou-moji-okoshi",
+    "image-to-svg": "gazou-svg-henkan",
+    "upscale-image": "gazou-kakudai",
+    "remove-object-from-photo": "shashin-keshigomu"
   },
   "zh": {
     "remove-background": "yichu-beijing",
@@ -247,7 +289,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "tiaozheng-tupian-chicun",
     "crop-image": "caijian-tupian",
     "exif-viewer": "chakan-exif",
-    "favicon-generator": "favicon-shengchengqi"
+    "favicon-generator": "favicon-shengchengqi",
+    "watermark-image": "tupian-shuiyin",
+    "blur-faces": "renlian-mohu",
+    "image-to-text": "tupian-zhuan-wenzi",
+    "image-to-svg": "tupian-zhuan-svg",
+    "upscale-image": "tupian-fangda",
+    "remove-object-from-photo": "tupian-mofa-xiangpi"
   },
   "zh-tw": {
     "remove-background": "qu-bei",
@@ -277,7 +325,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "tiaozheng-tupian-chicun",
     "crop-image": "caijian-tupian",
     "exif-viewer": "chakan-exif",
-    "favicon-generator": "favicon-shengchengqi"
+    "favicon-generator": "favicon-shengchengqi",
+    "watermark-image": "tupian-shuiyin",
+    "blur-faces": "renlian-mohu",
+    "image-to-text": "tupian-zhuan-wenzi",
+    "image-to-svg": "tupian-zhuan-svg",
+    "upscale-image": "tupian-fangda",
+    "remove-object-from-photo": "tupian-mofa-xiangpi"
   },
   "ar": {
     "remove-background": "izalat-alkhalfia",
@@ -307,7 +361,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "taghyir-hajm-sura",
     "crop-image": "qass-sura",
     "exif-viewer": "arid-exif",
-    "favicon-generator": "muwallid-favicon"
+    "favicon-generator": "muwallid-favicon",
+    "watermark-image": "alama-maiya-sura",
+    "blur-faces": "tamwih-wujuh",
+    "image-to-text": "sura-ila-nass",
+    "image-to-svg": "sura-ila-svg",
+    "upscale-image": "takbir-sura",
+    "remove-object-from-photo": "izalat-ashya-sura"
   },
   "id": {
     "remove-background": "hapus-latar",
@@ -337,7 +397,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "ubah-ukuran-gambar",
     "crop-image": "potong-gambar",
     "exif-viewer": "lihat-exif",
-    "favicon-generator": "buat-favicon"
+    "favicon-generator": "buat-favicon",
+    "watermark-image": "watermark-gambar",
+    "blur-faces": "blur-wajah",
+    "image-to-text": "gambar-ke-teks",
+    "image-to-svg": "gambar-ke-svg",
+    "upscale-image": "perbesar-gambar",
+    "remove-object-from-photo": "hapus-objek-foto"
   },
   "ru": {
     "remove-background": "udalit-fon",
@@ -367,7 +433,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "izmenit-razmer-foto",
     "crop-image": "obrezat-foto",
     "exif-viewer": "prosmotr-exif",
-    "favicon-generator": "generator-favicon"
+    "favicon-generator": "generator-favicon",
+    "watermark-image": "vodyanoj-znak-foto",
+    "blur-faces": "razmyt-litsa",
+    "image-to-text": "foto-v-tekst",
+    "image-to-svg": "foto-v-svg",
+    "upscale-image": "uvelichit-foto",
+    "remove-object-from-photo": "udalit-obekty-foto"
   },
   "ko": {
     "remove-background": "baegyeong-jegeo",
@@ -397,7 +469,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "imiji-keugi-jojeong",
     "crop-image": "imiji-jareugi",
     "exif-viewer": "exif-bogi",
-    "favicon-generator": "favicon-saengseong"
+    "favicon-generator": "favicon-saengseong",
+    "watermark-image": "imiji-woteomakeu",
+    "blur-faces": "eolgul-mozaikeu",
+    "image-to-text": "imiji-tekseuteu",
+    "image-to-svg": "imiji-svg-byeonhwan",
+    "upscale-image": "imiji-hwakdae",
+    "remove-object-from-photo": "sajin-jiugae"
   },
   "it": {
     "remove-background": "rimuovi-sfondo",
@@ -427,7 +505,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "ridimensiona-immagine",
     "crop-image": "ritaglia-immagine",
     "exif-viewer": "visualizza-exif",
-    "favicon-generator": "generatore-favicon"
+    "favicon-generator": "generatore-favicon",
+    "watermark-image": "filigrana-immagine",
+    "blur-faces": "sfoca-volti",
+    "image-to-text": "immagine-in-testo",
+    "image-to-svg": "immagine-in-svg",
+    "upscale-image": "ingrandisci-immagine",
+    "remove-object-from-photo": "rimuovi-oggetti-foto"
   },
   "tr": {
     "remove-background": "arka-plan-kaldir",
@@ -457,7 +541,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "resim-boyutlandir",
     "crop-image": "resim-kirp",
     "exif-viewer": "exif-goruntule",
-    "favicon-generator": "favicon-olustur"
+    "favicon-generator": "favicon-olustur",
+    "watermark-image": "resim-filigran",
+    "blur-faces": "yuz-bulaniklastir",
+    "image-to-text": "resimden-metin",
+    "image-to-svg": "resim-svg-donustur",
+    "upscale-image": "resim-buyut",
+    "remove-object-from-photo": "fotograftan-nesne-sil"
   },
   "vi": {
     "remove-background": "xoa-nen",
@@ -487,7 +577,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "thay-doi-kich-thuoc-anh",
     "crop-image": "cat-anh",
     "exif-viewer": "xem-exif",
-    "favicon-generator": "tao-favicon"
+    "favicon-generator": "tao-favicon",
+    "watermark-image": "dong-dau-anh",
+    "blur-faces": "lam-mo-khuon-mat",
+    "image-to-text": "anh-sang-van-ban",
+    "image-to-svg": "anh-sang-svg",
+    "upscale-image": "phong-to-anh",
+    "remove-object-from-photo": "xoa-vat-the-anh"
   },
   "bn": {
     "remove-background": "background-soran",
@@ -517,7 +613,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "chobi-risaij",
     "crop-image": "chobi-krop",
     "exif-viewer": "exif-dekhun",
-    "favicon-generator": "favicon-toiri"
+    "favicon-generator": "favicon-toiri",
+    "watermark-image": "chobi-watermark",
+    "blur-faces": "mukh-blur",
+    "image-to-text": "chobi-theke-lekha",
+    "image-to-svg": "chobi-theke-svg",
+    "upscale-image": "chobi-boro-korun",
+    "remove-object-from-photo": "chobi-object-muchun"
   },
   "th": {
     "remove-background": "lop-phuen-lang",
@@ -547,7 +649,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "prap-khanat-rup",
     "crop-image": "tat-rup",
     "exif-viewer": "du-exif",
-    "favicon-generator": "sang-favicon"
+    "favicon-generator": "sang-favicon",
+    "watermark-image": "sai-lai-nam-rup",
+    "blur-faces": "bloe-bai-na",
+    "image-to-text": "rup-pen-khokhwam",
+    "image-to-svg": "rup-pen-svg",
+    "upscale-image": "khayai-rup",
+    "remove-object-from-photo": "lop-watthu-rup"
   },
   "pl": {
     "remove-background": "usun-tlo",
@@ -577,7 +685,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "zmien-rozmiar-obrazu",
     "crop-image": "przytnij-obraz",
     "exif-viewer": "podglad-exif",
-    "favicon-generator": "generator-favicon"
+    "favicon-generator": "generator-favicon",
+    "watermark-image": "znak-wodny-obraz",
+    "blur-faces": "rozmyj-twarze",
+    "image-to-text": "obraz-na-tekst",
+    "image-to-svg": "obraz-na-svg",
+    "upscale-image": "powieksz-obraz",
+    "remove-object-from-photo": "usun-obiekty-zdjecie"
   },
   "nl": {
     "remove-background": "achtergrond-verwijderen",
@@ -607,7 +721,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "afbeelding-verkleinen",
     "crop-image": "afbeelding-bijsnijden",
     "exif-viewer": "exif-bekijken",
-    "favicon-generator": "favicon-maken"
+    "favicon-generator": "favicon-maken",
+    "watermark-image": "watermerk-afbeelding",
+    "blur-faces": "gezichten-vervagen",
+    "image-to-text": "afbeelding-naar-tekst",
+    "image-to-svg": "afbeelding-naar-svg",
+    "upscale-image": "afbeelding-vergroten",
+    "remove-object-from-photo": "objecten-verwijderen-foto"
   },
   "ms": {
     "remove-background": "buang-latar",
@@ -637,7 +757,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "ubah-saiz-imej",
     "crop-image": "pangkas-imej",
     "exif-viewer": "lihat-exif",
-    "favicon-generator": "penjana-favicon"
+    "favicon-generator": "penjana-favicon",
+    "watermark-image": "tera-air-imej",
+    "blur-faces": "kabur-wajah",
+    "image-to-text": "imej-ke-teks",
+    "image-to-svg": "imej-ke-svg",
+    "upscale-image": "besarkan-imej",
+    "remove-object-from-photo": "buang-objek-foto"
   },
   "uk": {
     "remove-background": "vydalyty-fon",
@@ -667,7 +793,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "zminyty-rozmir-foto",
     "crop-image": "obrizaty-foto",
     "exif-viewer": "perehliad-exif",
-    "favicon-generator": "henerator-favicon"
+    "favicon-generator": "henerator-favicon",
+    "watermark-image": "vodyanyi-znak-foto",
+    "blur-faces": "rozmyty-oblychchia",
+    "image-to-text": "foto-v-tekst",
+    "image-to-svg": "foto-v-svg",
+    "upscale-image": "zbilshyty-foto",
+    "remove-object-from-photo": "vydalyty-obekty-foto"
   },
   "fa": {
     "remove-background": "hazf-paszamine",
@@ -697,7 +829,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "taghyir-andaze-aks",
     "crop-image": "boresh-aks",
     "exif-viewer": "namayesh-exif",
-    "favicon-generator": "sakht-favicon"
+    "favicon-generator": "sakht-favicon",
+    "watermark-image": "watermark-aks",
+    "blur-faces": "tar-kardan-chehre",
+    "image-to-text": "aks-be-matn",
+    "image-to-svg": "aks-be-svg",
+    "upscale-image": "bozorg-kardan-aks",
+    "remove-object-from-photo": "hazf-ashya-aks"
   },
   "ur": {
     "remove-background": "background-hataein",
@@ -727,7 +865,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "tasveer-resize",
     "crop-image": "tasveer-crop",
     "exif-viewer": "exif-dekhen",
-    "favicon-generator": "favicon-banayen"
+    "favicon-generator": "favicon-banayen",
+    "watermark-image": "tasveer-watermark",
+    "blur-faces": "chehra-blur",
+    "image-to-text": "tasveer-se-text",
+    "image-to-svg": "tasveer-se-svg",
+    "upscale-image": "tasveer-bari",
+    "remove-object-from-photo": "tasveer-object-hatayen"
   },
   "ta": {
     "remove-background": "pinpulam-neekku",
@@ -757,7 +901,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "padam-alavu-maatru",
     "crop-image": "padam-vettu",
     "exif-viewer": "exif-paar",
-    "favicon-generator": "favicon-uruvakku"
+    "favicon-generator": "favicon-uruvakku",
+    "watermark-image": "padam-watermark",
+    "blur-faces": "mugam-blur",
+    "image-to-text": "padam-ezhuthu",
+    "image-to-svg": "padam-svg",
+    "upscale-image": "padam-peridakku",
+    "remove-object-from-photo": "padam-porul-neekku"
   },
   "te": {
     "remove-background": "nepathya-tolaginchu",
@@ -787,7 +937,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "bomma-saizu-marchu",
     "crop-image": "bomma-krap",
     "exif-viewer": "exif-chudu",
-    "favicon-generator": "favicon-tayaru"
+    "favicon-generator": "favicon-tayaru",
+    "watermark-image": "bomma-watermark",
+    "blur-faces": "mukham-blur",
+    "image-to-text": "bomma-nundi-text",
+    "image-to-svg": "bomma-nundi-svg",
+    "upscale-image": "bomma-peddadi",
+    "remove-object-from-photo": "bomma-object-tolaginchu"
   },
   "mr": {
     "remove-background": "background-kadha",
@@ -817,7 +973,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "chitra-aakar-badla",
     "crop-image": "chitra-krop",
     "exif-viewer": "exif-paha",
-    "favicon-generator": "favicon-banva"
+    "favicon-generator": "favicon-banva",
+    "watermark-image": "chitra-watermark",
+    "blur-faces": "chehra-blur",
+    "image-to-text": "chitra-te-majkur",
+    "image-to-svg": "chitra-te-svg",
+    "upscale-image": "chitra-mothe",
+    "remove-object-from-photo": "chitra-vastu-kadha"
   },
   "gu": {
     "remove-background": "background-dur-karo",
@@ -847,7 +1009,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "chitra-size-badlo",
     "crop-image": "chitra-krop",
     "exif-viewer": "exif-juo",
-    "favicon-generator": "favicon-banavo"
+    "favicon-generator": "favicon-banavo",
+    "watermark-image": "chitra-watermark",
+    "blur-faces": "chehro-blur",
+    "image-to-text": "chitra-thi-text",
+    "image-to-svg": "chitra-thi-svg",
+    "upscale-image": "chitra-motu",
+    "remove-object-from-photo": "chitra-vastu-kadho"
   },
   "fil": {
     "remove-background": "alisin-background",
@@ -877,7 +1045,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "baguhin-laki-larawan",
     "crop-image": "i-crop-larawan",
     "exif-viewer": "tingnan-exif",
-    "favicon-generator": "gumawa-favicon"
+    "favicon-generator": "gumawa-favicon",
+    "watermark-image": "watermark-larawan",
+    "blur-faces": "palabuin-mukha",
+    "image-to-text": "larawan-sa-teksto",
+    "image-to-svg": "larawan-sa-svg",
+    "upscale-image": "palakihin-larawan",
+    "remove-object-from-photo": "alisin-bagay-larawan"
   },
   "he": {
     "remove-background": "hasarat-reka",
@@ -907,7 +1081,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "shinui-godel-tmuna",
     "crop-image": "hituch-tmuna",
     "exif-viewer": "tzfiya-exif",
-    "favicon-generator": "yotzer-favicon"
+    "favicon-generator": "yotzer-favicon",
+    "watermark-image": "siman-mayim-tmuna",
+    "blur-faces": "tishtush-panim",
+    "image-to-text": "tmuna-le-tekst",
+    "image-to-svg": "tmuna-le-svg",
+    "upscale-image": "hagdalat-tmuna",
+    "remove-object-from-photo": "hasarat-hafatzim-tmuna"
   },
   "cs": {
     "remove-background": "odstranit-pozadi",
@@ -937,7 +1117,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "zmenit-velikost-obrazku",
     "crop-image": "oriznout-obrazek",
     "exif-viewer": "zobrazit-exif",
-    "favicon-generator": "generator-favicon"
+    "favicon-generator": "generator-favicon",
+    "watermark-image": "vodoznak-obrazek",
+    "blur-faces": "rozmazat-obliceje",
+    "image-to-text": "obrazek-na-text",
+    "image-to-svg": "obrazek-na-svg",
+    "upscale-image": "zvetsit-obrazek",
+    "remove-object-from-photo": "odstranit-objekty-foto"
   },
   "ro": {
     "remove-background": "elimina-fundal",
@@ -967,7 +1153,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "redimensioneaza-imagine",
     "crop-image": "decupeaza-imagine",
     "exif-viewer": "vizualizare-exif",
-    "favicon-generator": "generator-favicon"
+    "favicon-generator": "generator-favicon",
+    "watermark-image": "filigran-imagine",
+    "blur-faces": "blureaza-fete",
+    "image-to-text": "imagine-in-text",
+    "image-to-svg": "imagine-in-svg",
+    "upscale-image": "mareste-imagine",
+    "remove-object-from-photo": "sterge-obiecte-foto"
   },
   "sv": {
     "remove-background": "ta-bort-bakgrund",
@@ -997,7 +1189,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "andra-bildstorlek",
     "crop-image": "beskar-bild",
     "exif-viewer": "visa-exif",
-    "favicon-generator": "skapa-favicon"
+    "favicon-generator": "skapa-favicon",
+    "watermark-image": "vattenstample-bild",
+    "blur-faces": "sudda-ansikten",
+    "image-to-text": "bild-till-text",
+    "image-to-svg": "bild-till-svg",
+    "upscale-image": "forstora-bild",
+    "remove-object-from-photo": "ta-bort-objekt-foto"
   },
   "hu": {
     "remove-background": "hatter-eltavolitasa",
@@ -1027,7 +1225,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "kep-atmeretezes",
     "crop-image": "kep-vagas",
     "exif-viewer": "exif-megtekinto",
-    "favicon-generator": "favicon-keszito"
+    "favicon-generator": "favicon-keszito",
+    "watermark-image": "vizjel-kep",
+    "blur-faces": "arc-elmosas",
+    "image-to-text": "kep-szovegge",
+    "image-to-svg": "kep-svg-be",
+    "upscale-image": "kep-nagyitas",
+    "remove-object-from-photo": "targy-eltavolitas-foto"
   },
   "el": {
     "remove-background": "afairesi-fontoy",
@@ -1057,7 +1261,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "allagi-megethous-eikonas",
     "crop-image": "perikopi-eikonas",
     "exif-viewer": "provoli-exif",
-    "favicon-generator": "dimiourgia-favicon"
+    "favicon-generator": "dimiourgia-favicon",
+    "watermark-image": "ydatosimo-eikona",
+    "blur-faces": "tholoma-prosopon",
+    "image-to-text": "eikona-se-keimeno",
+    "image-to-svg": "eikona-se-svg",
+    "upscale-image": "megethynsi-eikonas",
+    "remove-object-from-photo": "afairesi-antikeimenon-foto"
   },
   "ml": {
     "remove-background": "pashchathalam-neekkam",
@@ -1087,7 +1297,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "chithram-valippam",
     "crop-image": "chithram-krop",
     "exif-viewer": "exif-kaanuka",
-    "favicon-generator": "favicon-nirmikkuka"
+    "favicon-generator": "favicon-nirmikkuka",
+    "watermark-image": "chithram-watermark",
+    "blur-faces": "mukham-blur",
+    "image-to-text": "chithram-text",
+    "image-to-svg": "chithram-svg",
+    "upscale-image": "chithram-valuthakkuka",
+    "remove-object-from-photo": "chithram-object-neekkam"
   },
   "kn": {
     "remove-background": "hinnale-tegeyi",
@@ -1117,7 +1333,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "chitra-gatra-badalisu",
     "crop-image": "chitra-krap",
     "exif-viewer": "exif-nodu",
-    "favicon-generator": "favicon-rachisu"
+    "favicon-generator": "favicon-rachisu",
+    "watermark-image": "chitra-watermark",
+    "blur-faces": "mukha-blur",
+    "image-to-text": "chitra-text",
+    "image-to-svg": "chitra-svg",
+    "upscale-image": "chitra-doddadu",
+    "remove-object-from-photo": "chitra-vastu-tege"
   },
   "pa": {
     "remove-background": "background-hatao",
@@ -1147,7 +1369,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "tasveer-aakar-badlo",
     "crop-image": "tasveer-krop",
     "exif-viewer": "exif-dekho",
-    "favicon-generator": "favicon-banao"
+    "favicon-generator": "favicon-banao",
+    "watermark-image": "tasveer-watermark",
+    "blur-faces": "chehra-blur",
+    "image-to-text": "tasveer-ton-text",
+    "image-to-svg": "tasveer-ton-svg",
+    "upscale-image": "tasveer-vaddi",
+    "remove-object-from-photo": "tasveer-object-hatao"
   },
   "da": {
     "remove-background": "fjern-baggrund",
@@ -1177,7 +1405,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "aendre-billedstoerrelse",
     "crop-image": "beskaer-billede",
     "exif-viewer": "vis-exif",
-    "favicon-generator": "lav-favicon"
+    "favicon-generator": "lav-favicon",
+    "watermark-image": "vandmaerke-billede",
+    "blur-faces": "sloer-ansigter",
+    "image-to-text": "billede-til-tekst",
+    "image-to-svg": "billede-til-svg",
+    "upscale-image": "forstoer-billede",
+    "remove-object-from-photo": "fjern-objekter-foto"
   },
   "fi": {
     "remove-background": "poista-tausta",
@@ -1207,7 +1441,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "muuta-kuvan-kokoa",
     "crop-image": "rajaa-kuva",
     "exif-viewer": "nayta-exif",
-    "favicon-generator": "luo-favicon"
+    "favicon-generator": "luo-favicon",
+    "watermark-image": "vesileima-kuva",
+    "blur-faces": "sumenna-kasvot",
+    "image-to-text": "kuva-tekstiksi",
+    "image-to-svg": "kuva-svg-muotoon",
+    "upscale-image": "suurenna-kuva",
+    "remove-object-from-photo": "poista-kohteita-kuvasta"
   },
   "nb": {
     "remove-background": "fjern-bakgrunn",
@@ -1237,7 +1477,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "endre-bildestoerrelse",
     "crop-image": "beskjaer-bilde",
     "exif-viewer": "vis-exif",
-    "favicon-generator": "lag-favicon"
+    "favicon-generator": "lag-favicon",
+    "watermark-image": "vannmerke-bilde",
+    "blur-faces": "sloer-ansikter",
+    "image-to-text": "bilde-til-tekst",
+    "image-to-svg": "bilde-til-svg",
+    "upscale-image": "forstoerr-bilde",
+    "remove-object-from-photo": "fjern-objekter-foto"
   },
   "sk": {
     "remove-background": "odstranit-pozadie",
@@ -1267,7 +1513,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "zmenit-velkost-obrazka",
     "crop-image": "orezat-obrazok",
     "exif-viewer": "zobrazit-exif",
-    "favicon-generator": "generator-favicon"
+    "favicon-generator": "generator-favicon",
+    "watermark-image": "vodoznak-obrazok",
+    "blur-faces": "rozmazat-tvare",
+    "image-to-text": "obrazok-na-text",
+    "image-to-svg": "obrazok-na-svg",
+    "upscale-image": "zvacsenie-obrazka",
+    "remove-object-from-photo": "odstranit-objekty-foto"
   },
   "bg": {
     "remove-background": "premahni-fon",
@@ -1297,7 +1549,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "promiana-razmer-snimka",
     "crop-image": "izriazvane-snimka",
     "exif-viewer": "pregled-exif",
-    "favicon-generator": "generator-favicon"
+    "favicon-generator": "generator-favicon",
+    "watermark-image": "voden-znak-snimka",
+    "blur-faces": "zamazvane-litsa",
+    "image-to-text": "snimka-v-tekst",
+    "image-to-svg": "snimka-v-svg",
+    "upscale-image": "uvelichavane-snimka",
+    "remove-object-from-photo": "premahvane-obekti-snimka"
   },
   "hr": {
     "remove-background": "ukloni-pozadinu",
@@ -1327,7 +1585,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "promijeni-velicinu-slike",
     "crop-image": "izrezi-sliku",
     "exif-viewer": "pregled-exif",
-    "favicon-generator": "generator-favicon"
+    "favicon-generator": "generator-favicon",
+    "watermark-image": "vodeni-zig-slika",
+    "blur-faces": "zamuti-lica",
+    "image-to-text": "slika-u-tekst",
+    "image-to-svg": "slika-u-svg",
+    "upscale-image": "povecaj-sliku",
+    "remove-object-from-photo": "ukloni-objekte-slika"
   },
   "sr": {
     "remove-background": "ukloni-pozadinu",
@@ -1357,7 +1621,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "promeni-velicinu-slike",
     "crop-image": "iseci-sliku",
     "exif-viewer": "pregled-exif",
-    "favicon-generator": "generator-favicon"
+    "favicon-generator": "generator-favicon",
+    "watermark-image": "vodeni-zig-slika",
+    "blur-faces": "zamuti-lica",
+    "image-to-text": "slika-u-tekst",
+    "image-to-svg": "slika-u-svg",
+    "upscale-image": "uvecaj-sliku",
+    "remove-object-from-photo": "ukloni-objekte-slika"
   },
   "ca": {
     "remove-background": "elimina-fons",
@@ -1387,7 +1657,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "redimensionar-imatge",
     "crop-image": "retallar-imatge",
     "exif-viewer": "visor-exif",
-    "favicon-generator": "generador-favicon"
+    "favicon-generator": "generador-favicon",
+    "watermark-image": "marca-aigua-imatge",
+    "blur-faces": "difuminar-cares",
+    "image-to-text": "imatge-a-text",
+    "image-to-svg": "imatge-a-svg",
+    "upscale-image": "ampliar-imatge",
+    "remove-object-from-photo": "esborrar-objectes-foto"
   },
   "sw": {
     "remove-background": "ondoa-mandhari",
@@ -1417,7 +1693,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "badili-ukubwa-picha",
     "crop-image": "kata-picha",
     "exif-viewer": "angalia-exif",
-    "favicon-generator": "tengeneza-favicon"
+    "favicon-generator": "tengeneza-favicon",
+    "watermark-image": "alama-maji-picha",
+    "blur-faces": "ficha-nyuso",
+    "image-to-text": "picha-hadi-maandishi",
+    "image-to-svg": "picha-hadi-svg",
+    "upscale-image": "kuza-picha",
+    "remove-object-from-photo": "ondoa-vitu-picha"
   },
   "ne": {
     "remove-background": "background-hataune",
@@ -1447,7 +1729,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "tasbir-aakar",
     "crop-image": "tasbir-krop",
     "exif-viewer": "exif-hernuhos",
-    "favicon-generator": "favicon-banaunuhos"
+    "favicon-generator": "favicon-banaunuhos",
+    "watermark-image": "tasbir-watermark",
+    "blur-faces": "anuhar-blur",
+    "image-to-text": "tasbir-bata-text",
+    "image-to-svg": "tasbir-bata-svg",
+    "upscale-image": "tasbir-thulo",
+    "remove-object-from-photo": "tasbir-bastu-hataunuhos"
   },
   "uz": {
     "remove-background": "fonni-ochirish",
@@ -1477,7 +1765,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "rasm-olchamini-ozgartirish",
     "crop-image": "rasm-kesish",
     "exif-viewer": "exif-korish",
-    "favicon-generator": "favicon-yaratish"
+    "favicon-generator": "favicon-yaratish",
+    "watermark-image": "rasm-suv-belgisi",
+    "blur-faces": "yuzni-xiralashtirish",
+    "image-to-text": "rasmdan-matn",
+    "image-to-svg": "rasmdan-svg",
+    "upscale-image": "rasmni-kattalashtirish",
+    "remove-object-from-photo": "rasmdan-obyekt-ochirish"
   },
   "az": {
     "remove-background": "fonu-sil",
@@ -1507,7 +1801,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "sekil-olcu-deyisme",
     "crop-image": "sekil-kesme",
     "exif-viewer": "exif-baxis",
-    "favicon-generator": "favicon-yarat"
+    "favicon-generator": "favicon-yarat",
+    "watermark-image": "sekil-su-nisani",
+    "blur-faces": "uzleri-bulanlasdir",
+    "image-to-text": "sekilden-metn",
+    "image-to-svg": "sekilden-svg",
+    "upscale-image": "sekli-boyut",
+    "remove-object-from-photo": "sekilden-obyekt-sil"
   },
   "kk": {
     "remove-background": "fondy-oshiru",
@@ -1537,7 +1837,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "suret-olshemin-ozgertu",
     "crop-image": "suret-kesu",
     "exif-viewer": "exif-koru",
-    "favicon-generator": "favicon-zhasau"
+    "favicon-generator": "favicon-zhasau",
+    "watermark-image": "suret-su-belgisi",
+    "blur-faces": "betterdi-buldyrlatu",
+    "image-to-text": "suretten-matin",
+    "image-to-svg": "suretten-svg",
+    "upscale-image": "suretti-ulkejtu",
+    "remove-object-from-photo": "suretten-nysan-oshiru"
   },
   "lt": {
     "remove-background": "pasalinti-fona",
@@ -1567,7 +1873,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "keisti-paveikslelio-dydi",
     "crop-image": "apkarpyti-paveiksleli",
     "exif-viewer": "perziureti-exif",
-    "favicon-generator": "favicon-generatorius"
+    "favicon-generator": "favicon-generatorius",
+    "watermark-image": "vandens-zenklas-nuotrauka",
+    "blur-faces": "sulieti-veidus",
+    "image-to-text": "nuotrauka-i-teksta",
+    "image-to-svg": "nuotrauka-i-svg",
+    "upscale-image": "padidinti-nuotrauka",
+    "remove-object-from-photo": "pasalinti-objektus-foto"
   },
   "sl": {
     "remove-background": "odstrani-ozadje",
@@ -1597,7 +1909,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "spremeni-velikost-slike",
     "crop-image": "obrezi-sliko",
     "exif-viewer": "ogled-exif",
-    "favicon-generator": "generator-favicon"
+    "favicon-generator": "generator-favicon",
+    "watermark-image": "vodni-zig-slika",
+    "blur-faces": "zamegli-obraze",
+    "image-to-text": "slika-v-besedilo",
+    "image-to-svg": "slika-v-svg",
+    "upscale-image": "povecaj-sliko",
+    "remove-object-from-photo": "odstrani-predmete-foto"
   },
   "ka": {
     "remove-background": "fonis-washla",
@@ -1627,7 +1945,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "suratis-zomis-shecvla",
     "crop-image": "suratis-mochra",
     "exif-viewer": "exif-nakhva",
-    "favicon-generator": "favicon-shekmna"
+    "favicon-generator": "favicon-shekmna",
+    "watermark-image": "suratis-tsylis-nishani",
+    "blur-faces": "saxis-dabundovna",
+    "image-to-text": "surati-teqstad",
+    "image-to-svg": "surati-svg",
+    "upscale-image": "suratis-gadideba",
+    "remove-object-from-photo": "obieqtis-tsashla-foto"
   },
   "lv": {
     "remove-background": "nonemt-fonu",
@@ -1657,7 +1981,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "mainit-attela-izmeru",
     "crop-image": "apgriezt-attelu",
     "exif-viewer": "skatit-exif",
-    "favicon-generator": "favicon-generators"
+    "favicon-generator": "favicon-generators",
+    "watermark-image": "udenszime-attels",
+    "blur-faces": "aizmiglot-sejas",
+    "image-to-text": "attels-uz-tekstu",
+    "image-to-svg": "attels-uz-svg",
+    "upscale-image": "palielinat-attelu",
+    "remove-object-from-photo": "nonemt-objektus-foto"
   },
   "et": {
     "remove-background": "eemalda-taust",
@@ -1687,7 +2017,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "resize-image": "muuda-pildi-suurust",
     "crop-image": "karbi-pilti",
     "exif-viewer": "vaata-exif",
-    "favicon-generator": "favicon-generaator"
+    "favicon-generator": "favicon-generaator",
+    "watermark-image": "vesimark-pilt",
+    "blur-faces": "ahmasta-naod",
+    "image-to-text": "pilt-tekstiks",
+    "image-to-svg": "pilt-svg-ks",
+    "upscale-image": "suurenda-pilti",
+    "remove-object-from-photo": "eemalda-objektid-foto"
   }
 };
 

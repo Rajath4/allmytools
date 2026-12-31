@@ -236,6 +236,36 @@
       "name": "Generator Favicon",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Generator Favicon"
+    },
+    "image-watermark-collage": {
+      "name": "Filigran și Colaj Foto",
+      "tagline": "Filigrane în lot, rame macOS și colaje foto",
+      "h1": "Filigran și Colaj Foto"
+    },
+    "image-privacy-blur": {
+      "name": "Blurează Fețe și Numere",
+      "tagline": "Pixelare ireversibilă, blur și ștergere EXIF",
+      "h1": "Blurează Fețe și Numere"
+    },
+    "image-to-text": {
+      "name": "Imagine în Text OCR",
+      "tagline": "OCR offline 7 limbi, casete cuvinte și bonuri",
+      "h1": "Imagine în Text OCR"
+    },
+    "image-to-svg": {
+      "name": "Imagine în SVG Vector",
+      "tagline": "Vectorizare Bézier SVG, minifier și React TSX",
+      "h1": "Imagine în SVG Vector"
+    },
+    "image-upscale": {
+      "name": "Mărește Imaginea 2×/4×",
+      "tagline": "Super-rezoluție 2×/4×, reducere zgomot 300 DPI",
+      "h1": "Mărește Imaginea 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Radieră Magică Foto",
+      "tagline": "Șterge obiecte, text și imperfecțiuni în HD",
+      "h1": "Radieră Magică Foto"
     }
   }
 }

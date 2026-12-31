@@ -236,6 +236,36 @@
       "name": "Favicon Készítő",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Favicon Készítő"
+    },
+    "image-watermark-collage": {
+      "name": "Vízjel és Fotókollázs",
+      "tagline": "Kötegelt vízjel, macOS keret és fotókollázs",
+      "h1": "Vízjel és Fotókollázs"
+    },
+    "image-privacy-blur": {
+      "name": "Arcok és Rendszám Elmosás",
+      "tagline": "Visszafordíthatatlan pixelezés, elmosás és EXIF",
+      "h1": "Arcok és Rendszám Elmosás"
+    },
+    "image-to-text": {
+      "name": "Kép Szöveggé OCR",
+      "tagline": "Offline OCR 7 nyelven, szókeretek és blokkok",
+      "h1": "Kép Szöveggé OCR"
+    },
+    "image-to-svg": {
+      "name": "Képből SVG Vektor",
+      "tagline": "Bézier SVG vektorizálás, optimalizálás és TSX",
+      "h1": "Képből SVG Vektor"
+    },
+    "image-upscale": {
+      "name": "Kép Nagyítás 2×/4×",
+      "tagline": "2×/4× szuperfelbontás, zajszűrés és 300 DPI",
+      "h1": "Kép Nagyítás 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Varázsradír Fotókhoz",
+      "tagline": "Tárgyak, szöveg és hibák törlése teljes HD-ben",
+      "h1": "Varázsradír Fotókhoz"
     }
   }
 }

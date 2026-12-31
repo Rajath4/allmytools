@@ -236,6 +236,36 @@
       "name": "Favicon generatorius",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Favicon generatorius"
+    },
+    "image-watermark-collage": {
+      "name": "Vandens Ženklas ir Kolažas",
+      "tagline": "Masiniai vandens ženklai, macOS rėmeliai ir kolažai",
+      "h1": "Vandens Ženklas ir Kolažas"
+    },
+    "image-privacy-blur": {
+      "name": "Sulieti Veidus ir Numerius",
+      "tagline": "Negrįžtamas pikseliavimas, suliejimas ir EXIF",
+      "h1": "Sulieti Veidus ir Numerius"
+    },
+    "image-to-text": {
+      "name": "Nuotrauka į Tekstą OCR",
+      "tagline": "7 kalbų vietinis OCR, žodžių rėmeliai ir kvitai",
+      "h1": "Nuotrauka į Tekstą OCR"
+    },
+    "image-to-svg": {
+      "name": "Nuotrauka į SVG Vektorių",
+      "tagline": "Bézier SVG vektorizavimas, optimizavimas ir TSX",
+      "h1": "Nuotrauka į SVG Vektorių"
+    },
+    "image-upscale": {
+      "name": "Padidinti Nuotrauką 2×/4×",
+      "tagline": "2×/4× super raiška, triukšmo mažinimas 300 DPI",
+      "h1": "Padidinti Nuotrauką 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Stebuklingas Trintukas",
+      "tagline": "Pašalinkite objektus, tekstą ir dėmes HD raiška",
+      "h1": "Stebuklingas Trintukas"
     }
   }
 }

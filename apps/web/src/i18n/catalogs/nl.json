@@ -236,6 +236,36 @@
       "name": "Favicon Generator",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Favicon Generator"
+    },
+    "image-watermark-collage": {
+      "name": "Watermerk & Collage",
+      "tagline": "Batch-watermerken, macOS-kaders & fotocollages",
+      "h1": "Watermerk & Collage"
+    },
+    "image-privacy-blur": {
+      "name": "Gezichten Vervagen",
+      "tagline": "Onomkeerbaar pixelen, blur & EXIF wissen",
+      "h1": "Gezichten Vervagen"
+    },
+    "image-to-text": {
+      "name": "Afbeelding naar Tekst",
+      "tagline": "Offline OCR in 7 talen, woordkaders & bonnen",
+      "h1": "Afbeelding naar Tekst"
+    },
+    "image-to-svg": {
+      "name": "Afbeelding naar SVG",
+      "tagline": "Bézier SVG-vectorisatie, minifier & React TSX",
+      "h1": "Afbeelding naar SVG"
+    },
+    "image-upscale": {
+      "name": "Afbeelding Vergroten 2×/4×",
+      "tagline": "2×/4× super-resolutie, ruisonderdrukking 300 DPI",
+      "h1": "Afbeelding Vergroten 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Magische Gum Foto",
+      "tagline": "Verwijder objecten, tekst & vlekken lokaal HD",
+      "h1": "Magische Gum Foto"
     }
   }
 }

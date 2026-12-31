@@ -630,6 +630,165 @@ export const TOOL_LITE_LIST: ToolLiteMeta[] = [
       "compress-image",
       "resize-image"
     ]
+  },
+  {
+    "id": "image-watermark-collage",
+    "slug": "watermark-image",
+    "name": "Watermark, Screenshot Frame & Collage",
+    "shortName": "Watermark & Collage",
+    "tagline": "Tiled text/logo watermarks, macOS screenshot beautifier & photo grids",
+    "category": "image",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".webp",
+      ".avif",
+      ".bmp",
+      ".svg"
+    ],
+    "icon": "collage",
+    "maxFileSizeMB": 50,
+    "mobileMaxFileSizeMB": 25,
+    "maxBatchCount": 100,
+    "chainTargets": [
+      "compress-image",
+      "resize-image",
+      "convert-image",
+      "jpg-to-pdf"
+    ]
+  },
+  {
+    "id": "image-privacy-blur",
+    "slug": "blur-faces",
+    "name": "Blur Faces, Plates & Censor Photo",
+    "shortName": "Blur & Censor",
+    "tagline": "Irreversible pixelation, Gaussian blur, solid redact & auto EXIF wipe",
+    "category": "image",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".webp",
+      ".avif",
+      ".bmp"
+    ],
+    "icon": "blur",
+    "maxFileSizeMB": 50,
+    "mobileMaxFileSizeMB": 25,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "exif-viewer",
+      "compress-image",
+      "convert-image"
+    ]
+  },
+  {
+    "id": "image-to-text",
+    "slug": "image-to-text",
+    "name": "Image to Text (Local OCR)",
+    "shortName": "Image to Text",
+    "tagline": "7-language offline Tesseract SIMD OCR, word boxes & receipt fields",
+    "category": "image",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".webp",
+      ".avif",
+      ".bmp"
+    ],
+    "icon": "ocr",
+    "maxFileSizeMB": 35,
+    "mobileMaxFileSizeMB": 20,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "jpg-to-pdf",
+      "crop-image",
+      "compress-image"
+    ]
+  },
+  {
+    "id": "image-to-svg",
+    "slug": "image-to-svg",
+    "name": "Image to SVG Vectorizer & Optimizer",
+    "shortName": "Image to SVG",
+    "tagline": "Multi-color & B&W Bézier SVG tracer, SVG minifier & React TSX export",
+    "category": "image",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".webp",
+      ".svg"
+    ],
+    "icon": "vector",
+    "maxFileSizeMB": 25,
+    "mobileMaxFileSizeMB": 15,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "favicon-generator",
+      "convert-image",
+      "compress-image"
+    ]
+  },
+  {
+    "id": "image-upscale",
+    "slug": "upscale-image",
+    "name": "Upscale Image 2× / 4×",
+    "shortName": "Upscale Image",
+    "tagline": "Tiled 2×/4× super-resolution, JPEG denoise, edge clarity & 300 DPI",
+    "category": "image",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".webp",
+      ".avif",
+      ".bmp"
+    ],
+    "icon": "upscale",
+    "maxFileSizeMB": 40,
+    "mobileMaxFileSizeMB": 20,
+    "maxBatchCount": 20,
+    "chainTargets": [
+      "compress-image",
+      "resize-image",
+      "remove-background",
+      "convert-image"
+    ]
+  },
+  {
+    "id": "magic-eraser",
+    "slug": "remove-object-from-photo",
+    "name": "Magic Eraser (Object & Blemish Remover)",
+    "shortName": "Magic Eraser",
+    "tagline": "Brush-erase objects, text, dust & wires via Telea FMM inpainting",
+    "category": "image",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".webp",
+      ".avif",
+      ".bmp"
+    ],
+    "icon": "eraser",
+    "maxFileSizeMB": 40,
+    "mobileMaxFileSizeMB": 20,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "remove-background",
+      "compress-image",
+      "upscale-image",
+      "crop-image"
+    ]
   }
 ];
 
@@ -1061,6 +1220,90 @@ export const PRESET_LITE_LIST: PresetLiteMeta[] = [
     "label": "PNG to ICO Converter",
     "shortLabel": "PNG to ICO",
     "badge": "OUTPUT: MULTI-SIZE FAVICON.ICO"
+  },
+  {
+    "slug": "merge-images",
+    "parentToolId": "image-watermark-collage",
+    "label": "Merge & Stitch Images",
+    "shortLabel": "Merge Images",
+    "badge": "MODE: HORIZONTAL / VERTICAL STITCH"
+  },
+  {
+    "slug": "photo-collage",
+    "parentToolId": "image-watermark-collage",
+    "label": "Photo Collage Grid Maker",
+    "shortLabel": "Photo Collage",
+    "badge": "LAYOUT: 2-COLUMN GRID COLLAGE"
+  },
+  {
+    "slug": "screenshot-beautifier",
+    "parentToolId": "image-watermark-collage",
+    "label": "Screenshot Beautifier & Mockup",
+    "shortLabel": "Screenshot Frame",
+    "badge": "MODE: STUDIO SCREENSHOT FRAME"
+  },
+  {
+    "slug": "pixelate-image",
+    "parentToolId": "image-privacy-blur",
+    "label": "Pixelate Part of Image",
+    "shortLabel": "Pixelate Image",
+    "badge": "FILTER: IRREVERSIBLE MOSAIC"
+  },
+  {
+    "slug": "censor-photo",
+    "parentToolId": "image-privacy-blur",
+    "label": "Censor Photo with Black Bars",
+    "shortLabel": "Censor Photo",
+    "badge": "FILTER: PERMANENT SOLID REDACT"
+  },
+  {
+    "slug": "blur-license-plate",
+    "parentToolId": "image-privacy-blur",
+    "label": "Blur License Plate in Photo",
+    "shortLabel": "Blur Plate",
+    "badge": "PRESET: LICENSE PLATE BLUR + GPS WIPE"
+  },
+  {
+    "slug": "extract-text-from-image",
+    "parentToolId": "image-to-text",
+    "label": "Extract Text from Screenshot",
+    "shortLabel": "Screenshot OCR",
+    "badge": "ENGINE: LOCAL TESSERACT SIMD OCR"
+  },
+  {
+    "slug": "receipt-scanner",
+    "parentToolId": "image-to-text",
+    "label": "Receipt & Invoice OCR Scanner",
+    "shortLabel": "Receipt Scanner",
+    "badge": "MODE: RECEIPT CONTRAST + ENTITY EXTRACT"
+  },
+  {
+    "slug": "png-to-svg",
+    "parentToolId": "image-to-svg",
+    "label": "PNG to SVG Vector Converter",
+    "shortLabel": "PNG to SVG",
+    "badge": "CONVERT: PNG → BÉZIER SVG"
+  },
+  {
+    "slug": "optimize-svg",
+    "parentToolId": "image-to-svg",
+    "label": "SVG Optimizer & React TSX",
+    "shortLabel": "Optimize SVG",
+    "badge": "MODE: SVG MINIFIER + REACT TSX"
+  },
+  {
+    "slug": "upscale-image-4x",
+    "parentToolId": "image-upscale",
+    "label": "Upscale Image 4× HD",
+    "shortLabel": "Upscale 4×",
+    "badge": "SCALE: 4× TILED SUPER-RESOLUTION"
+  },
+  {
+    "slug": "remove-watermark-from-photo",
+    "parentToolId": "magic-eraser",
+    "label": "Remove Text & Stamps from Photo",
+    "shortLabel": "Erase Text/Stamps",
+    "badge": "MODE: PRECISION DETAIL ERASER (28PX)"
   }
 ];
 

@@ -286,6 +286,12 @@ const hrefOf = (id: string) => {
               <a href={hrefOf('image-crop')} class="hover:text-ink">{nameOf('image-crop')}</a>
               <a href={hrefOf('image-exif')} class="hover:text-ink">{nameOf('image-exif')}</a>
               <a href={hrefOf('favicon-icon-generator')} class="hover:text-ink">{nameOf('favicon-icon-generator')}</a>
+              <a href={hrefOf('image-upscale')} class="hover:text-ink">{nameOf('image-upscale')}</a>
+              <a href={hrefOf('image-to-svg')} class="hover:text-ink">{nameOf('image-to-svg')}</a>
+              <a href={hrefOf('image-to-text')} class="hover:text-ink">{nameOf('image-to-text')}</a>
+              <a href={hrefOf('image-privacy-blur')} class="hover:text-ink">{nameOf('image-privacy-blur')}</a>
+              <a href={hrefOf('magic-eraser')} class="hover:text-ink">{nameOf('magic-eraser')}</a>
+              <a href={hrefOf('image-watermark-collage')} class="hover:text-ink">{nameOf('image-watermark-collage')}</a>
             </div>
           </div>
           <div>
@@ -331,7 +337,7 @@ const hrefOf = (id: string) => {
           </div>
         </div>
         <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-[11px] text-ink-muted">
-          <p>{t.studiosStayLocal.replace(/\b20\b/, String(TOOL_REGISTRY.length))}</p>
+          <p>{t.studiosStayLocal.replace(/\b\d+\b/, String(TOOL_REGISTRY.length))}</p>
           <span dir="ltr" class="font-mono tabular-nums">© 2026 allmytools.app</span>
         </div>
       </div>

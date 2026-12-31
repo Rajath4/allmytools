@@ -236,6 +236,36 @@
       "name": "Generador de Favicon",
       "tagline": "Crea favicon.ico multisize, icono Apple 180px y pack PWA completo",
       "h1": "Generador de Favicon e Iconos PWA"
+    },
+    "image-watermark-collage": {
+      "name": "Marca de Agua y Collage",
+      "tagline": "Marcas de agua en lote, marcos macOS y collages",
+      "h1": "Marca de Agua y Collage"
+    },
+    "image-privacy-blur": {
+      "name": "Difuminar Caras y Placas",
+      "tagline": "Pixelado irreversible, desenfoque y borrado EXIF",
+      "h1": "Difuminar Caras y Placas"
+    },
+    "image-to-text": {
+      "name": "Imagen a Texto OCR",
+      "tagline": "OCR offline en 7 idiomas con cajas y recibos",
+      "h1": "Imagen a Texto OCR"
+    },
+    "image-to-svg": {
+      "name": "Imagen a SVG Vector",
+      "tagline": "Vectorizador Bézier SVG, minificador y TSX",
+      "h1": "Imagen a SVG Vector"
+    },
+    "image-upscale": {
+      "name": "Ampliar Imagen 2×/4×",
+      "tagline": "Super-resolución 2×/4× y 300 DPI local",
+      "h1": "Ampliar Imagen 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Borrador Mágico Fotos",
+      "tagline": "Elimina objetos, texto y manchas en HD local",
+      "h1": "Borrador Mágico Fotos"
     }
   }
 }

@@ -236,6 +236,36 @@
       "name": "Generator Favicon",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Generator Favicon"
+    },
+    "image-watermark-collage": {
+      "name": "Watermark & Kolase Foto",
+      "tagline": "Watermark massal, bingkai screenshot & kolase",
+      "h1": "Watermark & Kolase Foto"
+    },
+    "image-privacy-blur": {
+      "name": "Blur Wajah & Sensor Foto",
+      "tagline": "Pikselasi permanen, blur wajah & hapus EXIF",
+      "h1": "Blur Wajah & Sensor Foto"
+    },
+    "image-to-text": {
+      "name": "Gambar ke Teks OCR",
+      "tagline": "OCR offline 7 bahasa, kotak kata & struk",
+      "h1": "Gambar ke Teks OCR"
+    },
+    "image-to-svg": {
+      "name": "Gambar ke SVG Vektor",
+      "tagline": "Pelacak SVG Bézier warna, minifier & TSX",
+      "h1": "Gambar ke SVG Vektor"
+    },
+    "image-upscale": {
+      "name": "Perbesar Gambar 2×/4×",
+      "tagline": "Super-resolusi 2×/4×, denoise & 300 DPI",
+      "h1": "Perbesar Gambar 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Penghapus Objek Foto",
+      "tagline": "Hapus objek, teks & noda lokal resolusi asli",
+      "h1": "Penghapus Objek Foto"
     }
   }
 }

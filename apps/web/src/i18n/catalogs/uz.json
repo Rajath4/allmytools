@@ -236,6 +236,36 @@
       "name": "Favicon yaratuvchi",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Favicon yaratuvchi"
+    },
+    "image-watermark-collage": {
+      "name": "Suv Belgisi va Kollaj",
+      "tagline": "Ommaviy suv belgilari, macOS ramka va kollaj",
+      "h1": "Suv Belgisi va Kollaj"
+    },
+    "image-privacy-blur": {
+      "name": "Yuzlarni Xiralashtirish",
+      "tagline": "Qaytarilmas piksellash, xiralash va EXIF tozalash",
+      "h1": "Yuzlarni Xiralashtirish"
+    },
+    "image-to-text": {
+      "name": "Rasmdan Matn OCR",
+      "tagline": "7 tilda oflayn OCR, so‘z ramkalari va cheklar",
+      "h1": "Rasmdan Matn OCR"
+    },
+    "image-to-svg": {
+      "name": "Rasmdan SVG Vektor",
+      "tagline": "Bézier SVG vektorizatsiya, minifier va TSX",
+      "h1": "Rasmdan SVG Vektor"
+    },
+    "image-upscale": {
+      "name": "Rasmni Kattalashtirish 2×/4×",
+      "tagline": "2×/4× super-sifat, shovqin tozalash va 300 DPI",
+      "h1": "Rasmni Kattalashtirish 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Sehrli O‘chirgich Rasm",
+      "tagline": "Rasmdan obyekt, matn va dog‘larni HD o‘chiring",
+      "h1": "Sehrli O‘chirgich Rasm"
     }
   }
 }

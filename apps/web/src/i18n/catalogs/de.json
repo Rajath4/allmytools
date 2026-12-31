@@ -236,6 +236,36 @@
       "name": "Favicon Generator",
       "tagline": "Multi-Size favicon.ico, Apple 180px und vollständiges PWA-Paket",
       "h1": "Favicon & PWA-Icon-Generator"
+    },
+    "image-watermark-collage": {
+      "name": "Wasserzeichen & Collage",
+      "tagline": "Stapel-Wasserzeichen, macOS-Rahmen & Collagen",
+      "h1": "Wasserzeichen & Collage"
+    },
+    "image-privacy-blur": {
+      "name": "Gesichter Verpixeln",
+      "tagline": "Irreversibles Verpixeln, Unschärfe & EXIF-Wipe",
+      "h1": "Gesichter Verpixeln"
+    },
+    "image-to-text": {
+      "name": "Bild zu Text OCR",
+      "tagline": "Offline-OCR in 7 Sprachen, Wortboxen & Belege",
+      "h1": "Bild zu Text OCR"
+    },
+    "image-to-svg": {
+      "name": "Bild zu SVG Vektor",
+      "tagline": "Bézier-Vektorisierung, SVG-Minifier & TSX",
+      "h1": "Bild zu SVG Vektor"
+    },
+    "image-upscale": {
+      "name": "Bild Vergrößern 2×/4×",
+      "tagline": "2×/4× Super-Resolution, Entrauschung & 300 DPI",
+      "h1": "Bild Vergrößern 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Magischer Radierer",
+      "tagline": "Objekte, Text & Flecken lokal in HD entfernen",
+      "h1": "Magischer Radierer"
     }
   }
 }

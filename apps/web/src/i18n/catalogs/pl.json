@@ -236,6 +236,36 @@
       "name": "Generator Favicon",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Generator Favicon"
+    },
+    "image-watermark-collage": {
+      "name": "Znak Wodny i Kolaż",
+      "tagline": "Seryjne znaki wodne, ramki macOS i kolaże",
+      "h1": "Znak Wodny i Kolaż"
+    },
+    "image-privacy-blur": {
+      "name": "Rozmyj Twarze i Tablice",
+      "tagline": "Nieodwracalna pikselizacja, rozmycie i EXIF",
+      "h1": "Rozmyj Twarze i Tablice"
+    },
+    "image-to-text": {
+      "name": "Obraz na Tekst OCR",
+      "tagline": "OCR offline 7 języków, ramki słów i paragony",
+      "h1": "Obraz na Tekst OCR"
+    },
+    "image-to-svg": {
+      "name": "Obraz na Wektor SVG",
+      "tagline": "Wektoryzacja Bézier SVG, minifier i TSX",
+      "h1": "Obraz na Wektor SVG"
+    },
+    "image-upscale": {
+      "name": "Powiększ Obraz 2×/4×",
+      "tagline": "Super-rozdzielczość 2×/4×, odszumianie 300 DPI",
+      "h1": "Powiększ Obraz 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Magiczna Gumka Zdjęć",
+      "tagline": "Usuwaj obiekty, tekst i skazy w pełnym HD",
+      "h1": "Magiczna Gumka Zdjęć"
     }
   }
 }

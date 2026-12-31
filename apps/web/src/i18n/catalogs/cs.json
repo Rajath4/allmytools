@@ -236,6 +236,36 @@
       "name": "Generátor Favicon",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Generátor Favicon"
+    },
+    "image-watermark-collage": {
+      "name": "Vodoznak a Koláž Fotek",
+      "tagline": "Dávkové vodoznaky, rámy macOS a fotokoláže",
+      "h1": "Vodoznak a Koláž Fotek"
+    },
+    "image-privacy-blur": {
+      "name": "Rozmazat Obličeje a SPZ",
+      "tagline": "Nevratná pixelizace, rozmazání a mazání EXIF",
+      "h1": "Rozmazat Obličeje a SPZ"
+    },
+    "image-to-text": {
+      "name": "Obrázek na Text OCR",
+      "tagline": "Offline OCR v 7 jazycích, rámečky slov a účtenky",
+      "h1": "Obrázek na Text OCR"
+    },
+    "image-to-svg": {
+      "name": "Obrázek na SVG Vektor",
+      "tagline": "Bézier vektorizace SVG, minifikace a React TSX",
+      "h1": "Obrázek na SVG Vektor"
+    },
+    "image-upscale": {
+      "name": "Zvětšit Obrázek 2×/4×",
+      "tagline": "2×/4× super-rozlišení, odšumění a 300 DPI",
+      "h1": "Zvětšit Obrázek 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Kouzelná Guma Fotek",
+      "tagline": "Odstraňte objekty, text a vady lokálně v HD",
+      "h1": "Kouzelná Guma Fotek"
     }
   }
 }

@@ -236,6 +236,36 @@
       "name": "Penjana Favicon",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Penjana Favicon"
+    },
+    "image-watermark-collage": {
+      "name": "Tera Air & Kolaj Imej",
+      "tagline": "Tera air kelompok, bingkai macOS & kolaj foto",
+      "h1": "Tera Air & Kolaj Imej"
+    },
+    "image-privacy-blur": {
+      "name": "Kabur Wajah & Sensor",
+      "tagline": "Piksel kekal, kabur wajah & padam EXIF automatik",
+      "h1": "Kabur Wajah & Sensor"
+    },
+    "image-to-text": {
+      "name": "Imej ke Teks OCR",
+      "tagline": "OCR luar talian 7 bahasa, kotak kata & resit",
+      "h1": "Imej ke Teks OCR"
+    },
+    "image-to-svg": {
+      "name": "Imej ke Vektor SVG",
+      "tagline": "Vektorisasi SVG Bézier, pengoptimum & TSX",
+      "h1": "Imej ke Vektor SVG"
+    },
+    "image-upscale": {
+      "name": "Besarkan Imej 2×/4×",
+      "tagline": "Super-resolusi 2×/4×, nyahhingar & 300 DPI",
+      "h1": "Besarkan Imej 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Pemadam Ajaib Foto",
+      "tagline": "Buang objek, teks & cela dalam resolusi asal",
+      "h1": "Pemadam Ajaib Foto"
     }
   }
 }

@@ -236,6 +236,36 @@
       "name": "Favicon ģenerators",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Favicon ģenerators"
+    },
+    "image-watermark-collage": {
+      "name": "Ūdenszīme un Kolāža",
+      "tagline": "Sērijas ūdenszīmes, macOS rāmji un fotokolāžas",
+      "h1": "Ūdenszīme un Kolāža"
+    },
+    "image-privacy-blur": {
+      "name": "Aizmiglot Sejas un Numurus",
+      "tagline": "Neatgriezeniska pikselēšana, aizmiglošana un EXIF",
+      "h1": "Aizmiglot Sejas un Numurus"
+    },
+    "image-to-text": {
+      "name": "Attēls uz Tekstu OCR",
+      "tagline": "Bezsaistes OCR 7 valodās, vārdu rāmji un čeki",
+      "h1": "Attēls uz Tekstu OCR"
+    },
+    "image-to-svg": {
+      "name": "Attēls uz SVG Vektoru",
+      "tagline": "Bézier SVG vektorizācija, optimizācija un TSX",
+      "h1": "Attēls uz SVG Vektoru"
+    },
+    "image-upscale": {
+      "name": "Palielināt Attēlu 2×/4×",
+      "tagline": "2×/4× superizšķirtspēja, trokšņu mazināšana 300 DPI",
+      "h1": "Palielināt Attēlu 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Maģiskā Dzēšgumija Foto",
+      "tagline": "Noņemiet objektus, tekstu un defektus pilnā HD",
+      "h1": "Maģiskā Dzēšgumija Foto"
     }
   }
 }

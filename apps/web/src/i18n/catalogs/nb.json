@@ -236,6 +236,36 @@
       "name": "Favicon-generator",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Favicon-generator"
+    },
+    "image-watermark-collage": {
+      "name": "Vannmerke og Fotokollasj",
+      "tagline": "Batch-vannmerker, macOS-rammer og kollasjer",
+      "h1": "Vannmerke og Fotokollasj"
+    },
+    "image-privacy-blur": {
+      "name": "Slør Ansikter og Skilt",
+      "tagline": "Irreversibel pikselering, sløring og EXIF-slett",
+      "h1": "Slør Ansikter og Skilt"
+    },
+    "image-to-text": {
+      "name": "Bilde til Tekst OCR",
+      "tagline": "Offline OCR på 7 språk, ordbokser og kvitteringer",
+      "h1": "Bilde til Tekst OCR"
+    },
+    "image-to-svg": {
+      "name": "Bilde til SVG Vektor",
+      "tagline": "Bézier SVG-vektorisering, minifier og React TSX",
+      "h1": "Bilde til SVG Vektor"
+    },
+    "image-upscale": {
+      "name": "Forstørr Bilde 2×/4×",
+      "tagline": "2×/4× superoppløsning, støyfjerning og 300 DPI",
+      "h1": "Forstørr Bilde 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Magisk Viskelær Foto",
+      "tagline": "Fjern objekter, tekst og flekker lokalt i HD",
+      "h1": "Magisk Viskelær Foto"
     }
   }
 }

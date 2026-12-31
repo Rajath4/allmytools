@@ -236,6 +236,36 @@
       "name": "Tạo Favicon",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Tạo Favicon"
+    },
+    "image-watermark-collage": {
+      "name": "Đóng Dấu & Ghép Ảnh",
+      "tagline": "Đóng dấu hàng loạt, khung macOS & ghép ảnh",
+      "h1": "Đóng Dấu & Ghép Ảnh"
+    },
+    "image-privacy-blur": {
+      "name": "Làm Mờ Mặt & Che Ảnh",
+      "tagline": "Làm mờ không thể đảo ngược & xóa EXIF tự động",
+      "h1": "Làm Mờ Mặt & Che Ảnh"
+    },
+    "image-to-text": {
+      "name": "Ảnh Sang Văn Bản OCR",
+      "tagline": "OCR ngoại tuyến 7 ngôn ngữ, khung từ & hóa đơn",
+      "h1": "Ảnh Sang Văn Bản OCR"
+    },
+    "image-to-svg": {
+      "name": "Ảnh Sang Vector SVG",
+      "tagline": "Vẽ vector Bézier SVG, tối ưu SVG & React TSX",
+      "h1": "Ảnh Sang Vector SVG"
+    },
+    "image-upscale": {
+      "name": "Phóng To Ảnh 2×/4×",
+      "tagline": "Tăng độ phân giải 2×/4×, khử nhiễu & 300 DPI",
+      "h1": "Phóng To Ảnh 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Tẩy Vật Thể Ảnh HD",
+      "tagline": "Xóa vật thể, chữ & vết bẩn giữ nguyên độ nét",
+      "h1": "Tẩy Vật Thể Ảnh HD"
     }
   }
 }

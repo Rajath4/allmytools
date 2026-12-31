@@ -236,6 +236,36 @@
       "name": "Favicon 图标生成",
       "tagline": "一键生成多尺寸 favicon.ico、Apple 图标与 PWA 图标包",
       "h1": "Favicon 与 PWA 图标生成器"
+    },
+    "image-watermark-collage": {
+      "name": "图片水印与拼图",
+      "tagline": "批量平铺文字/Logo水印、截图边框与拼图",
+      "h1": "图片水印与拼图"
+    },
+    "image-privacy-blur": {
+      "name": "人脸车牌打码模糊",
+      "tagline": "不可逆马赛克、高斯模糊与自动清除 EXIF",
+      "h1": "人脸车牌打码模糊"
+    },
+    "image-to-text": {
+      "name": "图片转文字 OCR",
+      "tagline": "7 种离线语言本地 OCR 与票据识别",
+      "h1": "图片转文字 OCR"
+    },
+    "image-to-svg": {
+      "name": "图片转 SVG 矢量",
+      "tagline": "彩色/黑白贝塞尔 SVG 矢量化与 React TSX",
+      "h1": "图片转 SVG 矢量"
+    },
+    "image-upscale": {
+      "name": "图片高清放大 2×/4×",
+      "tagline": "分块 2×/4× 超清放大、降噪与 300 DPI",
+      "h1": "图片高清放大 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "照片魔法橡皮擦",
+      "tagline": "本地原寸画笔消除物体、文字与瑕疵",
+      "h1": "照片魔法橡皮擦"
     }
   }
 }

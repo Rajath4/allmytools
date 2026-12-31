@@ -44,9 +44,9 @@ const jsonLd = buildHubItemListJsonLd({
     ...tools.map((tool) => ({
       name: t.toolPrefix[tool.id]?.name || tool.name,
       url: getLocalizedToolPath(tool.slug, locale),
-      description: t.toolPrefix[tool.id]?.tagline || tool.description,
+      description: t.toolPrefix[tool.id]?.tagline || tool.tagline,
     })),
-    ...presets.map((p) => ({ name: p.label, url: `/${p.slug}`, description: p.seo.metaDescription })),
+    ...presets.map((p) => ({ name: p.label, url: `/${p.slug}` })),
   ],
 });
 ---

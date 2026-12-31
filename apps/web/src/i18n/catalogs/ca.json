@@ -236,6 +236,36 @@
       "name": "Generador de Favicon",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Generador de Favicon"
+    },
+    "image-watermark-collage": {
+      "name": "Marca d’Aigua i Collage",
+      "tagline": "Marques d’aigua en lot, marcs macOS i collages",
+      "h1": "Marca d’Aigua i Collage"
+    },
+    "image-privacy-blur": {
+      "name": "Difuminar Cares i Plaques",
+      "tagline": "Pixelació irreversible, desenfocament i EXIF",
+      "h1": "Difuminar Cares i Plaques"
+    },
+    "image-to-text": {
+      "name": "Imatge a Text OCR",
+      "tagline": "OCR fora de línia 7 idiomes, caixes i rebuts",
+      "h1": "Imatge a Text OCR"
+    },
+    "image-to-svg": {
+      "name": "Imatge a SVG Vector",
+      "tagline": "Vectoritzador Bézier SVG, minificador i TSX",
+      "h1": "Imatge a SVG Vector"
+    },
+    "image-upscale": {
+      "name": "Ampliar Imatge 2×/4×",
+      "tagline": "Super-resolució 2×/4× per tessel·les i 300 DPI",
+      "h1": "Ampliar Imatge 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Goma Màgica de Fotos",
+      "tagline": "Esborra objectes, text i taques en HD local",
+      "h1": "Goma Màgica de Fotos"
     }
   }
 }

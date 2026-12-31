@@ -236,6 +236,36 @@
       "name": "Favicon-generaattori",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Favicon-generaattori"
+    },
+    "image-watermark-collage": {
+      "name": "Vesileima ja Kuvakollaasi",
+      "tagline": "Erävesileimat, macOS-kehykset ja kollaasit",
+      "h1": "Vesileima ja Kuvakollaasi"
+    },
+    "image-privacy-blur": {
+      "name": "Sumenna Kasvot ja Kilvet",
+      "tagline": "Pysyvä pikselöinti, sumennus ja EXIF-poisto",
+      "h1": "Sumenna Kasvot ja Kilvet"
+    },
+    "image-to-text": {
+      "name": "Kuva Tekstiksi OCR",
+      "tagline": "Offline OCR 7 kielellä, sanakehykset ja kuitit",
+      "h1": "Kuva Tekstiksi OCR"
+    },
+    "image-to-svg": {
+      "name": "Kuva SVG-vektoriksi",
+      "tagline": "Bézier SVG-vektorointi, pienennys ja TSX",
+      "h1": "Kuva SVG-vektoriksi"
+    },
+    "image-upscale": {
+      "name": "Suurenna Kuva 2×/4×",
+      "tagline": "2×/4× supertarkkuus, kohinanpoisto ja 300 DPI",
+      "h1": "Suurenna Kuva 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Kuvan Taikapyyhekumi",
+      "tagline": "Poista kohteet, teksti ja virheet täydessä HD:ssä",
+      "h1": "Kuvan Taikapyyhekumi"
     }
   }
 }

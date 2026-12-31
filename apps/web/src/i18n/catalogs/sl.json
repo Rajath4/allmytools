@@ -236,6 +236,36 @@
       "name": "Generator Favicon",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Generator Favicon"
+    },
+    "image-watermark-collage": {
+      "name": "Vodni Žig in Kolaž",
+      "tagline": "Paketni vodni žigi, okvirji macOS in kolaži",
+      "h1": "Vodni Žig in Kolaž"
+    },
+    "image-privacy-blur": {
+      "name": "Zamegli Obraze in Tablice",
+      "tagline": "Nepovratno pikseliranje, zameglitev in EXIF",
+      "h1": "Zamegli Obraze in Tablice"
+    },
+    "image-to-text": {
+      "name": "Slika v Besedilo OCR",
+      "tagline": "OCR brez povezave 7 jezikov, okvirji in računi",
+      "h1": "Slika v Besedilo OCR"
+    },
+    "image-to-svg": {
+      "name": "Slika v SVG Vektor",
+      "tagline": "Bézier vektorizacija SVG, minifikacija in TSX",
+      "h1": "Slika v SVG Vektor"
+    },
+    "image-upscale": {
+      "name": "Povečaj Sliko 2×/4×",
+      "tagline": "2×/4× super ločljivost, odstranjevanje šuma 300 DPI",
+      "h1": "Povečaj Sliko 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Čarobna Radirka Slik",
+      "tagline": "Odstranite predmete, besedilo in madeže v HD",
+      "h1": "Čarobna Radirka Slik"
     }
   }
 }

@@ -236,6 +236,36 @@
       "name": "Favicon Generator",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Favicon Generator"
+    },
+    "image-watermark-collage": {
+      "name": "Watermark at Collage Larawan",
+      "tagline": "Batch watermark, macOS screenshot frame at collage",
+      "h1": "Watermark at Collage Larawan"
+    },
+    "image-privacy-blur": {
+      "name": "Palabuin Mukha at Sensor",
+      "tagline": "Permanenteng pixelate, blur at auto EXIF burahin",
+      "h1": "Palabuin Mukha at Sensor"
+    },
+    "image-to-text": {
+      "name": "Larawan sa Teksto OCR",
+      "tagline": "7-wika offline OCR, kahon ng salita at resibo",
+      "h1": "Larawan sa Teksto OCR"
+    },
+    "image-to-svg": {
+      "name": "Larawan sa SVG Vector",
+      "tagline": "Bézier SVG tracer, optimizer at React TSX",
+      "h1": "Larawan sa SVG Vector"
+    },
+    "image-upscale": {
+      "name": "Palakihin Larawan 2×/4×",
+      "tagline": "2×/4× super-resolution, denoise at 300 DPI",
+      "h1": "Palakihin Larawan 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Magic Eraser ng Larawan",
+      "tagline": "Alisin ang bagay, teksto at mantsa sa buong HD",
+      "h1": "Magic Eraser ng Larawan"
     }
   }
 }

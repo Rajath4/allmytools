@@ -236,6 +236,36 @@
       "name": "Favicon-generator",
       "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
       "h1": "Favicon-generator"
+    },
+    "image-watermark-collage": {
+      "name": "Vattenstämpel & Kollage",
+      "tagline": "Batch-vattenstämplar, macOS-ramar & fotokollage",
+      "h1": "Vattenstämpel & Kollage"
+    },
+    "image-privacy-blur": {
+      "name": "Sudda Ansikten & Skyltar",
+      "tagline": "Oåterkallelig pixelering, oskärpa & EXIF-rensning",
+      "h1": "Sudda Ansikten & Skyltar"
+    },
+    "image-to-text": {
+      "name": "Bild till Text OCR",
+      "tagline": "Offline-OCR på 7 språk, ordrutor & kvitton",
+      "h1": "Bild till Text OCR"
+    },
+    "image-to-svg": {
+      "name": "Bild till SVG Vektor",
+      "tagline": "Bézier SVG-vektorisering, minifier & React TSX",
+      "h1": "Bild till SVG Vektor"
+    },
+    "image-upscale": {
+      "name": "Förstora Bild 2×/4×",
+      "tagline": "2×/4× superupplösning, brusreducering & 300 DPI",
+      "h1": "Förstora Bild 2×/4×"
+    },
+    "magic-eraser": {
+      "name": "Magiskt Suddgummi Foto",
+      "tagline": "Ta bort objekt, text & fläckar i full HD lokalt",
+      "h1": "Magiskt Suddgummi Foto"
     }
   }
 }
