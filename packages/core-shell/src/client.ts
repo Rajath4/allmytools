@@ -953,6 +953,118 @@ export const TOOL_LITE_LIST: ToolLiteMeta[] = [
       "watermark-pdf",
       "merge-pdf"
     ]
+  },
+  {
+    "id": "data-explorer",
+    "slug": "csv-explorer",
+    "name": "CSV & JSON Data Explorer",
+    "shortName": "Data Explorer",
+    "tagline": "Column profiling, local SQL queries & CSV/JSON/NDJSON/SQL export",
+    "category": "data",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".csv",
+      ".tsv",
+      ".json",
+      ".ndjson",
+      ".jsonl"
+    ],
+    "icon": "sql",
+    "maxFileSizeMB": 100,
+    "mobileMaxFileSizeMB": 25,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "json-formatter",
+      "diff-checker",
+      "unzip-online"
+    ]
+  },
+  {
+    "id": "archive-studio",
+    "slug": "unzip-online",
+    "name": "Archive & ZIP Studio",
+    "shortName": "Unzip & ZIP",
+    "tagline": "Inspect & extract .ZIP/.GZ inline or build multi-file .ZIP locally",
+    "category": "data",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".zip",
+      ".gz"
+    ],
+    "icon": "archive",
+    "maxFileSizeMB": 250,
+    "mobileMaxFileSizeMB": 60,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "csv-explorer",
+      "json-formatter",
+      "password-generator"
+    ]
+  },
+  {
+    "id": "qr-barcode-studio",
+    "slug": "qr-code-generator",
+    "name": "Permanent QR Code Studio",
+    "shortName": "QR Generator",
+    "tagline": "Static ISO QR codes for URL, Wi-Fi & vCard — vector SVG & 2048px PNG",
+    "category": "data",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".txt"
+    ],
+    "icon": "qr",
+    "maxFileSizeMB": 5,
+    "mobileMaxFileSizeMB": 5,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "image-to-svg",
+      "compress-image",
+      "markdown-to-pdf"
+    ]
+  },
+  {
+    "id": "markdown-to-pdf",
+    "slug": "markdown-to-pdf",
+    "name": "Markdown, Resume & Invoice to PDF",
+    "shortName": "Markdown to PDF",
+    "tagline": "Live Markdown editor with ATS Resume, Invoice & Tech Spec vector PDFs",
+    "category": "pdf",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".md",
+      ".markdown",
+      ".txt"
+    ],
+    "icon": "markdown",
+    "maxFileSizeMB": 20,
+    "mobileMaxFileSizeMB": 10,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "compress-pdf",
+      "protect-pdf",
+      "sign-pdf"
+    ]
+  },
+  {
+    "id": "epub-ebook-converter",
+    "slug": "epub-to-pdf",
+    "name": "EPUB to PDF & Reader",
+    "shortName": "EPUB to PDF",
+    "tagline": "Read DRM-free .EPUB chapters & typeset A4, Letter or 6×9 vector PDFs",
+    "category": "pdf",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".epub"
+    ],
+    "icon": "markdown",
+    "maxFileSizeMB": 150,
+    "mobileMaxFileSizeMB": 50,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "compress-pdf",
+      "nup-pdf",
+      "protect-pdf"
+    ]
   }
 ];
 
@@ -1545,6 +1657,55 @@ export const PRESET_LITE_LIST: PresetLiteMeta[] = [
     "label": "PDF Booklet Maker (Saddle-Stitch)",
     "shortLabel": "Booklet PDF",
     "badge": "MODE: DUPLEX SADDLE-STITCH BOOKLET"
+  },
+  {
+    "slug": "csv-to-json",
+    "parentToolId": "data-explorer",
+    "label": "CSV to JSON Converter",
+    "shortLabel": "CSV to JSON",
+    "badge": "CONVERT: CSV → JSON"
+  },
+  {
+    "slug": "json-to-csv",
+    "parentToolId": "data-explorer",
+    "label": "JSON to CSV Converter",
+    "shortLabel": "JSON to CSV",
+    "badge": "CONVERT: JSON → CSV"
+  },
+  {
+    "slug": "create-zip",
+    "parentToolId": "archive-studio",
+    "label": "Create ZIP Archive Online",
+    "shortLabel": "Create ZIP",
+    "badge": "MODE: BUILD .ZIP ARCHIVE"
+  },
+  {
+    "slug": "wifi-qr-code",
+    "parentToolId": "qr-barcode-studio",
+    "label": "Wi-Fi QR Code Generator",
+    "shortLabel": "Wi-Fi QR Code",
+    "badge": "PAYLOAD: WI-FI AUTO-JOIN QR"
+  },
+  {
+    "slug": "vcard-qr-code",
+    "parentToolId": "qr-barcode-studio",
+    "label": "vCard Business Card QR Code",
+    "shortLabel": "vCard QR Code",
+    "badge": "PAYLOAD: VCARD 3.0 CONTACT"
+  },
+  {
+    "slug": "ats-resume-pdf",
+    "parentToolId": "markdown-to-pdf",
+    "label": "ATS Resume PDF Maker",
+    "shortLabel": "ATS Resume PDF",
+    "badge": "TEMPLATE: ATS SINGLE-COLUMN RESUME"
+  },
+  {
+    "slug": "invoice-generator-pdf",
+    "parentToolId": "markdown-to-pdf",
+    "label": "Client Invoice PDF Generator",
+    "shortLabel": "Invoice PDF",
+    "badge": "TEMPLATE: B2B CLIENT INVOICE"
   }
 ];
 
@@ -1577,6 +1738,13 @@ export const ACTIVE_HUB_LITE_LIST: ActiveHubLiteMeta[] = [
     "path": "/dev-tools",
     "name": "Dev Tools",
     "category": "dev"
+  },
+  {
+    "id": "data-tools",
+    "slug": "data-tools",
+    "path": "/data-tools",
+    "name": "Data Tools",
+    "category": "data"
   }
 ];
 

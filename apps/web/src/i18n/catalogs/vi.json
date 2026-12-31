@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Sách Gấp & Đánh Số Bates",
       "tagline": "Dàn trang vector 2/4/6/9-Up, sách gấp đôi và số Bates",
       "h1": "PDF N-Up, Sách Gấp & Đánh Số Bates"
+    },
+    "data-explorer": {
+      "name": "Khám Phá Dữ Liệu CSV & JSON SQL",
+      "tagline": "Phân tích cột tự động, truy vấn SQL cục bộ & xuất CSV/JSON/SQL",
+      "h1": "Khám Phá Dữ Liệu CSV & JSON SQL"
+    },
+    "archive-studio": {
+      "name": "Giải Nén & Tạo File ZIP Cục Bộ",
+      "tagline": "Xem trước nội dung .ZIP/.GZ trực tiếp hoặc nén nhiều tệp thành ZIP",
+      "h1": "Giải Nén & Tạo File ZIP Cục Bộ"
+    },
+    "qr-barcode-studio": {
+      "name": "Tạo Mã QR Tĩnh Vĩnh Viễn SVG/PNG",
+      "tagline": "Mã QR tĩnh không hết hạn cho URL, Wi-Fi, vCard xuất SVG & 2048px PNG",
+      "h1": "Tạo Mã QR Tĩnh Vĩnh Viễn SVG/PNG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, CV ATS & Hóa Đơn sang PDF",
+      "tagline": "Trình soạn Markdown trực tiếp kèm mẫu CV ATS, hóa đơn PDF vector",
+      "h1": "Markdown, CV ATS & Hóa Đơn sang PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "Chuyển Đổi EPUB sang PDF & Đọc",
+      "tagline": "Đọc chương EPUB không DRM và dàn trang PDF vector A4 hoặc 6×9",
+      "h1": "Chuyển Đổi EPUB sang PDF & Đọc"
     }
   }
 }

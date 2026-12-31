@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Booklet & Bates Numbering",
       "tagline": "Vector 2/4/6/9-Up sheets, duplex saddle-stitch booklets & legal Bates",
       "h1": "N-Up Sheets, Booklets & Legal Bates PDF"
+    },
+    "data-explorer": {
+      "name": "CSV & JSON Data Explorer",
+      "tagline": "Column profiling, local SQL queries & CSV/JSON/NDJSON/SQL export",
+      "h1": "CSV & JSON Data Explorer"
+    },
+    "archive-studio": {
+      "name": "Archive & ZIP Studio",
+      "tagline": "Inspect & extract .ZIP/.GZ inline or build multi-file .ZIP locally",
+      "h1": "Archive & ZIP Studio"
+    },
+    "qr-barcode-studio": {
+      "name": "Permanent QR Code Studio",
+      "tagline": "Static ISO QR codes for URL, Wi-Fi & vCard — vector SVG & 2048px PNG",
+      "h1": "Permanent QR Code Studio"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, Resume & Invoice to PDF",
+      "tagline": "Live Markdown editor with ATS Resume, Invoice & Tech Spec vector PDFs",
+      "h1": "Markdown, Resume & Invoice to PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB to PDF & Reader",
+      "tagline": "Read DRM-free .EPUB chapters & typeset A4, Letter or 6×9 vector PDFs",
+      "h1": "EPUB to PDF & Reader"
     }
   }
 }

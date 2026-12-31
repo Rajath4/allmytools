@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Buku Kecil & Nombor Bates",
       "tagline": "Susun atur vektor 2/4/6/9-Up, buku kecil & nombor Bates",
       "h1": "PDF N-Up, Buku Kecil & Nombor Bates"
+    },
+    "data-explorer": {
+      "name": "Peneroka Data CSV & JSON SQL",
+      "tagline": "Profil lajur automatik, pertanyaan SQL tempatan & eksport CSV/JSON",
+      "h1": "Peneroka Data CSV & JSON SQL"
+    },
+    "archive-studio": {
+      "name": "Nyahzip & Bina Arkib ZIP Lokal",
+      "tagline": "Pratonton dan ekstrak .ZIP/.GZ dalam talian atau cipta ZIP baharu",
+      "h1": "Nyahzip & Bina Arkib ZIP Lokal"
+    },
+    "qr-barcode-studio": {
+      "name": "Penjana Kod QR Statik Kekal",
+      "tagline": "Kod QR statik kekal tanpa tamat tempoh untuk URL, Wi-Fi & vCard",
+      "h1": "Penjana Kod QR Statik Kekal"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, Resume ATS & Invois PDF",
+      "tagline": "Editor Markdown langsung dengan templat Resume ATS & invois PDF",
+      "h1": "Markdown, Resume ATS & Invois PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "Penukar EPUB ke PDF & Pembaca",
+      "tagline": "Baca bab EPUB bebas DRM dan terbitkan PDF vektor A4 atau 6×9",
+      "h1": "Penukar EPUB ke PDF & Pembaca"
     }
   }
 }

@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Hefte & Bates Nummer",
       "tagline": "Vektor 2/4/6/9-Up ark, tosidig hefte & juridiske Bates",
       "h1": "PDF N-Up, Hefte & Bates Nummer"
+    },
+    "data-explorer": {
+      "name": "CSV- og JSON-Datautforsker (SQL)",
+      "tagline": "Kolonneprofilering, lokale SQL-spørringer og CSV/JSON-eksport",
+      "h1": "CSV- og JSON-Datautforsker (SQL)"
+    },
+    "archive-studio": {
+      "name": "Pakk Ut og Lag ZIP-Arkiv Lokalt",
+      "tagline": "Forhåndsvis og pakk ut .ZIP/.GZ lokalt eller bygg ny ZIP-fil",
+      "h1": "Pakk Ut og Lag ZIP-Arkiv Lokalt"
+    },
+    "qr-barcode-studio": {
+      "name": "Varig QR-Kodelager i SVG og PNG",
+      "tagline": "Statiske QR-koder uten utløpsdato for URL, Wi-Fi og vCard SVG",
+      "h1": "Varig QR-Kodelager i SVG og PNG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, ATS-CV og Faktura PDF",
+      "tagline": "Sanntids Markdown-redigering med ATS-CV, fakturamal og vektor-PDF",
+      "h1": "Markdown, ATS-CV og Faktura PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB til PDF-Omformer og Leser",
+      "tagline": "Les DRM-frie EPUB-kapitler og lag vektor-PDF i A4, Letter eller 6×9",
+      "h1": "EPUB til PDF-Omformer og Leser"
     }
   }
 }

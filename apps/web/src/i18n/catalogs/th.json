@@ -301,6 +301,31 @@
       "name": "จัดหน้า PDF N-Up หนังสือและ Bates",
       "tagline": "จัดหน้าเวกเตอร์ 2/4/6/9-Up พับเล่ม และเลข Bates กฎหมาย",
       "h1": "จัดหน้า PDF N-Up หนังสือและ Bates"
+    },
+    "data-explorer": {
+      "name": "ตัวสำรวจข้อมูล CSV และ JSON SQL",
+      "tagline": "วิเคราะห์คอลัมน์อัตโนมัติ ค้นหาด้วย SQL ในเครื่อง และส่งออก CSV/JSON",
+      "h1": "ตัวสำรวจข้อมูล CSV และ JSON SQL"
+    },
+    "archive-studio": {
+      "name": "แตกไฟล์และสร้าง ZIP ในเครื่อง",
+      "tagline": "เปิดดูและแตกไฟล์ .ZIP/.GZ โดยตรง หรือบีบอัดหลายไฟล์เป็น ZIP",
+      "h1": "แตกไฟล์และสร้าง ZIP ในเครื่อง"
+    },
+    "qr-barcode-studio": {
+      "name": "สร้างคิวอาร์โค้ดถาวร SVG/PNG",
+      "tagline": "คิวอาร์โค้ดถาวรไม่หมดอายุสำหรับ URL, Wi-Fi และ vCard แบบ SVG/PNG",
+      "h1": "สร้างคิวอาร์โค้ดถาวร SVG/PNG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown เรซูเม่และใบแจ้งหนี้ PDF",
+      "tagline": "แก้ไข Markdown พร้อมเทมเพลตเรซูเม่ ATS และใบแจ้งหนี้เป็น PDF เวกเตอร์",
+      "h1": "Markdown เรซูเม่และใบแจ้งหนี้ PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "แปลงอีบุ๊ก EPUB เป็น PDF และอ่าน",
+      "tagline": "อ่านบทหนังสือ EPUB ที่ไม่มี DRM และจัดหน้าเป็น PDF A4 หรือ 6×9",
+      "h1": "แปลงอีบุ๊ก EPUB เป็น PDF และอ่าน"
     }
   }
 }

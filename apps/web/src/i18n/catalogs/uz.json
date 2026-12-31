@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Buklet va Bates Raqam",
       "tagline": "Vektor 2/4/6/9-Up varaq, buklet va yuridik Bates raqami",
       "h1": "PDF N-Up, Buklet va Bates Raqam"
+    },
+    "data-explorer": {
+      "name": "CSV va JSON Ma’lumot Tahlilchisi",
+      "tagline": "Ustunlarni tahlil qilish, mahalliy SQL so‘rovlari va CSV/JSON eksport",
+      "h1": "CSV va JSON Ma’lumot Tahlilchisi"
+    },
+    "archive-studio": {
+      "name": "Mahalliy ZIP Ochish va Yaratish",
+      "tagline": ".ZIP/.GZ fayllarni ko‘rish va chiqarish yoki yangi ZIP arxivi tuzish",
+      "h1": "Mahalliy ZIP Ochish va Yaratish"
+    },
+    "qr-barcode-studio": {
+      "name": "Doimiy QR Kod Yaratuvchi SVG/PNG",
+      "tagline": "URL, Wi-Fi va vCard uchun muddatsiz statik SVG va 2048px PNG QR",
+      "h1": "Doimiy QR Kod Yaratuvchi SVG/PNG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, Rezyume va Hisob PDF",
+      "tagline": "ATS rezyume va mijoz hisob-fakturasi shablonlari bilan vektor PDF",
+      "h1": "Markdown, Rezyume va Hisob PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB dan PDF ga O‘tkazish",
+      "tagline": "DRM-siz EPUB boblarini o‘qish va A4 yoki 6×9 vektor PDF tayyorlash",
+      "h1": "EPUB dan PDF ga O‘tkazish"
     }
   }
 }

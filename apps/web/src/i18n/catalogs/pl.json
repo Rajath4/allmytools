@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Broszura i Numeracja Bates",
       "tagline": "Wektorowy N-Up 2/4/6/9, broszura dwustronna i Bates",
       "h1": "PDF N-Up, Broszura i Numeracja Bates"
+    },
+    "data-explorer": {
+      "name": "Eksplorator Danych CSV i JSON SQL",
+      "tagline": "Profilowanie kolumn, lokalne zapytania SQL oraz eksport CSV/JSON",
+      "h1": "Eksplorator Danych CSV i JSON SQL"
+    },
+    "archive-studio": {
+      "name": "Rozpakuj i Utwórz Archiwum ZIP",
+      "tagline": "Podgląd i wypakowanie .ZIP/.GZ lokalnie lub pakowanie plików ZIP",
+      "h1": "Rozpakuj i Utwórz Archiwum ZIP"
+    },
+    "qr-barcode-studio": {
+      "name": "Stały Generator Kodów QR SVG/PNG",
+      "tagline": "Statyczne kody QR bez wygasania dla URL, Wi-Fi i vCard w SVG/PNG",
+      "h1": "Stały Generator Kodów QR SVG/PNG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, CV ATS i Faktura do PDF",
+      "tagline": "Edytor Markdown na żywo z szablonami CV ATS, faktury i wektor PDF",
+      "h1": "Markdown, CV ATS i Faktura do PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "Konwerter EPUB do PDF i Czytnik",
+      "tagline": "Czytaj rozdziały EPUB bez DRM i składaj wektorowe PDF A4 lub 6×9",
+      "h1": "Konwerter EPUB do PDF i Czytnik"
     }
   }
 }

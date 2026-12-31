@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Booklet at Bates Number",
       "tagline": "Vector 2/4/6/9-Up sheet, booklet at legal Bates stamp",
       "h1": "PDF N-Up, Booklet at Bates Number"
+    },
+    "data-explorer": {
+      "name": "Tagasuri ng Data CSV at JSON SQL",
+      "tagline": "Awtomatikong profiling ng kolum, lokal na SQL at export CSV/JSON",
+      "h1": "Tagasuri ng Data CSV at JSON SQL"
+    },
+    "archive-studio": {
+      "name": "Mag-unzip at Gumawa ng ZIP Lokal",
+      "tagline": "Silipin at kunin ang laman ng .ZIP/.GZ o gumawa ng ZIP nang lokal",
+      "h1": "Mag-unzip at Gumawa ng ZIP Lokal"
+    },
+    "qr-barcode-studio": {
+      "name": "Permanenteng QR Code Generator",
+      "tagline": "Statikong QR code na hindi nag-eexpire para sa URL, Wi-Fi at vCard",
+      "h1": "Permanenteng QR Code Generator"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, ATS Resume at Invoice PDF",
+      "tagline": "Live Markdown editor na may ATS Resume, Invoice at vector PDF",
+      "h1": "Markdown, ATS Resume at Invoice PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB patungong PDF at Mambabasa",
+      "tagline": "Basahin ang DRM-free na EPUB at i-export bilang A4 o 6×9 vector PDF",
+      "h1": "EPUB patungong PDF at Mambabasa"
     }
   }
 }

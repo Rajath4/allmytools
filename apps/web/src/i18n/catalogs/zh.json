@@ -301,6 +301,31 @@
       "name": "PDF 拼版 N-Up、小册子与贝茨编号",
       "tagline": "矢量 2/4/6/9 合一拼版、骑马钉小册子与法律编号",
       "h1": "PDF 拼版 N-Up、小册子与贝茨编号"
+    },
+    "data-explorer": {
+      "name": "CSV 与 JSON 数据浏览器",
+      "tagline": "自动列统计、本地 SQL 查询及 CSV/JSON/NDJSON/SQL 导出",
+      "h1": "CSV 与 JSON 数据浏览器"
+    },
+    "archive-studio": {
+      "name": "本地 ZIP 解压与打包",
+      "tagline": "在线预览并提取 .ZIP/.GZ 文件或本地压缩多文件 ZIP",
+      "h1": "本地 ZIP 解压与打包"
+    },
+    "qr-barcode-studio": {
+      "name": "永久静态二维码生成器",
+      "tagline": "支持网址、Wi-Fi 和名片，导出高清矢量 SVG 与 2048px PNG",
+      "h1": "永久静态二维码生成器"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown、简历与发票转 PDF",
+      "tagline": "实时预览 Markdown，内置 ATS 简历、发票与技术文档矢量 PDF 模板",
+      "h1": "Markdown、简历与发票转 PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB 电子书转 PDF 与阅读",
+      "tagline": "本地解析无 DRM 的 EPUB 章节，排版 A4/Letter/电纸书矢量 PDF",
+      "h1": "EPUB 电子书转 PDF 与阅读"
     }
   }
 }

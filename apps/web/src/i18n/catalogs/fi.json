@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Vihko & Bates Numerointi",
       "tagline": "Vektori 2/4/6/9-Up arkit, vihkotulostus & Bates-leima",
       "h1": "PDF N-Up, Vihko & Bates Numerointi"
+    },
+    "data-explorer": {
+      "name": "CSV- ja JSON-Dataselain (SQL)",
+      "tagline": "Sarakkeiden profilointi, paikalliset SQL-haut ja CSV/JSON-vienti",
+      "h1": "CSV- ja JSON-Dataselain (SQL)"
+    },
+    "archive-studio": {
+      "name": "Pura ja Luo ZIP-Arkisto Paikallisesti",
+      "tagline": "Esikatsele ja pura .ZIP/.GZ selaimessa tai luo monen tiedoston ZIP",
+      "h1": "Pura ja Luo ZIP-Arkisto Paikallisesti"
+    },
+    "qr-barcode-studio": {
+      "name": "Pysyvä QR-Koodin Luonti SVG/PNG",
+      "tagline": "Vanhentumattomat staattiset QR-koodit URL-, Wi-Fi- ja vCard-käyttöön",
+      "h1": "Pysyvä QR-Koodin Luonti SVG/PNG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, Ansioluettelo & Lasku PDF",
+      "tagline": "Live Markdown-editori ATS-ansioluettelo- ja laskupohjilla PDF:ksi",
+      "h1": "Markdown, Ansioluettelo & Lasku PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB–PDF-Muunnin ja Lukija",
+      "tagline": "Lue DRM-vapaita EPUB-lukuja ja taita A4-, Letter- tai 6×9-PDF",
+      "h1": "EPUB–PDF-Muunnin ja Lukija"
     }
   }
 }

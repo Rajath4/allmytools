@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Buklets un Bates Numuri",
       "tagline": "Vektora 2/4/6/9-Up lapas, abpusējs buklets un Bates",
       "h1": "PDF N-Up, Buklets un Bates Numuri"
+    },
+    "data-explorer": {
+      "name": "CSV un JSON Datu Pārlūks ar SQL",
+      "tagline": "Kolonnu profilēšana, lokāli SQL vaicājumi un CSV/JSON/SQL eksports",
+      "h1": "CSV un JSON Datu Pārlūks ar SQL"
+    },
+    "archive-studio": {
+      "name": "Lokāla ZIP Atpakošana un Izveide",
+      "tagline": "Priekšskatiet un atpakojiet .ZIP/.GZ pārlūkā vai izveidojiet ZIP",
+      "h1": "Lokāla ZIP Atpakošana un Izveide"
+    },
+    "qr-barcode-studio": {
+      "name": "Pastāvīgs QR Kodu Ģenerators SVG",
+      "tagline": "Statiski QR kodi bez derīguma termiņa URL, Wi-Fi un vCard SVG/PNG",
+      "h1": "Pastāvīgs QR Kodu Ģenerators SVG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, CV ATS un Rēķins PDF",
+      "tagline": "Tiešsaistes Markdown redaktors ar ATS CV un rēķina vektora PDF",
+      "h1": "Markdown, CV ATS un Rēķins PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB uz PDF Pārveidotājs",
+      "tagline": "Lasiet EPUB bez DRM un sagatavojiet A4, Letter vai 6×9 vektora PDF",
+      "h1": "EPUB uz PDF Pārveidotājs"
     }
   }
 }

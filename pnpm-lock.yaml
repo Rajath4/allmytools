@@ -23,15 +23,24 @@ importers:
 
   apps/web:
     dependencies:
+      '@allmytools/archive-studio':
+        specifier: workspace:*
+        version: link:../../tools/archive-studio
       '@allmytools/bg-remover':
         specifier: workspace:*
         version: link:../../tools/bg-remover
       '@allmytools/core-shell':
         specifier: workspace:*
         version: link:../../packages/core-shell
+      '@allmytools/data-explorer':
+        specifier: workspace:*
+        version: link:../../tools/data-explorer
       '@allmytools/encode-transform-lab':
         specifier: workspace:*
         version: link:../../tools/encode-transform-lab
+      '@allmytools/epub-ebook-converter':
+        specifier: workspace:*
+        version: link:../../tools/epub-ebook-converter
       '@allmytools/favicon-icon-generator':
         specifier: workspace:*
         version: link:../../tools/favicon-icon-generator
@@ -80,6 +89,9 @@ importers:
       '@allmytools/magic-eraser':
         specifier: workspace:*
         version: link:../../tools/magic-eraser
+      '@allmytools/markdown-to-pdf':
+        specifier: workspace:*
+        version: link:../../tools/markdown-to-pdf
       '@allmytools/ocr-pdf':
         specifier: workspace:*
         version: link:../../tools/ocr-pdf
@@ -140,6 +152,9 @@ importers:
       '@allmytools/pdf-watermark':
         specifier: workspace:*
         version: link:../../tools/pdf-watermark
+      '@allmytools/qr-barcode-studio':
+        specifier: workspace:*
+        version: link:../../tools/qr-barcode-studio
       '@allmytools/regex-workbench':
         specifier: workspace:*
         version: link:../../tools/regex-workbench
@@ -225,6 +240,21 @@ importers:
 
   packages/worker-bridge: {}
 
+  tools/archive-studio:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      fflate:
+        specifier: ^0.8.2
+        version: 0.8.4
+      preact:
+        specifier: ^11.0.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
   tools/bg-remover:
     dependencies:
       '@allmytools/core-shell':
@@ -252,6 +282,18 @@ importers:
         specifier: '>=10'
         version: 11.3.0(preact-render-to-string@6.8.4)
 
+  tools/data-explorer:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.0.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
   tools/encode-transform-lab:
     dependencies:
       '@allmytools/core-shell':
@@ -265,6 +307,24 @@ importers:
         version: 0.8.4
       preact:
         specifier: ^11.0.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/epub-ebook-converter:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/pdf-shared-engine':
+        specifier: workspace:*
+        version: link:../pdf-shared-engine
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      fflate:
+        specifier: ^0.8.2
+        version: 0.8.4
+      preact:
+        specifier: ^11.3.0
         version: 11.3.0(preact-render-to-string@6.8.4)
 
   tools/favicon-icon-generator:
@@ -562,6 +622,21 @@ importers:
         version: link:../../packages/ui-primitives
       preact:
         specifier: ^11.0.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/markdown-to-pdf:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/pdf-shared-engine':
+        specifier: workspace:*
+        version: link:../pdf-shared-engine
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.3.0
         version: 11.3.0(preact-render-to-string@6.8.4)
 
   tools/ocr-pdf:
@@ -1030,6 +1105,18 @@ importers:
         version: 2.12.0(preact@11.3.0)
       preact:
         specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/qr-barcode-studio:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.0.0
         version: 11.3.0(preact-render-to-string@6.8.4)
 
   tools/regex-workbench:

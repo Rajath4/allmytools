@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Kijitabu na Namba Bates",
       "tagline": "Kurasa 2/4/6/9-Up za vekta, kijitabu na namba za Bates",
       "h1": "PDF N-Up, Kijitabu na Namba Bates"
+    },
+    "data-explorer": {
+      "name": "Kichunguza Data CSV na JSON SQL",
+      "tagline": "Uchambuzi wa safu, hoja za SQL za ndani na uhamishaji CSV/JSON",
+      "h1": "Kichunguza Data CSV na JSON SQL"
+    },
+    "archive-studio": {
+      "name": "Fungua na Unda Faili la ZIP",
+      "tagline": "Kagua na dondoo .ZIP/.GZ ndani ya kivinjari au tengeneza ZIP mpya",
+      "h1": "Fungua na Unda Faili la ZIP"
+    },
+    "qr-barcode-studio": {
+      "name": "Mtengenezaji wa QR Code ya Kudumu",
+      "tagline": "Misimbo ya QR isiyoisha muda kwa URL, Wi-Fi na vCard ya SVG/PNG",
+      "h1": "Mtengenezaji wa QR Code ya Kudumu"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, Wasifu na Ankara PDF",
+      "tagline": "Kihariri cha Markdown chenye violezo vya Wasifu ATS na Ankara PDF",
+      "h1": "Markdown, Wasifu na Ankara PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "Kigeuzi cha EPUB kwenda PDF",
+      "tagline": "Soma sura za EPUB bila DRM na chapisha PDF ya vekta A4 au 6×9",
+      "h1": "Kigeuzi cha EPUB kwenda PDF"
     }
   }
 }

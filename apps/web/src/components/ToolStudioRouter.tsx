@@ -57,6 +57,11 @@ const LOADERS: Record<string, () => Promise<{ default: ComponentType<{ initialCo
   'password-crypto-vault': () => import('@allmytools/password-crypto-vault'),
   'regex-workbench': () => import('@allmytools/regex-workbench'),
   'encode-transform-lab': () => import('@allmytools/encode-transform-lab'),
+  'data-explorer': () => import('@allmytools/data-explorer'),
+  'archive-studio': () => import('@allmytools/archive-studio'),
+  'qr-barcode-studio': () => import('@allmytools/qr-barcode-studio'),
+  'markdown-to-pdf': () => import('@allmytools/markdown-to-pdf'),
+  'epub-ebook-converter': () => import('@allmytools/epub-ebook-converter'),
 };
 
 function labelsFromCaptions(captions: DropzoneCaptions, overrides?: DropzoneOverrides): DropzoneLabels {

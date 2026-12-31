@@ -28,12 +28,12 @@ import { buildCommandPaletteIndexLite } from '@allmytools/core-shell/client';
 import { I18N_STRINGS } from '../../apps/web/src/i18n/dictionaries';
 
 describe('ToolRegistry & SEO Blueprint Compliance', () => {
-  it('ships all canonical English routes (4 hubs + 39 tools + 83 presets + 2 trust)', () => {
-    expect(HUB_DEFINITIONS).toHaveLength(4);
-    expect(TOOL_REGISTRY).toHaveLength(39);
-    expect(PRESET_DEFINITIONS).toHaveLength(83);
+  it('ships all canonical English routes (5 hubs + 44 tools + 90 presets + 2 trust)', () => {
+    expect(HUB_DEFINITIONS).toHaveLength(5);
+    expect(TOOL_REGISTRY).toHaveLength(44);
+    expect(PRESET_DEFINITIONS).toHaveLength(90);
     expect(TRUST_PAGES).toHaveLength(2);
-    expect(getAllCanonicalEnglishRoutes()).toHaveLength(128);
+    expect(getAllCanonicalEnglishRoutes()).toHaveLength(141);
   });
 
   it('ships localized home, hub, and tool routes across all 55 non-English markets', () => {
@@ -43,10 +43,7 @@ describe('ToolRegistry & SEO Blueprint Compliance', () => {
     expect([...langs].sort()).toEqual([...SUPPORTED_LOCALES.filter((code) => code !== 'en')].sort());
     let count = 0;
     for (const lang of langs) {
-      count++; // localized homepage
-      count++; // pdf hub
-      count++; // image hub
-      count++; // dev hub
+      count += HUB_DEFINITIONS.length; // homepage + all active hubs
       expect(getLocalizedHubPath('pdf-tools', lang as 'es').startsWith(`/${lang}/`)).toBe(true);
       for (const tool of TOOL_REGISTRY) {
         const localized = getLocalizedToolPath(tool.slug, lang as 'es');
@@ -54,7 +51,7 @@ describe('ToolRegistry & SEO Blueprint Compliance', () => {
         count++;
       }
     }
-    expect(count).toBe(55 * (TOOL_REGISTRY.length + 4));
+    expect(count).toBe(55 * (TOOL_REGISTRY.length + HUB_DEFINITIONS.length));
     expect(getLocalizedToolPath('remove-background', 'es')).toBe('/es/quitar-fondo');
     expect(getLocalizedToolPath('remove-background', 'de')).toBe('/de/hintergrund-entfernen');
     expect(getLocalizedToolPath('remove-background', 'fr')).toBe('/fr/supprimer-fond');

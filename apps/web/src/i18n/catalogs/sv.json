@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Häfte & Bates-numrering",
       "tagline": "Vektor 2/4/6/9-Up ark, dubbelsidigt häfte & Bates",
       "h1": "PDF N-Up, Häfte & Bates-numrering"
+    },
+    "data-explorer": {
+      "name": "CSV- & JSON-Datautforskare (SQL)",
+      "tagline": "Kolumnprofilering, lokala SQL-frågor och export till CSV/JSON/SQL",
+      "h1": "CSV- & JSON-Datautforskare (SQL)"
+    },
+    "archive-studio": {
+      "name": "Packa Upp & Skapa ZIP Lokalt",
+      "tagline": "Förhandsgranska och extrahera .ZIP/.GZ eller skapa eget ZIP-arkiv",
+      "h1": "Packa Upp & Skapa ZIP Lokalt"
+    },
+    "qr-barcode-studio": {
+      "name": "Permanent QR-Kodgenerator SVG",
+      "tagline": "Statiska QR-koder utan utgångsdatum för URL, Wi-Fi och vCard SVG",
+      "h1": "Permanent QR-Kodgenerator SVG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, CV ATS & Faktura PDF",
+      "tagline": "Live Markdown-redigerare med ATS-CV, fakturamall och vektor-PDF",
+      "h1": "Markdown, CV ATS & Faktura PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB till PDF-Konverterare",
+      "tagline": "Läs DRM-fria EPUB-kapitel och sätt vektor-PDF i A4, Letter eller 6×9",
+      "h1": "EPUB till PDF-Konverterare"
     }
   }
 }

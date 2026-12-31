@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Брошура и Bates Номера",
       "tagline": "Векторен 2/4/6/9-Up печат, брошура и правни Bates",
       "h1": "PDF N-Up, Брошура и Bates Номера"
+    },
+    "data-explorer": {
+      "name": "Анализатор на CSV и JSON с SQL",
+      "tagline": "Профилиране на колони, локални SQL заявки и експорт CSV/JSON/SQL",
+      "h1": "Анализатор на CSV и JSON с SQL"
+    },
+    "archive-studio": {
+      "name": "Разархивиране и Създаване на ZIP",
+      "tagline": "Преглед и извличане на .ZIP/.GZ или създаване на локален ZIP архив",
+      "h1": "Разархивиране и Създаване на ZIP"
+    },
+    "qr-barcode-studio": {
+      "name": "Постоянен QR Код Генератор SVG",
+      "tagline": "Статични QR кодове без изтичане за URL, Wi-Fi и vCard в SVG/PNG",
+      "h1": "Постоянен QR Код Генератор SVG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, Автобиография и Фактура",
+      "tagline": "Редактор Markdown на живо с шаблони за ATS CV и фактура в PDF",
+      "h1": "Markdown, Автобиография и Фактура"
+    },
+    "epub-ebook-converter": {
+      "name": "Конвертор EPUB към PDF и Четец",
+      "tagline": "Четене на глави от EPUB без DRM и оформление във векторен PDF A4",
+      "h1": "Конвертор EPUB към PDF и Четец"
     }
   }
 }

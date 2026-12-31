@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Fulletó i Numeració Bates",
       "tagline": "Imposició vectorial 2/4/6/9-Up, fulletó i Bates legal",
       "h1": "PDF N-Up, Fulletó i Numeració Bates"
+    },
+    "data-explorer": {
+      "name": "Explorador de Dades CSV i JSON SQL",
+      "tagline": "Perfilat de columnes, consultes SQL locals i exportació CSV/JSON",
+      "h1": "Explorador de Dades CSV i JSON SQL"
+    },
+    "archive-studio": {
+      "name": "Descomprimir i Crear ZIP Local",
+      "tagline": "Inspecciona i extreu .ZIP/.GZ localment o crea un arxiu ZIP nou",
+      "h1": "Descomprimir i Crear ZIP Local"
+    },
+    "qr-barcode-studio": {
+      "name": "Generador Codi QR Permanent SVG",
+      "tagline": "Codis QR estàtics sense caducitat per a URL, Wi-Fi i vCard SVG/PNG",
+      "h1": "Generador Codi QR Permanent SVG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, Currículum i Factura PDF",
+      "tagline": "Editor Markdown en directe amb plantilles CV ATS, factura i PDF",
+      "h1": "Markdown, Currículum i Factura PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "Convertidor EPUB a PDF i Lector",
+      "tagline": "Llegeix capítols EPUB sense DRM i maqueta PDFs vectorials A4/6×9",
+      "h1": "Convertidor EPUB a PDF i Lector"
     }
   }
 }

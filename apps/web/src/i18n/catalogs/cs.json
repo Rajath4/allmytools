@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Brožura a Bates Číslování",
       "tagline": "Vektorový N-Up 2/4/6/9, brožura a právní Bates razítka",
       "h1": "PDF N-Up, Brožura a Bates Číslování"
+    },
+    "data-explorer": {
+      "name": "Prohlížeč Dat CSV a JSON s SQL",
+      "tagline": "Profilování sloupců, lokální SQL dotazy a export CSV/JSON/MD/SQL",
+      "h1": "Prohlížeč Dat CSV a JSON s SQL"
+    },
+    "archive-studio": {
+      "name": "Rozbalit a Vytvořit ZIP Lokálně",
+      "tagline": "Náhled a extrakce .ZIP/.GZ přímo v prohlížeči nebo tvorba ZIP",
+      "h1": "Rozbalit a Vytvořit ZIP Lokálně"
+    },
+    "qr-barcode-studio": {
+      "name": "Trvalý Generátor QR Kódů SVG/PNG",
+      "tagline": "Statické QR kódy bez vypršení pro URL, Wi-Fi a vCard ve vektoru",
+      "h1": "Trvalý Generátor QR Kódů SVG/PNG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, Životopis a Faktura PDF",
+      "tagline": "Živý editor Markdown se šablonami ATS životopisu a faktury do PDF",
+      "h1": "Markdown, Životopis a Faktura PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "Převodník EPUB do PDF a Čtečka",
+      "tagline": "Čtení kapitol EPUB bez DRM a sazba do vektorového PDF A4 nebo 6×9",
+      "h1": "Převodník EPUB do PDF a Čtečka"
     }
   }
 }

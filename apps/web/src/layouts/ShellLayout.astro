@@ -283,14 +283,9 @@ const hrefOf = (id: string) => {
               <a href={hrefOf('image-convert')} class="hover:text-ink">{nameOf('image-convert')}</a>
               <a href={hrefOf('image-resize')} class="hover:text-ink">{nameOf('image-resize')}</a>
               <a href={hrefOf('image-crop')} class="hover:text-ink">{nameOf('image-crop')}</a>
-              <a href={hrefOf('image-exif')} class="hover:text-ink">{nameOf('image-exif')}</a>
-              <a href={hrefOf('favicon-icon-generator')} class="hover:text-ink">{nameOf('favicon-icon-generator')}</a>
               <a href={hrefOf('image-upscale')} class="hover:text-ink">{nameOf('image-upscale')}</a>
               <a href={hrefOf('image-to-svg')} class="hover:text-ink">{nameOf('image-to-svg')}</a>
-              <a href={hrefOf('image-to-text')} class="hover:text-ink">{nameOf('image-to-text')}</a>
-              <a href={hrefOf('image-privacy-blur')} class="hover:text-ink">{nameOf('image-privacy-blur')}</a>
-              <a href={hrefOf('magic-eraser')} class="hover:text-ink">{nameOf('magic-eraser')}</a>
-              <a href={hrefOf('image-watermark-collage')} class="hover:text-ink">{nameOf('image-watermark-collage')}</a>
+              <a href={imageHubHref} class="font-medium text-ink-2 hover:text-ink">{t.allImageTools} →</a>
             </div>
           </div>
           <div>
@@ -314,6 +309,7 @@ const hrefOf = (id: string) => {
               <a href={hrefOf('pdf-redact')} class="hover:text-ink">{nameOf('pdf-redact')}</a>
               <a href={hrefOf('pdf-compare')} class="hover:text-ink">{nameOf('pdf-compare')}</a>
               <a href={hrefOf('pdf-to-markdown')} class="hover:text-ink">{nameOf('pdf-to-markdown')}</a>
+              <a href={hrefOf('markdown-to-pdf')} class="hover:text-ink">{nameOf('markdown-to-pdf')}</a>
             </div>
           </div>
           <div>
@@ -323,23 +319,26 @@ const hrefOf = (id: string) => {
               <a href={hrefOf('jpg-to-pdf')} class="hover:text-ink">{nameOf('jpg-to-pdf')}</a>
               <a href={hrefOf('ocr-pdf')} class="hover:text-ink">{nameOf('ocr-pdf')}</a>
               <a href={hrefOf('scan-to-pdf')} class="hover:text-ink">{nameOf('scan-to-pdf')}</a>
+              <a href={hrefOf('epub-ebook-converter')} class="hover:text-ink">{nameOf('epub-ebook-converter')}</a>
+              <a href={hrefOf('pdf-protect')} class="hover:text-ink">{nameOf('pdf-protect')}</a>
+              <a href={pdfHubHref} class="font-medium text-ink-2 hover:text-ink">{t.allPdfTools} →</a>
             </div>
           </div>
           <div>
-            <p class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-ink uppercase">{t.footerSecurity}</p>
+            <p class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-ink uppercase">Workspaces</p>
             <div class="flex flex-col gap-1.5">
-              <a href={hrefOf('pdf-protect')} class="hover:text-ink">{nameOf('pdf-protect')}</a>
-              <a href={hrefOf('pdf-unlock')} class="hover:text-ink">{nameOf('pdf-unlock')}</a>
-              <a href={hrefOf('pdf-forms')} class="hover:text-ink">{nameOf('pdf-forms')}</a>
               <a href={hrefOf('json-yaml-workbench')} class="hover:text-ink">{nameOf('json-yaml-workbench')}</a>
               <a href={hrefOf('jwt-auth-inspector')} class="hover:text-ink">{nameOf('jwt-auth-inspector')}</a>
-              <a href={hrefOf('text-diff')} class="hover:text-ink">{nameOf('text-diff')}</a>
-              <a href={hrefOf('password-crypto-vault')} class="hover:text-ink">{nameOf('password-crypto-vault')}</a>
-              <a href={hrefOf('regex-workbench')} class="hover:text-ink">{nameOf('regex-workbench')}</a>
-              <a href={hrefOf('encode-transform-lab')} class="hover:text-ink">{nameOf('encode-transform-lab')}</a>
-              <a href={getLocalizedHubPath('dev-tools', locale)} class="hover:text-ink">Dev Tools</a>
-              <a href={pdfHubHref} class="hover:text-ink">{t.allPdfTools}</a>
-              <a href={imageHubHref} class="hover:text-ink">{t.allImageTools}</a>
+              <a href={hrefOf('data-explorer')} class="hover:text-ink">{nameOf('data-explorer')}</a>
+              <a href={hrefOf('archive-studio')} class="hover:text-ink">{nameOf('archive-studio')}</a>
+              <a href={hrefOf('qr-barcode-studio')} class="hover:text-ink">{nameOf('qr-barcode-studio')}</a>
+              {activeHubs
+                .filter((h) => h.id !== 'image-tools' && h.id !== 'pdf-tools')
+                .map((hub) => (
+                  <a href={getLocalizedHubPath(hub.slug, locale)} class="font-medium text-ink-2 hover:text-ink">
+                    {hub.name} →
+                  </a>
+                ))}
             </div>
           </div>
         </div>

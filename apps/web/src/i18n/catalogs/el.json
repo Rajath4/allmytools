@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Φυλλάδιο & Αρίθμηση Bates",
       "tagline": "Διανυσματικό 2/4/6/9-Up, φυλλάδιο & νομική αρίθμηση Bates",
       "h1": "PDF N-Up, Φυλλάδιο & Αρίθμηση Bates"
+    },
+    "data-explorer": {
+      "name": "Εξερεύνηση CSV & JSON με SQL",
+      "tagline": "Ανάλυση στηλών, τοπικά ερωτήματα SQL και εξαγωγή CSV/JSON/SQL",
+      "h1": "Εξερεύνηση CSV & JSON με SQL"
+    },
+    "archive-studio": {
+      "name": "Αποσυμπίεση & Δημιουργία ZIP",
+      "tagline": "Προεπισκόπηση και εξαγωγή .ZIP/.GZ ή δημιουργία αρχείου ZIP τοπικά",
+      "h1": "Αποσυμπίεση & Δημιουργία ZIP"
+    },
+    "qr-barcode-studio": {
+      "name": "Μόνιμη Γεννήτρια Κωδικών QR",
+      "tagline": "Στατικοί κωδικοί QR χωρίς λήξη για URL, Wi-Fi & vCard σε SVG/PNG",
+      "h1": "Μόνιμη Γεννήτρια Κωδικών QR"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, Βιογραφικό & Τιμολόγιο",
+      "tagline": "Ζωντανός επεξεργαστής Markdown με πρότυπα ATS βιογραφικού σε PDF",
+      "h1": "Markdown, Βιογραφικό & Τιμολόγιο"
+    },
+    "epub-ebook-converter": {
+      "name": "Μετατροπή EPUB σε PDF & Ανάγνωση",
+      "tagline": "Ανάγνωση κεφαλαίων EPUB χωρίς DRM και στοιχειοθεσία PDF A4 ή 6×9",
+      "h1": "Μετατροπή EPUB σε PDF & Ανάγνωση"
     }
   }
 }

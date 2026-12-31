@@ -301,6 +301,31 @@
       "name": "چیدمان PDF N-Up، دفترچه و Bates",
       "tagline": "صفحه‌بندی برداری 2/4/6/9-Up، دفترچه دوطرفه و Bates",
       "h1": "چیدمان PDF N-Up، دفترچه و Bates"
+    },
+    "data-explorer": {
+      "name": "کاوشگر داده CSV و JSON با SQL",
+      "tagline": "تحلیل خودکار ستون‌ها، پرس‌وجوی SQL محلی و خروجی CSV/JSON/SQL",
+      "h1": "کاوشگر داده CSV و JSON با SQL"
+    },
+    "archive-studio": {
+      "name": "باز کردن و ساخت فایل ZIP محلی",
+      "tagline": "پیش‌نمایش و استخراج فایل‌های ZIP و GZ یا فشرده‌سازی چند فایل",
+      "h1": "باز کردن و ساخت فایل ZIP محلی"
+    },
+    "qr-barcode-studio": {
+      "name": "سازنده کد QR دائمی SVG و PNG",
+      "tagline": "کد QR ایستا بدون انقضا برای لینک، وای‌فای و کارت ویزیت vCard",
+      "h1": "سازنده کد QR دائمی SVG و PNG"
+    },
+    "markdown-to-pdf": {
+      "name": "تبدیل Markdown، رزومه و فاکتور PDF",
+      "tagline": "ویرایشگر زنده Markdown با قالب رزومه ATS و فاکتور به PDF برداری",
+      "h1": "تبدیل Markdown، رزومه و فاکتور PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "تبدیل کتاب EPUB به PDF و خواننده",
+      "tagline": "مطالعه فصل‌های EPUB بدون DRM و صفحه‌آرایی PDF برداری A4 یا 6×9",
+      "h1": "تبدیل کتاب EPUB به PDF و خواننده"
     }
   }
 }

@@ -301,6 +301,31 @@
       "name": "PDF N-Up, पुस्तिका र बेट्स नम्बर",
       "tagline": "भेक्टर 2/4/6/9-Up पाना, डुप्लेक्स पुस्तिका र कानुनी Bates",
       "h1": "PDF N-Up, पुस्तिका र बेट्स नम्बर"
+    },
+    "data-explorer": {
+      "name": "CSV र JSON डेटा एक्सप्लोरर SQL",
+      "tagline": "स्तम्भ प्रोफाइलिङ, लोकल SQL क्वेरी र CSV/JSON/SQL निर्यात",
+      "h1": "CSV र JSON डेटा एक्सप्लोरर SQL"
+    },
+    "archive-studio": {
+      "name": "लोकल ZIP अनजिप र सिर्जनाकर्ता",
+      "tagline": "अपलोड बिना .ZIP/.GZ पूर्वावलोकन र निकाल्नुहोस् वा नयाँ ZIP बनाउनुहोस्",
+      "h1": "लोकल ZIP अनजिप र सिर्जनाकर्ता"
+    },
+    "qr-barcode-studio": {
+      "name": "स्थायी QR कोड जनरेटर SVG/PNG",
+      "tagline": "URL, Wi-Fi र vCard का लागि कहिल्यै म्याद नसकिने SVG/PNG QR कोड",
+      "h1": "स्थायी QR कोड जनरेटर SVG/PNG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, बायोडाटा र इनभ्वाइस PDF",
+      "tagline": "ATS बायोडाटा र इनभ्वाइस टेम्प्लेटसहित लाइभ भेक्टर PDF प्रकाशन",
+      "h1": "Markdown, बायोडाटा र इनभ्वाइस PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB बाट PDF रूपान्तरक र रिडर",
+      "tagline": "DRM-रहित EPUB अध्याय पढ्नुहोस् र A4 वा 6×9 भेक्टर PDF बनाउनुहोस्",
+      "h1": "EPUB बाट PDF रूपान्तरक र रिडर"
     }
   }
 }

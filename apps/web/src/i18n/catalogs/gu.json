@@ -301,6 +301,31 @@
       "name": "PDF N-Up, બુકલેટ અને બેટ્સ નંબર",
       "tagline": "વેક્ટર 2/4/6/9-Up શીટ, ડુપ્લેક્સ બુકલેટ અને કાનૂની Bates",
       "h1": "PDF N-Up, બુકલેટ અને બેટ્સ નંબર"
+    },
+    "data-explorer": {
+      "name": "CSV અને JSON ડેટા એક્સપ્લોરર",
+      "tagline": "કોલમ પ્રોફાઇલિંગ, લોકલ SQL ક્વેરી અને CSV/JSON/SQL એક્સપોર્ટ",
+      "h1": "CSV અને JSON ડેટા એક્સપ્લોરર"
+    },
+    "archive-studio": {
+      "name": "લોકલ ZIP અનઝિપ અને ક્રિએટર",
+      "tagline": "અપલોડ વગર .ZIP/.GZ જુઓ અને કાઢો અથવા નવો ZIP આર્કાઇવ બનાવો",
+      "h1": "લોકલ ZIP અનઝિપ અને ક્રિએટર"
+    },
+    "qr-barcode-studio": {
+      "name": "કાયમી QR કોડ જનરેટર SVG/PNG",
+      "tagline": "URL, Wi-Fi અને vCard માટે એક્સપાયરી વગરનો સ્ટેટિક SVG/PNG QR",
+      "h1": "કાયમી QR કોડ જનરેટર SVG/PNG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, રિઝ્યુમે અને ઇન્વોઇસ PDF",
+      "tagline": "ATS રિઝ્યુમે અને ઇન્વોઇસ ટેમ્પ્લેટ સાથે લાઇવ વેક્ટર PDF",
+      "h1": "Markdown, રિઝ્યુમે અને ઇન્વોઇસ PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB થી PDF કન્વર્ટર અને રીડર",
+      "tagline": "DRM-મુક્ત EPUB પ્રકરણો વાંચો અને A4 કે 6×9 વેક્ટર PDF બનાવો",
+      "h1": "EPUB થી PDF કન્વર્ટર અને રીડર"
     }
   }
 }

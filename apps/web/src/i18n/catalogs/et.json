@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Brošüür ja Bates Numbrid",
       "tagline": "Vektor 2/4/6/9-Up lehed, kahepoolne brošüür ja Bates",
       "h1": "PDF N-Up, Brošüür ja Bates Numbrid"
+    },
+    "data-explorer": {
+      "name": "CSV ja JSON Andmesirvija (SQL)",
+      "tagline": "Veergude profileerimine, lokaalsed SQL-päringud ja CSV/JSON eksport",
+      "h1": "CSV ja JSON Andmesirvija (SQL)"
+    },
+    "archive-studio": {
+      "name": "Paki ZIP Lahti ja Loo Lokaalselt",
+      "tagline": "Vaata ja paki .ZIP/.GZ lahti brauseris või koosta uus ZIP-arhiiv",
+      "h1": "Paki ZIP Lahti ja Loo Lokaalselt"
+    },
+    "qr-barcode-studio": {
+      "name": "Püsiv QR-Koodi Generaator SVG",
+      "tagline": "Aegumatud staatilised QR-koodid URL-i, Wi-Fi ja vCardi jaoks SVG",
+      "h1": "Püsiv QR-Koodi Generaator SVG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, ATS CV ja Arve PDF-iks",
+      "tagline": "Reaalajas Markdown-redaktor ATS CV ja arve vektor-PDF mallidega",
+      "h1": "Markdown, ATS CV ja Arve PDF-iks"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB-ist PDF-iks Teisendaja",
+      "tagline": "Loe DRM-vabu EPUB-peatükke ning küljenda A4, Letter või 6×9 PDF",
+      "h1": "EPUB-ist PDF-iks Teisendaja"
     }
   }
 }

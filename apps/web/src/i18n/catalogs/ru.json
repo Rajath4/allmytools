@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Буклет и Нумерация Bates",
       "tagline": "Векторный N-Up 2/4/6/9, буклет для печати и Bates",
       "h1": "PDF N-Up, Буклет и Нумерация Bates"
+    },
+    "data-explorer": {
+      "name": "Анализатор CSV и JSON с SQL",
+      "tagline": "Профилирование столбцов, локальный SQL и экспорт CSV/JSON/MD",
+      "h1": "Анализатор CSV и JSON с SQL"
+    },
+    "archive-studio": {
+      "name": "Распаковка и Создание ZIP Локально",
+      "tagline": "Просмотр и извлечение .ZIP/.GZ или упаковка файлов в архив ZIP",
+      "h1": "Распаковка и Создание ZIP Локально"
+    },
+    "qr-barcode-studio": {
+      "name": "Постоянный Генератор QR-Кодов",
+      "tagline": "Статические QR-коды без срока действия для URL, Wi-Fi и vCard",
+      "h1": "Постоянный Генератор QR-Кодов"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, Резюме и Счёт в PDF",
+      "tagline": "Редактор Markdown с шаблонами ATS-резюме и счёта в векторный PDF",
+      "h1": "Markdown, Резюме и Счёт в PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "Конвертер EPUB в PDF и Читалка",
+      "tagline": "Чтение глав EPUB без DRM и вёрстка в векторный PDF A4 или 6×9",
+      "h1": "Конвертер EPUB в PDF и Читалка"
     }
   }
 }

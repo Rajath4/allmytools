@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Livreto e Numeração Bates",
       "tagline": "Imposição vetorial 2/4/6/9-Up, livretos e Bates jurídico",
       "h1": "PDF N-Up, Livreto e Numeração Bates"
+    },
+    "data-explorer": {
+      "name": "Explorador CSV e JSON com SQL",
+      "tagline": "Perfil de colunas, consultas SQL locais e exportação CSV/JSON/SQL",
+      "h1": "Explorador CSV e JSON com SQL"
+    },
+    "archive-studio": {
+      "name": "Descompactar e Criar ZIP Local",
+      "tagline": "Visualize arquivos .ZIP/.GZ inline ou crie pacotes ZIP localmente",
+      "h1": "Descompactar e Criar ZIP Local"
+    },
+    "qr-barcode-studio": {
+      "name": "Gerador de QR Code Permanente",
+      "tagline": "QR Codes estáticos que nunca expiram para URL, Wi-Fi e vCard SVG",
+      "h1": "Gerador de QR Code Permanente"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, Currículo e Fatura PDF",
+      "tagline": "Editor Markdown ao vivo com modelos Currículo ATS, fatura e PDF",
+      "h1": "Markdown, Currículo e Fatura PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "Conversor EPUB para PDF e Leitor",
+      "tagline": "Leia capítulos EPUB sem DRM e gere PDFs vetoriais A4, Carta ou 6×9",
+      "h1": "Conversor EPUB para PDF e Leitor"
     }
   }
 }

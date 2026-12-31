@@ -301,6 +301,31 @@
       "name": "PDF N-Up, ಬುಕ್ಲೆಟ್ & ಬೇಟ್ಸ್ ಸಂಖ್ಯೆ",
       "tagline": "ವೆಕ್ಟರ್ 2/4/6/9-Up ಶೀಟ್, ಬುಕ್ಲೆಟ್ & ಕಾನೂನು Bates",
       "h1": "PDF N-Up, ಬುಕ್ಲೆಟ್ & ಬೇಟ್ಸ್ ಸಂಖ್ಯೆ"
+    },
+    "data-explorer": {
+      "name": "CSV & JSON ಡೇಟಾ ವಿಶ್ಲೇಷಕ SQL",
+      "tagline": "ಕಾಲಂ ಪ್ರೊಫೈಲಿಂಗ್, ಸ್ಥಳೀಯ SQL ಪ್ರಶ್ನೆಗಳು & CSV/JSON/SQL ರಫ್ತು",
+      "h1": "CSV & JSON ಡೇಟಾ ವಿಶ್ಲೇಷಕ SQL"
+    },
+    "archive-studio": {
+      "name": "ಸ್ಥಳೀಯ ZIP ಅನ್‌ಜಿಪ್ ಮತ್ತು ನಿರ್ಮಾಣ",
+      "tagline": "ಅಪ್‌ಲೋಡ್ ಇಲ್ಲದೆ .ZIP/.GZ ಪೂರ್ವವೀಕ್ಷಣೆ, ಹೊರತೆಗೆಯುವಿಕೆ ಅಥವಾ ZIP ರಚನೆ",
+      "h1": "ಸ್ಥಳೀಯ ZIP ಅನ್‌ಜಿಪ್ ಮತ್ತು ನಿರ್ಮಾಣ"
+    },
+    "qr-barcode-studio": {
+      "name": "ಶಾಶ್ವತ QR ಕೋಡ್ ಜನರೇಟರ್ SVG/PNG",
+      "tagline": "URL, Wi-Fi & vCard ಗಾಗಿ ಅವಧಿ ಮುಗಿಯದ ಸ್ಟ್ಯಾಟಿಕ್ SVG/PNG QR ಕೋಡ್",
+      "h1": "ಶಾಶ್ವತ QR ಕೋಡ್ ಜನರೇಟರ್ SVG/PNG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, ರೆಸ್ಯೂಮೆ & ಇನ್ವಾಯ್ಸ್ PDF",
+      "tagline": "ATS ರೆಸ್ಯೂಮೆ ಮತ್ತು ಇನ್ವಾಯ್ಸ್ ಟೆಂಪ್ಲೇಟ್‌ಗಳೊಂದಿಗೆ ವೆಕ್ಟರ್ PDF",
+      "h1": "Markdown, ರೆಸ್ಯೂಮೆ & ಇನ್ವಾಯ್ಸ್ PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB ನಿಂದ PDF ಪರಿವರ್ತಕ & ರೀಡರ್",
+      "tagline": "DRM-ಮುಕ್ತ EPUB ಅಧ್ಯಾಯಗಳನ್ನು ಓದಿ A4 ಅಥವಾ 6×9 ವೆಕ್ಟರ್ PDF ಮಾಡಿ",
+      "h1": "EPUB ನಿಂದ PDF ಪರಿವರ್ತಕ & ರೀಡರ್"
     }
   }
 }

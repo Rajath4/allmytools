@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Buklet & Nomor Bates",
       "tagline": "Tata letak vektor 2/4/6/9-Up, buklet & nomor Bates legal",
       "h1": "PDF N-Up, Buklet & Nomor Bates"
+    },
+    "data-explorer": {
+      "name": "Penjelajah Data CSV & JSON SQL",
+      "tagline": "Profil kolom otomatis, kueri SQL lokal & ekspor CSV/JSON/MD/SQL",
+      "h1": "Penjelajah Data CSV & JSON SQL"
+    },
+    "archive-studio": {
+      "name": "Ekstrak & Buat Arsip ZIP Lokal",
+      "tagline": "Pratinjau isi .ZIP/.GZ langsung dan bangun arsip ZIP multi-file",
+      "h1": "Ekstrak & Buat Arsip ZIP Lokal"
+    },
+    "qr-barcode-studio": {
+      "name": "Pembuat Kode QR Statis Permanen",
+      "tagline": "Kode QR permanen tanpa kedaluwarsa untuk URL, Wi-Fi & vCard SVG/PNG",
+      "h1": "Pembuat Kode QR Statis Permanen"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, CV ATS & Faktur ke PDF",
+      "tagline": "Editor Markdown langsung dengan templat CV ATS, faktur & PDF vektor",
+      "h1": "Markdown, CV ATS & Faktur ke PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "Konverter EPUB ke PDF & Pembaca",
+      "tagline": "Baca bab EPUB bebas DRM dan cetak PDF vektor A4, Letter atau 6×9",
+      "h1": "Konverter EPUB ke PDF & Pembaca"
     }
   }
 }

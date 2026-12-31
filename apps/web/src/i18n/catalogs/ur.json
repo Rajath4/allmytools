@@ -301,6 +301,31 @@
       "name": "PDF N-Up، بُکلیٹ اور بیٹس نمبرنگ",
       "tagline": "ویکٹر 2/4/6/9-Up شیٹس، ڈوپلیکس بُکلیٹ اور قانونی Bates",
       "h1": "PDF N-Up، بُکلیٹ اور بیٹس نمبرنگ"
+    },
+    "data-explorer": {
+      "name": "CSV اور JSON ڈیٹا ایکسپلورر",
+      "tagline": "کالم پروفائلنگ، مقامی SQL کوئریز اور CSV/JSON/SQL ایکسپورٹ",
+      "h1": "CSV اور JSON ڈیٹا ایکسپلورر"
+    },
+    "archive-studio": {
+      "name": "مقامی ZIP ان زپ اور تخلیق کار",
+      "tagline": "بغیر اپ لوڈ .ZIP/.GZ دیکھیں اور نکالیں یا نیا ZIP آرکائیو بنائیں",
+      "h1": "مقامی ZIP ان زپ اور تخلیق کار"
+    },
+    "qr-barcode-studio": {
+      "name": "مستقل QR کوڈ جنریٹر SVG/PNG",
+      "tagline": "URL، Wi-Fi اور vCard کے لیے غیر معینہ مدت کے مستقل QR کوڈز",
+      "h1": "مستقل QR کوڈ جنریٹر SVG/PNG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown، سی وی اور انوائس PDF",
+      "tagline": "لائیو Markdown ایڈیٹر مع ATS ریزیومے اور انوائس ویکٹر PDF",
+      "h1": "Markdown، سی وی اور انوائس PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB سے PDF کنورٹر اور ریڈر",
+      "tagline": "DRM سے پاک EPUB ابواب پڑھیں اور A4 یا 6×9 ویکٹر PDF بنائیں",
+      "h1": "EPUB سے PDF کنورٹر اور ریڈر"
     }
   }
 }

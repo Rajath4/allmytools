@@ -1872,6 +1872,219 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       { slug: 'booklet-pdf', defaultConfig: { mode: 'booklet' }, seoKey: 'preset.booklet_pdf' },
     ],
   },
+  {
+    id: 'data-explorer',
+    slug: 'csv-explorer',
+    name: 'CSV & JSON Data Explorer',
+    shortName: 'Data Explorer',
+    tagline: 'Column profiling, local SQL queries & CSV/JSON/NDJSON/SQL export',
+    description:
+      'Inspect, filter, sort, profile, and run local SQL queries on CSV, TSV, JSON, and NDJSON datasets directly inside browser memory with instant export to CSV, JSON, NDJSON, Markdown tables, and SQL INSERT statements.',
+    category: 'data',
+    phase: 2,
+    acceptsMime: ['text/csv', 'text/tab-separated-values', 'application/json', 'text/plain'],
+    acceptsExt: ['.csv', '.tsv', '.json', '.ndjson', '.jsonl'],
+    maxFileSizeMB: 100,
+    mobileMaxFileSizeMB: 25,
+    maxBatchCount: 1,
+    requiresCOI: false,
+    icon: 'sql',
+    engines: [],
+    chainTargets: ['json-formatter', 'diff-checker', 'unzip-online'],
+    seo: {
+      title: 'CSV & JSON Data Explorer — Local SQL | allmytools.app',
+      h1: 'Explore CSV & JSON with Local SQL',
+      metaDescription:
+        'Open CSV, TSV, JSON, and NDJSON locally with column profiling, SQL queries, live sort/filter, and CSV/JSON/Markdown/SQL export. Zero uploads.',
+      highlights: ['RFC-4180 CSV/TSV & JSON Parser', 'Automatic Column Type Profiling', 'Local SQL SELECT / WHERE / ORDER', 'CSV, JSON, NDJSON, MD & SQL Export'],
+      howToSteps: [
+        { title: 'Open a CSV, TSV, or JSON file', body: 'Drop financial exports, analytics dumps, or logs locally—zero bytes ever leave browser memory.' },
+        { title: 'Profile, sort, filter, or run SQL', body: 'Inspect column min/max/avg/distinct stats automatically or write SELECT … WHERE … ORDER BY queries against `data`.' },
+        { title: 'Export filtered results instantly', body: 'Download clean JSON, CSV, NDJSON, Markdown pipe tables, or SQL INSERT scripts in one click.' },
+      ],
+      edgeCases: [
+        { title: 'Quoted commas & embedded newlines', body: 'Full RFC-4180 state-machine CSV parsing preserves quoted commas, escaped quotes, and multiline cells accurately.' },
+        { title: 'Sensitive financial & HR spreadsheets', body: 'Because 0 bytes leave browser RAM, payroll exports and customer tables never touch third-party converters.' },
+      ],
+      qa: [
+        { q: 'Does the SQL query engine require uploading my CSV?', a: 'Never. Parsing, column statistics, filtering, and SQL evaluation run 100% locally in TypeScript inside your browser.' },
+        { q: 'Can I convert CSV to JSON or JSON arrays back to CSV?', a: 'Yes—open either format and click JSON or CSV in the export bar to convert immediately.' },
+      ],
+    },
+    presets: [
+      { slug: 'csv-to-json', defaultConfig: { exportFormat: 'json' }, seoKey: 'preset.csv_to_json' },
+      { slug: 'json-to-csv', defaultConfig: { exportFormat: 'csv' }, seoKey: 'preset.json_to_csv' },
+    ],
+  },
+  {
+    id: 'archive-studio',
+    slug: 'unzip-online',
+    name: 'Archive & ZIP Studio',
+    shortName: 'Unzip & ZIP',
+    tagline: 'Inspect & extract .ZIP/.GZ inline or build multi-file .ZIP locally',
+    description:
+      'Browse and extract .ZIP and .GZ archives, preview text, code, JSON, and CSV files inline without unpacking everything, or compress multiple local files into a clean .ZIP archive using fflate in browser RAM.',
+    category: 'data',
+    phase: 2,
+    acceptsMime: ['application/zip', 'application/gzip', 'application/x-gzip'],
+    acceptsExt: ['.zip', '.gz'],
+    maxFileSizeMB: 250,
+    mobileMaxFileSizeMB: 60,
+    maxBatchCount: 1,
+    requiresCOI: false,
+    icon: 'archive',
+    engines: [],
+    chainTargets: ['csv-explorer', 'json-formatter', 'password-generator'],
+    seo: {
+      title: 'Unzip & Create ZIP Online — Local Free | allmytools.app',
+      h1: 'Unzip, Preview & Create ZIP Archives',
+      metaDescription:
+        'Extract and inspect .ZIP and .GZ archives, preview text/JSON/CSV inline, and compress multi-file ZIP bundles locally in your browser. Zero uploads.',
+      highlights: ['Inspect .ZIP & .GZ Locally', 'Inline Text/Code/JSON Preview', 'Single-File Selective Extraction', 'Store / Balanced / Max ZIP Builder'],
+      howToSteps: [
+        { title: 'Drop a .ZIP/.GZ or click Sample', body: 'Unpacks archive headers instantly inside browser memory without uploading confidential bundles.' },
+        { title: 'Inspect contents & preview inline', body: 'Click any text, JSON, CSV, or code file to read it directly before extracting individual files.' },
+        { title: 'Or switch to Create .ZIP', body: 'Stage multiple files, pick compression level 0/6/9, and download a standard .ZIP archive immediately.' },
+      ],
+      edgeCases: [
+        { title: 'Skipping noisy macOS metadata folders', body: 'Automatically filters `__MACOSX/` resource fork artifacts so archive trees stay clean and readable.' },
+        { title: 'Zero file retention on corporate laptops', body: 'Inspect untrusted or confidential email ZIPs without uploading them to cloud extractors.' },
+      ],
+      qa: [
+        { q: 'Are files inside my ZIP uploaded to unpack them?', a: 'Never. All decompression and ZIP packaging execute locally via `fflate` inside your browser.' },
+        { q: 'Can I extract just one file from a large ZIP?', a: 'Yes—click Extract next to any single entry in the directory list to download only that file.' },
+      ],
+    },
+    presets: [{ slug: 'create-zip', defaultConfig: { mode: 'create' }, seoKey: 'preset.create_zip' }],
+  },
+  {
+    id: 'qr-barcode-studio',
+    slug: 'qr-code-generator',
+    name: 'Permanent QR Code Studio',
+    shortName: 'QR Generator',
+    tagline: 'Static ISO QR codes for URL, Wi-Fi & vCard — vector SVG & 2048px PNG',
+    description:
+      'Generate permanent, non-expiring ISO/IEC 18004 static QR codes for URLs, Wi-Fi networks, vCard contacts, and email locally with custom colors, rounded modules, L/M/Q/H error correction, clean vector SVG, and up to 2048px PNG export.',
+    category: 'data',
+    phase: 2,
+    acceptsMime: ['text/plain'],
+    acceptsExt: ['.txt'],
+    maxFileSizeMB: 5,
+    mobileMaxFileSizeMB: 5,
+    maxBatchCount: 1,
+    requiresCOI: false,
+    icon: 'qr',
+    engines: [],
+    chainTargets: ['image-to-svg', 'compress-image', 'markdown-to-pdf'],
+    seo: {
+      title: 'QR Code Generator Free — Static SVG/PNG | allmytools.app',
+      h1: 'Generate Permanent Static QR Codes',
+      metaDescription:
+        'Generate permanent static QR codes for URLs, Wi-Fi, vCards, and email with crisp vector SVG and 2048px PNG export. Zero tracking redirects or expiry.',
+      highlights: ['100% Permanent (Never Expires)', 'Zero Tracking Redirects', 'URL, Wi-Fi, vCard & Email Modes', 'Vector .SVG & 2048px .PNG'],
+      howToSteps: [
+        { title: 'Pick URL, Wi-Fi, vCard, or Email', body: 'Enter your link, Wi-Fi passphrase, or business card details strictly locally—passwords never touch a server.' },
+        { title: 'Customize error correction & style', body: 'Choose L/M/Q/H Reed-Solomon recovery, foreground/backdrop colors, and crisp square or rounded dots.' },
+        { title: 'Export print-ready SVG or PNG', body: 'Download infinite-resolution vector .SVG for print packaging or 512–2048px .PNG for digital sharing.' },
+      ],
+      edgeCases: [
+        { title: 'Why "free" QR generators break printed signs', body: 'Many QR sites wrap your link in a tracking short-URL that expires after 14 days unless you pay. Our studio encodes your raw payload directly so it works forever.' },
+        { title: 'Safe offline Wi-Fi QR sharing', body: 'Your home or office Wi-Fi passphrase never leaves your browser when encoding `WIFI:T:WPA;S:...;;`.' },
+      ],
+      qa: [
+        { q: 'Will my generated QR code ever expire or show ads?', a: 'Never. Every QR code encodes your exact destination directly using ISO/IEC 18004 static matrices with zero middleman redirects.' },
+        { q: 'Can I download vector SVG for large posters and menus?', a: 'Yes—click Download .SVG or Copy Clean SVG Markup for razor-sharp print scaling at any size.' },
+      ],
+    },
+    presets: [
+      { slug: 'wifi-qr-code', defaultConfig: { kind: 'wifi' }, seoKey: 'preset.wifi_qr_code' },
+      { slug: 'vcard-qr-code', defaultConfig: { kind: 'vcard' }, seoKey: 'preset.vcard_qr_code' },
+    ],
+  },
+  {
+    id: 'markdown-to-pdf',
+    slug: 'markdown-to-pdf',
+    name: 'Markdown, Resume & Invoice to PDF',
+    shortName: 'Markdown to PDF',
+    tagline: 'Live Markdown editor with ATS Resume, Invoice & Tech Spec vector PDFs',
+    description:
+      'Write or open Markdown (.md) documents with live paper preview and publish crisp, selectable multi-page Vector PDFs or standalone HTML locally—complete with built-in ATS Resume, Client Invoice, and Technical Spec templates.',
+    category: 'pdf',
+    phase: 2,
+    acceptsMime: ['text/markdown', 'text/plain'],
+    acceptsExt: ['.md', '.markdown', '.txt'],
+    maxFileSizeMB: 20,
+    mobileMaxFileSizeMB: 10,
+    maxBatchCount: 1,
+    requiresCOI: false,
+    icon: 'markdown',
+    engines: [],
+    chainTargets: ['compress-pdf', 'protect-pdf', 'sign-pdf'],
+    seo: {
+      title: 'Markdown to PDF Free — Vector & Resume | allmytools.app',
+      h1: 'Publish Markdown, Resumes & Invoices to PDF',
+      metaDescription:
+        'Write or open Markdown and export crisp vector PDFs or clean HTML locally. Includes ATS Resume, Client Invoice, and Technical Spec templates.',
+      highlights: ['True Selectable Vector PDF', 'ATS Resume & Invoice Templates', 'GFM Tables, Code & Callouts', 'A4 / US Letter & Clean .HTML'],
+      howToSteps: [
+        { title: 'Pick a template or open a .MD file', body: 'Start with Technical Spec, ATS Resume, or Client Invoice—or paste your own Markdown locally.' },
+        { title: 'Review live paper typography', body: 'Choose A4 or US Letter paper, margins, font scale, and optional page numbering with instant side-by-side preview.' },
+        { title: 'Export crisp vector .PDF or .HTML', body: 'Publishes selectable, ATS-parseable vector typography with zero watermarks and zero server uploads.' },
+      ],
+      edgeCases: [
+        { title: '100% ATS-parseable resumes', body: 'Unlike screenshot-based resume builders that turn text into unreadable images, vector PDF text parses cleanly in Workday, Greenhouse, and Lever.' },
+        { title: 'Private billing & architectural specs', body: 'Internal RFCs, salary history, and client tax IDs remain strictly inside browser RAM.' },
+      ],
+      qa: [
+        { q: 'Is the exported PDF selectable text or a blurry screenshot?', a: '100% true selectable vector PDF built locally with embedded standard fonts, tables, rules, and callout boxes.' },
+        { q: 'Does it add a footer watermark on resumes or invoices?', a: 'Never. Clean, unbranded vector documents ready to send directly to recruiters or clients.' },
+      ],
+    },
+    presets: [
+      { slug: 'ats-resume-pdf', defaultConfig: { template: 'resume', pageSize: 'letter' }, seoKey: 'preset.ats_resume_pdf' },
+      { slug: 'invoice-generator-pdf', defaultConfig: { template: 'invoice', pageSize: 'letter' }, seoKey: 'preset.invoice_generator_pdf' },
+    ],
+  },
+  {
+    id: 'epub-ebook-converter',
+    slug: 'epub-to-pdf',
+    name: 'EPUB to PDF & Reader',
+    shortName: 'EPUB to PDF',
+    tagline: 'Read DRM-free .EPUB chapters & typeset A4, Letter or 6×9 vector PDFs',
+    description:
+      'Open DRM-free .EPUB e-books locally to browse chapters in an inline reader, export clean Markdown, or typeset multi-chapter A4, US Letter, or 6×9" e-ink Vector PDFs with title page and page numbers—zero uploads.',
+    category: 'pdf',
+    phase: 2,
+    acceptsMime: ['application/epub+zip'],
+    acceptsExt: ['.epub'],
+    maxFileSizeMB: 150,
+    mobileMaxFileSizeMB: 50,
+    maxBatchCount: 1,
+    requiresCOI: false,
+    icon: 'markdown',
+    engines: [],
+    chainTargets: ['compress-pdf', 'nup-pdf', 'protect-pdf'],
+    seo: {
+      title: 'EPUB to PDF Converter Free — Local | allmytools.app',
+      h1: 'Convert EPUB E-Books to Vector PDF',
+      metaDescription:
+        'Read DRM-free .EPUB e-books and convert chapters into paginated A4, Letter, or 6×9 e-ink vector PDFs and clean Markdown locally. Zero uploads.',
+      highlights: ['OPF Spine & Chapter Parsing', 'A4, US Letter & 6×9" E-Ink Sizes', 'Inline Chapter Reader & TOC', 'Clean Markdown (.MD) Export'],
+      howToSteps: [
+        { title: 'Drop any DRM-free .EPUB file', body: 'Or click Try Sample E-Book to inspect instant local OPF spine parsing and chapter reading.' },
+        { title: 'Browse chapters & set typography', body: 'Read chapters inline and pick A4 Print, US Letter, or 6×9" E-Ink paperback geometry plus font size.' },
+        { title: 'Export Vector .PDF or .MD', body: 'Typesets a clean cover page, paginated serif chapters, and page numbers entirely inside browser memory.' },
+      ],
+      edgeCases: [
+        { title: 'DRM-free personal manuscripts & books', body: 'Supports standard EPUB 2 & EPUB 3 files without vendor DRM encryption, protecting unpublished drafts completely offline.' },
+        { title: 'E-ink tablet readability', body: 'Select the 6×9" E-Ink / Paperback layout with 11–12.5pt serif typography for effortless reading on Kindle Scribe, reMarkable, and Kobo.' },
+      ],
+      qa: [
+        { q: 'Are my e-books or unpublished manuscripts uploaded?', a: 'Never. EPUB unzipping, chapter extraction, and PDF typesetting execute 100% locally inside your browser.' },
+        { q: 'Can I convert EPUB chapters to Markdown for note-taking?', a: 'Yes—click Export .MD to download a clean single-file Markdown version of all chapters.' },
+      ],
+    },
+  },
 ];
 
 export const HUB_DEFINITIONS: HubDefinition[] = [
@@ -1937,6 +2150,18 @@ export const HUB_DEFINITIONS: HubDefinition[] = [
       'Format & repair JSON/YAML, decode & verify JWTs via Web Crypto, compare diffs, test regex/cron, hash & AES-256 encrypt files locally. Zero uploads.',
     category: 'dev',
     toolIds: TOOL_REGISTRY.filter((t) => t.category === 'dev').map((t) => t.id),
+  },
+  {
+    id: 'data-tools',
+    slug: 'data-tools',
+    path: '/data-tools',
+    name: 'Data Tools',
+    title: 'Free Local Data, CSV, ZIP & QR Tools | allmytools.app',
+    h1: 'Data Explorer, Archive & QR Studio',
+    metaDescription:
+      'Explore CSV/JSON datasets with local SQL, extract or create ZIP archives, and generate permanent static SVG/PNG QR codes in your browser. Zero uploads.',
+    category: 'data',
+    toolIds: TOOL_REGISTRY.filter((t) => t.category === 'data').map((t) => t.id),
   },
 ];
 
@@ -2159,7 +2384,7 @@ export function buildCommandPaletteIndex(
       href: h.id === 'home' ? prefix || '/' : localePrefix ? getLocalizedHubPath(h.path.slice(1) as 'pdf-tools' | 'image-tools', localePrefix as LocaleCode) : h.path,
       group: 'Hubs',
       keywords: [h.id, h.name, h.category || 'all'],
-      icon: h.category === 'image' ? 'cutout' : h.category === 'dev' ? 'code' : h.category === 'video' ? 'video' : h.category === 'audio' ? 'audio' : 'merge',
+      icon: h.category === 'image' ? 'cutout' : h.category === 'dev' ? 'code' : h.category === 'data' ? 'sql' : h.category === 'video' ? 'video' : h.category === 'audio' ? 'audio' : h.category === 'workflow' ? 'workflow' : 'merge',
     });
   }
 

@@ -301,6 +301,31 @@
       "name": "PDF N-Up, बुकलेट और बेट्स नंबरिंग",
       "tagline": "वेक्टर 2/4/6/9-Up शीट, डुप्लेक्स बुकलेट और लीगल Bates",
       "h1": "PDF N-Up, बुकलेट और बेट्स नंबरिंग"
+    },
+    "data-explorer": {
+      "name": "CSV और JSON डेटा एक्सप्लोरर",
+      "tagline": "ऑटो कॉलम प्रोफाइलिंग, लोकल SQL क्वेरी और CSV/JSON/SQL एक्सपोर्ट",
+      "h1": "CSV और JSON डेटा एक्सप्लोरर"
+    },
+    "archive-studio": {
+      "name": "लोकल ZIP अनज़िप और क्रिएटर",
+      "tagline": "बिना अपलोड .ZIP/.GZ प्रीव्यू व एक्सट्रैक्ट करें या नया ZIP बनाएं",
+      "h1": "लोकल ZIP अनज़िप और क्रिएटर"
+    },
+    "qr-barcode-studio": {
+      "name": "स्थायी QR कोड जनरेटर (SVG/PNG)",
+      "tagline": "URL, Wi-Fi और vCard के लिए बिना एक्सपायरी वाला स्टैटिक QR कोड",
+      "h1": "स्थायी QR कोड जनरेटर (SVG/PNG)"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, रिज्यूमे व इनवॉइस PDF",
+      "tagline": "ATS रिज्यूमे, क्लाइंट इनवॉइस और टेक स्पेक से वेक्टर PDF बनाएं",
+      "h1": "Markdown, रिज्यूमे व इनवॉइस PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB से PDF कन्वर्टर और रीडर",
+      "tagline": "DRM-मुक्त EPUB अध्याय पढ़ें और A4 या 6×9 ई-बुक वेक्टर PDF बनाएं",
+      "h1": "EPUB से PDF कन्वर्टर और रीडर"
     }
   }
 }

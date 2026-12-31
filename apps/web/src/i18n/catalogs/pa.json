@@ -301,6 +301,31 @@
       "name": "PDF N-Up, ਬੁੱਕਲੈਟ ਤੇ ਬੇਟਸ ਨੰਬਰ",
       "tagline": "ਵੈਕਟਰ 2/4/6/9-Up ਸ਼ੀਟ, ਡੁਪਲੈਕਸ ਬੁੱਕਲੈਟ ਤੇ ਕਾਨੂੰਨੀ Bates",
       "h1": "PDF N-Up, ਬੁੱਕਲੈਟ ਤੇ ਬੇਟਸ ਨੰਬਰ"
+    },
+    "data-explorer": {
+      "name": "CSV ਤੇ JSON ਡੇਟਾ ਐਕਸਪਲੋਰਰ SQL",
+      "tagline": "ਕਾਲਮ ਪ੍ਰੋਫਾਈਲਿੰਗ, ਲੋਕਲ SQL ਕੁਐਰੀਆਂ ਅਤੇ CSV/JSON/SQL ਐਕਸਪੋਰਟ",
+      "h1": "CSV ਤੇ JSON ਡੇਟਾ ਐਕਸਪਲੋਰਰ SQL"
+    },
+    "archive-studio": {
+      "name": "ਲੋਕਲ ZIP ਅਨਜ਼ਿਪ ਅਤੇ ਆਰਕਾਈਵ",
+      "tagline": "ਅਪਲੋਡ ਤੋਂ ਬਿਨਾਂ .ZIP/.GZ ਦੇਖੋ ਤੇ ਕੱਢੋ ਜਾਂ ਨਵੀਂ ZIP ਫਾਈਲ ਬਣਾਓ",
+      "h1": "ਲੋਕਲ ZIP ਅਨਜ਼ਿਪ ਅਤੇ ਆਰਕਾਈਵ"
+    },
+    "qr-barcode-studio": {
+      "name": "ਸਥਾਈ QR ਕੋਡ ਜਨਰੇਟਰ SVG/PNG",
+      "tagline": "URL, Wi-Fi ਤੇ vCard ਲਈ ਬਿਨਾਂ ਮਿਆਦ ਖਤਮ ਹੋਣ ਵਾਲਾ SVG/PNG QR ਕੋਡ",
+      "h1": "ਸਥਾਈ QR ਕੋਡ ਜਨਰੇਟਰ SVG/PNG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, ਰਿਜ਼ਿਊਮੇ ਤੇ ਇਨਵੌਇਸ PDF",
+      "tagline": "ATS ਰਿਜ਼ਿਊਮੇ ਅਤੇ ਕਲਾਇੰਟ ਇਨਵੌਇਸ ਟੈਂਪਲੇਟਾਂ ਨਾਲ ਵੈਕਟਰ PDF ਬਣਾਓ",
+      "h1": "Markdown, ਰਿਜ਼ਿਊਮੇ ਤੇ ਇਨਵੌਇਸ PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB ਤੋਂ PDF ਕਨਵਰਟਰ ਅਤੇ ਰੀਡਰ",
+      "tagline": "DRM-ਮੁਕਤ EPUB ਅਧਿਆਏ ਪੜ੍ਹੋ ਅਤੇ A4 ਜਾਂ 6×9 ਵੈਕਟਰ PDF ਬਣਾਓ",
+      "h1": "EPUB ਤੋਂ PDF ਕਨਵਰਟਰ ਅਤੇ ਰੀਡਰ"
     }
   }
 }

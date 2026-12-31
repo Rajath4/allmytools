@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Буклет және Bates Нөмір",
       "tagline": "Векторлық 2/4/6/9-Up парақ, буклет және заңды Bates",
       "h1": "PDF N-Up, Буклет және Bates Нөмір"
+    },
+    "data-explorer": {
+      "name": "CSV және JSON Деректер Шолушысы",
+      "tagline": "Бағандарды талдау, жергілікті SQL сұраулары және CSV/JSON экспорт",
+      "h1": "CSV және JSON Деректер Шолушысы"
+    },
+    "archive-studio": {
+      "name": "Жергілікті ZIP Ашу және Құру",
+      "tagline": ".ZIP/.GZ мазмұнын қарау және шығару немесе жаңа ZIP мұрағат құру",
+      "h1": "Жергілікті ZIP Ашу және Құру"
+    },
+    "qr-barcode-studio": {
+      "name": "Тұрақты QR Код Жасаушы SVG/PNG",
+      "tagline": "URL, Wi-Fi және vCard үшін мерзімсіз статикалық SVG/PNG QR код",
+      "h1": "Тұрақты QR Код Жасаушы SVG/PNG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, Түйіндеме және Шот PDF",
+      "tagline": "ATS түйіндеме мен шот-фактура үлгілері бар тікелей векторлық PDF",
+      "h1": "Markdown, Түйіндеме және Шот PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB-тен PDF-ке Түрлендіргіш",
+      "tagline": "DRM-сіз EPUB тарауларын оқып, A4 немесе 6×9 векторлық PDF жасау",
+      "h1": "EPUB-тен PDF-ке Түрлендіргіш"
     }
   }
 }

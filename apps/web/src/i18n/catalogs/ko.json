@@ -301,6 +301,31 @@
       "name": "PDF N-Up·소책자·베이츠 번호",
       "tagline": "벡터 2/4/6/9면 분할, 양면 소책자 및 법률 베이츠 번호",
       "h1": "PDF N-Up·소책자·베이츠 번호"
+    },
+    "data-explorer": {
+      "name": "CSV·JSON 데이터 탐색기 및 SQL",
+      "tagline": "열 프로파일링, 로컬 SQL 쿼리 및 CSV/JSON/NDJSON/SQL 내보내기",
+      "h1": "CSV·JSON 데이터 탐색기 및 SQL"
+    },
+    "archive-studio": {
+      "name": "로컬 ZIP 압축 해제 및 생성",
+      "tagline": "업로드 없이 .ZIP/.GZ 미리보기 추출 및 다중 파일 ZIP 압축",
+      "h1": "로컬 ZIP 압축 해제 및 생성"
+    },
+    "qr-barcode-studio": {
+      "name": "영구 정적 QR 코드 생성기",
+      "tagline": "만료 없는 URL, Wi-Fi, vCard 정적 QR 코드를 SVG·2048px PNG 저장",
+      "h1": "영구 정적 QR 코드 생성기"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown·이력서·인보이스 PDF",
+      "tagline": "ATS 이력서·청구서·기술 문서 템플릿과 실시간 벡터 PDF 출판",
+      "h1": "Markdown·이력서·인보이스 PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB 전자책 PDF 변환 및 뷰어",
+      "tagline": "DRM 없는 EPUB 챕터 읽기 및 A4·이북용 6×9 벡터 PDF 변환",
+      "h1": "EPUB 전자책 PDF 변환 및 뷰어"
     }
   }
 }

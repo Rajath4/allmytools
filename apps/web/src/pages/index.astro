@@ -127,8 +127,12 @@ const toolSections: Array<{ title: string; toolIds: string[] }> = [
       'encode-transform-lab',
     ],
   },
+  {
+    title: 'Data, Archives & QR Studio',
+    toolIds: ['data-explorer', 'archive-studio', 'qr-barcode-studio'],
+  },
   { title: 'Organize & Print PDF', toolIds: ['pdf-merge', 'pdf-split', 'pdf-organize', 'pdf-crop', 'pdf-impose-nup'] },
-  { title: 'Optimize PDF', toolIds: ['pdf-compress', 'pdf-repair'] },
+  { title: 'Optimize & Publish PDF', toolIds: ['pdf-compress', 'pdf-repair', 'markdown-to-pdf', 'epub-ebook-converter'] },
   { title: 'Edit, Sign & Review', toolIds: ['pdf-edit', 'pdf-sign', 'pdf-watermark', 'pdf-redact', 'pdf-compare', 'pdf-to-markdown'] },
   { title: 'Security', toolIds: ['pdf-protect', 'pdf-unlock'] },
   { title: 'Scan, OCR & Forms', toolIds: ['scan-to-pdf', 'ocr-pdf', 'pdf-forms'] },
@@ -170,10 +174,11 @@ const toolSections: Array<{ title: string; toolIds: string[] }> = [
         <h2 class="font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
           Primary Workspaces
         </h2>
-        <div class="flex gap-4 text-xs font-medium">
+        <div class="flex flex-wrap gap-4 text-xs font-medium">
           <a href="/image-tools" class="text-ink-2 transition-colors hover:text-accent-text">Image Tools →</a>
           <a href="/pdf-tools" class="text-ink-2 transition-colors hover:text-accent-text">PDF Tools →</a>
           <a href="/dev-tools" class="text-ink-2 transition-colors hover:text-accent-text">Dev Tools →</a>
+          <a href="/data-tools" class="text-ink-2 transition-colors hover:text-accent-text">Data Tools →</a>
         </div>
       </div>
 
@@ -247,7 +252,7 @@ const toolSections: Array<{ title: string; toolIds: string[] }> = [
         </h2>
       </div>
       <div class="flex flex-wrap gap-2">
-        {PRESET_DEFINITIONS.slice(0, 36).map((p) => (
+        {PRESET_DEFINITIONS.slice(0, 24).map((p) => (
           <a
             href={`/${p.slug}`}
             class="rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-2 transition-colors duration-100 hover:border-accent hover:text-accent-text"

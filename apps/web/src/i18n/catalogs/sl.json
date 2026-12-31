@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Brošura in Bates Številke",
       "tagline": "Vektorski 2/4/6/9-Up listi, brošura in pravni Bates",
       "h1": "PDF N-Up, Brošura in Bates Številke"
+    },
+    "data-explorer": {
+      "name": "Raziskovalec Podatkov CSV in JSON",
+      "tagline": "Profiliranje stolpcev, lokalne SQL poizvedbe in izvoz CSV/JSON/SQL",
+      "h1": "Raziskovalec Podatkov CSV in JSON"
+    },
+    "archive-studio": {
+      "name": "Razpakiraj in Ustvari ZIP Lokalno",
+      "tagline": "Predogled in razpakiranje .ZIP/.GZ v brskalniku ali izdelava ZIP",
+      "h1": "Razpakiraj in Ustvari ZIP Lokalno"
+    },
+    "qr-barcode-studio": {
+      "name": "Trajni Generator QR Kod SVG/PNG",
+      "tagline": "Statične QR kode brez poteka za URL, Wi-Fi in vCard v SVG in PNG",
+      "h1": "Trajni Generator QR Kod SVG/PNG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, Življenjepis in Račun PDF",
+      "tagline": "Urejevalnik Markdown v živo s predlogami ATS CV in računa za PDF",
+      "h1": "Markdown, Življenjepis in Račun PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "Pretvornik EPUB v PDF in Bralnik",
+      "tagline": "Beri poglavja EPUB brez DRM in pretvori v vektorski PDF A4 ali 6×9",
+      "h1": "Pretvornik EPUB v PDF in Bralnik"
     }
   }
 }

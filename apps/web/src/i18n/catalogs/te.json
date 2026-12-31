@@ -301,6 +301,31 @@
       "name": "PDF N-Up, బుక్‌లెట్ & బేట్స్ నంబర్",
       "tagline": "వెక్టర్ 2/4/6/9-Up షీట్, డ్యూప్లెక్స్ బుక్‌లెట్ & లీగల్ Bates",
       "h1": "PDF N-Up, బుక్‌లెట్ & బేట్స్ నంబర్"
+    },
+    "data-explorer": {
+      "name": "CSV & JSON డేటా విశ్లేషకుడు SQL",
+      "tagline": "కాలమ్ ప్రొఫైలింగ్, స్థానిక SQL క్వెరీలు & CSV/JSON/SQL ఎగుమతి",
+      "h1": "CSV & JSON డేటా విశ్లేషకుడు SQL"
+    },
+    "archive-studio": {
+      "name": "స్థానిక ZIP అన్‌జిప్ & క్రియేటర్",
+      "tagline": "అప్‌లోడ్ లేకుండా .ZIP/.GZ ప్రివ్యూ, ఎక్స్‌ట్రాక్ట్ లేదా కొత్త ZIP సృష్టి",
+      "h1": "స్థానిక ZIP అన్‌జిప్ & క్రియేటర్"
+    },
+    "qr-barcode-studio": {
+      "name": "శాశ్వత QR కోడ్ జనరేటర్ SVG/PNG",
+      "tagline": "URL, Wi-Fi & vCard కోసం గడువు లేని స్టాటిక్ SVG/PNG QR కోడ్",
+      "h1": "శాశ్వత QR కోడ్ జనరేటర్ SVG/PNG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, రెజ్యూమ్ & ఇన్వాయిస్ PDF",
+      "tagline": "ATS రెజ్యూమ్, ఇన్వాయిస్ టెంప్లేట్‌లతో లైవ్ Markdown వెక్టర్ PDF",
+      "h1": "Markdown, రెజ్యూమ్ & ఇన్వాయిస్ PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB నుండి PDF కన్వర్టర్ & రీడర్",
+      "tagline": "DRM లేని EPUB అధ్యాయాలు చదివి A4 లేదా 6×9 వెక్టర్ PDF చేయండి",
+      "h1": "EPUB నుండి PDF కన్వర్టర్ & రీడర్"
     }
   }
 }

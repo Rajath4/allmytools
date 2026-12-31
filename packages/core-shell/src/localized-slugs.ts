@@ -40,13 +40,19 @@ export const EN_TOOL_SLUGS = [
   "password-generator",
   "regex-tester",
   "cyber-transform",
-  "nup-pdf"
+  "nup-pdf",
+  "csv-explorer",
+  "unzip-online",
+  "qr-code-generator",
+  "markdown-to-pdf",
+  "epub-to-pdf"
 ] as const;
 
 export const EN_HUB_SLUGS = [
   "pdf-tools",
   "image-tools",
-  "dev-tools"
+  "dev-tools",
+  "data-tools"
 ] as const;
 
 export type LocalizedSlugMap = Record<string, string>;
@@ -95,7 +101,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "probador-regex",
     "cyber-transform": "codificador-base64",
     "nup-pdf": "pdf-varias-paginas",
-    "dev-tools": "herramientas-dev"
+    "dev-tools": "herramientas-dev",
+    "csv-explorer": "explorador-csv",
+    "unzip-online": "descomprimir-zip",
+    "qr-code-generator": "generador-codigo-qr",
+    "markdown-to-pdf": "markdown-a-pdf",
+    "epub-to-pdf": "epub-a-pdf",
+    "data-tools": "herramientas-datos"
   },
   "de": {
     "remove-background": "hintergrund-entfernen",
@@ -139,7 +151,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "regex-tester-lokal",
     "cyber-transform": "base64-kodierer",
     "nup-pdf": "pdf-broschuere-nup",
-    "dev-tools": "entwickler-tools"
+    "dev-tools": "entwickler-tools",
+    "csv-explorer": "csv-daten-explorer",
+    "unzip-online": "zip-entpacken",
+    "qr-code-generator": "qr-code-erstellen",
+    "markdown-to-pdf": "markdown-zu-pdf",
+    "epub-to-pdf": "epub-zu-pdf",
+    "data-tools": "daten-tools"
   },
   "fr": {
     "remove-background": "supprimer-fond",
@@ -183,7 +201,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "testeur-regex",
     "cyber-transform": "encodeur-base64",
     "nup-pdf": "pdf-imposition-livret",
-    "dev-tools": "outils-developpeur"
+    "dev-tools": "outils-developpeur",
+    "csv-explorer": "explorateur-csv",
+    "unzip-online": "decompresser-zip",
+    "qr-code-generator": "generateur-qr-code",
+    "markdown-to-pdf": "markdown-vers-pdf",
+    "epub-to-pdf": "epub-vers-pdf",
+    "data-tools": "outils-donnees"
   },
   "pt": {
     "remove-background": "remover-fundo",
@@ -227,7 +251,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "testador-regex",
     "cyber-transform": "codificador-base64",
     "nup-pdf": "pdf-varias-paginas",
-    "dev-tools": "ferramentas-dev"
+    "dev-tools": "ferramentas-dev",
+    "csv-explorer": "explorador-csv-json",
+    "unzip-online": "descompactar-zip",
+    "qr-code-generator": "gerador-qr-code",
+    "markdown-to-pdf": "markdown-para-pdf",
+    "epub-to-pdf": "epub-para-pdf",
+    "data-tools": "ferramentas-dados"
   },
   "hi": {
     "remove-background": "background-hataye",
@@ -271,7 +301,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "regex-tester-hindi",
     "cyber-transform": "base64-encoder-hindi",
     "nup-pdf": "pdf-booklet-bates",
-    "dev-tools": "developer-tools-hindi"
+    "dev-tools": "developer-tools-hindi",
+    "csv-explorer": "csv-explorer-hindi",
+    "unzip-online": "zip-kholen",
+    "qr-code-generator": "qr-code-banaye",
+    "markdown-to-pdf": "markdown-se-pdf",
+    "epub-to-pdf": "epub-se-pdf",
+    "data-tools": "data-tools-hindi"
   },
   "ja": {
     "remove-background": "haikei-sakujo",
@@ -315,7 +351,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "seiki-hyogen-tesuto",
     "cyber-transform": "base64-henkan",
     "nup-pdf": "pdf-waritsuke",
-    "dev-tools": "kaihatsu-tsuru"
+    "dev-tools": "kaihatsu-tsuru",
+    "csv-explorer": "csv-deta-bunseki",
+    "unzip-online": "zip-kaito",
+    "qr-code-generator": "qr-kodo-sakusei",
+    "markdown-to-pdf": "markdown-pdf-henkan",
+    "epub-to-pdf": "epub-pdf-henkan",
+    "data-tools": "deta-tsuru"
   },
   "zh": {
     "remove-background": "yichu-beijing",
@@ -359,7 +401,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "zhengze-ceshi",
     "cyber-transform": "base64-bianma",
     "nup-pdf": "pdf-pinban",
-    "dev-tools": "kaifa-gongju"
+    "dev-tools": "kaifa-gongju",
+    "csv-explorer": "csv-shuju-fenxi",
+    "unzip-online": "zaixian-jieya-zip",
+    "qr-code-generator": "erweima-shengcheng",
+    "markdown-to-pdf": "markdown-zhuan-pdf",
+    "epub-to-pdf": "epub-zhuan-pdf",
+    "data-tools": "shuju-gongju"
   },
   "zh-tw": {
     "remove-background": "qu-bei",
@@ -403,7 +451,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "zhengze-ceshi",
     "cyber-transform": "base64-bianma",
     "nup-pdf": "pdf-pinban",
-    "dev-tools": "kaifa-gongju"
+    "dev-tools": "kaifa-gongju",
+    "csv-explorer": "csv-ziliao-fenxi",
+    "unzip-online": "jieya-zip-dangan",
+    "qr-code-generator": "erweima-chansheng",
+    "markdown-to-pdf": "markdown-zhuan-pdf-tw",
+    "epub-to-pdf": "epub-zhuan-pdf-tw",
+    "data-tools": "ziliao-gongju"
   },
   "ar": {
     "remove-background": "izalat-alkhalfia",
@@ -447,7 +501,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "mukhtabir-regex",
     "cyber-transform": "tashfir-base64",
     "nup-pdf": "pdf-safahat-mutaaddida",
-    "dev-tools": "adawat-mutawir"
+    "dev-tools": "adawat-mutawir",
+    "csv-explorer": "mustakshif-csv",
+    "unzip-online": "fakk-daght-zip",
+    "qr-code-generator": "muwallid-ramz-qr",
+    "markdown-to-pdf": "markdown-ila-pdf",
+    "epub-to-pdf": "epub-ila-pdf",
+    "data-tools": "adawat-bayanat"
   },
   "id": {
     "remove-background": "hapus-latar",
@@ -491,7 +551,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "uji-regex",
     "cyber-transform": "enkode-base64",
     "nup-pdf": "pdf-nup-buklet",
-    "dev-tools": "alat-developer"
+    "dev-tools": "alat-developer",
+    "csv-explorer": "penjelajah-csv",
+    "unzip-online": "ekstrak-zip",
+    "qr-code-generator": "buat-kode-qr",
+    "markdown-to-pdf": "markdown-ke-pdf",
+    "epub-to-pdf": "epub-ke-pdf",
+    "data-tools": "alat-data"
   },
   "ru": {
     "remove-background": "udalit-fon",
@@ -535,7 +601,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "tester-regex",
     "cyber-transform": "kodirovshik-base64",
     "nup-pdf": "pdf-buklet-nup",
-    "dev-tools": "instrumenty-razrabotchika"
+    "dev-tools": "instrumenty-razrabotchika",
+    "csv-explorer": "prosmotr-csv-sql",
+    "unzip-online": "raspakovat-zip",
+    "qr-code-generator": "generator-qr-koda",
+    "markdown-to-pdf": "markdown-v-pdf",
+    "epub-to-pdf": "epub-v-pdf",
+    "data-tools": "instrumenty-dannyh"
   },
   "ko": {
     "remove-background": "baegyeong-jegeo",
@@ -579,7 +651,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "jeonggyusik-teseuteo",
     "cyber-transform": "base64-inkodeo",
     "nup-pdf": "pdf-moajjigi",
-    "dev-tools": "gaebalja-dogu"
+    "dev-tools": "gaebalja-dogu",
+    "csv-explorer": "csv-deiteo-bunseok",
+    "unzip-online": "zip-apchuk-haeje",
+    "qr-code-generator": "qr-kodeu-saengseong",
+    "markdown-to-pdf": "markdown-pdf-byeonhwan",
+    "epub-to-pdf": "epub-pdf-byeonhwan",
+    "data-tools": "deiteo-dogu"
   },
   "it": {
     "remove-background": "rimuovi-sfondo",
@@ -623,7 +701,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "tester-regex-it",
     "cyber-transform": "codificatore-base64",
     "nup-pdf": "pdf-opuscolo-nup",
-    "dev-tools": "strumenti-sviluppatori"
+    "dev-tools": "strumenti-sviluppatori",
+    "csv-explorer": "esplora-csv",
+    "unzip-online": "estrai-zip",
+    "qr-code-generator": "generatore-qr-code",
+    "markdown-to-pdf": "markdown-in-pdf",
+    "epub-to-pdf": "epub-in-pdf",
+    "data-tools": "strumenti-dati"
   },
   "tr": {
     "remove-background": "arka-plan-kaldir",
@@ -667,7 +751,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "regex-test-araci",
     "cyber-transform": "base64-kodlayici",
     "nup-pdf": "pdf-kitapcik-nup",
-    "dev-tools": "gelistirici-araclari"
+    "dev-tools": "gelistirici-araclari",
+    "csv-explorer": "csv-veri-gezgin",
+    "unzip-online": "zip-acma",
+    "qr-code-generator": "qr-kod-olusturucu",
+    "markdown-to-pdf": "markdown-pdf-cevir",
+    "epub-to-pdf": "epub-pdf-cevir",
+    "data-tools": "veri-araclari"
   },
   "vi": {
     "remove-background": "xoa-nen",
@@ -711,7 +801,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "kiem-tra-regex",
     "cyber-transform": "ma-hoa-base64",
     "nup-pdf": "pdf-dan-trang-nup",
-    "dev-tools": "cong-cu-lap-trinh"
+    "dev-tools": "cong-cu-lap-trinh",
+    "csv-explorer": "kham-pha-csv",
+    "unzip-online": "giai-nen-zip",
+    "qr-code-generator": "tao-ma-qr",
+    "markdown-to-pdf": "markdown-sang-pdf",
+    "epub-to-pdf": "epub-sang-pdf",
+    "data-tools": "cong-cu-du-lieu"
   },
   "bn": {
     "remove-background": "background-soran",
@@ -755,7 +851,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "regex-parikkha",
     "cyber-transform": "base64-enkodar",
     "nup-pdf": "pdf-buklet-nup",
-    "dev-tools": "debhelapar-tuls"
+    "dev-tools": "debhelapar-tuls",
+    "csv-explorer": "csv-deta-eksprolar",
+    "unzip-online": "zip-ankompres",
+    "qr-code-generator": "qr-kod-toiri",
+    "markdown-to-pdf": "markdown-theke-pdf",
+    "epub-to-pdf": "epub-theke-pdf",
+    "data-tools": "deta-tuls"
   },
   "th": {
     "remove-background": "lop-phuen-lang",
@@ -799,7 +901,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "thotsop-regex",
     "cyber-transform": "khao-rahat-base64",
     "nup-pdf": "pdf-nangsu-nup",
-    "dev-tools": "khrueang-mue-nak-phatthana"
+    "dev-tools": "khrueang-mue-nak-phatthana",
+    "csv-explorer": "samruat-csv",
+    "unzip-online": "taek-fai-zip",
+    "qr-code-generator": "sang-qr-code",
+    "markdown-to-pdf": "markdown-pen-pdf",
+    "epub-to-pdf": "epub-pen-pdf",
+    "data-tools": "khrueang-mue-khomun"
   },
   "pl": {
     "remove-background": "usun-tlo",
@@ -843,7 +951,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "tester-regex-pl",
     "cyber-transform": "koder-base64",
     "nup-pdf": "pdf-broszura-nup",
-    "dev-tools": "narzedzia-programisty"
+    "dev-tools": "narzedzia-programisty",
+    "csv-explorer": "eksplorator-csv",
+    "unzip-online": "rozpakuj-zip",
+    "qr-code-generator": "generator-kodow-qr",
+    "markdown-to-pdf": "markdown-do-pdf",
+    "epub-to-pdf": "epub-do-pdf",
+    "data-tools": "narzedzia-danych"
   },
   "nl": {
     "remove-background": "achtergrond-verwijderen",
@@ -887,7 +1001,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "regex-testen",
     "cyber-transform": "base64-coderen",
     "nup-pdf": "pdf-boekje-nup",
-    "dev-tools": "ontwikkelaars-tools"
+    "dev-tools": "ontwikkelaars-tools",
+    "csv-explorer": "csv-verkenner",
+    "unzip-online": "zip-uitpakken",
+    "qr-code-generator": "qr-code-maken",
+    "markdown-to-pdf": "markdown-naar-pdf",
+    "epub-to-pdf": "epub-naar-pdf",
+    "data-tools": "data-hulpmiddelen"
   },
   "ms": {
     "remove-background": "buang-latar",
@@ -931,7 +1051,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "penguji-regex",
     "cyber-transform": "pengekod-base64",
     "nup-pdf": "pdf-buku-kecil",
-    "dev-tools": "alat-pembangun"
+    "dev-tools": "alat-pembangun",
+    "csv-explorer": "peneroka-csv",
+    "unzip-online": "nyahzip-fail",
+    "qr-code-generator": "penjana-kod-qr",
+    "markdown-to-pdf": "markdown-ke-pdf-ms",
+    "epub-to-pdf": "epub-ke-pdf-ms",
+    "data-tools": "alat-data-ms"
   },
   "uk": {
     "remove-background": "vydalyty-fon",
@@ -975,7 +1101,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "tester-regex-uk",
     "cyber-transform": "koduvach-base64",
     "nup-pdf": "pdf-buklet-nup-uk",
-    "dev-tools": "instrumenty-rozrobnyka"
+    "dev-tools": "instrumenty-rozrobnyka",
+    "csv-explorer": "ohliadach-csv",
+    "unzip-online": "rozpakuvaty-zip",
+    "qr-code-generator": "henerator-qr-kodu",
+    "markdown-to-pdf": "markdown-u-pdf",
+    "epub-to-pdf": "epub-u-pdf",
+    "data-tools": "instrumenty-danykh"
   },
   "fa": {
     "remove-background": "hazf-paszamine",
@@ -1019,7 +1151,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "test-regex-fa",
     "cyber-transform": "tabdil-base64",
     "nup-pdf": "pdf-daftarche-nup",
-    "dev-tools": "abzar-barnamenevisi"
+    "dev-tools": "abzar-barnamenevisi",
+    "csv-explorer": "moroorgar-csv",
+    "unzip-online": "baz-kardan-zip",
+    "qr-code-generator": "sakht-ramz-qr",
+    "markdown-to-pdf": "markdown-be-pdf",
+    "epub-to-pdf": "epub-be-pdf",
+    "data-tools": "abzar-dade"
   },
   "ur": {
     "remove-background": "background-hataein",
@@ -1063,7 +1201,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "regex-test-ur",
     "cyber-transform": "base64-encoder-ur",
     "nup-pdf": "pdf-booklet-ur",
-    "dev-tools": "developer-tools-ur"
+    "dev-tools": "developer-tools-ur",
+    "csv-explorer": "csv-explorer-ur",
+    "unzip-online": "zip-kholen-ur",
+    "qr-code-generator": "qr-code-ur",
+    "markdown-to-pdf": "markdown-to-pdf-ur",
+    "epub-to-pdf": "epub-to-pdf-ur",
+    "data-tools": "data-tools-ur"
   },
   "ta": {
     "remove-background": "pinpulam-neekku",
@@ -1107,7 +1251,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "regex-sothanai",
     "cyber-transform": "base64-maatru",
     "nup-pdf": "pdf-kaiyedu-nup",
-    "dev-tools": "developer-karuvigal"
+    "dev-tools": "developer-karuvigal",
+    "csv-explorer": "csv-aayvalar",
+    "unzip-online": "zip-pirikkavum",
+    "qr-code-generator": "qr-kuriyeedu",
+    "markdown-to-pdf": "markdown-pdf-ta",
+    "epub-to-pdf": "epub-pdf-ta",
+    "data-tools": "tharavu-karuvigal"
   },
   "te": {
     "remove-background": "nepathya-tolaginchu",
@@ -1151,7 +1301,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "regex-pariksha",
     "cyber-transform": "base64-enkodar",
     "nup-pdf": "pdf-buklet-nup",
-    "dev-tools": "dev-sadhanalu"
+    "dev-tools": "dev-sadhanalu",
+    "csv-explorer": "csv-visleshana",
+    "unzip-online": "zip-tiyandi",
+    "qr-code-generator": "qr-kod-tayaru",
+    "markdown-to-pdf": "markdown-nundi-pdf",
+    "epub-to-pdf": "epub-nundi-pdf",
+    "data-tools": "deta-sadhanalu"
   },
   "mr": {
     "remove-background": "background-kadha",
@@ -1195,7 +1351,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "regex-tapasani",
     "cyber-transform": "base64-rupantar",
     "nup-pdf": "pdf-pustika-nup",
-    "dev-tools": "developer-sadhane"
+    "dev-tools": "developer-sadhane",
+    "csv-explorer": "csv-shodhak",
+    "unzip-online": "zip-ughada",
+    "qr-code-generator": "qr-code-banva",
+    "markdown-to-pdf": "markdown-te-pdf",
+    "epub-to-pdf": "epub-te-pdf",
+    "data-tools": "data-sadhane"
   },
   "gu": {
     "remove-background": "background-dur-karo",
@@ -1239,7 +1401,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "regex-tapas",
     "cyber-transform": "base64-rupantar",
     "nup-pdf": "pdf-buklet-nup",
-    "dev-tools": "developer-sadhano"
+    "dev-tools": "developer-sadhano",
+    "csv-explorer": "csv-tapas-gu",
+    "unzip-online": "zip-kholo",
+    "qr-code-generator": "qr-code-banavo",
+    "markdown-to-pdf": "markdown-thi-pdf",
+    "epub-to-pdf": "epub-thi-pdf",
+    "data-tools": "data-sadhano"
   },
   "fil": {
     "remove-background": "alisin-background",
@@ -1283,7 +1451,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "subukan-regex",
     "cyber-transform": "base64-encoder-fil",
     "nup-pdf": "pdf-booklet-fil",
-    "dev-tools": "mga-tool-developer"
+    "dev-tools": "mga-tool-developer",
+    "csv-explorer": "suriin-csv",
+    "unzip-online": "buksan-zip",
+    "qr-code-generator": "gumawa-qr-code",
+    "markdown-to-pdf": "markdown-sa-pdf",
+    "epub-to-pdf": "epub-sa-pdf",
+    "data-tools": "mga-tool-data"
   },
   "he": {
     "remove-background": "hasarat-reka",
@@ -1327,7 +1501,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "bdikat-regex",
     "cyber-transform": "kidud-base64",
     "nup-pdf": "pdf-hoveret-nup",
-    "dev-tools": "klei-pituach"
+    "dev-tools": "klei-pituach",
+    "csv-explorer": "sorek-csv",
+    "unzip-online": "hilutz-zip",
+    "qr-code-generator": "meholl-qr",
+    "markdown-to-pdf": "markdown-le-pdf",
+    "epub-to-pdf": "epub-le-pdf",
+    "data-tools": "klei-netunim"
   },
   "cs": {
     "remove-background": "odstranit-pozadi",
@@ -1371,7 +1551,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "tester-regex-cs",
     "cyber-transform": "koder-base64-cs",
     "nup-pdf": "pdf-brozura-nup",
-    "dev-tools": "vyvojarske-nastroje"
+    "dev-tools": "vyvojarske-nastroje",
+    "csv-explorer": "prohlizec-csv",
+    "unzip-online": "rozbalit-zip",
+    "qr-code-generator": "generator-qr-kodu",
+    "markdown-to-pdf": "markdown-do-pdf-cs",
+    "epub-to-pdf": "epub-do-pdf-cs",
+    "data-tools": "datove-nastroje"
   },
   "ro": {
     "remove-background": "elimina-fundal",
@@ -1415,7 +1601,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "tester-regex-ro",
     "cyber-transform": "codificator-base64",
     "nup-pdf": "pdf-brosura-nup",
-    "dev-tools": "unelte-dezvoltatori"
+    "dev-tools": "unelte-dezvoltatori",
+    "csv-explorer": "explorator-csv",
+    "unzip-online": "dezarhivare-zip",
+    "qr-code-generator": "generator-cod-qr",
+    "markdown-to-pdf": "markdown-in-pdf-ro",
+    "epub-to-pdf": "epub-in-pdf-ro",
+    "data-tools": "unelte-date"
   },
   "sv": {
     "remove-background": "ta-bort-bakgrund",
@@ -1459,7 +1651,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "testa-regex",
     "cyber-transform": "base64-kodare",
     "nup-pdf": "pdf-hafte-nup",
-    "dev-tools": "utvecklarverktyg"
+    "dev-tools": "utvecklarverktyg",
+    "csv-explorer": "csv-utforskare",
+    "unzip-online": "packa-upp-zip",
+    "qr-code-generator": "qr-kod-generator",
+    "markdown-to-pdf": "markdown-till-pdf",
+    "epub-to-pdf": "epub-till-pdf",
+    "data-tools": "dataverktyg"
   },
   "hu": {
     "remove-background": "hatter-eltavolitasa",
@@ -1503,7 +1701,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "regex-tesztelo",
     "cyber-transform": "base64-kodolo",
     "nup-pdf": "pdf-fuzet-nup",
-    "dev-tools": "fejlesztoi-eszkozok"
+    "dev-tools": "fejlesztoi-eszkozok",
+    "csv-explorer": "csv-bongozo",
+    "unzip-online": "zip-kibontas",
+    "qr-code-generator": "qr-kod-keszito",
+    "markdown-to-pdf": "markdown-pdf-hu",
+    "epub-to-pdf": "epub-pdf-hu",
+    "data-tools": "adat-eszkozok"
   },
   "el": {
     "remove-background": "afairesi-fontoy",
@@ -1547,7 +1751,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "dokimi-regex",
     "cyber-transform": "kodikopoiisi-base64",
     "nup-pdf": "pdf-fylladio-nup",
-    "dev-tools": "ergaleia-programmatisti"
+    "dev-tools": "ergaleia-programmatisti",
+    "csv-explorer": "exerevnisi-csv",
+    "unzip-online": "aposympiesi-zip",
+    "qr-code-generator": "dimiourgia-qr",
+    "markdown-to-pdf": "markdown-se-pdf-el",
+    "epub-to-pdf": "epub-se-pdf-el",
+    "data-tools": "ergaleia-dedomenon"
   },
   "ml": {
     "remove-background": "pashchathalam-neekkam",
@@ -1591,7 +1801,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "regex-parishodhana",
     "cyber-transform": "base64-maattam",
     "nup-pdf": "pdf-booklet-ml",
-    "dev-tools": "developer-tools-ml"
+    "dev-tools": "developer-tools-ml",
+    "csv-explorer": "csv-parishodhana",
+    "unzip-online": "zip-thurakkuka",
+    "qr-code-generator": "qr-code-ml",
+    "markdown-to-pdf": "markdown-pdf-ml",
+    "epub-to-pdf": "epub-pdf-ml",
+    "data-tools": "data-tools-ml"
   },
   "kn": {
     "remove-background": "hinnale-tegeyi",
@@ -1635,7 +1851,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "regex-parikshe",
     "cyber-transform": "base64-badalisu",
     "nup-pdf": "pdf-booklet-kn",
-    "dev-tools": "developer-sadhanagalu"
+    "dev-tools": "developer-sadhanagalu",
+    "csv-explorer": "csv-vishleshane",
+    "unzip-online": "zip-tere",
+    "qr-code-generator": "qr-code-kn",
+    "markdown-to-pdf": "markdown-inda-pdf",
+    "epub-to-pdf": "epub-inda-pdf",
+    "data-tools": "data-sadhanagalu"
   },
   "pa": {
     "remove-background": "background-hatao",
@@ -1679,7 +1901,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "regex-test-pa",
     "cyber-transform": "base64-encoder-pa",
     "nup-pdf": "pdf-booklet-pa",
-    "dev-tools": "developer-tools-pa"
+    "dev-tools": "developer-tools-pa",
+    "csv-explorer": "csv-explorer-pa",
+    "unzip-online": "zip-kholo-pa",
+    "qr-code-generator": "qr-code-banao",
+    "markdown-to-pdf": "markdown-to-pdf-pa",
+    "epub-to-pdf": "epub-to-pdf-pa",
+    "data-tools": "data-tools-pa"
   },
   "da": {
     "remove-background": "fjern-baggrund",
@@ -1723,7 +1951,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "test-regex-da",
     "cyber-transform": "base64-koder",
     "nup-pdf": "pdf-haefte-nup",
-    "dev-tools": "udviklervaerktoejer"
+    "dev-tools": "udviklervaerktoejer",
+    "csv-explorer": "csv-udforsker",
+    "unzip-online": "udpakk-zip",
+    "qr-code-generator": "qr-kode-generator",
+    "markdown-to-pdf": "markdown-til-pdf",
+    "epub-to-pdf": "epub-til-pdf",
+    "data-tools": "datavaerktoejer"
   },
   "fi": {
     "remove-background": "poista-tausta",
@@ -1767,7 +2001,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "testaa-regex",
     "cyber-transform": "base64-koodaus",
     "nup-pdf": "pdf-vihko-nup",
-    "dev-tools": "kehittajatyokalut"
+    "dev-tools": "kehittajatyokalut",
+    "csv-explorer": "csv-selain",
+    "unzip-online": "pura-zip",
+    "qr-code-generator": "qr-koodi-luonti",
+    "markdown-to-pdf": "markdown-pdf-muunnos",
+    "epub-to-pdf": "epub-pdf-muunnos",
+    "data-tools": "datatyokalut"
   },
   "nb": {
     "remove-background": "fjern-bakgrunn",
@@ -1811,7 +2051,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "test-regex-nb",
     "cyber-transform": "base64-koder-nb",
     "nup-pdf": "pdf-hefte-nup",
-    "dev-tools": "utviklerverktoy"
+    "dev-tools": "utviklerverktoy",
+    "csv-explorer": "csv-utforsker-nb",
+    "unzip-online": "pakk-ut-zip",
+    "qr-code-generator": "qr-kode-lager",
+    "markdown-to-pdf": "markdown-til-pdf-nb",
+    "epub-to-pdf": "epub-til-pdf-nb",
+    "data-tools": "dataverktoy-nb"
   },
   "sk": {
     "remove-background": "odstranit-pozadie",
@@ -1855,7 +2101,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "tester-regex-sk",
     "cyber-transform": "koder-base64-sk",
     "nup-pdf": "pdf-brozura-sk",
-    "dev-tools": "vyvojarske-nastroje-sk"
+    "dev-tools": "vyvojarske-nastroje-sk",
+    "csv-explorer": "prehliadac-csv",
+    "unzip-online": "rozbalit-zip-sk",
+    "qr-code-generator": "generator-qr-kodu-sk",
+    "markdown-to-pdf": "markdown-do-pdf-sk",
+    "epub-to-pdf": "epub-do-pdf-sk",
+    "data-tools": "datove-nastroje-sk"
   },
   "bg": {
     "remove-background": "premahni-fon",
@@ -1899,7 +2151,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "tester-regex-bg",
     "cyber-transform": "kodirane-base64",
     "nup-pdf": "pdf-broshura-nup",
-    "dev-tools": "instrumenti-razrabotchitsi"
+    "dev-tools": "instrumenti-razrabotchitsi",
+    "csv-explorer": "pregled-csv",
+    "unzip-online": "razarhivirai-zip",
+    "qr-code-generator": "generator-qr-kod",
+    "markdown-to-pdf": "markdown-kam-pdf",
+    "epub-to-pdf": "epub-kam-pdf",
+    "data-tools": "instrumenti-danni"
   },
   "hr": {
     "remove-background": "ukloni-pozadinu",
@@ -1943,7 +2201,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "tester-regex-hr",
     "cyber-transform": "koder-base64-hr",
     "nup-pdf": "pdf-brosura-hr",
-    "dev-tools": "alati-za-programere"
+    "dev-tools": "alati-za-programere",
+    "csv-explorer": "preglednik-csv",
+    "unzip-online": "raspakiraj-zip",
+    "qr-code-generator": "generator-qr-koda",
+    "markdown-to-pdf": "markdown-u-pdf-hr",
+    "epub-to-pdf": "epub-u-pdf-hr",
+    "data-tools": "alati-za-podatke"
   },
   "sr": {
     "remove-background": "ukloni-pozadinu",
@@ -1987,7 +2251,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "tester-regex-sr",
     "cyber-transform": "koder-base64-sr",
     "nup-pdf": "pdf-brosura-sr",
-    "dev-tools": "alati-programeri"
+    "dev-tools": "alati-programeri",
+    "csv-explorer": "pregledac-csv",
+    "unzip-online": "raspakuj-zip",
+    "qr-code-generator": "generator-qr-koda-sr",
+    "markdown-to-pdf": "markdown-u-pdf-sr",
+    "epub-to-pdf": "epub-u-pdf-sr",
+    "data-tools": "alati-podaci"
   },
   "ca": {
     "remove-background": "elimina-fons",
@@ -2031,7 +2301,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "provador-regex",
     "cyber-transform": "codificador-base64-ca",
     "nup-pdf": "pdf-fulleto-nup",
-    "dev-tools": "eines-desenvolupador"
+    "dev-tools": "eines-desenvolupador",
+    "csv-explorer": "explorador-csv-ca",
+    "unzip-online": "descomprimir-zip-ca",
+    "qr-code-generator": "generador-codi-qr",
+    "markdown-to-pdf": "markdown-a-pdf-ca",
+    "epub-to-pdf": "epub-a-pdf-ca",
+    "data-tools": "eines-dades"
   },
   "sw": {
     "remove-background": "ondoa-mandhari",
@@ -2075,7 +2351,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "jaribu-regex",
     "cyber-transform": "simba-base64",
     "nup-pdf": "pdf-kijitabu-nup",
-    "dev-tools": "zana-za-waundaji"
+    "dev-tools": "zana-za-waundaji",
+    "csv-explorer": "kichunguza-csv",
+    "unzip-online": "fungua-zip",
+    "qr-code-generator": "tengeneza-qr",
+    "markdown-to-pdf": "markdown-hadi-pdf",
+    "epub-to-pdf": "epub-hadi-pdf",
+    "data-tools": "zana-za-data"
   },
   "ne": {
     "remove-background": "background-hataune",
@@ -2119,7 +2401,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "regex-parikshan",
     "cyber-transform": "base64-encoder-ne",
     "nup-pdf": "pdf-booklet-ne",
-    "dev-tools": "developer-upakaran"
+    "dev-tools": "developer-upakaran",
+    "csv-explorer": "csv-explorer-ne",
+    "unzip-online": "zip-kholnuhos",
+    "qr-code-generator": "qr-code-ne",
+    "markdown-to-pdf": "markdown-bata-pdf",
+    "epub-to-pdf": "epub-bata-pdf",
+    "data-tools": "data-upakaran"
   },
   "uz": {
     "remove-background": "fonni-ochirish",
@@ -2163,7 +2451,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "regex-tekshirish",
     "cyber-transform": "base64-kodlash",
     "nup-pdf": "pdf-buklet-uz",
-    "dev-tools": "dasturchi-vositalari"
+    "dev-tools": "dasturchi-vositalari",
+    "csv-explorer": "csv-tahlil",
+    "unzip-online": "zip-ochish",
+    "qr-code-generator": "qr-kod-yaratish",
+    "markdown-to-pdf": "markdown-dan-pdf",
+    "epub-to-pdf": "epub-dan-pdf",
+    "data-tools": "malumot-vositalari"
   },
   "az": {
     "remove-background": "fonu-sil",
@@ -2207,7 +2501,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "regex-yoxla",
     "cyber-transform": "base64-kodla",
     "nup-pdf": "pdf-buklet-az",
-    "dev-tools": "proqramci-aletleri"
+    "dev-tools": "proqramci-aletleri",
+    "csv-explorer": "csv-arashdirici",
+    "unzip-online": "zip-ac",
+    "qr-code-generator": "qr-kod-yarat",
+    "markdown-to-pdf": "markdown-pdf-az",
+    "epub-to-pdf": "epub-pdf-az",
+    "data-tools": "melumat-aletleri"
   },
   "kk": {
     "remove-background": "fondy-oshiru",
@@ -2251,7 +2551,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "regex-tekseru",
     "cyber-transform": "base64-kodtau",
     "nup-pdf": "pdf-buklet-kk",
-    "dev-tools": "azirleushi-quraldary"
+    "dev-tools": "azirleushi-quraldary",
+    "csv-explorer": "csv-sholu",
+    "unzip-online": "zip-ashu",
+    "qr-code-generator": "qr-kod-zhasau",
+    "markdown-to-pdf": "markdown-pdf-kk",
+    "epub-to-pdf": "epub-pdf-kk",
+    "data-tools": "derekter-kuraldary"
   },
   "lt": {
     "remove-background": "pasalinti-fona",
@@ -2295,7 +2601,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "tikrinti-regex",
     "cyber-transform": "koduoti-base64",
     "nup-pdf": "pdf-bukletas-nup",
-    "dev-tools": "kureju-irankiai"
+    "dev-tools": "kureju-irankiai",
+    "csv-explorer": "csv-narsykle",
+    "unzip-online": "ispakuoti-zip",
+    "qr-code-generator": "qr-kodo-generatorius",
+    "markdown-to-pdf": "markdown-i-pdf",
+    "epub-to-pdf": "epub-i-pdf",
+    "data-tools": "duomenu-irankiai"
   },
   "sl": {
     "remove-background": "odstrani-ozadje",
@@ -2339,7 +2651,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "preveri-regex",
     "cyber-transform": "kodiraj-base64",
     "nup-pdf": "pdf-brosura-sl",
-    "dev-tools": "razvijalska-orodja"
+    "dev-tools": "razvijalska-orodja",
+    "csv-explorer": "raziskovalec-csv",
+    "unzip-online": "razpakiraj-zip-sl",
+    "qr-code-generator": "generator-qr-kode",
+    "markdown-to-pdf": "markdown-v-pdf-sl",
+    "epub-to-pdf": "epub-v-pdf-sl",
+    "data-tools": "orodja-podatki"
   },
   "ka": {
     "remove-background": "fonis-washla",
@@ -2383,7 +2701,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "regex-shemotsmeba",
     "cyber-transform": "base64-kodireba",
     "nup-pdf": "pdf-bukleti-nup",
-    "dev-tools": "developer-xelsatsyoebi"
+    "dev-tools": "developer-xelsatsyoebi",
+    "csv-explorer": "csv-analizi",
+    "unzip-online": "zip-gaikhseni",
+    "qr-code-generator": "qr-kodis-shekmna",
+    "markdown-to-pdf": "markdown-pdf-ka",
+    "epub-to-pdf": "epub-pdf-ka",
+    "data-tools": "monacemta-khelsatsqo"
   },
   "lv": {
     "remove-background": "nonemt-fonu",
@@ -2427,7 +2751,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "parbaudit-regex",
     "cyber-transform": "kodet-base64",
     "nup-pdf": "pdf-buklets-nup",
-    "dev-tools": "izstradataju-riki"
+    "dev-tools": "izstradataju-riki",
+    "csv-explorer": "csv-parluks",
+    "unzip-online": "atpakot-zip",
+    "qr-code-generator": "qr-koda-generators",
+    "markdown-to-pdf": "markdown-uz-pdf",
+    "epub-to-pdf": "epub-uz-pdf",
+    "data-tools": "datu-riki"
   },
   "et": {
     "remove-background": "eemalda-taust",
@@ -2471,7 +2801,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "regex-tester": "testi-regex",
     "cyber-transform": "kodeeri-base64",
     "nup-pdf": "pdf-brosuur-nup",
-    "dev-tools": "arendaja-tooriistad"
+    "dev-tools": "arendaja-tooriistad",
+    "csv-explorer": "csv-sirvija",
+    "unzip-online": "paki-lahti-zip",
+    "qr-code-generator": "qr-koodi-looja",
+    "markdown-to-pdf": "markdown-pdf-ks",
+    "epub-to-pdf": "epub-pdf-ks",
+    "data-tools": "andmetooriistad"
   }
 };
 

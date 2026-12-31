@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Boekje & Bates Nummering",
       "tagline": "Vector 2/4/6/9-Up vellen, dubbelzijdig boekje & Bates",
       "h1": "PDF N-Up, Boekje & Bates Nummering"
+    },
+    "data-explorer": {
+      "name": "CSV- & JSON-Dataverkenner (SQL)",
+      "tagline": "Kolomprofilering, lokale SQL-queries en export naar CSV/JSON/SQL",
+      "h1": "CSV- & JSON-Dataverkenner (SQL)"
+    },
+    "archive-studio": {
+      "name": "ZIP-Archief Lokaal Uitpakken",
+      "tagline": "Bekijk en pak .ZIP/.GZ direct uit of maak zelf een ZIP-bundel",
+      "h1": "ZIP-Archief Lokaal Uitpakken"
+    },
+    "qr-barcode-studio": {
+      "name": "Permanente QR-Code Generator",
+      "tagline": "Statische QR-codes zonder vervaldatum voor URL, Wi-Fi & vCard SVG",
+      "h1": "Permanente QR-Code Generator"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, CV ATS & Factuur PDF",
+      "tagline": "Live Markdown-editor met ATS-cv, factuur en vector PDF-uitvoer",
+      "h1": "Markdown, CV ATS & Factuur PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB naar PDF Converter & Lezer",
+      "tagline": "Lees DRM-vrije EPUB-hoofdstukken en maak A4-, Letter- of 6×9-PDF",
+      "h1": "EPUB naar PDF Converter & Lezer"
     }
   }
 }

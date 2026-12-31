@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Kitapçık ve Bates Numara",
       "tagline": "Vektör 2/4/6/9-Up sayfa, kitapçık ve hukuki Bates numarası",
       "h1": "PDF N-Up, Kitapçık ve Bates Numara"
+    },
+    "data-explorer": {
+      "name": "CSV ve JSON Veri Gezgini (SQL)",
+      "tagline": "Sütun analizi, yerel SQL sorguları ve CSV/JSON/NDJSON/SQL dışa aktar",
+      "h1": "CSV ve JSON Veri Gezgini (SQL)"
+    },
+    "archive-studio": {
+      "name": "Yerel ZIP Açma ve Arşiv Oluşturma",
+      "tagline": ".ZIP/.GZ içeriğini önizle, çıkar veya çoklu dosya ZIP paketi oluştur",
+      "h1": "Yerel ZIP Açma ve Arşiv Oluşturma"
+    },
+    "qr-barcode-studio": {
+      "name": "Kalıcı Statik QR Kod Oluşturucu",
+      "tagline": "URL, Wi-Fi ve vCard için süresiz statik vektör SVG ve PNG QR kod",
+      "h1": "Kalıcı Statik QR Kod Oluşturucu"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, ATS Özgeçmiş ve Fatura PDF",
+      "tagline": "Canlı Markdown editörü ile ATS özgeçmiş, fatura ve vektör PDF",
+      "h1": "Markdown, ATS Özgeçmiş ve Fatura PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB’dan PDF’e Dönüştürücü",
+      "tagline": "DRM’siz EPUB bölümlerini oku ve A4, Letter veya 6×9 PDF’e çevir",
+      "h1": "EPUB’dan PDF’e Dönüştürücü"
     }
   }
 }

@@ -301,6 +301,31 @@
       "name": "PDF割付N-Up・製本・ベイツ番号",
       "tagline": "ベクター2/4/6/9面付・中綴じ製本・法務ベイツ番号",
       "h1": "PDF割付N-Up・製本・ベイツ番号"
+    },
+    "data-explorer": {
+      "name": "CSV・JSON データ分析・SQL",
+      "tagline": "列プロファイリング、ローカル SQL クエリ、CSV/JSON/MD 出力",
+      "h1": "CSV・JSON データ分析・SQL"
+    },
+    "archive-studio": {
+      "name": "ローカル ZIP 解凍・圧縮スタジオ",
+      "tagline": "ZIP・GZ の中身をプレビュー抽出または複数ファイルを ZIP 化",
+      "h1": "ローカル ZIP 解凍・圧縮スタジオ"
+    },
+    "qr-barcode-studio": {
+      "name": "永久静的 QR コード作成 (SVG/PNG)",
+      "tagline": "期限切れなしの静的 URL・Wi-Fi・名刺 QR をベクター SVG 出力",
+      "h1": "永久静的 QR コード作成 (SVG/PNG)"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown・履歴書・請求書 PDF",
+      "tagline": "ATS 履歴書・請求書・技術仕様書テンプレート付きベクター PDF 出力",
+      "h1": "Markdown・履歴書・請求書 PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB 電子書籍 PDF 変換・閲覧",
+      "tagline": "DRM フリー EPUB を章ごとに閲覧し A4・電子書籍サイズ PDF 化",
+      "h1": "EPUB 電子書籍 PDF 変換・閲覧"
     }
   }
 }

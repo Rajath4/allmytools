@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Broșură și Numerotare Bates",
       "tagline": "Impoziție vectorială 2/4/6/9-Up, broșură duplex și Bates",
       "h1": "PDF N-Up, Broșură și Numerotare Bates"
+    },
+    "data-explorer": {
+      "name": "Explorator Date CSV și JSON SQL",
+      "tagline": "Profilare coloane, interogări SQL locale și export CSV/JSON/SQL",
+      "h1": "Explorator Date CSV și JSON SQL"
+    },
+    "archive-studio": {
+      "name": "Dezarhivare și Creare ZIP Local",
+      "tagline": "Inspectează și extrage .ZIP/.GZ local sau creează arhive ZIP noi",
+      "h1": "Dezarhivare și Creare ZIP Local"
+    },
+    "qr-barcode-studio": {
+      "name": "Generator Cod QR Permanent SVG",
+      "tagline": "Coduri QR statice fără expirare pentru URL, Wi-Fi și vCard SVG/PNG",
+      "h1": "Generator Cod QR Permanent SVG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, CV ATS și Factură PDF",
+      "tagline": "Editor Markdown live cu șabloane CV ATS, factură și PDF vectorial",
+      "h1": "Markdown, CV ATS și Factură PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "Convertor EPUB în PDF și Cititor",
+      "tagline": "Citește capitole EPUB fără DRM și exportă PDF vectorial A4/6×9",
+      "h1": "Convertor EPUB în PDF și Cititor"
     }
   }
 }

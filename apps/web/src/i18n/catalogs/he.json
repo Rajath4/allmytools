@@ -301,6 +301,31 @@
       "name": "PDF N-Up, חוברת ומספור Bates",
       "tagline": "עימוד וקטורי 2/4/6/9-Up, חוברת דו-צדדית ומספור Bates",
       "h1": "PDF N-Up, חוברת ומספור Bates"
+    },
+    "data-explorer": {
+      "name": "סורק נתוני CSV ו-JSON עם SQL",
+      "tagline": "פרופיל עמודות, שאילתות SQL מקומיות וייצוא CSV/JSON/NDJSON",
+      "h1": "סורק נתוני CSV ו-JSON עם SQL"
+    },
+    "archive-studio": {
+      "name": "חילוץ ויצירת קבצי ZIP מקומית",
+      "tagline": "תצוגה מקדימה וחילוץ של ZIP ו-GZ או אריזת קבצים ל-ZIP מקומי",
+      "h1": "חילוץ ויצירת קבצי ZIP מקומית"
+    },
+    "qr-barcode-studio": {
+      "name": "מחולל קוד QR קבוע SVG ו-PNG",
+      "tagline": "קודי QR סטטיים ללא תפוגה לקישור, Wi-Fi וכרטיס vCard ב-SVG",
+      "h1": "מחולל קוד QR קבוע SVG ו-PNG"
+    },
+    "markdown-to-pdf": {
+      "name": "המרת Markdown, קורות חיים וחשבונית",
+      "tagline": "עורך Markdown חי עם תבניות קורות חיים ATS וחשבונית ל-PDF וקטורי",
+      "h1": "המרת Markdown, קורות חיים וחשבונית"
+    },
+    "epub-ebook-converter": {
+      "name": "המרת ספרי EPUB ל-PDF וקריאה",
+      "tagline": "קריאת פרקי EPUB ללא DRM ועימוד ל-PDF וקטורי A4 או 6×9",
+      "h1": "המרת ספרי EPUB ל-PDF וקריאה"
     }
   }
 }

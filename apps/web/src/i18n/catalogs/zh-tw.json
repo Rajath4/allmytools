@@ -301,6 +301,31 @@
       "name": "PDF 拼版 N-Up、小冊子與貝茲編號",
       "tagline": "向量 2/4/6/9 合一拼版、騎馬釘小冊子與法律編號",
       "h1": "PDF 拼版 N-Up、小冊子與貝茲編號"
+    },
+    "data-explorer": {
+      "name": "CSV 與 JSON 資料探勘與 SQL",
+      "tagline": "自動欄位統計、本機 SQL 查詢及 CSV/JSON/NDJSON/SQL 匯出",
+      "h1": "CSV 與 JSON 資料探勘與 SQL"
+    },
+    "archive-studio": {
+      "name": "本機 ZIP 解壓縮與打包工具",
+      "tagline": "線上預覽並解壓縮 .ZIP/.GZ 檔案或本機建立多檔 ZIP 壓縮包",
+      "h1": "本機 ZIP 解壓縮與打包工具"
+    },
+    "qr-barcode-studio": {
+      "name": "永久靜態 QR Code 產生器",
+      "tagline": "支援網址、Wi-Fi 與名片，匯出向量 SVG 與 2048px PNG 永不過期",
+      "h1": "永久靜態 QR Code 產生器"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown、履歷與發票轉 PDF",
+      "tagline": "即時 Markdown 編輯器，內建 ATS 履歷、發票與技術文件向量 PDF",
+      "h1": "Markdown、履歷與發票轉 PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB 電子書轉 PDF 與閱讀器",
+      "tagline": "本機解析無 DRM 的 EPUB 章節，排版 A4/Letter/電子紙向量 PDF",
+      "h1": "EPUB 電子書轉 PDF 與閱讀器"
     }
   }
 }

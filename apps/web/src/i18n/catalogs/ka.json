@@ -301,6 +301,31 @@
       "name": "PDF N-Up, ბუკლეტი და Bates ნომერი",
       "tagline": "ვექტორული 2/4/6/9-Up გვერდები, ბუკლეტი და Bates",
       "h1": "PDF N-Up, ბუკლეტი და Bates ნომერი"
+    },
+    "data-explorer": {
+      "name": "CSV და JSON მონაცემთა ანალიზი",
+      "tagline": "სვეტების პროფილირება, ლოკალური SQL მოთხოვნები და CSV/JSON ექსპორტი",
+      "h1": "CSV და JSON მონაცემთა ანალიზი"
+    },
+    "archive-studio": {
+      "name": "ლოკალური ZIP გახსნა და შექმნა",
+      "tagline": ".ZIP/.GZ ფაილების წინასწარი ნახვა, ამოღება ან ახალი ZIP შექმნა",
+      "h1": "ლოკალური ZIP გახსნა და შექმნა"
+    },
+    "qr-barcode-studio": {
+      "name": "მუდმივი QR კოდის გენერატორი",
+      "tagline": "მუდმივი სტატიკური QR კოდები URL, Wi-Fi და vCard-ისთვის SVG/PNG",
+      "h1": "მუდმივი QR კოდის გენერატორი"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, რეზიუმე და ინვოისი PDF",
+      "tagline": "ცოცხალი Markdown რედაქტორი ATS რეზიუმესა და ინვოისის ვექტორ PDF-ით",
+      "h1": "Markdown, რეზიუმე და ინვოისი PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB-დან PDF-ში გადაყვანა",
+      "tagline": "წაიკითხეთ DRM-ის გარეშე EPUB თავები და გადაიყვანეთ A4/6×9 PDF-ში",
+      "h1": "EPUB-დან PDF-ში გადაყვანა"
     }
   }
 }

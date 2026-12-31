@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Füzet és Bates Számozás",
       "tagline": "Vektoros 2/4/6/9-Up ív, füzet hajtás és jogi Bates",
       "h1": "PDF N-Up, Füzet és Bates Számozás"
+    },
+    "data-explorer": {
+      "name": "CSV és JSON Adatböngésző (SQL)",
+      "tagline": "Oszlopprofilozás, helyi SQL lekérdezések és CSV/JSON/SQL export",
+      "h1": "CSV és JSON Adatböngésző (SQL)"
+    },
+    "archive-studio": {
+      "name": "Helyi ZIP Kibontó és Létrehozó",
+      "tagline": ".ZIP/.GZ tartalmának előnézete és kicsomagolása vagy ZIP készítés",
+      "h1": "Helyi ZIP Kibontó és Létrehozó"
+    },
+    "qr-barcode-studio": {
+      "name": "Állandó QR-Kód Készítő SVG/PNG",
+      "tagline": "Lejárat nélküli statikus QR-kód URL, Wi-Fi és vCard adatokhoz SVG",
+      "h1": "Állandó QR-Kód Készítő SVG/PNG"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, Önéletrajz és Számla PDF",
+      "tagline": "Élő Markdown szerkesztő ATS önéletrajz és számla vektoros PDF-hez",
+      "h1": "Markdown, Önéletrajz és Számla PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB–PDF Konvertáló és Olvasó",
+      "tagline": "DRM-mentes EPUB fejezetek olvasása és A4 vagy 6×9 vektor PDF",
+      "h1": "EPUB–PDF Konvertáló és Olvasó"
     }
   }
 }

@@ -12,9 +12,12 @@
     "typecheck": "astro check"
   },
   "dependencies": {
+    "@allmytools/archive-studio": "workspace:*",
     "@allmytools/bg-remover": "workspace:*",
     "@allmytools/core-shell": "workspace:*",
+    "@allmytools/data-explorer": "workspace:*",
     "@allmytools/encode-transform-lab": "workspace:*",
+    "@allmytools/epub-ebook-converter": "workspace:*",
     "@allmytools/favicon-icon-generator": "workspace:*",
     "@allmytools/image-compress": "workspace:*",
     "@allmytools/image-convert": "workspace:*",
@@ -31,6 +34,7 @@
     "@allmytools/json-yaml-workbench": "workspace:*",
     "@allmytools/jwt-auth-inspector": "workspace:*",
     "@allmytools/magic-eraser": "workspace:*",
+    "@allmytools/markdown-to-pdf": "workspace:*",
     "@allmytools/password-crypto-vault": "workspace:*",
     "@allmytools/pdf-compare": "workspace:*",
     "@allmytools/pdf-compress": "workspace:*",
@@ -49,6 +53,7 @@
     "@allmytools/pdf-to-markdown": "workspace:*",
     "@allmytools/pdf-forms": "workspace:*",
     "@allmytools/pdf-unlock": "workspace:*",
+    "@allmytools/qr-barcode-studio": "workspace:*",
     "@allmytools/scan-to-pdf": "workspace:*",
     "@allmytools/ocr-pdf": "workspace:*",
     "@allmytools/pdf-watermark": "workspace:*",

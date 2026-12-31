@@ -301,6 +301,31 @@
       "name": "PDF N-Up, বুকলেট ও বেটস নম্বর",
       "tagline": "ভেক্টর 2/4/6/9-Up শিট, ডুপ্লেক্স বুকলেট ও লিগ্যাল Bates",
       "h1": "PDF N-Up, বুকলেট ও বেটস নম্বর"
+    },
+    "data-explorer": {
+      "name": "CSV ও JSON ডেটা এক্সপ্লোরার",
+      "tagline": "কলাম প্রোফাইলিং, লোকাল SQL কোয়েরি এবং CSV/JSON/SQL এক্সপোর্ট",
+      "h1": "CSV ও JSON ডেটা এক্সপ্লোরার"
+    },
+    "archive-studio": {
+      "name": "লোকাল ZIP আনজিপ ও আর্কাইভ",
+      "tagline": "আপলোড ছাড়াই .ZIP/.GZ প্রিভিউ ও এক্সট্র্যাক্ট বা নতুন ZIP তৈরি",
+      "h1": "লোকাল ZIP আনজিপ ও আর্কাইভ"
+    },
+    "qr-barcode-studio": {
+      "name": "স্থায়ী স্ট্যাটিক QR কোড তৈরি",
+      "tagline": "URL, Wi-Fi ও vCard-এর জন্য স্থায়ী SVG ও 2048px PNG QR কোড",
+      "h1": "স্থায়ী স্ট্যাটিক QR কোড তৈরি"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, সিভি ও ইনভয়েস PDF",
+      "tagline": "লাইভ Markdown এডিটরসহ ATS সিভি ও ইনভয়েস ভেক্টর PDF তৈরি",
+      "h1": "Markdown, সিভি ও ইনভয়েস PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB থেকে PDF রূপান্তর ও রিডার",
+      "tagline": "DRM-মুক্ত EPUB অধ্যায় পড়ুন এবং A4 বা 6×9 ভেক্টর PDF বানান",
+      "h1": "EPUB থেকে PDF রূপান্তর ও রিডার"
     }
   }
 }

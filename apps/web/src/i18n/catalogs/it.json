@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Opuscolo e Numeri Bates",
       "tagline": "Imposizione vettoriale 2/4/6/9-Up, opuscolo e Bates legale",
       "h1": "PDF N-Up, Opuscolo e Numeri Bates"
+    },
+    "data-explorer": {
+      "name": "Esplora Dati CSV e JSON con SQL",
+      "tagline": "Profilazione colonne, query SQL locali ed export CSV/JSON/MD/SQL",
+      "h1": "Esplora Dati CSV e JSON con SQL"
+    },
+    "archive-studio": {
+      "name": "Estrai e Crea Archivi ZIP Locali",
+      "tagline": "Ispeziona e decomprimi .ZIP/.GZ inline o crea archivi ZIP locali",
+      "h1": "Estrai e Crea Archivi ZIP Locali"
+    },
+    "qr-barcode-studio": {
+      "name": "Generatore Codice QR Permanente",
+      "tagline": "Codici QR statici senza scadenza per URL, Wi-Fi e vCard SVG/PNG",
+      "h1": "Generatore Codice QR Permanente"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, CV ATS e Fattura in PDF",
+      "tagline": "Editor Markdown live con modelli CV ATS, fattura e PDF vettoriale",
+      "h1": "Markdown, CV ATS e Fattura in PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "Convertitore EPUB in PDF e Lettore",
+      "tagline": "Leggi capitoli EPUB senza DRM e impagina PDF vettoriali A4 o 6×9",
+      "h1": "Convertitore EPUB in PDF e Lettore"
     }
   }
 }

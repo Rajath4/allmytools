@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Livret et Numérotation Bates",
       "tagline": "Imposition vectorielle 2/4/6/9-Up, livret recto-verso et Bates",
       "h1": "PDF N-Up, Livret et Numérotation Bates"
+    },
+    "data-explorer": {
+      "name": "Explorateur CSV & JSON SQL Local",
+      "tagline": "Profilage de colonnes, requêtes SQL locales et export CSV/JSON",
+      "h1": "Explorateur CSV & JSON SQL Local"
+    },
+    "archive-studio": {
+      "name": "Décompresser et Créer ZIP Local",
+      "tagline": "Inspectez, prévisualisez et extrayez .ZIP/.GZ ou créez un ZIP",
+      "h1": "Décompresser et Créer ZIP Local"
+    },
+    "qr-barcode-studio": {
+      "name": "Générateur QR Code Permanent",
+      "tagline": "QR Codes statiques sans expiration pour URL, Wi-Fi et vCard SVG/PNG",
+      "h1": "Générateur QR Code Permanent"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, CV ATS & Facture en PDF",
+      "tagline": "Éditeur Markdown en direct avec modèles CV ATS, facture et PDF",
+      "h1": "Markdown, CV ATS & Facture en PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "Convertisseur EPUB vers PDF",
+      "tagline": "Lisez vos e-books EPUB sans DRM et publiez en PDF vectoriel A4/6×9",
+      "h1": "Convertisseur EPUB vers PDF"
     }
   }
 }

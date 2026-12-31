@@ -301,6 +301,31 @@
       "name": "PDF N-Up, Bukletas ir Bates Numeriai",
       "tagline": "Vektorinis 2/4/6/9-Up maketas, bukletas ir teisinis Bates",
       "h1": "PDF N-Up, Bukletas ir Bates Numeriai"
+    },
+    "data-explorer": {
+      "name": "CSV ir JSON Duomenų Naršyklė SQL",
+      "tagline": "Stulpelių profiliavimas, vietinės SQL užklausos ir CSV/JSON eksportas",
+      "h1": "CSV ir JSON Duomenų Naršyklė SQL"
+    },
+    "archive-studio": {
+      "name": "Išpakuoti ir Kurti ZIP Vietiškai",
+      "tagline": "Peržiūrėkite ir išpakuokite .ZIP/.GZ arba sukurkite naują ZIP archyvą",
+      "h1": "Išpakuoti ir Kurti ZIP Vietiškai"
+    },
+    "qr-barcode-studio": {
+      "name": "Nuolatinis QR Kodų Generatorius",
+      "tagline": "Statiniai QR kodai be galiojimo pabaigos URL, Wi-Fi ir vCard SVG/PNG",
+      "h1": "Nuolatinis QR Kodų Generatorius"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown, CV ATS ir Sąskaita PDF",
+      "tagline": "Tiesioginis Markdown redaktorius su ATS CV ir sąskaitos vektor PDF",
+      "h1": "Markdown, CV ATS ir Sąskaita PDF"
+    },
+    "epub-ebook-converter": {
+      "name": "EPUB į PDF Keitiklis ir Skaityklė",
+      "tagline": "Skaitykite EPUB be DRM ir maketuokite A4, Letter arba 6×9 PDF",
+      "h1": "EPUB į PDF Keitiklis ir Skaityklė"
     }
   }
 }
