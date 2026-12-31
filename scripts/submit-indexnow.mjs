@@ -42,20 +42,35 @@ if (DRY_RUN) {
 }
 
 const BATCH_SIZE = 10_000;
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 for (let i = 0; i < urlList.length; i += BATCH_SIZE) {
   const batch = urlList.slice(i, i + BATCH_SIZE);
-  const res = await fetch(ENDPOINT, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-    body: JSON.stringify({
-      host: HOST,
-      key: KEY,
-      keyLocation: KEY_LOCATION,
-      urlList: batch,
-    }),
+  const payload = JSON.stringify({
+    host: HOST,
+    key: KEY,
+    keyLocation: KEY_LOCATION,
+    urlList: batch,
   });
-  if (!res.ok) {
+
+  let res;
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    res = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: payload,
+    });
+    if (res.ok) break;
     const body = await res.text().catch(() => '');
+    const retryable =
+      res.status === 429 ||
+      res.status >= 500 ||
+      (res.status === 403 && body.includes('SiteVerificationNotCompleted'));
+    if (attempt < 2 && retryable) {
+      console.warn(`[indexnow] Batch ${i / BATCH_SIZE + 1} returned HTTP ${res.status}; retrying in 10s...`);
+      await sleep(10_000);
+      continue;
+    }
     console.error(`[indexnow] Batch ${i / BATCH_SIZE + 1} failed (${res.status}): ${body}`);
     process.exit(1);
   }

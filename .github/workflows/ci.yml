@@ -118,3 +118,7 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: apps/web
           packageManager: pnpm
+
+      - name: Notify IndexNow (Bing, Yandex, Naver, Seznam, ChatGPT Search)
+        continue-on-error: true
+        run: pnpm run indexnow
