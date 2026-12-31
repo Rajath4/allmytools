@@ -206,6 +206,36 @@
       "name": "PDF OCR",
       "tagline": "Scan-PDF in durchsuchbaren Text",
       "h1": "PDF OCR für durchsuchbaren Text"
+    },
+    "image-compress": {
+      "name": "Bild komprimieren",
+      "tagline": "Exakte Ziel-KB-Suche, PNG-8 mit Alpha, WebP/AVIF und Live-SSIM",
+      "h1": "Bilder auf exakte KB komprimieren"
+    },
+    "image-convert": {
+      "name": "Bild konvertieren",
+      "tagline": "Stapelkonvertierung für WebP, PNG, JPG, AVIF, SVG, BMP und ICO",
+      "h1": "Bildformate lokal konvertieren"
+    },
+    "image-resize": {
+      "name": "Bildgröße ändern",
+      "tagline": "Scharfe Lanczos-3-Skalierung in px, cm, mm, Zoll und 300 DPI",
+      "h1": "Bilder präzise mit Lanczos-3 skalieren"
+    },
+    "image-crop": {
+      "name": "Bild zuschneiden",
+      "tagline": "8-Punkt-Zuschnitt, Begradigen, Drehen und runde PNG-Avatare",
+      "h1": "Bilder zuschneiden und begradigen"
+    },
+    "image-exif": {
+      "name": "EXIF & GPS entfernen",
+      "tagline": "GPS-, EXIF- und C2PA-Daten prüfen und verlustfrei entfernen",
+      "h1": "EXIF & GPS verlustfrei prüfen und löschen"
+    },
+    "favicon-icon-generator": {
+      "name": "Favicon Generator",
+      "tagline": "Multi-Size favicon.ico, Apple 180px und vollständiges PWA-Paket",
+      "h1": "Favicon & PWA-Icon-Generator"
     }
   }
 }

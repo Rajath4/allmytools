@@ -11,6 +11,7 @@ export default defineConfig({
       '@allmytools/worker-bridge': path.resolve(__dirname, 'packages/worker-bridge/src/index.ts'),
       '@allmytools/pdf-shared-engine/thumbnails': path.resolve(__dirname, 'tools/pdf-shared-engine/src/thumbnail-renderer.ts'),
       '@allmytools/pdf-shared-engine': path.resolve(__dirname, 'tools/pdf-shared-engine/src/index.ts'),
+      '@allmytools/image-shared-engine': path.resolve(__dirname, 'tools/image-shared-engine/src/index.ts'),
       '@allmytools/ocr-pdf/engine': path.resolve(__dirname, 'tools/ocr-pdf/src/ocr-engine.ts'),
       '@allmytools/pdf-forms/engine': path.resolve(__dirname, 'tools/pdf-forms/src/forms-engine.ts'),
       '@allmytools/scan-to-pdf/engine': path.resolve(__dirname, 'tools/scan-to-pdf/src/scan-engine.ts'),

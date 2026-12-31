@@ -2,10 +2,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { EN_TOOL_SLUGS, HUB_SLUGS, LOCALIZED_SLUG_TABLE } from './i18n-slugs.mjs';
 import { LOCALIZED_SLUG_TABLE_REST } from './i18n-slugs-rest.mjs';
+import { WAVE2A_EN_SLUGS, WAVE2A_LOCALIZED_SLUGS } from './i18n-wave2a.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const table = { ...LOCALIZED_SLUG_TABLE, ...LOCALIZED_SLUG_TABLE_REST };
-const required = [...EN_TOOL_SLUGS, ...HUB_SLUGS];
+const baseTable = { ...LOCALIZED_SLUG_TABLE, ...LOCALIZED_SLUG_TABLE_REST };
+const table = Object.fromEntries(
+  Object.entries(baseTable).map(([locale, map]) => [
+    locale,
+    { ...map, ...(WAVE2A_LOCALIZED_SLUGS[locale] || {}) },
+  ])
+);
+const ALL_EN_TOOL_SLUGS = [...EN_TOOL_SLUGS, ...WAVE2A_EN_SLUGS];
+const required = [...ALL_EN_TOOL_SLUGS, ...HUB_SLUGS];
 const locales = Object.keys(table);
 
 for (const locale of locales) {
@@ -25,7 +33,7 @@ for (const locale of locales) {
 const body = `import type { LocaleCode } from './locales';
 import { LOCALIZED_LOCALES } from './locales';
 
-export const EN_TOOL_SLUGS = ${JSON.stringify(EN_TOOL_SLUGS, null, 2)} as const;
+export const EN_TOOL_SLUGS = ${JSON.stringify(ALL_EN_TOOL_SLUGS, null, 2)} as const;
 
 export const EN_HUB_SLUGS = ${JSON.stringify(HUB_SLUGS, null, 2)} as const;
 

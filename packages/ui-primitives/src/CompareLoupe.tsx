@@ -99,11 +99,11 @@ export function CompareLoupe({
 
       {viewMode === 'split' ? (
         <SplitSlider
-          beforeSrc={beforeSrc}
-          afterSrc={afterSrc}
+          beforeUrl={beforeSrc}
+          afterUrl={afterSrc}
           beforeLabel={beforeLabel}
           afterLabel={afterLabel}
-          checkerboard={checkerboard}
+          backdropClass={checkerboard ? 'bg-checkerboard' : 'bg-surface-subtle'}
           fit="stage"
           borderless
           imageAspectRatio={imageAspectRatio}

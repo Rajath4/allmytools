@@ -28,12 +28,12 @@ import { buildCommandPaletteIndexLite } from '@allmytools/core-shell/client';
 import { I18N_STRINGS } from '../../apps/web/src/i18n/dictionaries';
 
 describe('ToolRegistry & SEO Blueprint Compliance', () => {
-  it('ships exactly 67 canonical English routes (3 hubs + 20 tools + 42 presets + 2 trust)', () => {
+  it('ships all canonical English routes (3 hubs + 26 tools + 60 presets + 2 trust)', () => {
     expect(HUB_DEFINITIONS).toHaveLength(3);
-    expect(TOOL_REGISTRY).toHaveLength(20);
-    expect(PRESET_DEFINITIONS).toHaveLength(42);
+    expect(TOOL_REGISTRY).toHaveLength(26);
+    expect(PRESET_DEFINITIONS).toHaveLength(60);
     expect(TRUST_PAGES).toHaveLength(2);
-    expect(getAllCanonicalEnglishRoutes()).toHaveLength(67);
+    expect(getAllCanonicalEnglishRoutes()).toHaveLength(91);
   });
 
   it('ships localized home, hub, and tool routes across all 55 non-English markets', () => {
@@ -53,7 +53,7 @@ describe('ToolRegistry & SEO Blueprint Compliance', () => {
         count++;
       }
     }
-    expect(count).toBe(55 * 23);
+    expect(count).toBe(55 * (TOOL_REGISTRY.length + 3));
     expect(getLocalizedToolPath('remove-background', 'es')).toBe('/es/quitar-fondo');
     expect(getLocalizedToolPath('remove-background', 'de')).toBe('/de/hintergrund-entfernen');
     expect(getLocalizedToolPath('remove-background', 'fr')).toBe('/fr/supprimer-fond');
@@ -199,8 +199,8 @@ describe('ToolRegistry & SEO Blueprint Compliance', () => {
 
   it('indexes all routes into both full and slim client Command Palette indices with zero orphan tools', () => {
     for (const index of [buildCommandPaletteIndex(), buildCommandPaletteIndexLite()]) {
-      expect(index.filter((i) => i.group === 'Tools')).toHaveLength(20);
-      expect(index.filter((i) => i.group === 'Presets')).toHaveLength(42);
+      expect(index.filter((i) => i.group === 'Tools')).toHaveLength(TOOL_REGISTRY.length);
+      expect(index.filter((i) => i.group === 'Presets')).toHaveLength(PRESET_DEFINITIONS.length);
       expect(index.filter((i) => i.group === 'Hubs')).toHaveLength(4);
       expect(index.filter((i) => i.group === 'Trust')).toHaveLength(4);
     }

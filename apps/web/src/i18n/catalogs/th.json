@@ -206,6 +206,36 @@
       "name": "OCR PDF",
       "tagline": "PDF สแกนเป็นข้อความค้นหาได้",
       "h1": "OCR PDF เป็นข้อความเลือกได้"
+    },
+    "image-compress": {
+      "name": "บีบอัดรูปภาพ",
+      "tagline": "Target-KB, PNG-8 alpha, WebP/AVIF & live SSIM",
+      "h1": "บีบอัดรูปภาพ"
+    },
+    "image-convert": {
+      "name": "แปลงไฟล์รูปภาพ",
+      "tagline": "Batch WebP, PNG, JPG, AVIF, SVG, BMP & ICO",
+      "h1": "แปลงไฟล์รูปภาพ"
+    },
+    "image-resize": {
+      "name": "ปรับขนาดรูปภาพ",
+      "tagline": "Lanczos-3 scaling, px/%/cm/mm/in & 300 DPI",
+      "h1": "ปรับขนาดรูปภาพ"
+    },
+    "image-crop": {
+      "name": "ครอปรูปภาพ",
+      "tagline": "8-handle crop, straighten, flip & circle PNG",
+      "h1": "ครอปรูปภาพ"
+    },
+    "image-exif": {
+      "name": "ลบ EXIF และ GPS",
+      "tagline": "Inspect GPS/EXIF/C2PA & lossless binary scrub",
+      "h1": "ลบ EXIF และ GPS"
+    },
+    "favicon-icon-generator": {
+      "name": "สร้าง Favicon",
+      "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
+      "h1": "สร้าง Favicon"
     }
   }
 }

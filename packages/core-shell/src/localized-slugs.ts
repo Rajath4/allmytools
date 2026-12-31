@@ -21,7 +21,13 @@ export const EN_TOOL_SLUGS = [
   "repair-pdf",
   "scan-to-pdf",
   "pdf-forms",
-  "ocr-pdf"
+  "ocr-pdf",
+  "compress-image",
+  "convert-image",
+  "resize-image",
+  "crop-image",
+  "exif-viewer",
+  "favicon-generator"
 ] as const;
 
 export const EN_HUB_SLUGS = [
@@ -55,7 +61,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "formularios-pdf",
     "ocr-pdf": "ocr-pdf",
     "pdf-tools": "herramientas-pdf",
-    "image-tools": "herramientas-imagen"
+    "image-tools": "herramientas-imagen",
+    "compress-image": "comprimir-imagen",
+    "convert-image": "convertir-imagen",
+    "resize-image": "redimensionar-imagen",
+    "crop-image": "recortar-imagen",
+    "exif-viewer": "visor-exif",
+    "favicon-generator": "generador-favicon"
   },
   "de": {
     "remove-background": "hintergrund-entfernen",
@@ -79,7 +91,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-formulare",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-werkzeuge",
-    "image-tools": "bild-werkzeuge"
+    "image-tools": "bild-werkzeuge",
+    "compress-image": "bild-komprimieren",
+    "convert-image": "bild-konvertieren",
+    "resize-image": "bild-groesse-aendern",
+    "crop-image": "bild-zuschneiden",
+    "exif-viewer": "exif-anzeigen",
+    "favicon-generator": "favicon-erstellen"
   },
   "fr": {
     "remove-background": "supprimer-fond",
@@ -103,7 +121,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "formulaires-pdf",
     "ocr-pdf": "ocr-pdf",
     "pdf-tools": "outils-pdf",
-    "image-tools": "outils-image"
+    "image-tools": "outils-image",
+    "compress-image": "compresser-image",
+    "convert-image": "convertir-image",
+    "resize-image": "redimensionner-image",
+    "crop-image": "rogner-image",
+    "exif-viewer": "lecteur-exif",
+    "favicon-generator": "generateur-favicon"
   },
   "pt": {
     "remove-background": "remover-fundo",
@@ -127,7 +151,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "formularios-pdf",
     "ocr-pdf": "ocr-pdf",
     "pdf-tools": "ferramentas-pdf",
-    "image-tools": "ferramentas-imagem"
+    "image-tools": "ferramentas-imagem",
+    "compress-image": "comprimir-imagem",
+    "convert-image": "converter-imagem",
+    "resize-image": "redimensionar-imagem",
+    "crop-image": "cortar-imagem",
+    "exif-viewer": "visualizador-exif",
+    "favicon-generator": "gerador-favicon"
   },
   "hi": {
     "remove-background": "background-hataye",
@@ -151,7 +181,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-form",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-tools",
-    "image-tools": "image-tools"
+    "image-tools": "image-tools",
+    "compress-image": "image-compress-kare",
+    "convert-image": "image-convert-kare",
+    "resize-image": "image-resize-kare",
+    "crop-image": "image-crop-kare",
+    "exif-viewer": "exif-dekhe",
+    "favicon-generator": "favicon-banaye"
   },
   "ja": {
     "remove-background": "haikei-sakujo",
@@ -175,7 +211,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-form",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-tools",
-    "image-tools": "image-tools"
+    "image-tools": "image-tools",
+    "compress-image": "gazou-asshuku",
+    "convert-image": "gazou-henkan",
+    "resize-image": "gazou-risaizu",
+    "crop-image": "gazou-torimingu",
+    "exif-viewer": "exif-kakunin",
+    "favicon-generator": "favicon-sakusei"
   },
   "zh": {
     "remove-background": "yichu-beijing",
@@ -199,7 +241,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-biaodan",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-gongju",
-    "image-tools": "tupian-gongju"
+    "image-tools": "tupian-gongju",
+    "compress-image": "yasuo-tupian",
+    "convert-image": "zhuanhuan-tupian",
+    "resize-image": "tiaozheng-tupian-chicun",
+    "crop-image": "caijian-tupian",
+    "exif-viewer": "chakan-exif",
+    "favicon-generator": "favicon-shengchengqi"
   },
   "zh-tw": {
     "remove-background": "qu-bei",
@@ -223,7 +271,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-biaodan",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-gongju",
-    "image-tools": "tupian-gongju"
+    "image-tools": "tupian-gongju",
+    "compress-image": "yasuo-tupian",
+    "convert-image": "zhuanhuan-tupian",
+    "resize-image": "tiaozheng-tupian-chicun",
+    "crop-image": "caijian-tupian",
+    "exif-viewer": "chakan-exif",
+    "favicon-generator": "favicon-shengchengqi"
   },
   "ar": {
     "remove-background": "izalat-alkhalfia",
@@ -247,7 +301,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "namadhij-pdf",
     "ocr-pdf": "ocr-pdf",
     "pdf-tools": "adawat-pdf",
-    "image-tools": "adawat-suwar"
+    "image-tools": "adawat-suwar",
+    "compress-image": "daght-suwar",
+    "convert-image": "tahwil-suwar",
+    "resize-image": "taghyir-hajm-sura",
+    "crop-image": "qass-sura",
+    "exif-viewer": "arid-exif",
+    "favicon-generator": "muwallid-favicon"
   },
   "id": {
     "remove-background": "hapus-latar",
@@ -271,7 +331,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "formulir-pdf",
     "ocr-pdf": "ocr-pdf",
     "pdf-tools": "alat-pdf",
-    "image-tools": "alat-gambar"
+    "image-tools": "alat-gambar",
+    "compress-image": "kompres-gambar",
+    "convert-image": "konversi-gambar",
+    "resize-image": "ubah-ukuran-gambar",
+    "crop-image": "potong-gambar",
+    "exif-viewer": "lihat-exif",
+    "favicon-generator": "buat-favicon"
   },
   "ru": {
     "remove-background": "udalit-fon",
@@ -295,7 +361,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "formy-pdf",
     "ocr-pdf": "ocr-pdf",
     "pdf-tools": "pdf-instrumenty",
-    "image-tools": "instrumenty-izobrazheniy"
+    "image-tools": "instrumenty-izobrazheniy",
+    "compress-image": "szhat-izobrazhenie",
+    "convert-image": "konvertirovat-izobrazhenie",
+    "resize-image": "izmenit-razmer-foto",
+    "crop-image": "obrezat-foto",
+    "exif-viewer": "prosmotr-exif",
+    "favicon-generator": "generator-favicon"
   },
   "ko": {
     "remove-background": "baegyeong-jegeo",
@@ -319,7 +391,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-yangsik",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-dogu",
-    "image-tools": "imiji-dogu"
+    "image-tools": "imiji-dogu",
+    "compress-image": "imiji-apchuk",
+    "convert-image": "imiji-byeonhwan",
+    "resize-image": "imiji-keugi-jojeong",
+    "crop-image": "imiji-jareugi",
+    "exif-viewer": "exif-bogi",
+    "favicon-generator": "favicon-saengseong"
   },
   "it": {
     "remove-background": "rimuovi-sfondo",
@@ -343,7 +421,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "moduli-pdf",
     "ocr-pdf": "ocr-pdf",
     "pdf-tools": "strumenti-pdf",
-    "image-tools": "strumenti-immagine"
+    "image-tools": "strumenti-immagine",
+    "compress-image": "comprimi-immagine",
+    "convert-image": "converti-immagine",
+    "resize-image": "ridimensiona-immagine",
+    "crop-image": "ritaglia-immagine",
+    "exif-viewer": "visualizza-exif",
+    "favicon-generator": "generatore-favicon"
   },
   "tr": {
     "remove-background": "arka-plan-kaldir",
@@ -367,7 +451,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-formlar",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-araclari",
-    "image-tools": "gorsel-araclari"
+    "image-tools": "gorsel-araclari",
+    "compress-image": "resim-sikistir",
+    "convert-image": "resim-donustur",
+    "resize-image": "resim-boyutlandir",
+    "crop-image": "resim-kirp",
+    "exif-viewer": "exif-goruntule",
+    "favicon-generator": "favicon-olustur"
   },
   "vi": {
     "remove-background": "xoa-nen",
@@ -391,7 +481,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "bieu-mau-pdf",
     "ocr-pdf": "ocr-pdf",
     "pdf-tools": "cong-cu-pdf",
-    "image-tools": "cong-cu-anh"
+    "image-tools": "cong-cu-anh",
+    "compress-image": "nen-anh",
+    "convert-image": "chuyen-doi-anh",
+    "resize-image": "thay-doi-kich-thuoc-anh",
+    "crop-image": "cat-anh",
+    "exif-viewer": "xem-exif",
+    "favicon-generator": "tao-favicon"
   },
   "bn": {
     "remove-background": "background-soran",
@@ -415,7 +511,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-form",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-tools",
-    "image-tools": "image-tools"
+    "image-tools": "image-tools",
+    "compress-image": "chobi-kompres",
+    "convert-image": "chobi-rupantor",
+    "resize-image": "chobi-risaij",
+    "crop-image": "chobi-krop",
+    "exif-viewer": "exif-dekhun",
+    "favicon-generator": "favicon-toiri"
   },
   "th": {
     "remove-background": "lop-phuen-lang",
@@ -439,7 +541,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "baep-fom-pdf",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "khrueangmue-pdf",
-    "image-tools": "khrueangmue-phap"
+    "image-tools": "khrueangmue-phap",
+    "compress-image": "bip-at-rup",
+    "convert-image": "plaeng-rup",
+    "resize-image": "prap-khanat-rup",
+    "crop-image": "tat-rup",
+    "exif-viewer": "du-exif",
+    "favicon-generator": "sang-favicon"
   },
   "pl": {
     "remove-background": "usun-tlo",
@@ -463,7 +571,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "formularze-pdf",
     "ocr-pdf": "ocr-pdf",
     "pdf-tools": "narzedzia-pdf",
-    "image-tools": "narzedzia-obrazow"
+    "image-tools": "narzedzia-obrazow",
+    "compress-image": "kompresuj-obraz",
+    "convert-image": "konwertuj-obraz",
+    "resize-image": "zmien-rozmiar-obrazu",
+    "crop-image": "przytnij-obraz",
+    "exif-viewer": "podglad-exif",
+    "favicon-generator": "generator-favicon"
   },
   "nl": {
     "remove-background": "achtergrond-verwijderen",
@@ -487,7 +601,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-formulieren",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-tools",
-    "image-tools": "afbeelding-tools"
+    "image-tools": "afbeelding-tools",
+    "compress-image": "afbeelding-comprimeren",
+    "convert-image": "afbeelding-converteren",
+    "resize-image": "afbeelding-verkleinen",
+    "crop-image": "afbeelding-bijsnijden",
+    "exif-viewer": "exif-bekijken",
+    "favicon-generator": "favicon-maken"
   },
   "ms": {
     "remove-background": "buang-latar",
@@ -511,7 +631,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "borang-pdf",
     "ocr-pdf": "ocr-pdf",
     "pdf-tools": "alat-pdf",
-    "image-tools": "alat-imej"
+    "image-tools": "alat-imej",
+    "compress-image": "mampat-imej",
+    "convert-image": "tukar-imej",
+    "resize-image": "ubah-saiz-imej",
+    "crop-image": "pangkas-imej",
+    "exif-viewer": "lihat-exif",
+    "favicon-generator": "penjana-favicon"
   },
   "uk": {
     "remove-background": "vydalyty-fon",
@@ -535,7 +661,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "formy-pdf",
     "ocr-pdf": "ocr-pdf",
     "pdf-tools": "pdf-instrumenty",
-    "image-tools": "instrumenty-zobrazhen"
+    "image-tools": "instrumenty-zobrazhen",
+    "compress-image": "stysnuty-zobrazhennia",
+    "convert-image": "konvertuvaty-zobrazhennia",
+    "resize-image": "zminyty-rozmir-foto",
+    "crop-image": "obrizaty-foto",
+    "exif-viewer": "perehliad-exif",
+    "favicon-generator": "henerator-favicon"
   },
   "fa": {
     "remove-background": "hazf-paszamine",
@@ -559,7 +691,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "form-pdf",
     "ocr-pdf": "ocr-pdf",
     "pdf-tools": "abzar-pdf",
-    "image-tools": "abzar-tasvir"
+    "image-tools": "abzar-tasvir",
+    "compress-image": "feshordeh-aks",
+    "convert-image": "tabdil-aks",
+    "resize-image": "taghyir-andaze-aks",
+    "crop-image": "boresh-aks",
+    "exif-viewer": "namayesh-exif",
+    "favicon-generator": "sakht-favicon"
   },
   "ur": {
     "remove-background": "background-hataein",
@@ -583,7 +721,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-form",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-tools",
-    "image-tools": "image-tools"
+    "image-tools": "image-tools",
+    "compress-image": "tasveer-compress",
+    "convert-image": "tasveer-tabdeel",
+    "resize-image": "tasveer-resize",
+    "crop-image": "tasveer-crop",
+    "exif-viewer": "exif-dekhen",
+    "favicon-generator": "favicon-banayen"
   },
   "ta": {
     "remove-background": "pinpulam-neekku",
@@ -607,7 +751,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-padivam",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-karuvigal",
-    "image-tools": "padam-karuvigal"
+    "image-tools": "padam-karuvigal",
+    "compress-image": "padam-surukku",
+    "convert-image": "padam-maatru",
+    "resize-image": "padam-alavu-maatru",
+    "crop-image": "padam-vettu",
+    "exif-viewer": "exif-paar",
+    "favicon-generator": "favicon-uruvakku"
   },
   "te": {
     "remove-background": "nepathya-tolaginchu",
@@ -631,7 +781,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-forms",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-sadhanamulu",
-    "image-tools": "chitra-sadhanamulu"
+    "image-tools": "chitra-sadhanamulu",
+    "compress-image": "bomma-kompres",
+    "convert-image": "bomma-marchu",
+    "resize-image": "bomma-saizu-marchu",
+    "crop-image": "bomma-krap",
+    "exif-viewer": "exif-chudu",
+    "favicon-generator": "favicon-tayaru"
   },
   "mr": {
     "remove-background": "background-kadha",
@@ -655,7 +811,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-form",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-sadhana",
-    "image-tools": "pratima-sadhana"
+    "image-tools": "pratima-sadhana",
+    "compress-image": "chitra-kompres",
+    "convert-image": "chitra-rupantar",
+    "resize-image": "chitra-aakar-badla",
+    "crop-image": "chitra-krop",
+    "exif-viewer": "exif-paha",
+    "favicon-generator": "favicon-banva"
   },
   "gu": {
     "remove-background": "background-dur-karo",
@@ -679,7 +841,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-form",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-sadhan",
-    "image-tools": "chitra-sadhan"
+    "image-tools": "chitra-sadhan",
+    "compress-image": "chitra-kompres",
+    "convert-image": "chitra-rupantar",
+    "resize-image": "chitra-size-badlo",
+    "crop-image": "chitra-krop",
+    "exif-viewer": "exif-juo",
+    "favicon-generator": "favicon-banavo"
   },
   "fil": {
     "remove-background": "alisin-background",
@@ -703,7 +871,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-forms",
     "ocr-pdf": "ocr-pdf",
     "pdf-tools": "mga-tool-pdf",
-    "image-tools": "mga-tool-larawan"
+    "image-tools": "mga-tool-larawan",
+    "compress-image": "i-compress-larawan",
+    "convert-image": "i-convert-larawan",
+    "resize-image": "baguhin-laki-larawan",
+    "crop-image": "i-crop-larawan",
+    "exif-viewer": "tingnan-exif",
+    "favicon-generator": "gumawa-favicon"
   },
   "he": {
     "remove-background": "hasarat-reka",
@@ -727,7 +901,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "tfasim-pdf",
     "ocr-pdf": "ocr-pdf",
     "pdf-tools": "klei-pdf",
-    "image-tools": "klei-tmuna"
+    "image-tools": "klei-tmuna",
+    "compress-image": "dhisat-tmuna",
+    "convert-image": "hamarat-tmuna",
+    "resize-image": "shinui-godel-tmuna",
+    "crop-image": "hituch-tmuna",
+    "exif-viewer": "tzfiya-exif",
+    "favicon-generator": "yotzer-favicon"
   },
   "cs": {
     "remove-background": "odstranit-pozadi",
@@ -751,7 +931,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-formulare",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-nastroje",
-    "image-tools": "nastroje-obrazku"
+    "image-tools": "nastroje-obrazku",
+    "compress-image": "komprimovat-obrazek",
+    "convert-image": "prevod-obrazku",
+    "resize-image": "zmenit-velikost-obrazku",
+    "crop-image": "oriznout-obrazek",
+    "exif-viewer": "zobrazit-exif",
+    "favicon-generator": "generator-favicon"
   },
   "ro": {
     "remove-background": "elimina-fundal",
@@ -775,7 +961,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "formulare-pdf",
     "ocr-pdf": "ocr-pdf",
     "pdf-tools": "instrumente-pdf",
-    "image-tools": "instrumente-imagine"
+    "image-tools": "instrumente-imagine",
+    "compress-image": "comprima-imagine",
+    "convert-image": "converteste-imagine",
+    "resize-image": "redimensioneaza-imagine",
+    "crop-image": "decupeaza-imagine",
+    "exif-viewer": "vizualizare-exif",
+    "favicon-generator": "generator-favicon"
   },
   "sv": {
     "remove-background": "ta-bort-bakgrund",
@@ -799,7 +991,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-formular",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-verktyg",
-    "image-tools": "bildverktyg"
+    "image-tools": "bildverktyg",
+    "compress-image": "komprimera-bild",
+    "convert-image": "konvertera-bild",
+    "resize-image": "andra-bildstorlek",
+    "crop-image": "beskar-bild",
+    "exif-viewer": "visa-exif",
+    "favicon-generator": "skapa-favicon"
   },
   "hu": {
     "remove-background": "hatter-eltavolitasa",
@@ -823,7 +1021,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-urlapok",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-eszkozok",
-    "image-tools": "kep-eszkozok"
+    "image-tools": "kep-eszkozok",
+    "compress-image": "kep-tomorites",
+    "convert-image": "kep-konvertalas",
+    "resize-image": "kep-atmeretezes",
+    "crop-image": "kep-vagas",
+    "exif-viewer": "exif-megtekinto",
+    "favicon-generator": "favicon-keszito"
   },
   "el": {
     "remove-background": "afairesi-fontoy",
@@ -847,7 +1051,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "formes-pdf",
     "ocr-pdf": "ocr-pdf",
     "pdf-tools": "ergaleia-pdf",
-    "image-tools": "ergaleia-eikonas"
+    "image-tools": "ergaleia-eikonas",
+    "compress-image": "sympiesi-eikonas",
+    "convert-image": "metatropi-eikonas",
+    "resize-image": "allagi-megethous-eikonas",
+    "crop-image": "perikopi-eikonas",
+    "exif-viewer": "provoli-exif",
+    "favicon-generator": "dimiourgia-favicon"
   },
   "ml": {
     "remove-background": "pashchathalam-neekkam",
@@ -871,7 +1081,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-forms",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-upakaranangal",
-    "image-tools": "chithra-upakaranangal"
+    "image-tools": "chithra-upakaranangal",
+    "compress-image": "chithram-kompres",
+    "convert-image": "chithram-maattuka",
+    "resize-image": "chithram-valippam",
+    "crop-image": "chithram-krop",
+    "exif-viewer": "exif-kaanuka",
+    "favicon-generator": "favicon-nirmikkuka"
   },
   "kn": {
     "remove-background": "hinnale-tegeyi",
@@ -895,7 +1111,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-forms",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-upakaranagalu",
-    "image-tools": "chitra-upakaranagalu"
+    "image-tools": "chitra-upakaranagalu",
+    "compress-image": "chitra-kompres",
+    "convert-image": "chitra-badalisu",
+    "resize-image": "chitra-gatra-badalisu",
+    "crop-image": "chitra-krap",
+    "exif-viewer": "exif-nodu",
+    "favicon-generator": "favicon-rachisu"
   },
   "pa": {
     "remove-background": "background-hatao",
@@ -919,7 +1141,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-form",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-tools",
-    "image-tools": "image-tools"
+    "image-tools": "image-tools",
+    "compress-image": "tasveer-kompres",
+    "convert-image": "tasveer-badlo",
+    "resize-image": "tasveer-aakar-badlo",
+    "crop-image": "tasveer-krop",
+    "exif-viewer": "exif-dekho",
+    "favicon-generator": "favicon-banao"
   },
   "da": {
     "remove-background": "fjern-baggrund",
@@ -943,7 +1171,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-formularer",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-vaerktoejer",
-    "image-tools": "billedvaerktoejer"
+    "image-tools": "billedvaerktoejer",
+    "compress-image": "komprimer-billede",
+    "convert-image": "konverter-billede",
+    "resize-image": "aendre-billedstoerrelse",
+    "crop-image": "beskaer-billede",
+    "exif-viewer": "vis-exif",
+    "favicon-generator": "lav-favicon"
   },
   "fi": {
     "remove-background": "poista-tausta",
@@ -967,7 +1201,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-lomakkeet",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-tyokalut",
-    "image-tools": "kuvatyokalut"
+    "image-tools": "kuvatyokalut",
+    "compress-image": "pakkaa-kuva",
+    "convert-image": "muunna-kuva",
+    "resize-image": "muuta-kuvan-kokoa",
+    "crop-image": "rajaa-kuva",
+    "exif-viewer": "nayta-exif",
+    "favicon-generator": "luo-favicon"
   },
   "nb": {
     "remove-background": "fjern-bakgrunn",
@@ -991,7 +1231,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-skjemaer",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-verktoy",
-    "image-tools": "bildeverktoy"
+    "image-tools": "bildeverktoy",
+    "compress-image": "komprimer-bilde",
+    "convert-image": "konverter-bilde",
+    "resize-image": "endre-bildestoerrelse",
+    "crop-image": "beskjaer-bilde",
+    "exif-viewer": "vis-exif",
+    "favicon-generator": "lag-favicon"
   },
   "sk": {
     "remove-background": "odstranit-pozadie",
@@ -1015,7 +1261,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-formulare",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-nastroje",
-    "image-tools": "nastroje-obrazkov"
+    "image-tools": "nastroje-obrazkov",
+    "compress-image": "komprimovat-obrazok",
+    "convert-image": "konvertovat-obrazok",
+    "resize-image": "zmenit-velkost-obrazka",
+    "crop-image": "orezat-obrazok",
+    "exif-viewer": "zobrazit-exif",
+    "favicon-generator": "generator-favicon"
   },
   "bg": {
     "remove-background": "premahni-fon",
@@ -1039,7 +1291,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-formulyari",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-instrumenti",
-    "image-tools": "instrumenti-izobrazheniya"
+    "image-tools": "instrumenti-izobrazheniya",
+    "compress-image": "kompresirane-snimka",
+    "convert-image": "konvertirane-snimka",
+    "resize-image": "promiana-razmer-snimka",
+    "crop-image": "izriazvane-snimka",
+    "exif-viewer": "pregled-exif",
+    "favicon-generator": "generator-favicon"
   },
   "hr": {
     "remove-background": "ukloni-pozadinu",
@@ -1063,7 +1321,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-obrasci",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-alati",
-    "image-tools": "alati-za-slike"
+    "image-tools": "alati-za-slike",
+    "compress-image": "komprimiraj-sliku",
+    "convert-image": "pretvori-sliku",
+    "resize-image": "promijeni-velicinu-slike",
+    "crop-image": "izrezi-sliku",
+    "exif-viewer": "pregled-exif",
+    "favicon-generator": "generator-favicon"
   },
   "sr": {
     "remove-background": "ukloni-pozadinu",
@@ -1087,7 +1351,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-obrasci",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-alati",
-    "image-tools": "alati-za-slike"
+    "image-tools": "alati-za-slike",
+    "compress-image": "komprimuj-sliku",
+    "convert-image": "konvertuj-sliku",
+    "resize-image": "promeni-velicinu-slike",
+    "crop-image": "iseci-sliku",
+    "exif-viewer": "pregled-exif",
+    "favicon-generator": "generator-favicon"
   },
   "ca": {
     "remove-background": "elimina-fons",
@@ -1111,7 +1381,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "formularis-pdf",
     "ocr-pdf": "ocr-pdf",
     "pdf-tools": "eines-pdf",
-    "image-tools": "eines-imatge"
+    "image-tools": "eines-imatge",
+    "compress-image": "comprimir-imatge",
+    "convert-image": "convertir-imatge",
+    "resize-image": "redimensionar-imatge",
+    "crop-image": "retallar-imatge",
+    "exif-viewer": "visor-exif",
+    "favicon-generator": "generador-favicon"
   },
   "sw": {
     "remove-background": "ondoa-mandhari",
@@ -1135,7 +1411,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "fomu-pdf",
     "ocr-pdf": "ocr-pdf",
     "pdf-tools": "zana-pdf",
-    "image-tools": "zana-picha"
+    "image-tools": "zana-picha",
+    "compress-image": "bana-picha",
+    "convert-image": "badilisha-picha",
+    "resize-image": "badili-ukubwa-picha",
+    "crop-image": "kata-picha",
+    "exif-viewer": "angalia-exif",
+    "favicon-generator": "tengeneza-favicon"
   },
   "ne": {
     "remove-background": "background-hataune",
@@ -1159,7 +1441,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-form",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-tools",
-    "image-tools": "image-tools"
+    "image-tools": "image-tools",
+    "compress-image": "tasbir-kompres",
+    "convert-image": "tasbir-rupantaran",
+    "resize-image": "tasbir-aakar",
+    "crop-image": "tasbir-krop",
+    "exif-viewer": "exif-hernuhos",
+    "favicon-generator": "favicon-banaunuhos"
   },
   "uz": {
     "remove-background": "fonni-ochirish",
@@ -1183,7 +1471,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-shakllar",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-vositalari",
-    "image-tools": "rasm-vositalari"
+    "image-tools": "rasm-vositalari",
+    "compress-image": "rasm-siqish",
+    "convert-image": "rasm-aylantirish",
+    "resize-image": "rasm-olchamini-ozgartirish",
+    "crop-image": "rasm-kesish",
+    "exif-viewer": "exif-korish",
+    "favicon-generator": "favicon-yaratish"
   },
   "az": {
     "remove-background": "fonu-sil",
@@ -1207,7 +1501,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-formalar",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-aletleri",
-    "image-tools": "sekil-aletleri"
+    "image-tools": "sekil-aletleri",
+    "compress-image": "sekil-sixma",
+    "convert-image": "sekil-cevirme",
+    "resize-image": "sekil-olcu-deyisme",
+    "crop-image": "sekil-kesme",
+    "exif-viewer": "exif-baxis",
+    "favicon-generator": "favicon-yarat"
   },
   "kk": {
     "remove-background": "fondy-oshiru",
@@ -1231,7 +1531,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-nysandar",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-quraldary",
-    "image-tools": "suret-quraldary"
+    "image-tools": "suret-quraldary",
+    "compress-image": "suret-sygu",
+    "convert-image": "suret-turlendiru",
+    "resize-image": "suret-olshemin-ozgertu",
+    "crop-image": "suret-kesu",
+    "exif-viewer": "exif-koru",
+    "favicon-generator": "favicon-zhasau"
   },
   "lt": {
     "remove-background": "pasalinti-fona",
@@ -1255,7 +1561,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-formos",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-irankiai",
-    "image-tools": "vaizdu-irankiai"
+    "image-tools": "vaizdu-irankiai",
+    "compress-image": "suspausti-paveiksleli",
+    "convert-image": "konvertuoti-paveiksleli",
+    "resize-image": "keisti-paveikslelio-dydi",
+    "crop-image": "apkarpyti-paveiksleli",
+    "exif-viewer": "perziureti-exif",
+    "favicon-generator": "favicon-generatorius"
   },
   "sl": {
     "remove-background": "odstrani-ozadje",
@@ -1279,7 +1591,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-obrazci",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-orodja",
-    "image-tools": "orodja-za-slike"
+    "image-tools": "orodja-za-slike",
+    "compress-image": "stisni-sliko",
+    "convert-image": "pretvori-sliko",
+    "resize-image": "spremeni-velikost-slike",
+    "crop-image": "obrezi-sliko",
+    "exif-viewer": "ogled-exif",
+    "favicon-generator": "generator-favicon"
   },
   "ka": {
     "remove-background": "fonis-washla",
@@ -1303,7 +1621,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-formebi",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-xelsawyoebi",
-    "image-tools": "suratis-xelsawyoebi"
+    "image-tools": "suratis-xelsawyoebi",
+    "compress-image": "suratis-shekumshva",
+    "convert-image": "suratis-konvertacia",
+    "resize-image": "suratis-zomis-shecvla",
+    "crop-image": "suratis-mochra",
+    "exif-viewer": "exif-nakhva",
+    "favicon-generator": "favicon-shekmna"
   },
   "lv": {
     "remove-background": "nonemt-fonu",
@@ -1327,7 +1651,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-veidlapas",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-riki",
-    "image-tools": "attelu-riki"
+    "image-tools": "attelu-riki",
+    "compress-image": "saspiest-attelu",
+    "convert-image": "konvertet-attelu",
+    "resize-image": "mainit-attela-izmeru",
+    "crop-image": "apgriezt-attelu",
+    "exif-viewer": "skatit-exif",
+    "favicon-generator": "favicon-generators"
   },
   "et": {
     "remove-background": "eemalda-taust",
@@ -1351,7 +1681,13 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "pdf-forms": "pdf-vormid",
     "ocr-pdf": "pdf-ocr",
     "pdf-tools": "pdf-tooriistad",
-    "image-tools": "pilditooriistad"
+    "image-tools": "pilditooriistad",
+    "compress-image": "tihenda-pilti",
+    "convert-image": "teisenda-pilti",
+    "resize-image": "muuda-pildi-suurust",
+    "crop-image": "karbi-pilti",
+    "exif-viewer": "vaata-exif",
+    "favicon-generator": "favicon-generaator"
   }
 };
 

@@ -206,6 +206,36 @@
       "name": "OCR PDF",
       "tagline": "স্ক্যান PDF থেকে খোঁজারযোগ্য টেক্সট",
       "h1": "OCR PDF থেকে নির্বাচনযোগ্য টেক্সট"
+    },
+    "image-compress": {
+      "name": "ছবি কম্প্রেস",
+      "tagline": "Target-KB, PNG-8 alpha, WebP/AVIF & live SSIM",
+      "h1": "ছবি কম্প্রেস"
+    },
+    "image-convert": {
+      "name": "ছবি কনভার্টার",
+      "tagline": "Batch WebP, PNG, JPG, AVIF, SVG, BMP & ICO",
+      "h1": "ছবি কনভার্টার"
+    },
+    "image-resize": {
+      "name": "ছবি রিসাইজ",
+      "tagline": "Lanczos-3 scaling, px/%/cm/mm/in & 300 DPI",
+      "h1": "ছবি রিসাইজ"
+    },
+    "image-crop": {
+      "name": "ছবি ক্রপ",
+      "tagline": "8-handle crop, straighten, flip & circle PNG",
+      "h1": "ছবি ক্রপ"
+    },
+    "image-exif": {
+      "name": "EXIF ও GPS মুছুন",
+      "tagline": "Inspect GPS/EXIF/C2PA & lossless binary scrub",
+      "h1": "EXIF ও GPS মুছুন"
+    },
+    "favicon-icon-generator": {
+      "name": "Favicon জেনারেটর",
+      "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
+      "h1": "Favicon জেনারেটর"
     }
   }
 }

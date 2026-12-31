@@ -29,6 +29,27 @@ importers:
       '@allmytools/core-shell':
         specifier: workspace:*
         version: link:../../packages/core-shell
+      '@allmytools/favicon-icon-generator':
+        specifier: workspace:*
+        version: link:../../tools/favicon-icon-generator
+      '@allmytools/image-compress':
+        specifier: workspace:*
+        version: link:../../tools/image-compress
+      '@allmytools/image-convert':
+        specifier: workspace:*
+        version: link:../../tools/image-convert
+      '@allmytools/image-crop':
+        specifier: workspace:*
+        version: link:../../tools/image-crop
+      '@allmytools/image-exif':
+        specifier: workspace:*
+        version: link:../../tools/image-exif
+      '@allmytools/image-resize':
+        specifier: workspace:*
+        version: link:../../tools/image-resize
+      '@allmytools/image-shared-engine':
+        specifier: workspace:*
+        version: link:../../tools/image-shared-engine
       '@allmytools/jpg-to-pdf':
         specifier: workspace:*
         version: link:../../tools/jpg-to-pdf
@@ -142,6 +163,8 @@ importers:
         specifier: ^4.177.0
         version: 4.177.0(@types/node@26.6.12)(vitest@3.2.7(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1))
 
+  packages/ai-runtime: {}
+
   packages/core-shell: {}
 
   packages/storage-opfs: {}
@@ -189,6 +212,144 @@ importers:
       preact:
         specifier: '>=10'
         version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/favicon-icon-generator:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/image-shared-engine':
+        specifier: workspace:*
+        version: link:../image-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      '@preact/signals':
+        specifier: '>=1'
+        version: 2.12.0(preact@11.3.0)
+      preact:
+        specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/image-compress:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/image-shared-engine':
+        specifier: workspace:*
+        version: link:../image-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      '@preact/signals':
+        specifier: '>=1'
+        version: 2.12.0(preact@11.3.0)
+      preact:
+        specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/image-convert:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/image-shared-engine':
+        specifier: workspace:*
+        version: link:../image-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      '@preact/signals':
+        specifier: '>=1'
+        version: 2.12.0(preact@11.3.0)
+      preact:
+        specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/image-crop:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/image-shared-engine':
+        specifier: workspace:*
+        version: link:../image-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      '@preact/signals':
+        specifier: '>=1'
+        version: 2.12.0(preact@11.3.0)
+      preact:
+        specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/image-exif:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/image-shared-engine':
+        specifier: workspace:*
+        version: link:../image-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      '@preact/signals':
+        specifier: '>=1'
+        version: 2.12.0(preact@11.3.0)
+      preact:
+        specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/image-resize:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/image-shared-engine':
+        specifier: workspace:*
+        version: link:../image-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      '@preact/signals':
+        specifier: '>=1'
+        version: 2.12.0(preact@11.3.0)
+      preact:
+        specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/image-shared-engine:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      fflate:
+        specifier: ^0.8.2
+        version: 0.8.4
 
   tools/jpg-to-pdf:
     dependencies:

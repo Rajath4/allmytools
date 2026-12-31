@@ -206,6 +206,36 @@
       "name": "OCR ל-PDF",
       "tagline": "PDF סרוק לטקסט ניתן לחיפוש",
       "h1": "OCR ל-PDF לטקסט ניתן לבחירה"
+    },
+    "image-compress": {
+      "name": "דחיסת תמונה",
+      "tagline": "Target-KB, PNG-8 alpha, WebP/AVIF & live SSIM",
+      "h1": "דחיסת תמונה"
+    },
+    "image-convert": {
+      "name": "ממיר תמונות",
+      "tagline": "Batch WebP, PNG, JPG, AVIF, SVG, BMP & ICO",
+      "h1": "ממיר תמונות"
+    },
+    "image-resize": {
+      "name": "שינוי גודל תמונה",
+      "tagline": "Lanczos-3 scaling, px/%/cm/mm/in & 300 DPI",
+      "h1": "שינוי גודל תמונה"
+    },
+    "image-crop": {
+      "name": "חיתוך תמונה",
+      "tagline": "8-handle crop, straighten, flip & circle PNG",
+      "h1": "חיתוך תמונה"
+    },
+    "image-exif": {
+      "name": "הסרת EXIF ו-GPS",
+      "tagline": "Inspect GPS/EXIF/C2PA & lossless binary scrub",
+      "h1": "הסרת EXIF ו-GPS"
+    },
+    "favicon-icon-generator": {
+      "name": "יוצר Favicon",
+      "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
+      "h1": "יוצר Favicon"
     }
   }
 }

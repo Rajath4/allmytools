@@ -280,8 +280,12 @@ const hrefOf = (id: string) => {
             <p class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-ink uppercase">{t.footerImage}</p>
             <div class="flex flex-col gap-1.5">
               <a href={hrefOf('bg-remover')} class="hover:text-ink">{nameOf('bg-remover')}</a>
-              <a href={hrefOf('jpg-to-pdf')} class="hover:text-ink">{nameOf('jpg-to-pdf')}</a>
-              <a href={hrefOf('pdf-to-jpg')} class="hover:text-ink">{nameOf('pdf-to-jpg')}</a>
+              <a href={hrefOf('image-compress')} class="hover:text-ink">{nameOf('image-compress')}</a>
+              <a href={hrefOf('image-convert')} class="hover:text-ink">{nameOf('image-convert')}</a>
+              <a href={hrefOf('image-resize')} class="hover:text-ink">{nameOf('image-resize')}</a>
+              <a href={hrefOf('image-crop')} class="hover:text-ink">{nameOf('image-crop')}</a>
+              <a href={hrefOf('image-exif')} class="hover:text-ink">{nameOf('image-exif')}</a>
+              <a href={hrefOf('favicon-icon-generator')} class="hover:text-ink">{nameOf('favicon-icon-generator')}</a>
             </div>
           </div>
           <div>
@@ -327,7 +331,7 @@ const hrefOf = (id: string) => {
           </div>
         </div>
         <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-[11px] text-ink-muted">
-          <p>{t.studiosStayLocal}</p>
+          <p>{t.studiosStayLocal.replace(/\b20\b/, String(TOOL_REGISTRY.length))}</p>
           <span dir="ltr" class="font-mono tabular-nums">© 2026 allmytools.app</span>
         </div>
       </div>

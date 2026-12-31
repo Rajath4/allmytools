@@ -206,6 +206,36 @@
       "name": "OCR PDF",
       "tagline": "تحويل PDF الممسوح إلى نص قابل للبحث",
       "h1": "OCR PDF إلى نص قابل للتحديد"
+    },
+    "image-compress": {
+      "name": "ضغط الصور",
+      "tagline": "ضغط دقيق بالكيلوبايت، PNG-8 شفاف، WebP/AVIF ومقياس SSIM مباشر",
+      "h1": "ضغط الصور بحجم كيلوبايت دقيق"
+    },
+    "image-convert": {
+      "name": "محول الصور",
+      "tagline": "تحويل جماعي حتى 100 صورة بين WebP و PNG و JPG و AVIF و SVG و ICO",
+      "h1": "تحويل صيغ الصور محليًا"
+    },
+    "image-resize": {
+      "name": "تغيير حجم الصور",
+      "tagline": "تغيير حجم فائق الدقة بخوارزمية Lanczos-3 بالبكسل والسم و300 DPI",
+      "h1": "تغيير حجم الصور بدقة Lanczos-3"
+    },
+    "image-crop": {
+      "name": "قص الصور",
+      "tagline": "قص تفاعلي بـ 8 مقابض، تسوية الأفق، تدوير وقص دائري شفاف PNG",
+      "h1": "قص وتدوير الصور وعمل إطار دائري"
+    },
+    "image-exif": {
+      "name": "إزالة EXIF و GPS",
+      "tagline": "فحص GPS و EXIF ووسوم C2PA وحذفها بدون فقدان جودة البكسل",
+      "h1": "فحص وحذف بيانات EXIF و GPS بدون فقدان"
+    },
+    "favicon-icon-generator": {
+      "name": "مولد Favicon",
+      "tagline": "إنشاء favicon.ico متعدد المقاسات وأيقونات Apple و PWA مع كود HTML",
+      "h1": "مولد Favicon وأيقونات PWA"
     }
   }
 }

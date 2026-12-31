@@ -206,6 +206,36 @@
       "name": "OCR PDF",
       "tagline": "PDF escaneado a texto buscable",
       "h1": "OCR PDF a texto seleccionable"
+    },
+    "image-compress": {
+      "name": "Comprimir Imagen",
+      "tagline": "Compresión exacta en KB, PNG-8 con alfa, WebP/AVIF y SSIM en vivo",
+      "h1": "Comprimir Imágenes a KB Exactos"
+    },
+    "image-convert": {
+      "name": "Convertir Imagen",
+      "tagline": "Convierte lotes entre WebP, PNG, JPG, AVIF, SVG, BMP e ICO",
+      "h1": "Convertir Formatos de Imagen"
+    },
+    "image-resize": {
+      "name": "Redimensionar Imagen",
+      "tagline": "Escalado nítido Lanczos-3 en px, cm, mm, pulgadas y 300 DPI",
+      "h1": "Redimensionar Imágenes con Lanczos-3"
+    },
+    "image-crop": {
+      "name": "Recortar Imagen",
+      "tagline": "Recorte visual de 8 puntos, enderezar, girar y avatares circulares",
+      "h1": "Recortar y Girar Imágenes"
+    },
+    "image-exif": {
+      "name": "Visor y Limpiador EXIF",
+      "tagline": "Inspecciona GPS, EXIF y etiquetas C2PA y elimínalos sin pérdida",
+      "h1": "Ver y Eliminar EXIF y GPS sin Pérdida"
+    },
+    "favicon-icon-generator": {
+      "name": "Generador de Favicon",
+      "tagline": "Crea favicon.ico multisize, icono Apple 180px y pack PWA completo",
+      "h1": "Generador de Favicon e Iconos PWA"
     }
   }
 }

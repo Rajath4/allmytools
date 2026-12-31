@@ -206,6 +206,36 @@
       "name": "OCR PDF",
       "tagline": "スキャンPDFを検索可能な文字へ",
       "h1": "OCRでPDFを検索可能に"
+    },
+    "image-compress": {
+      "name": "画像圧縮",
+      "tagline": "正確な目標 KB 圧縮、透過 PNG-8、WebP/AVIF、リアルタイム SSIM 計測",
+      "h1": "画像を指定 KB に圧縮"
+    },
+    "image-convert": {
+      "name": "画像変換",
+      "tagline": "WebP・PNG・JPG・AVIF・SVG・BMP・ICO を最大 100 枚一括変換",
+      "h1": "画像フォーマットをローカル変換"
+    },
+    "image-resize": {
+      "name": "画像リサイズ",
+      "tagline": "Lanczos-3 高精細拡大縮小、px/cm/mm/インチ・300 DPI 埋め込み対応",
+      "h1": "Lanczos-3 高精細画像リサイズ"
+    },
+    "image-crop": {
+      "name": "画像トリミング",
+      "tagline": "8 ハンドル切り抜き、傾き補正、回転反転、透過円形アイコン出力",
+      "h1": "画像の切り抜き・回転・円形マスク"
+    },
+    "image-exif": {
+      "name": "EXIF・GPS 削除",
+      "tagline": "GPS・EXIF・C2PA タグを検査し、無劣化バイナリ処理で完全削除",
+      "h1": "EXIF と GPS を無劣化で検査・削除"
+    },
+    "favicon-icon-generator": {
+      "name": "ファビコン作成",
+      "tagline": "マルチサイズ favicon.ico、Apple 180px、PWA アイコンを一括生成",
+      "h1": "Favicon・PWA アイコン生成ツール"
     }
   }
 }

@@ -42,7 +42,20 @@ const jsonLd = buildWebSiteJsonLd(
 );
 const byId = new Map<string, ToolManifest>(TOOL_REGISTRY.map((tool) => [tool.id, tool]));
 const toolSections: Array<{ title: string; toolIds: string[] }> = [
-  { title: t.categoryImage, toolIds: ['bg-remover', 'jpg-to-pdf', 'pdf-to-jpg'] },
+  {
+    title: t.categoryImage,
+    toolIds: [
+      'bg-remover',
+      'image-compress',
+      'image-convert',
+      'image-resize',
+      'image-crop',
+      'image-exif',
+      'favicon-icon-generator',
+      'jpg-to-pdf',
+      'pdf-to-jpg',
+    ],
+  },
   { title: t.footerOrganize, toolIds: ['pdf-merge', 'pdf-split', 'pdf-organize', 'pdf-crop'] },
   { title: t.sectionOptimize, toolIds: ['pdf-compress', 'pdf-repair'] },
   { title: t.sectionEdit, toolIds: ['pdf-edit', 'pdf-sign', 'pdf-watermark', 'pdf-redact', 'pdf-compare', 'pdf-to-markdown'] },

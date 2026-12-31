@@ -206,6 +206,36 @@
       "name": "OCR PDF",
       "tagline": "Сканиран PDF към текст с търсене",
       "h1": "OCR PDF към избираем текст"
+    },
+    "image-compress": {
+      "name": "Компресирай снимка",
+      "tagline": "Target-KB, PNG-8 alpha, WebP/AVIF & live SSIM",
+      "h1": "Компресирай снимка"
+    },
+    "image-convert": {
+      "name": "Конвертор на снимки",
+      "tagline": "Batch WebP, PNG, JPG, AVIF, SVG, BMP & ICO",
+      "h1": "Конвертор на снимки"
+    },
+    "image-resize": {
+      "name": "Промени размер на снимка",
+      "tagline": "Lanczos-3 scaling, px/%/cm/mm/in & 300 DPI",
+      "h1": "Промени размер на снимка"
+    },
+    "image-crop": {
+      "name": "Изрежи снимка",
+      "tagline": "8-handle crop, straighten, flip & circle PNG",
+      "h1": "Изрежи снимка"
+    },
+    "image-exif": {
+      "name": "Премахни EXIF и GPS",
+      "tagline": "Inspect GPS/EXIF/C2PA & lossless binary scrub",
+      "h1": "Премахни EXIF и GPS"
+    },
+    "favicon-icon-generator": {
+      "name": "Генератор на Favicon",
+      "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
+      "h1": "Генератор на Favicon"
     }
   }
 }

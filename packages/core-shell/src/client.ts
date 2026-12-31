@@ -42,8 +42,10 @@ export const TOOL_LITE_LIST: ToolLiteMeta[] = [
     "mobileMaxFileSizeMB": 25,
     "maxBatchCount": 50,
     "chainTargets": [
-      "jpg-to-pdf",
-      "pdf-to-jpg"
+      "compress-image",
+      "resize-image",
+      "convert-image",
+      "jpg-to-pdf"
     ]
   },
   {
@@ -463,6 +465,171 @@ export const TOOL_LITE_LIST: ToolLiteMeta[] = [
       "compress-pdf",
       "pdf-forms"
     ]
+  },
+  {
+    "id": "image-compress",
+    "slug": "compress-image",
+    "name": "Compress Image",
+    "shortName": "Compress Image",
+    "tagline": "Exact Target-KB search, TinyPNG-class PNG-8, WebP/AVIF & live SSIM",
+    "category": "image",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".webp",
+      ".avif",
+      ".bmp",
+      ".gif",
+      ".svg"
+    ],
+    "icon": "compress",
+    "maxFileSizeMB": 50,
+    "mobileMaxFileSizeMB": 25,
+    "maxBatchCount": 100,
+    "chainTargets": [
+      "resize-image",
+      "convert-image",
+      "exif-viewer",
+      "jpg-to-pdf"
+    ]
+  },
+  {
+    "id": "image-convert",
+    "slug": "convert-image",
+    "name": "Image Converter",
+    "shortName": "Convert Image",
+    "tagline": "Batch convert WebP, PNG, JPG, AVIF, SVG, BMP & multi-size ICO",
+    "category": "image",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".webp",
+      ".avif",
+      ".bmp",
+      ".gif",
+      ".svg",
+      ".ico"
+    ],
+    "icon": "convert",
+    "maxFileSizeMB": 50,
+    "mobileMaxFileSizeMB": 25,
+    "maxBatchCount": 100,
+    "chainTargets": [
+      "compress-image",
+      "resize-image",
+      "remove-background",
+      "jpg-to-pdf"
+    ]
+  },
+  {
+    "id": "image-resize",
+    "slug": "resize-image",
+    "name": "Resize Image (Lanczos-3)",
+    "shortName": "Resize Image",
+    "tagline": "Lanczos-3 sharp scaling, px/%/cm/mm/in, 300 DPI & social presets",
+    "category": "image",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".webp",
+      ".avif",
+      ".bmp",
+      ".gif",
+      ".svg"
+    ],
+    "icon": "resize",
+    "maxFileSizeMB": 50,
+    "mobileMaxFileSizeMB": 25,
+    "maxBatchCount": 100,
+    "chainTargets": [
+      "compress-image",
+      "crop-image",
+      "convert-image",
+      "jpg-to-pdf"
+    ]
+  },
+  {
+    "id": "image-crop",
+    "slug": "crop-image",
+    "name": "Crop, Rotate & Circle Mask",
+    "shortName": "Crop Image",
+    "tagline": "8-handle visual crop, straighten, flip & transparent circle avatars",
+    "category": "image",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".webp",
+      ".avif",
+      ".bmp",
+      ".gif"
+    ],
+    "icon": "crop",
+    "maxFileSizeMB": 50,
+    "mobileMaxFileSizeMB": 25,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "resize-image",
+      "compress-image",
+      "remove-background",
+      "convert-image"
+    ]
+  },
+  {
+    "id": "image-exif",
+    "slug": "exif-viewer",
+    "name": "EXIF, GPS & C2PA Privacy Stripper",
+    "shortName": "EXIF & GPS Stripper",
+    "tagline": "Inspect hidden GPS/EXIF/C2PA tags & strip losslessly (0% re-encode)",
+    "category": "image",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".webp"
+    ],
+    "icon": "exif",
+    "maxFileSizeMB": 50,
+    "mobileMaxFileSizeMB": 25,
+    "maxBatchCount": 100,
+    "chainTargets": [
+      "compress-image",
+      "convert-image",
+      "resize-image"
+    ]
+  },
+  {
+    "id": "favicon-icon-generator",
+    "slug": "favicon-generator",
+    "name": "Favicon & PWA Icon Generator",
+    "shortName": "Favicon Generator",
+    "tagline": "Multi-size favicon.ico (16/32/48), Apple 180px, maskable 512px & HTML",
+    "category": "image",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".png",
+      ".svg",
+      ".jpg",
+      ".jpeg",
+      ".webp"
+    ],
+    "icon": "favicon",
+    "maxFileSizeMB": 25,
+    "mobileMaxFileSizeMB": 15,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "convert-image",
+      "compress-image",
+      "resize-image"
+    ]
   }
 ];
 
@@ -768,6 +935,132 @@ export const PRESET_LITE_LIST: PresetLiteMeta[] = [
     "label": "eBay Product Photo Studio",
     "shortLabel": "eBay White BG",
     "badge": "EBAY 2000×2000 · PURE #FFFFFF"
+  },
+  {
+    "slug": "compress-image-to-20kb",
+    "parentToolId": "image-compress",
+    "label": "Compress Image to 20KB",
+    "shortLabel": "Image to 20KB",
+    "badge": "TARGET: <= 20 KB"
+  },
+  {
+    "slug": "compress-image-to-50kb",
+    "parentToolId": "image-compress",
+    "label": "Compress Image to 50KB",
+    "shortLabel": "Image to 50KB",
+    "badge": "TARGET: <= 50 KB"
+  },
+  {
+    "slug": "compress-image-to-100kb",
+    "parentToolId": "image-compress",
+    "label": "Compress Image to 100KB",
+    "shortLabel": "Image to 100KB",
+    "badge": "TARGET: <= 100 KB"
+  },
+  {
+    "slug": "compress-image-to-200kb",
+    "parentToolId": "image-compress",
+    "label": "Compress Image to 200KB",
+    "shortLabel": "Image to 200KB",
+    "badge": "TARGET: <= 200 KB"
+  },
+  {
+    "slug": "compress-jpg",
+    "parentToolId": "image-compress",
+    "label": "Compress JPG / JPEG",
+    "shortLabel": "Compress JPG",
+    "badge": "FORMAT: JPG · BALANCED 80%"
+  },
+  {
+    "slug": "compress-png",
+    "parentToolId": "image-compress",
+    "label": "Compress PNG (Alpha PNG-8)",
+    "shortLabel": "Compress PNG",
+    "badge": "ENGINE: QUANTIZED PNG-8 + ALPHA"
+  },
+  {
+    "slug": "compress-webp",
+    "parentToolId": "image-compress",
+    "label": "Compress WebP Images",
+    "shortLabel": "Compress WebP",
+    "badge": "FORMAT: WEBP · CWV OPTIMIZED"
+  },
+  {
+    "slug": "webp-to-jpg",
+    "parentToolId": "image-convert",
+    "label": "WebP to JPG Converter",
+    "shortLabel": "WebP to JPG",
+    "badge": "CONVERT: WEBP → JPG"
+  },
+  {
+    "slug": "webp-to-png",
+    "parentToolId": "image-convert",
+    "label": "WebP to PNG Converter",
+    "shortLabel": "WebP to PNG",
+    "badge": "CONVERT: WEBP → LOSSLESS PNG"
+  },
+  {
+    "slug": "png-to-jpg",
+    "parentToolId": "image-convert",
+    "label": "PNG to JPG Converter",
+    "shortLabel": "PNG to JPG",
+    "badge": "CONVERT: PNG → JPG"
+  },
+  {
+    "slug": "jpg-to-png",
+    "parentToolId": "image-convert",
+    "label": "JPG to PNG Converter",
+    "shortLabel": "JPG to PNG",
+    "badge": "CONVERT: JPG → PNG"
+  },
+  {
+    "slug": "png-to-webp",
+    "parentToolId": "image-convert",
+    "label": "PNG to WebP Converter",
+    "shortLabel": "PNG to WebP",
+    "badge": "CONVERT: PNG → WEBP (ALPHA)"
+  },
+  {
+    "slug": "jpg-to-webp",
+    "parentToolId": "image-convert",
+    "label": "JPG to WebP Converter",
+    "shortLabel": "JPG to WebP",
+    "badge": "CONVERT: JPG → WEBP"
+  },
+  {
+    "slug": "svg-to-png",
+    "parentToolId": "image-convert",
+    "label": "SVG to High-DPI PNG",
+    "shortLabel": "SVG to PNG",
+    "badge": "CONVERT: SVG → 4× RETINA PNG"
+  },
+  {
+    "slug": "resize-image-for-instagram",
+    "parentToolId": "image-resize",
+    "label": "Resize Image for Instagram",
+    "shortLabel": "Instagram 1080px",
+    "badge": "PRESET: INSTAGRAM 1080×1080"
+  },
+  {
+    "slug": "crop-image-circle",
+    "parentToolId": "image-crop",
+    "label": "Circle Crop Image (Avatar PNG)",
+    "shortLabel": "Circle Crop",
+    "badge": "SHAPE: CIRCLE TRANSPARENT PNG"
+  },
+  {
+    "slug": "remove-exif-data",
+    "parentToolId": "image-exif",
+    "label": "Remove EXIF & GPS Data",
+    "shortLabel": "Strip EXIF/GPS",
+    "badge": "MODE: LOSSLESS BINARY SCRUB"
+  },
+  {
+    "slug": "png-to-ico",
+    "parentToolId": "favicon-icon-generator",
+    "label": "PNG to ICO Converter",
+    "shortLabel": "PNG to ICO",
+    "badge": "OUTPUT: MULTI-SIZE FAVICON.ICO"
   }
 ];
 

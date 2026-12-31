@@ -206,6 +206,36 @@
       "name": "OCR PDF",
       "tagline": "將掃描 PDF 轉為可搜尋文字",
       "h1": "OCR PDF 為可選文字"
+    },
+    "image-compress": {
+      "name": "圖片壓縮",
+      "tagline": "Target-KB, PNG-8 alpha, WebP/AVIF & live SSIM",
+      "h1": "圖片壓縮"
+    },
+    "image-convert": {
+      "name": "圖片格式轉換",
+      "tagline": "Batch WebP, PNG, JPG, AVIF, SVG, BMP & ICO",
+      "h1": "圖片格式轉換"
+    },
+    "image-resize": {
+      "name": "調整圖片尺寸",
+      "tagline": "Lanczos-3 scaling, px/%/cm/mm/in & 300 DPI",
+      "h1": "調整圖片尺寸"
+    },
+    "image-crop": {
+      "name": "圖片裁切與圓形頭像",
+      "tagline": "8-handle crop, straighten, flip & circle PNG",
+      "h1": "圖片裁切與圓形頭像"
+    },
+    "image-exif": {
+      "name": "EXIF 與 GPS 清除",
+      "tagline": "Inspect GPS/EXIF/C2PA & lossless binary scrub",
+      "h1": "EXIF 與 GPS 清除"
+    },
+    "favicon-icon-generator": {
+      "name": "Favicon 圖示產生器",
+      "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
+      "h1": "Favicon 圖示產生器"
     }
   }
 }

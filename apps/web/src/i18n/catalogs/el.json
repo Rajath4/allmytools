@@ -206,6 +206,36 @@
       "name": "OCR PDF",
       "tagline": "Σαρωμένο PDF σε αναζητήσιμο κείμενο",
       "h1": "OCR PDF σε επιλέξιμο κείμενο"
+    },
+    "image-compress": {
+      "name": "Συμπίεση Εικόνας",
+      "tagline": "Target-KB, PNG-8 alpha, WebP/AVIF & live SSIM",
+      "h1": "Συμπίεση Εικόνας"
+    },
+    "image-convert": {
+      "name": "Μετατροπέας Εικόνων",
+      "tagline": "Batch WebP, PNG, JPG, AVIF, SVG, BMP & ICO",
+      "h1": "Μετατροπέας Εικόνων"
+    },
+    "image-resize": {
+      "name": "Αλλαγή Μεγέθους Εικόνας",
+      "tagline": "Lanczos-3 scaling, px/%/cm/mm/in & 300 DPI",
+      "h1": "Αλλαγή Μεγέθους Εικόνας"
+    },
+    "image-crop": {
+      "name": "Περικοπή Εικόνας",
+      "tagline": "8-handle crop, straighten, flip & circle PNG",
+      "h1": "Περικοπή Εικόνας"
+    },
+    "image-exif": {
+      "name": "Αφαίρεση EXIF & GPS",
+      "tagline": "Inspect GPS/EXIF/C2PA & lossless binary scrub",
+      "h1": "Αφαίρεση EXIF & GPS"
+    },
+    "favicon-icon-generator": {
+      "name": "Δημιουργία Favicon",
+      "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
+      "h1": "Δημιουργία Favicon"
     }
   }
 }

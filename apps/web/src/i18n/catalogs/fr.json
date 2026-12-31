@@ -206,6 +206,36 @@
       "name": "OCR PDF",
       "tagline": "PDF scanné vers texte sélectionnable",
       "h1": "OCR PDF vers texte sélectionnable"
+    },
+    "image-compress": {
+      "name": "Compresser Image",
+      "tagline": "Cible Ko exacte, PNG-8 avec alpha, WebP/AVIF et score SSIM en direct",
+      "h1": "Compresser des images au Ko exact"
+    },
+    "image-convert": {
+      "name": "Convertir Image",
+      "tagline": "Conversion par lot WebP, PNG, JPG, AVIF, SVG, BMP et ICO",
+      "h1": "Convertir des formats d’image"
+    },
+    "image-resize": {
+      "name": "Redimensionner Image",
+      "tagline": "Redimensionnement Lanczos-3 en px, cm, mm, pouces et 300 DPI",
+      "h1": "Redimensionner avec précision Lanczos-3"
+    },
+    "image-crop": {
+      "name": "Rogner Image",
+      "tagline": "Recadrage 8 poignées, redressement, rotation et avatars ronds PNG",
+      "h1": "Rogner, pivoter et créer un avatar rond"
+    },
+    "image-exif": {
+      "name": "Lecteur & Nettoyeur EXIF",
+      "tagline": "Inspectez GPS, EXIF et balises C2PA puis supprimez-les sans perte",
+      "h1": "Inspecter et supprimer EXIF et GPS sans perte"
+    },
+    "favicon-icon-generator": {
+      "name": "Générateur Favicon",
+      "tagline": "Pack favicon.ico multi-tailles, icône Apple 180px et manifeste PWA",
+      "h1": "Générateur de Favicon et icônes PWA"
     }
   }
 }

@@ -14,6 +14,13 @@
   "dependencies": {
     "@allmytools/bg-remover": "workspace:*",
     "@allmytools/core-shell": "workspace:*",
+    "@allmytools/favicon-icon-generator": "workspace:*",
+    "@allmytools/image-compress": "workspace:*",
+    "@allmytools/image-convert": "workspace:*",
+    "@allmytools/image-crop": "workspace:*",
+    "@allmytools/image-exif": "workspace:*",
+    "@allmytools/image-resize": "workspace:*",
+    "@allmytools/image-shared-engine": "workspace:*",
     "@allmytools/jpg-to-pdf": "workspace:*",
     "@allmytools/pdf-compare": "workspace:*",
     "@allmytools/pdf-compress": "workspace:*",

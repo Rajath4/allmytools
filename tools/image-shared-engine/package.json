@@ -1,0 +1,24 @@
+{
+  "name": "@allmytools/image-shared-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./exif": "./src/exif-engine.ts",
+    "./lanczos": "./src/lanczos.ts",
+    "./png-quantizer": "./src/png-quantizer.ts",
+    "./ico-bmp": "./src/ico-bmp.ts",
+    "./dpi": "./src/dpi-inject.ts",
+    "./ssim": "./src/ssim.ts"
+  },
+  "dependencies": {
+    "@allmytools/core-shell": "workspace:*",
+    "@allmytools/storage-opfs": "workspace:*",
+    "fflate": "^0.8.2"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

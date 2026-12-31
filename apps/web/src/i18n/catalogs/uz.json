@@ -206,6 +206,36 @@
       "name": "OCR PDF",
       "tagline": "Skanerlangan PDF-ni qidiriladigan matnga aylantirish",
       "h1": "OCR PDF: qidiriladigan matn yaratish"
+    },
+    "image-compress": {
+      "name": "Rasmni siqish",
+      "tagline": "Target-KB, PNG-8 alpha, WebP/AVIF & live SSIM",
+      "h1": "Rasmni siqish"
+    },
+    "image-convert": {
+      "name": "Rasm konverteri",
+      "tagline": "Batch WebP, PNG, JPG, AVIF, SVG, BMP & ICO",
+      "h1": "Rasm konverteri"
+    },
+    "image-resize": {
+      "name": "Rasm o‘lchamini o‘zgartirish",
+      "tagline": "Lanczos-3 scaling, px/%/cm/mm/in & 300 DPI",
+      "h1": "Rasm o‘lchamini o‘zgartirish"
+    },
+    "image-crop": {
+      "name": "Rasmni kesish",
+      "tagline": "8-handle crop, straighten, flip & circle PNG",
+      "h1": "Rasmni kesish"
+    },
+    "image-exif": {
+      "name": "EXIF va GPS o‘chirish",
+      "tagline": "Inspect GPS/EXIF/C2PA & lossless binary scrub",
+      "h1": "EXIF va GPS o‘chirish"
+    },
+    "favicon-icon-generator": {
+      "name": "Favicon yaratuvchi",
+      "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
+      "h1": "Favicon yaratuvchi"
     }
   }
 }

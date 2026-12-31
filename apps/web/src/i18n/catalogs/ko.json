@@ -206,6 +206,36 @@
       "name": "OCR PDF",
       "tagline": "스캔 PDF를 검색 가능한 텍스트로",
       "h1": "OCR PDF를 선택 가능한 텍스트로"
+    },
+    "image-compress": {
+      "name": "이미지 압축",
+      "tagline": "정확한 목표 KB 압축, 알파 PNG-8, WebP/AVIF 및 실시간 SSIM 점수",
+      "h1": "이미지를 정확한 KB로 압축"
+    },
+    "image-convert": {
+      "name": "이미지 변환",
+      "tagline": "WebP, PNG, JPG, AVIF, SVG, BMP, ICO 최대 100장 일괄 변환",
+      "h1": "이미지 형식 로컬 일괄 변환"
+    },
+    "image-resize": {
+      "name": "이미지 크기 조정",
+      "tagline": "Lanczos-3 선명한 리사이즈, px/cm/mm/인치 및 300 DPI 지원",
+      "h1": "Lanczos-3 정밀 이미지 리사이즈"
+    },
+    "image-crop": {
+      "name": "이미지 자르기",
+      "tagline": "8핸들 정밀 자르기, 수평 보정, 회전 반전 및 투명 원형 프로필",
+      "h1": "이미지 자르기 및 원형 마스크"
+    },
+    "image-exif": {
+      "name": "EXIF·GPS 제거",
+      "tagline": "숨겨진 GPS, EXIF, C2PA 태그 확인 및 무손실 바이너리 삭제",
+      "h1": "EXIF 및 GPS 무손실 검사·제거"
+    },
+    "favicon-icon-generator": {
+      "name": "파비콘 생성기",
+      "tagline": "멀티사이즈 favicon.ico, Apple 180px 및 PWA 아이콘 팩 생성",
+      "h1": "Favicon 및 PWA 아이콘 생성기"
     }
   }
 }

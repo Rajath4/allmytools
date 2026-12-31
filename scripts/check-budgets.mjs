@@ -1,9 +1,37 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { registerHooks } from 'node:module';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST_DIR = path.join(ROOT, 'apps/web/dist');
+const CORE_SRC = path.join(ROOT, 'packages/core-shell/src');
+
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier.startsWith('.') && context.parentURL?.startsWith('file://') && !path.extname(specifier)) {
+      const parentDir = path.dirname(new URL(context.parentURL).pathname);
+      const tsCandidate = path.resolve(parentDir, `${specifier}.ts`);
+      if (fs.existsSync(tsCandidate)) {
+        return { url: new URL(`file://${tsCandidate}`).href, shortCircuit: true };
+      }
+    }
+    return nextResolve(specifier, context);
+  },
+});
+
+const {
+  HUB_DEFINITIONS,
+  TOOL_REGISTRY,
+  TRUST_PAGES,
+  LOCALIZED_SLUGS,
+} = await import(new URL(`file://${path.join(CORE_SRC, 'registry.ts')}`).href);
+const { PRESET_DEFINITIONS } = await import(
+  new URL(`file://${path.join(CORE_SRC, 'presets.ts')}`).href
+);
+const { ALTERNATIVE_PAGES, TECHNICAL_GUIDES } = await import(
+  new URL(`file://${path.join(CORE_SRC, 'growth-content.ts')}`).href
+);
 
 const LIMITS = {
   htmlGzBytes: 18 * 1024,
@@ -41,111 +69,25 @@ function gzSize(buf) {
 }
 
 const REQUIRED_EN_ROUTES = [
-  '/',
-  '/pdf-tools',
-  '/image-tools',
-  '/privacy-architecture',
-  '/offline-mode',
-  '/remove-background',
-  '/merge-pdf',
-  '/split-pdf',
-  '/compress-pdf',
-  '/organize-pdf',
-  '/pdf-to-jpg',
-  '/jpg-to-pdf',
-  '/protect-pdf',
-  '/unlock-pdf',
-  '/watermark-pdf',
-  '/sign-pdf',
-  '/edit-pdf',
-  '/crop-pdf',
-  '/redact-pdf',
-  '/pdf-to-markdown',
-  '/compare-pdf',
-  '/repair-pdf',
-  '/scan-to-pdf',
-  '/pdf-forms',
-  '/ocr-pdf',
-  '/compress-pdf-to-50kb',
-  '/compress-pdf-to-100kb',
-  '/compress-pdf-to-200kb',
-  '/compress-pdf-to-500kb',
-  '/compress-pdf-to-1mb',
-  '/remove-background-hd-free',
-  '/remove-background-white',
-  '/remove-background-passport',
-  '/remove-background-amazon',
-  '/remove-background-linkedin',
-  '/transparent-background-maker',
-  '/blur-photo-background',
-  '/change-photo-background',
-  '/add-outline-to-image',
-  '/remove-background-shopify',
-  '/remove-background-youtube-thumbnail',
-  '/remove-background-instagram',
-  '/remove-background-black',
-  '/pdf-to-png',
-  '/pdf-to-webp',
-  '/png-to-pdf',
-  '/jpg-to-pdf-a4',
-  '/rotate-pdf',
-  '/delete-pdf-pages',
-  '/add-page-numbers',
-  '/merge-pdf-offline',
-  '/extract-pdf-pages',
-  '/flatten-pdf',
-  '/edit-pdf-metadata',
-  '/pdf-to-text',
-  '/compress-pdf-to-300kb',
-  '/compress-pdf-to-2mb',
-  '/split-pdf-by-size',
-  '/pdf-to-html',
-  '/pdf-to-json',
-  '/make-pdf-searchable',
-  '/create-fillable-pdf',
-  '/fill-pdf-form',
-  '/scan-receipts-to-pdf',
-  '/webp-to-pdf',
-  '/jpg-to-pdf-letter',
-  '/remove-background-ebay',
+  ...HUB_DEFINITIONS.map((h) => h.path),
+  ...TRUST_PAGES.map((tr) => tr.path),
+  ...TOOL_REGISTRY.map((t) => `/${t.slug}`),
+  ...PRESET_DEFINITIONS.map((p) => `/${p.slug}`),
+];
+
+const CORE_TOOL_AND_PRESET_ROUTES = [
+  ...TOOL_REGISTRY.map((t) => `/${t.slug}`),
+  ...PRESET_DEFINITIONS.map((p) => `/${p.slug}`),
 ];
 
 const REQUIRED_GROWTH_ROUTES = [
   '/languages',
   '/alternatives',
-  '/remove-bg-alternative',
-  '/ilovepdf-alternative',
-  '/smallpdf-alternative',
-  '/adobe-acrobat-alternative',
+  ...ALTERNATIVE_PAGES.map((a) => `/${a.slug}`),
   '/guides',
-  '/guides/compress-pdf-for-visa-and-job-portals',
-  '/guides/permanent-pdf-redaction-security',
-  '/guides/passport-photo-requirements-by-country',
-  '/guides/ecommerce-product-photo-specifications',
-  '/guides/offline-pdf-ocr-searchable-documents',
-  '/guides/pdf-aes-256-encryption-guide',
+  ...TECHNICAL_GUIDES.map((g) => `/guides/${g.slug}`),
 ];
 
-function loadLocalizedSlugs() {
-  const source = fs.readFileSync(path.join(ROOT, 'packages/core-shell/src/localized-slugs.ts'), 'utf8');
-  const start = source.indexOf('export const LOCALIZED_SLUGS');
-  const assign = source.indexOf('= {', start);
-  let depth = 0;
-  let end = -1;
-  for (let i = assign + 2; i < source.length; i += 1) {
-    if (source[i] === '{') depth += 1;
-    if (source[i] === '}') {
-      depth -= 1;
-      if (depth === 0) {
-        end = i;
-        break;
-      }
-    }
-  }
-  return Function(`return ${source.slice(assign + 2, end + 1)}`)();
-}
-
-const LOCALIZED_SLUGS = loadLocalizedSlugs();
 const LOCALES = Object.keys(LOCALIZED_SLUGS);
 const REQUIRED_I18N_ROUTES = LOCALES.flatMap((lang) => [
   `/${lang}`,
@@ -235,8 +177,7 @@ for (const r of [...ALL_EN_ROUTES, ...REQUIRED_I18N_ROUTES]) {
 }
 
 // Verify WebApplication + BreadcrumbList JSON-LD on core tools & presets
-const CORE_TOOL_SLUGS = REQUIRED_EN_ROUTES.slice(5);
-for (const r of CORE_TOOL_SLUGS) {
+for (const r of CORE_TOOL_AND_PRESET_ROUTES) {
   const f = routeFile(r);
   if (!fs.existsSync(f)) continue;
   const html = fs.readFileSync(f, 'utf8');

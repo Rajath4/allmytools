@@ -206,6 +206,36 @@
       "name": "OCR PDF",
       "tagline": "Сканерленген PDF-ті ізделетін мәтінге айналдыру",
       "h1": "OCR PDF: ізделетін мәтін жасау"
+    },
+    "image-compress": {
+      "name": "Суретті сығу",
+      "tagline": "Target-KB, PNG-8 alpha, WebP/AVIF & live SSIM",
+      "h1": "Суретті сығу"
+    },
+    "image-convert": {
+      "name": "Сурет конвертері",
+      "tagline": "Batch WebP, PNG, JPG, AVIF, SVG, BMP & ICO",
+      "h1": "Сурет конвертері"
+    },
+    "image-resize": {
+      "name": "Сурет өлшемін өзгерту",
+      "tagline": "Lanczos-3 scaling, px/%/cm/mm/in & 300 DPI",
+      "h1": "Сурет өлшемін өзгерту"
+    },
+    "image-crop": {
+      "name": "Суретті кесу",
+      "tagline": "8-handle crop, straighten, flip & circle PNG",
+      "h1": "Суретті кесу"
+    },
+    "image-exif": {
+      "name": "EXIF және GPS жою",
+      "tagline": "Inspect GPS/EXIF/C2PA & lossless binary scrub",
+      "h1": "EXIF және GPS жою"
+    },
+    "favicon-icon-generator": {
+      "name": "Favicon генераторы",
+      "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
+      "h1": "Favicon генераторы"
     }
   }
 }

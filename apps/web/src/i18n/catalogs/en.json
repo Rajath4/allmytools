@@ -6,7 +6,7 @@
   "searchPlaceholder": "Search tools or presets…",
   "privacyBadge": "0 B Uploaded",
   "dropzoneTitle": "Drop an image or PDF here, or paste (Ctrl+V)",
-  "dropzoneSub": "Images open Background Remover. One PDF opens any studio. Two or more PDFs merge or compare.",
+  "dropzoneSub": "Drop images or PDFs to pick any studio instantly—compress, convert, resize, remove backgrounds, merge, sign, OCR, or encrypt locally.",
   "ctaChoose": "Select Files",
   "sampleImage": "Try Sample Image",
   "samplePdf": "Try Sample PDF",
@@ -24,7 +24,7 @@
   "footerSecurity": "Security",
   "allPdfTools": "All PDF Tools",
   "allImageTools": "All Image Tools",
-  "studiosStayLocal": "20 local studios · Files stay in the browser",
+  "studiosStayLocal": "26 local studios · Files stay in the browser",
   "howToTitle": "How {tool} works locally",
   "edgeCasesTitle": "Technical details & edge cases",
   "faqTitle": "Frequently asked questions",
@@ -42,7 +42,7 @@
   "imageHubTitle": "Free Local AI Image Tools — No Upload | allmytools.app",
   "imageHubH1": "AI Image Studio — Native Resolution, Zero Uploads",
   "imageHubDescription": "Remove backgrounds in full HD with WebGPU BiRefNet AI, hair matting, bokeh blur, sticker outlines, passport presets, and Image-to-PDF conversion.",
-  "imageHubLead": "Remove backgrounds in full HD with WebGPU BiRefNet AI, hair matting, bokeh blur, sticker outlines, passport presets, and Image-to-PDF conversion.",
+  "imageHubLead": "Compress images to exact KB with live SSIM, batch convert WebP/AVIF/PNG/JPG/ICO, Lanczos-3 resize, crop circle avatars, strip EXIF/GPS losslessly, build favicon packs, and remove backgrounds locally.",
   "continueIn": "Continue in:",
   "opening": "Opening…",
   "cancel": "Cancel",
@@ -206,6 +206,36 @@
       "name": "OCR PDF",
       "tagline": "Searchable PDFs with word-positioned multi-language OCR",
       "h1": "OCR PDF to Searchable Text"
+    },
+    "image-compress": {
+      "name": "Compress Image",
+      "tagline": "Exact Target-KB search, TinyPNG-class PNG-8, WebP/AVIF & live SSIM",
+      "h1": "Compress Images to Exact KB"
+    },
+    "image-convert": {
+      "name": "Image Converter",
+      "tagline": "Batch convert WebP, PNG, JPG, AVIF, SVG, BMP & multi-size ICO",
+      "h1": "Convert Image Formats Locally"
+    },
+    "image-resize": {
+      "name": "Resize Image (Lanczos-3)",
+      "tagline": "Lanczos-3 sharp scaling, px/%/cm/mm/in, 300 DPI & social presets",
+      "h1": "Resize Images with Lanczos-3 Precision"
+    },
+    "image-crop": {
+      "name": "Crop, Rotate & Circle Mask",
+      "tagline": "8-handle visual crop, straighten, flip & transparent circle avatars",
+      "h1": "Crop, Straighten & Mask Images"
+    },
+    "image-exif": {
+      "name": "EXIF, GPS & C2PA Privacy Stripper",
+      "tagline": "Inspect hidden GPS/EXIF/C2PA tags & strip losslessly (0% re-encode)",
+      "h1": "Inspect & Losslessly Strip EXIF & GPS"
+    },
+    "favicon-icon-generator": {
+      "name": "Favicon & PWA Icon Generator",
+      "tagline": "Multi-size favicon.ico (16/32/48), Apple 180px, maskable 512px & HTML",
+      "h1": "Favicon & PWA App Icon Generator"
     }
   }
 }

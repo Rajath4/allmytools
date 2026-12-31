@@ -5,6 +5,7 @@ import { CHROME_B } from './i18n-chrome-b.mjs';
 import { CHROME_KEYS } from './i18n-chrome-keys.mjs';
 import { UI_EXTRAS } from './i18n-ui-extras.mjs';
 import { TOOL_IDS, toolsFromRows } from './i18n-tools-ids.mjs';
+import { WAVE2A_TOOL_COPY, WAVE2A_TOOL_IDS } from './i18n-wave2a.mjs';
 import { TOOLS_NEW_1 } from './i18n-tools-new-1.mjs';
 import { TOOLS_NEW_2 } from './i18n-tools-new-2.mjs';
 import { TOOLS_NEW_3 } from './i18n-tools-new-3.mjs';
@@ -59,6 +60,13 @@ Object.assign(
   TOOLS_NEW_9
 );
 
+const ALL_TOOL_IDS = [...TOOL_IDS, ...WAVE2A_TOOL_IDS];
+for (const locale of SUPPORTED_LOCALES) {
+  if (tools[locale] && WAVE2A_TOOL_COPY[locale]) {
+    tools[locale] = { ...tools[locale], ...WAVE2A_TOOL_COPY[locale] };
+  }
+}
+
 const missingChrome = SUPPORTED_LOCALES.filter((locale) => !chrome[locale]);
 const missingTools = SUPPORTED_LOCALES.filter((locale) => !tools[locale]);
 const missingExtras = SUPPORTED_LOCALES.filter((locale) => !UI_EXTRAS[locale]);
@@ -93,7 +101,7 @@ for (const locale of SUPPORTED_LOCALES) {
   }
 
   const toolPrefix = {};
-  for (const id of TOOL_IDS) {
+  for (const id of ALL_TOOL_IDS) {
     const tool = tools[locale][id];
     if (!tool?.name || !tool?.tagline || !tool?.h1) throw new Error(`Incomplete tool ${locale}.${id}`);
     toolPrefix[id] = {

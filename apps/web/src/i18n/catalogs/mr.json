@@ -206,6 +206,36 @@
       "name": "OCR PDF",
       "tagline": "स्कॅन PDF मधून शोधण्यायोग्य मजकूर",
       "h1": "OCR PDF मधून निवडण्यायोग्य मजकूर"
+    },
+    "image-compress": {
+      "name": "चित्र कंप्रेस",
+      "tagline": "Target-KB, PNG-8 alpha, WebP/AVIF & live SSIM",
+      "h1": "चित्र कंप्रेस"
+    },
+    "image-convert": {
+      "name": "चित्र कन्व्हर्टर",
+      "tagline": "Batch WebP, PNG, JPG, AVIF, SVG, BMP & ICO",
+      "h1": "चित्र कन्व्हर्टर"
+    },
+    "image-resize": {
+      "name": "चित्र रीसाईझ",
+      "tagline": "Lanczos-3 scaling, px/%/cm/mm/in & 300 DPI",
+      "h1": "चित्र रीसाईझ"
+    },
+    "image-crop": {
+      "name": "चित्र क्रॉप",
+      "tagline": "8-handle crop, straighten, flip & circle PNG",
+      "h1": "चित्र क्रॉप"
+    },
+    "image-exif": {
+      "name": "EXIF व GPS काढा",
+      "tagline": "Inspect GPS/EXIF/C2PA & lossless binary scrub",
+      "h1": "EXIF व GPS काढा"
+    },
+    "favicon-icon-generator": {
+      "name": "Favicon जनरेटर",
+      "tagline": "Multi-size favicon.ico, Apple 180px & PWA pack",
+      "h1": "Favicon जनरेटर"
     }
   }
 }

@@ -19,6 +19,12 @@ export interface ToolStudioRouterProps {
 
 const LOADERS: Record<string, () => Promise<{ default: ComponentType<{ initialConfig?: Record<string, unknown>; captions?: DropzoneCaptions }> }>> = {
   'bg-remover': () => import('@allmytools/bg-remover'),
+  'image-compress': () => import('@allmytools/image-compress'),
+  'image-convert': () => import('@allmytools/image-convert'),
+  'image-resize': () => import('@allmytools/image-resize'),
+  'image-crop': () => import('@allmytools/image-crop'),
+  'image-exif': () => import('@allmytools/image-exif'),
+  'favicon-icon-generator': () => import('@allmytools/favicon-icon-generator'),
   'pdf-merge': () => import('@allmytools/pdf-merge'),
   'pdf-split': () => import('@allmytools/pdf-split'),
   'pdf-compress': () => import('@allmytools/pdf-compress'),
