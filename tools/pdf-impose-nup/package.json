@@ -1,0 +1,20 @@
+{
+  "name": "@allmytools/pdf-impose-nup",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/Studio.tsx",
+    "./manifest": "./manifest.ts",
+    "./engine": "./src/engine.ts"
+  },
+  "dependencies": {
+    "@allmytools/core-shell": "workspace:*",
+    "@allmytools/pdf-shared-engine": "workspace:*",
+    "@allmytools/storage-opfs": "workspace:*",
+    "@allmytools/ui-primitives": "workspace:*"
+  },
+  "peerDependencies": {
+    "preact": "^11.0.0"
+  }
+}

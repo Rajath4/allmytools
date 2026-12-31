@@ -266,6 +266,41 @@
       "name": "Čarobna Gumica Slika",
       "tagline": "Uklonite objekte, tekst i mrlje u punom HD-u",
       "h1": "Čarobna Gumica Slika"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON Formater, YAML i TypeScript",
+      "tagline": "Formatiranje, popravak JSON-a, JSONPath, YAML i Zod/TS",
+      "h1": "JSON Formater, YAML i TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT Dekoder i Provjera Potpisa",
+      "tagline": "Sigurna provjera JWT-a bez curenja putem Web Crypto",
+      "h1": "JWT Dekoder i Provjera Potpisa"
+    },
+    "text-diff": {
+      "name": "Usporedba Teksta i JSON Diff",
+      "tagline": "Usporedba jedno uz drugo, semantički JSON Diff i .patch",
+      "h1": "Usporedba Teksta i JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Lozinke, SHA-256 i AES-256 Trezor",
+      "tagline": "CSPRNG lozinke, SHA-256/512 kontrolni zbroj i AES-256",
+      "h1": "Lozinke, SHA-256 i AES-256 Trezor"
+    },
+    "regex-workbench": {
+      "name": "Regex Tester i Cron Objašnjenje",
+      "tagline": "Regex grupe, zamjena uživo i 10 sljedećih Cron termina",
+      "h1": "Regex Tester i Cron Objašnjenje"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 Lanac i OKLCH Kontrast",
+      "tagline": "Lančani Base64/URL/Hex/Gzip i WCAG 2.2 omjer kontrasta",
+      "h1": "Base64 Lanac i OKLCH Kontrast"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Brošura i Bates Brojevi",
+      "tagline": "Vektorski 2/4/6/9-Up listovi, brošura i pravni Bates",
+      "h1": "PDF N-Up, Brošura i Bates Brojevi"
     }
   }
 }

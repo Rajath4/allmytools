@@ -266,6 +266,41 @@
       "name": "מחק קסם לתמונות",
       "tagline": "מחיקת עצמים, טקסט ופגמים ברזולוציה מלאה",
       "h1": "מחק קסם לתמונות"
+    },
+    "json-yaml-workbench": {
+      "name": "מעצב JSON, YAML ו-TypeScript",
+      "tagline": "עיצוב, תיקון JSON, JSONPath, YAML/TOML ויצירת Zod/TS",
+      "h1": "מעצב JSON, YAML ו-TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "מפענח ומאמת JWT מקומי",
+      "tagline": "ביקורת JWT ללא דליפה ואימות חתימה ב-Web Crypto",
+      "h1": "מפענח ומאמת JWT מקומי"
+    },
+    "text-diff": {
+      "name": "השוואת טקסט ו-JSON סמנטי",
+      "tagline": "השוואה זה לצד זה, JSON סמנטי וייצוא קובץ .patch",
+      "h1": "השוואת טקסט ו-JSON סמנטי"
+    },
+    "password-crypto-vault": {
+      "name": "סיסמאות, SHA-256 וכספת AES-256",
+      "tagline": "סיסמאות CSPRNG, אימות SHA-256/512 והצפנת AES-256",
+      "h1": "סיסמאות, SHA-256 וכספת AES-256"
+    },
+    "regex-workbench": {
+      "name": "בודק Regex ומסביר Cron",
+      "tagline": "קבוצות לכידה ב-Regex ו-10 הרצות Cron הבאות ב-UTC",
+      "h1": "בודק Regex ומסביר Cron"
+    },
+    "encode-transform-lab": {
+      "name": "שרשרת Base64 וצבעי OKLCH",
+      "tagline": "קידוד משורשר Base64/URL/Hex/Gzip וניגודיות WCAG 2.2",
+      "h1": "שרשרת Base64 וצבעי OKLCH"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, חוברת ומספור Bates",
+      "tagline": "עימוד וקטורי 2/4/6/9-Up, חוברת דו-צדדית ומספור Bates",
+      "h1": "PDF N-Up, חוברת ומספור Bates"
     }
   }
 }

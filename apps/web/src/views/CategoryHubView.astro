@@ -1,0 +1,123 @@
+---
+import ShellLayout from '../layouts/ShellLayout.astro';
+import { ToolIcon } from '@allmytools/ui-primitives';
+import {
+  HUB_DEFINITIONS,
+  LOCALE_META,
+  PRESET_DEFINITIONS,
+  TOOL_REGISTRY,
+  buildHubItemListJsonLd,
+  getHubHreflangAlternates,
+  getLocaleHomePath,
+  getLocalizedHubPath,
+  getLocalizedToolPath,
+  getToolById,
+  type LocaleCode,
+} from '@allmytools/core-shell';
+import { I18N_STRINGS } from '../i18n/dictionaries';
+
+export interface Props {
+  hubId: string;
+  locale?: LocaleCode;
+}
+
+const { hubId, locale = 'en' } = Astro.props;
+const t = I18N_STRINGS[locale] || I18N_STRINGS.en;
+const hub = HUB_DEFINITIONS.find((h) => h.id === hubId)!;
+const tools = hub.toolIds.map((id) => TOOL_REGISTRY.find((tool) => tool.id === id)!).filter(Boolean);
+const presets =
+  locale === 'en' && hub.category
+    ? PRESET_DEFINITIONS.filter((p) => getToolById(p.parentToolId)?.category === hub.category)
+    : [];
+const homeHref = getLocaleHomePath(locale);
+const hubPath = getLocalizedHubPath(hub.slug, locale);
+const meta = LOCALE_META[locale] || LOCALE_META.en;
+
+// Unique localized title per market to guarantee zero duplicate titles across all 56 locales
+const pageTitle =
+  locale === 'en'
+    ? hub.title
+    : `${hub.name} (${meta.nativeName}) | allmytools.app`;
+const pageH1 = locale === 'en' ? hub.h1 : `${hub.name} — ${meta.nativeName}`;
+const pageDesc = hub.metaDescription;
+
+const jsonLd = buildHubItemListJsonLd({
+  name: pageH1,
+  description: pageDesc,
+  locale: meta.htmlLang,
+  url: hubPath,
+  breadcrumbs: [
+    { name: t.home, url: homeHref },
+    { name: hub.name, url: hubPath },
+  ],
+  items: [
+    ...tools.map((tool) => ({
+      name: t.toolPrefix[tool.id]?.name || tool.name,
+      url: getLocalizedToolPath(tool.slug, locale),
+      description: t.toolPrefix[tool.id]?.tagline || tool.tagline,
+    })),
+    ...presets.map((p) => ({ name: p.label, url: `/${p.slug}` })),
+  ],
+});
+---
+
+<ShellLayout
+  title={pageTitle}
+  description={pageDesc}
+  canonicalPath={hubPath}
+  locale={locale}
+  hreflangAlternates={getHubHreflangAlternates(hub.slug)}
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <nav aria-label={t.breadcrumbLabel} class="mb-3 text-xs text-ink-muted">
+      <a href={homeHref} class="hover:text-ink">allmytools.app</a> / <span class="font-medium text-ink">{hub.name}</span>
+    </nav>
+    <h1 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-[34px] sm:leading-[1.12]">{pageH1}</h1>
+    <p class="mt-2 max-w-3xl text-sm text-ink-2">{pageDesc}</p>
+
+    <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+      {tools.map((tool) => (
+        <a
+          href={getLocalizedToolPath(tool.slug, locale)}
+          class="group rounded-xl border border-line bg-surface p-5 transition-colors duration-100 hover:border-accent"
+        >
+          <div class="flex items-center justify-between">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface-subtle text-ink group-hover:border-accent/40 group-hover:text-accent-text">
+              <ToolIcon name={tool.icon} size={16} />
+            </span>
+            <span class="inline-block text-sm text-ink-muted transition-transform duration-100 group-hover:translate-x-0.5 group-hover:text-accent-text rtl:rotate-180 rtl:group-hover:-translate-x-0.5">→</span>
+          </div>
+          <h2 class="mt-3 text-base font-semibold text-ink">{t.toolPrefix[tool.id]?.name || tool.name}</h2>
+          <p class="mt-1 text-xs leading-relaxed text-ink-2">{t.toolPrefix[tool.id]?.tagline || tool.tagline}</p>
+        </a>
+      ))}
+    </div>
+
+    {presets.length > 0 && (
+      <section class="mt-12">
+        <div class="mb-3.5 border-b border-line pb-2.5">
+          <h2 class="font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
+            {t.useCasePresets} ({presets.length})
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {presets.map((p) => (
+            <a
+              href={`/${p.slug}`}
+              class="group flex flex-col justify-between gap-1 rounded-lg border border-line bg-surface px-3.5 py-2.5 transition-colors duration-100 hover:border-accent"
+            >
+              <span class="flex items-center justify-between gap-2 text-xs font-semibold text-ink group-hover:text-accent-text">
+                <span class="truncate">{p.label}</span>
+                <span class="shrink-0 text-ink-muted transition-transform duration-100 group-hover:translate-x-0.5 group-hover:text-accent-text">→</span>
+              </span>
+              <span class="truncate font-mono text-[10px] text-ink-muted">
+                {p.seo.badge.replace(/^(CONVERT|OUTPUT|ENGINE|MODE|CRYPTO|VAULT|SCHEDULER|PIPELINE|STUDIO):\s*/i, '')}
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</ShellLayout>

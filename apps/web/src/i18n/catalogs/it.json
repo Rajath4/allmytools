@@ -266,6 +266,41 @@
       "name": "Gomma Magica Foto",
       "tagline": "Rimuovi oggetti, testi e macchie in HD locale",
       "h1": "Gomma Magica Foto"
+    },
+    "json-yaml-workbench": {
+      "name": "Formattatore JSON, YAML e TypeScript",
+      "tagline": "Formatta, ripara JSON, JSONPath, YAML/TOML/CSV e Zod/TS",
+      "h1": "Formattatore JSON, YAML e TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "Decodificatore e Verifica JWT",
+      "tagline": "Audit JWT senza fughe e verifica firma Web Crypto",
+      "h1": "Decodificatore e Verifica JWT"
+    },
+    "text-diff": {
+      "name": "Confronto Diff e JSON Semantico",
+      "tagline": "Diff affiancato, JSON semantico ed esportazione .patch",
+      "h1": "Confronto Diff e JSON Semantico"
+    },
+    "password-crypto-vault": {
+      "name": "Password, SHA-256 e Vault AES-256",
+      "tagline": "Password CSPRNG, checksum SHA-256/512 e AES-256-GCM",
+      "h1": "Password, SHA-256 e Vault AES-256"
+    },
+    "regex-workbench": {
+      "name": "Tester Regex e Spiegazione Cron",
+      "tagline": "Gruppi Regex, sostituzione live e prossime 10 esecuzioni Cron",
+      "h1": "Tester Regex e Spiegazione Cron"
+    },
+    "encode-transform-lab": {
+      "name": "Base64, Pipeline e Colore OKLCH",
+      "tagline": "Catena Base64/URL/Hex/Gzip e contrasto WCAG 2.2 OKLCH",
+      "h1": "Base64, Pipeline e Colore OKLCH"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Opuscolo e Numeri Bates",
+      "tagline": "Imposizione vettoriale 2/4/6/9-Up, opuscolo e Bates legale",
+      "h1": "PDF N-Up, Opuscolo e Numeri Bates"
     }
   }
 }

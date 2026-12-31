@@ -266,6 +266,41 @@
       "name": "Penghapus Objek Foto",
       "tagline": "Hapus objek, teks & noda lokal resolusi asli",
       "h1": "Penghapus Objek Foto"
+    },
+    "json-yaml-workbench": {
+      "name": "Format JSON, YAML & TypeScript",
+      "tagline": "Format, perbaiki JSON, JSONPath, YAML/TOML/CSV & Zod/TS",
+      "h1": "Format JSON, YAML & TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "Dekoder & Verifikator JWT Lokal",
+      "tagline": "Periksa klaim JWT & verifikasi HS256/RS256 via Web Crypto",
+      "h1": "Dekoder & Verifikator JWT Lokal"
+    },
+    "text-diff": {
+      "name": "Diff Checker & Semantic JSON Diff",
+      "tagline": "Diff berdampingan, JSON semantik & ekspor .patch",
+      "h1": "Diff Checker & Semantic JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Generator Sandi, SHA-256 & AES-256",
+      "tagline": "Sandi CSPRNG, checksum SHA-256/512 & enkripsi AES-256",
+      "h1": "Generator Sandi, SHA-256 & AES-256"
+    },
+    "regex-workbench": {
+      "name": "Uji Regex & Penjelas Jadwal Cron",
+      "tagline": "Grup tangkapan Regex, ganti langsung & 10 jadwal Cron UTC",
+      "h1": "Uji Regex & Penjelas Jadwal Cron"
+    },
+    "encode-transform-lab": {
+      "name": "Base64, Transformasi & Warna OKLCH",
+      "tagline": "Pipeline Base64/URL/Hex/Gzip & rasio kontras WCAG 2.2",
+      "h1": "Base64, Transformasi & Warna OKLCH"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Buklet & Nomor Bates",
+      "tagline": "Tata letak vektor 2/4/6/9-Up, buklet & nomor Bates legal",
+      "h1": "PDF N-Up, Buklet & Nomor Bates"
     }
   }
 }

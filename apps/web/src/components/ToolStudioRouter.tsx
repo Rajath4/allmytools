@@ -50,6 +50,13 @@ const LOADERS: Record<string, () => Promise<{ default: ComponentType<{ initialCo
   'scan-to-pdf': () => import('@allmytools/scan-to-pdf'),
   'pdf-forms': () => import('@allmytools/pdf-forms'),
   'ocr-pdf': () => import('@allmytools/ocr-pdf'),
+  'pdf-impose-nup': () => import('@allmytools/pdf-impose-nup'),
+  'json-yaml-workbench': () => import('@allmytools/json-yaml-workbench'),
+  'jwt-auth-inspector': () => import('@allmytools/jwt-auth-inspector'),
+  'text-diff': () => import('@allmytools/text-diff'),
+  'password-crypto-vault': () => import('@allmytools/password-crypto-vault'),
+  'regex-workbench': () => import('@allmytools/regex-workbench'),
+  'encode-transform-lab': () => import('@allmytools/encode-transform-lab'),
 };
 
 function labelsFromCaptions(captions: DropzoneCaptions, overrides?: DropzoneOverrides): DropzoneLabels {

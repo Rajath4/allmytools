@@ -266,6 +266,41 @@
       "name": "Pemadam Ajaib Foto",
       "tagline": "Buang objek, teks & cela dalam resolusi asal",
       "h1": "Pemadam Ajaib Foto"
+    },
+    "json-yaml-workbench": {
+      "name": "Pemformat JSON, YAML & TypeScript",
+      "tagline": "Format, baiki JSON, JSONPath, YAML/TOML & jana Zod/TS",
+      "h1": "Pemformat JSON, YAML & TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "Penyahkod & Pengesah JWT Lokal",
+      "tagline": "Audit JWT sifar bocor & sahkan tandatangan Web Crypto",
+      "h1": "Penyahkod & Pengesah JWT Lokal"
+    },
+    "text-diff": {
+      "name": "Banding Teks & JSON Semantik",
+      "tagline": "Diff bersebelahan, JSON semantik & eksport fail .patch",
+      "h1": "Banding Teks & JSON Semantik"
+    },
+    "password-crypto-vault": {
+      "name": "Penjana Kata Laluan, SHA-256 & AES",
+      "tagline": "Kata laluan CSPRNG, semakan SHA-256/512 & peti AES-256",
+      "h1": "Penjana Kata Laluan, SHA-256 & AES"
+    },
+    "regex-workbench": {
+      "name": "Penguji Regex & Jadual Cron",
+      "tagline": "Kumpulan Regex, ganti langsung & 10 jadual Cron UTC",
+      "h1": "Penguji Regex & Jadual Cron"
+    },
+    "encode-transform-lab": {
+      "name": "Rantaian Base64 & Warna OKLCH",
+      "tagline": "Rantaian Base64/URL/Hex/Gzip & nisbah kontras WCAG 2.2",
+      "h1": "Rantaian Base64 & Warna OKLCH"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Buku Kecil & Nombor Bates",
+      "tagline": "Susun atur vektor 2/4/6/9-Up, buku kecil & nombor Bates",
+      "h1": "PDF N-Up, Buku Kecil & Nombor Bates"
     }
   }
 }

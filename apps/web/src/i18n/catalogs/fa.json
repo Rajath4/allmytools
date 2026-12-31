@@ -266,6 +266,41 @@
       "name": "پاک‌کن جادویی عکس",
       "tagline": "حذف اشیا، متن و لکه‌ها با کیفیت اصلی",
       "h1": "پاک‌کن جادویی عکس"
+    },
+    "json-yaml-workbench": {
+      "name": "فرمت‌دهنده JSON، YAML و TypeScript",
+      "tagline": "فرمت، ترمیم JSON، JSONPath، YAML/TOML و تولید Zod/TS",
+      "h1": "فرمت‌دهنده JSON، YAML و TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "رمزگشا و تایید امضای JWT محلی",
+      "tagline": "بررسی ایمن JWT و تایید امضا با Web Crypto بدون آپلود",
+      "h1": "رمزگشا و تایید امضای JWT محلی"
+    },
+    "text-diff": {
+      "name": "مقایسه متن و JSON معنایی Diff",
+      "tagline": "مقایسه کنار هم، مقایسه معنایی JSON و خروجی .patch",
+      "h1": "مقایسه متن و JSON معنایی Diff"
+    },
+    "password-crypto-vault": {
+      "name": "ساخت رمز، SHA-256 و رمزنگاری AES",
+      "tagline": "رمز تصادفی CSPRNG، چک‌سام SHA-256/512 و گاوصندوق AES-256",
+      "h1": "ساخت رمز، SHA-256 و رمزنگاری AES"
+    },
+    "regex-workbench": {
+      "name": "تست Regex و توضیح زمان‌بندی Cron",
+      "tagline": "گروه‌های Regex، جایگزینی زنده و ۱۰ اجرای بعدی Cron",
+      "h1": "تست Regex و توضیح زمان‌بندی Cron"
+    },
+    "encode-transform-lab": {
+      "name": "زنجیره Base64 و رنگ OKLCH WCAG",
+      "tagline": "زنجیره Base64/URL/Hex/Gzip و نسبت کنتراست WCAG 2.2",
+      "h1": "زنجیره Base64 و رنگ OKLCH WCAG"
+    },
+    "pdf-impose-nup": {
+      "name": "چیدمان PDF N-Up، دفترچه و Bates",
+      "tagline": "صفحه‌بندی برداری 2/4/6/9-Up، دفترچه دوطرفه و Bates",
+      "h1": "چیدمان PDF N-Up، دفترچه و Bates"
     }
   }
 }

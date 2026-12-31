@@ -266,6 +266,41 @@
       "name": "Goma Màgica de Fotos",
       "tagline": "Esborra objectes, text i taques en HD local",
       "h1": "Goma Màgica de Fotos"
+    },
+    "json-yaml-workbench": {
+      "name": "Formatador JSON, YAML i TypeScript",
+      "tagline": "Formata, repara JSON, JSONPath, YAML/TOML i Zod/TS",
+      "h1": "Formatador JSON, YAML i TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "Decodificador i Verificador JWT",
+      "tagline": "Auditoria JWT sense fugues i verificació Web Crypto",
+      "h1": "Decodificador i Verificador JWT"
+    },
+    "text-diff": {
+      "name": "Comparador Diff i JSON Semàntic",
+      "tagline": "Diff costat a costat, JSON semàntic i exportació .patch",
+      "h1": "Comparador Diff i JSON Semàntic"
+    },
+    "password-crypto-vault": {
+      "name": "Contrasenyes, SHA-256 i AES-256",
+      "tagline": "Contrasenyes CSPRNG, suma SHA-256/512 i xifratge AES-256",
+      "h1": "Contrasenyes, SHA-256 i AES-256"
+    },
+    "regex-workbench": {
+      "name": "Provador Regex i Explicador Cron",
+      "tagline": "Grups de captura Regex, substitució i 10 execucions Cron",
+      "h1": "Provador Regex i Explicador Cron"
+    },
+    "encode-transform-lab": {
+      "name": "Cadena Base64 i Color OKLCH WCAG",
+      "tagline": "Cadena Base64/URL/Hex/Gzip i contrast WCAG 2.2 OKLCH",
+      "h1": "Cadena Base64 i Color OKLCH WCAG"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Fulletó i Numeració Bates",
+      "tagline": "Imposició vectorial 2/4/6/9-Up, fulletó i Bates legal",
+      "h1": "PDF N-Up, Fulletó i Numeració Bates"
     }
   }
 }

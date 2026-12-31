@@ -266,6 +266,41 @@
       "name": "Kouzelná Guma Fotek",
       "tagline": "Odstraňte objekty, text a vady lokálně v HD",
       "h1": "Kouzelná Guma Fotek"
+    },
+    "json-yaml-workbench": {
+      "name": "Formátovač JSON, YAML a TypeScript",
+      "tagline": "Formátování, oprava JSON, JSONPath, YAML/TOML a Zod/TS",
+      "h1": "Formátovač JSON, YAML a TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "Dekodér a Ověření JWT Lokálně",
+      "tagline": "Bezpečný audit JWT a ověření podpisu přes Web Crypto",
+      "h1": "Dekodér a Ověření JWT Lokálně"
+    },
+    "text-diff": {
+      "name": "Porovnání Textu a JSON Diff",
+      "tagline": "Porovnání vedle sebe, sémantický JSON Diff a .patch",
+      "h1": "Porovnání Textu a JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Hesla, SHA-256 a Trezor AES-256",
+      "tagline": "CSPRNG hesla, kontrola SHA-256/512 a šifrování AES-256",
+      "h1": "Hesla, SHA-256 a Trezor AES-256"
+    },
+    "regex-workbench": {
+      "name": "Tester Regex a Plánovač Cron",
+      "tagline": "Skupiny Regex, živé nahrazování a 10 časů Cron UTC",
+      "h1": "Tester Regex a Plánovač Cron"
+    },
+    "encode-transform-lab": {
+      "name": "Řetězec Base64 a Barvy OKLCH",
+      "tagline": "Řetězení Base64/URL/Hex/Gzip a kontrast WCAG 2.2 OKLCH",
+      "h1": "Řetězec Base64 a Barvy OKLCH"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Brožura a Bates Číslování",
+      "tagline": "Vektorový N-Up 2/4/6/9, brožura a právní Bates razítka",
+      "h1": "PDF N-Up, Brožura a Bates Číslování"
     }
   }
 }

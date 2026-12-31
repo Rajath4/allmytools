@@ -266,6 +266,41 @@
       "name": "ਮੈਜਿਕ ਇਰੇਜ਼ਰ ਫੋਟੋ",
       "tagline": "ਫੋਟੋ ਵਿੱਚੋਂ ਚੀਜ਼ਾਂ, ਲਿਖਤ ਤੇ ਦਾਗ HD ਵਿੱਚ ਮਿਟਾਓ",
       "h1": "ਮੈਜਿਕ ਇਰੇਜ਼ਰ ਫੋਟੋ"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON ਫਾਰਮੈਟਰ, YAML ਤੇ TypeScript",
+      "tagline": "JSON ਫਾਰਮੈਟ, ਮੁਰੰਮਤ, JSONPath, YAML/TOML ਤੇ Zod/TS",
+      "h1": "JSON ਫਾਰਮੈਟਰ, YAML ਤੇ TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT ਡੀਕੋਡਰ ਤੇ ਦਸਤਖ਼ਤ ਜਾਂਚ",
+      "tagline": "ਜ਼ੀਰੋ-ਲੀਕ JWT ਜਾਂਚ ਤੇ Web Crypto ਦਸਤਖ਼ਤ ਤਸਦੀਕ",
+      "h1": "JWT ਡੀਕੋਡਰ ਤੇ ਦਸਤਖ਼ਤ ਜਾਂਚ"
+    },
+    "text-diff": {
+      "name": "ਟੈਕਸਟ ਤੇ ਸਿਮੈਂਟਿਕ JSON Diff",
+      "tagline": "ਨਾਲ-ਨਾਲ ਤੁਲਨਾ, ਸਿਮੈਂਟਿਕ JSON Diff ਤੇ .patch ਡਾਊਨਲੋਡ",
+      "h1": "ਟੈਕਸਟ ਤੇ ਸਿਮੈਂਟਿਕ JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "ਪਾਸਵਰਡ, SHA-256 ਤੇ AES-256",
+      "tagline": "CSPRNG ਪਾਸਵਰਡ, ਫਾਈਲ SHA-256/512 ਤੇ AES-256 ਇਨਕ੍ਰਿਪਸ਼ਨ",
+      "h1": "ਪਾਸਵਰਡ, SHA-256 ਤੇ AES-256"
+    },
+    "regex-workbench": {
+      "name": "Regex ਟੈਸਟਰ ਤੇ Cron ਸਮਾਂ-ਸਾਰਣੀ",
+      "tagline": "ਲਾਈਵ Regex ਗਰੁੱਪ ਤੇ ਅਗਲੇ 10 Cron UTC ਸਮੇਂ",
+      "h1": "Regex ਟੈਸਟਰ ਤੇ Cron ਸਮਾਂ-ਸਾਰਣੀ"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 ਲੜੀ ਤੇ OKLCH ਰੰਗ",
+      "tagline": "ਚੇਨ Base64/URL/Hex/Gzip ਤੇ WCAG 2.2 ਕੰਟ੍ਰਾਸਟ ਜਾਂਚ",
+      "h1": "Base64 ਲੜੀ ਤੇ OKLCH ਰੰਗ"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, ਬੁੱਕਲੈਟ ਤੇ ਬੇਟਸ ਨੰਬਰ",
+      "tagline": "ਵੈਕਟਰ 2/4/6/9-Up ਸ਼ੀਟ, ਡੁਪਲੈਕਸ ਬੁੱਕਲੈਟ ਤੇ ਕਾਨੂੰਨੀ Bates",
+      "h1": "PDF N-Up, ਬੁੱਕਲੈਟ ਤੇ ਬੇਟਸ ਨੰਬਰ"
     }
   }
 }

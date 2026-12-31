@@ -266,6 +266,41 @@
       "name": "ยางลบวิเศษลบวัตถุภาพ",
       "tagline": "ลบวัตถุ ข้อความ และจุดรบกวนความละเอียดเต็ม",
       "h1": "ยางลบวิเศษลบวัตถุภาพ"
+    },
+    "json-yaml-workbench": {
+      "name": "จัดรูป JSON, YAML และ TypeScript",
+      "tagline": "จัดรูป ซ่อม JSON, JSONPath, YAML/TOML และสร้าง Zod/TS",
+      "h1": "จัดรูป JSON, YAML และ TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "ถอดรหัสและตรวจลายเซ็น JWT",
+      "tagline": "ตรวจ JWT ปลอดภัยในเครื่องด้วย Web Crypto ไม่รั่วไหล",
+      "h1": "ถอดรหัสและตรวจลายเซ็น JWT"
+    },
+    "text-diff": {
+      "name": "เปรียบเทียบข้อความและ JSON Diff",
+      "tagline": "เทียบข้างกัน เทียบ JSON ไม่สนลำดับคีย์ และส่งออก .patch",
+      "h1": "เปรียบเทียบข้อความและ JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "สร้างรหัสผ่าน SHA-256 และ AES-256",
+      "tagline": "รหัสผ่าน CSPRNG เช็กซัม SHA-256/512 และเข้ารหัส AES-256",
+      "h1": "สร้างรหัสผ่าน SHA-256 และ AES-256"
+    },
+    "regex-workbench": {
+      "name": "ทดสอบ Regex และอธิบาย Cron",
+      "tagline": "กลุ่มจับ Regex แทนที่สด และดูเวลา Cron ล่วงหน้า 10 ครั้ง",
+      "h1": "ทดสอบ Regex และอธิบาย Cron"
+    },
+    "encode-transform-lab": {
+      "name": "แปลง Base64 ต่อเนื่องและสี OKLCH",
+      "tagline": "ต่อคิวแปลง Base64/URL/Hex/Gzip และเช็กคอนทราสต์ WCAG 2.2",
+      "h1": "แปลง Base64 ต่อเนื่องและสี OKLCH"
+    },
+    "pdf-impose-nup": {
+      "name": "จัดหน้า PDF N-Up หนังสือและ Bates",
+      "tagline": "จัดหน้าเวกเตอร์ 2/4/6/9-Up พับเล่ม และเลข Bates กฎหมาย",
+      "h1": "จัดหน้า PDF N-Up หนังสือและ Bates"
     }
   }
 }

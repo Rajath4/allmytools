@@ -266,6 +266,41 @@
       "name": "ჯადოსნური საშლელი ფოტო",
       "tagline": "წაშალეთ ობიექტები, ტექსტი და ლაქები HD-ში",
       "h1": "ჯადოსნური საშლელი ფოტო"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON ფორმატერი, YAML და TS",
+      "tagline": "JSON ფორმატირება, შეკეთება, JSONPath, YAML და Zod/TS",
+      "h1": "JSON ფორმატერი, YAML და TS"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT დეკოდერი და ხელმოწერის შემოწმება",
+      "tagline": "უსაფრთხო ლოკალური JWT აუდიტი და Web Crypto შემოწმება",
+      "h1": "JWT დეკოდერი და ხელმოწერის შემოწმება"
+    },
+    "text-diff": {
+      "name": "ტექსტის და JSON Diff შედარება",
+      "tagline": "გვერდიგვერდ შედარება, სემანტიკური JSON Diff და .patch",
+      "h1": "ტექსტის და JSON Diff შედარება"
+    },
+    "password-crypto-vault": {
+      "name": "პაროლები, SHA-256 და AES-256",
+      "tagline": "CSPRNG პაროლები, ფაილის SHA-256/512 და AES-256 დაშიფვრა",
+      "h1": "პაროლები, SHA-256 და AES-256"
+    },
+    "regex-workbench": {
+      "name": "Regex ტესტერი და Cron განრიგი",
+      "tagline": "Regex ჯგუფები, ჩანაცვლება და მომდევნო 10 Cron დრო",
+      "h1": "Regex ტესტერი და Cron განრიგი"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 ჯაჭვი და OKLCH ფერები",
+      "tagline": "ჯაჭვური Base64/URL/Hex/Gzip და WCAG 2.2 კონტრასტი",
+      "h1": "Base64 ჯაჭვი და OKLCH ფერები"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, ბუკლეტი და Bates ნომერი",
+      "tagline": "ვექტორული 2/4/6/9-Up გვერდები, ბუკლეტი და Bates",
+      "h1": "PDF N-Up, ბუკლეტი და Bates ნომერი"
     }
   }
 }

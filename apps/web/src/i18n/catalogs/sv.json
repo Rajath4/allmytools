@@ -266,6 +266,41 @@
       "name": "Magiskt Suddgummi Foto",
       "tagline": "Ta bort objekt, text & fläckar i full HD lokalt",
       "h1": "Magiskt Suddgummi Foto"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON-formaterare, YAML & TypeScript",
+      "tagline": "Formatera, laga JSON, JSONPath, YAML/TOML & Zod/TS",
+      "h1": "JSON-formaterare, YAML & TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT-avkodare & Signaturkontroll",
+      "tagline": "Zero-leak JWT-granskning & Web Crypto signaturverifiering",
+      "h1": "JWT-avkodare & Signaturkontroll"
+    },
+    "text-diff": {
+      "name": "Text-Diff & Semantisk JSON-Diff",
+      "tagline": "Sida vid sida-diff, semantisk JSON-diff & .patch-export",
+      "h1": "Text-Diff & Semantisk JSON-Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Lösenord, SHA-256 & AES-256 Valv",
+      "tagline": "CSPRNG-lösenord, SHA-256/512-kontrollsumma & AES-256",
+      "h1": "Lösenord, SHA-256 & AES-256 Valv"
+    },
+    "regex-workbench": {
+      "name": "Regex-testare & Cron-förklaring",
+      "tagline": "Regex-grupper, live-ersättning & 10 nästa Cron-körningar",
+      "h1": "Regex-testare & Cron-förklaring"
+    },
+    "encode-transform-lab": {
+      "name": "Base64-kedja & OKLCH Kontrast",
+      "tagline": "Kedjad Base64/URL/Hex/Gzip & WCAG 2.2 kontrasttest",
+      "h1": "Base64-kedja & OKLCH Kontrast"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Häfte & Bates-numrering",
+      "tagline": "Vektor 2/4/6/9-Up ark, dubbelsidigt häfte & Bates",
+      "h1": "PDF N-Up, Häfte & Bates-numrering"
     }
   }
 }

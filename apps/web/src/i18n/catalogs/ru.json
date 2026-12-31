@@ -266,6 +266,41 @@
       "name": "Волшебный ластик фото",
       "tagline": "Удаление объектов, текста и дефектов в HD",
       "h1": "Волшебный ластик фото"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON Форматтер, YAML и TypeScript",
+      "tagline": "Форматирование, ремонт JSON, JSONPath, YAML/TOML и Zod/TS",
+      "h1": "JSON Форматтер, YAML и TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT Декодер и Проверка Подписи",
+      "tagline": "Локальный аудит JWT и проверка HS256/RS256 в Web Crypto",
+      "h1": "JWT Декодер и Проверка Подписи"
+    },
+    "text-diff": {
+      "name": "Сравнение Текста и JSON Diff",
+      "tagline": "Построчное сравнение, семантический JSON Diff и .patch",
+      "h1": "Сравнение Текста и JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Пароли, SHA-256 и Шифрование AES",
+      "tagline": "CSPRNG пароли, хеш файлов SHA-256/512 и шифрование AES-256",
+      "h1": "Пароли, SHA-256 и Шифрование AES"
+    },
+    "regex-workbench": {
+      "name": "Тестер Regex и Парсер Cron",
+      "tagline": "Группы захвата Regex, замена и 10 запусков Cron UTC",
+      "h1": "Тестер Regex и Парсер Cron"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 Конвейер и OKLCH Цвета",
+      "tagline": "Цепочка Base64/URL/Hex/Gzip и контрастность WCAG 2.2",
+      "h1": "Base64 Конвейер и OKLCH Цвета"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Буклет и Нумерация Bates",
+      "tagline": "Векторный N-Up 2/4/6/9, буклет для печати и Bates",
+      "h1": "PDF N-Up, Буклет и Нумерация Bates"
     }
   }
 }

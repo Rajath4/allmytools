@@ -266,6 +266,41 @@
       "name": "Maagiline Kustutaja Foto",
       "tagline": "Eemalda objektid, tekst ja plekid täis-HD-s",
       "h1": "Maagiline Kustutaja Foto"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON Vormindaja, YAML ja TypeScript",
+      "tagline": "JSON vormindus, parandus, JSONPath, YAML/TOML ja Zod/TS",
+      "h1": "JSON Vormindaja, YAML ja TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT Dekooder ja Allkirja Kontroll",
+      "tagline": "Lekkekindel JWT audit ja Web Crypto allkirjakontroll",
+      "h1": "JWT Dekooder ja Allkirja Kontroll"
+    },
+    "text-diff": {
+      "name": "Teksti ja Semantiline JSON Diff",
+      "tagline": "Kõrvuti võrdlus, semantiline JSON Diff ja .patch eksport",
+      "h1": "Teksti ja Semantiline JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Paroolid, SHA-256 ja AES-256 Seif",
+      "tagline": "CSPRNG paroolid, faili SHA-256/512 ja AES-256 krüpteering",
+      "h1": "Paroolid, SHA-256 ja AES-256 Seif"
+    },
+    "regex-workbench": {
+      "name": "Regex Testija ja Cron Selgitaja",
+      "tagline": "Regex rühmad, reaalajas asendus ja 10 järgmist Cron aega",
+      "h1": "Regex Testija ja Cron Selgitaja"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 Ahel ja OKLCH Värvid",
+      "tagline": "Aheldatav Base64/URL/Hex/Gzip ja WCAG 2.2 kontrast",
+      "h1": "Base64 Ahel ja OKLCH Värvid"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Brošüür ja Bates Numbrid",
+      "tagline": "Vektor 2/4/6/9-Up lehed, kahepoolne brošüür ja Bates",
+      "h1": "PDF N-Up, Brošüür ja Bates Numbrid"
     }
   }
 }

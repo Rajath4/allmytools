@@ -266,6 +266,41 @@
       "name": "மேஜிக் அழிப்பான் படம்",
       "tagline": "படத்தில் உள்ள பொருள், உரை, கறைகளை HD-ல் அழிக்கவும்",
       "h1": "மேஜிக் அழிப்பான் படம்"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON வடிவமைப்பி, YAML & TS",
+      "tagline": "JSON வடிவமைப்பு, திருத்தம், JSONPath, YAML/TOML & Zod/TS",
+      "h1": "JSON வடிவமைப்பி, YAML & TS"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT டிகோடர் & கையொப்ப சரிபார்ப்பு",
+      "tagline": "கசிவு இல்லாத JWT தணிக்கை & Web Crypto சரிபார்ப்பு",
+      "h1": "JWT டிகோடர் & கையொப்ப சரிபார்ப்பு"
+    },
+    "text-diff": {
+      "name": "உரை & JSON Diff ஒப்பீடு",
+      "tagline": "பக்கவாட்டு ஒப்பீடு, JSON Diff & .patch பதிவிறக்கம்",
+      "h1": "உரை & JSON Diff ஒப்பீடு"
+    },
+    "password-crypto-vault": {
+      "name": "கடவுச்சொல், SHA-256 & AES-256",
+      "tagline": "CSPRNG கடவுச்சொல், கோப்பு SHA-256/512 & AES-256 பாதுகாப்பு",
+      "h1": "கடவுச்சொல், SHA-256 & AES-256"
+    },
+    "regex-workbench": {
+      "name": "Regex சோதனை & Cron அட்டவணை",
+      "tagline": "நேரடி Regex குழுக்கள் & அடுத்த 10 Cron UTC நேரங்கள்",
+      "h1": "Regex சோதனை & Cron அட்டவணை"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 மாற்றம் & OKLCH நிறம்",
+      "tagline": "தொடர் Base64/URL/Hex/Gzip & WCAG 2.2 மாறுபாடு சோதனை",
+      "h1": "Base64 மாற்றம் & OKLCH நிறம்"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, கையேடு & Bates எண்",
+      "tagline": "வெக்டர் 2/4/6/9-Up தாள், மடிப்பு கையேடு & சட்ட Bates",
+      "h1": "PDF N-Up, கையேடு & Bates எண்"
     }
   }
 }

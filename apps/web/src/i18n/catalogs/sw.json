@@ -266,6 +266,41 @@
       "name": "Kifutio cha Picha HD",
       "tagline": "Ondoa vitu, maandishi na madoa kwa ubora kamili",
       "h1": "Kifutio cha Picha HD"
+    },
+    "json-yaml-workbench": {
+      "name": "Kipangaji JSON, YAML na TypeScript",
+      "tagline": "Panga, rekebisha JSON, JSONPath, YAML/TOML na Zod/TS",
+      "h1": "Kipangaji JSON, YAML na TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "Kifumbua JWT na Uhakiki Saini",
+      "tagline": "Kagua JWT bila kuvuja na hakiki saini kupitia Web Crypto",
+      "h1": "Kifumbua JWT na Uhakiki Saini"
+    },
+    "text-diff": {
+      "name": "Linganisha Maandishi na JSON Diff",
+      "tagline": "Linganisha pamoja, JSON ya kimaana na pakua .patch",
+      "h1": "Linganisha Maandishi na JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Nenosiri, SHA-256 na Kifaa AES-256",
+      "tagline": "Nenosiri za CSPRNG, uhakiki SHA-256/512 na AES-256-GCM",
+      "h1": "Nenosiri, SHA-256 na Kifaa AES-256"
+    },
+    "regex-workbench": {
+      "name": "Kijaribu Regex na Ratiba ya Cron",
+      "tagline": "Makundi ya Regex, badilisha moja kwa moja na Cron 10 UTC",
+      "h1": "Kijaribu Regex na Ratiba ya Cron"
+    },
+    "encode-transform-lab": {
+      "name": "Msururu Base64 na Rangi OKLCH",
+      "tagline": "Msururu Base64/URL/Hex/Gzip na uwiano wa WCAG 2.2",
+      "h1": "Msururu Base64 na Rangi OKLCH"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Kijitabu na Namba Bates",
+      "tagline": "Kurasa 2/4/6/9-Up za vekta, kijitabu na namba za Bates",
+      "h1": "PDF N-Up, Kijitabu na Namba Bates"
     }
   }
 }

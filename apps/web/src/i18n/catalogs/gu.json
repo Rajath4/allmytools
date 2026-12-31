@@ -266,6 +266,41 @@
       "name": "મેજિક ઇરેઝર ફોટો",
       "tagline": "ફોટામાંથી વસ્તુઓ, લખાણ અને ડાઘ HDમાં દૂર કરો",
       "h1": "મેજિક ઇરેઝર ફોટો"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON ફોર્મેટર, YAML અને TypeScript",
+      "tagline": "JSON ફોર્મેટ, રિપેર, JSONPath, YAML/TOML અને Zod/TS",
+      "h1": "JSON ફોર્મેટર, YAML અને TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT ડીકોડર અને સહી ચકાસણી",
+      "tagline": "ઝીરો-લીક JWT ઓડિટ અને Web Crypto સહી ચકાસણી",
+      "h1": "JWT ડીકોડર અને સહી ચકાસણી"
+    },
+    "text-diff": {
+      "name": "ટેક્સ્ટ અને સિમેન્ટિક JSON Diff",
+      "tagline": "સાઇડ-બાય-સાઇડ સરખામણી, JSON Diff અને .patch ડાઉનલોડ",
+      "h1": "ટેક્સ્ટ અને સિમેન્ટિક JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "પાસવર્ડ, SHA-256 અને AES-256",
+      "tagline": "CSPRNG પાસવર્ડ, ફાઇલ SHA-256/512 અને AES-256 એન્ક્રિપ્શન",
+      "h1": "પાસવર્ડ, SHA-256 અને AES-256"
+    },
+    "regex-workbench": {
+      "name": "Regex ટેસ્ટર અને Cron શેડ્યૂલ",
+      "tagline": "લાઇવ Regex ગ્રુપ અને આગામી 10 Cron UTC સમય",
+      "h1": "Regex ટેસ્ટર અને Cron શેડ્યૂલ"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 પાઇપલાઇન અને OKLCH રંગ",
+      "tagline": "ચેઇન Base64/URL/Hex/Gzip અને WCAG 2.2 કોન્ટ્રાસ્ટ",
+      "h1": "Base64 પાઇપલાઇન અને OKLCH રંગ"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, બુકલેટ અને બેટ્સ નંબર",
+      "tagline": "વેક્ટર 2/4/6/9-Up શીટ, ડુપ્લેક્સ બુકલેટ અને કાનૂની Bates",
+      "h1": "PDF N-Up, બુકલેટ અને બેટ્સ નંબર"
     }
   }
 }

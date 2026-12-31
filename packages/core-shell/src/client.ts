@@ -789,6 +789,170 @@ export const TOOL_LITE_LIST: ToolLiteMeta[] = [
       "upscale-image",
       "crop-image"
     ]
+  },
+  {
+    "id": "json-yaml-workbench",
+    "slug": "json-formatter",
+    "name": "JSON, YAML & TypeScript Workbench",
+    "shortName": "JSON Formatter",
+    "tagline": "Format, auto-repair, JSONPath query, YAML/TOML/CSV/XML & Zod/TS gen",
+    "category": "dev",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".json",
+      ".yaml",
+      ".yml",
+      ".txt"
+    ],
+    "icon": "code",
+    "maxFileSizeMB": 50,
+    "mobileMaxFileSizeMB": 20,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "diff-checker",
+      "jwt-decoder",
+      "cyber-transform"
+    ]
+  },
+  {
+    "id": "jwt-auth-inspector",
+    "slug": "jwt-decoder",
+    "name": "JWT Decoder & Web Crypto Verifier",
+    "shortName": "JWT Decoder",
+    "tagline": "Zero-leak JWT inspector, security audit & HS256/RS256/ES256 verify",
+    "category": "dev",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".jwt",
+      ".txt"
+    ],
+    "icon": "shield",
+    "maxFileSizeMB": 5,
+    "mobileMaxFileSizeMB": 5,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "json-formatter",
+      "cyber-transform",
+      "password-generator"
+    ]
+  },
+  {
+    "id": "text-diff",
+    "slug": "diff-checker",
+    "name": "Diff Checker & Semantic JSON Diff",
+    "shortName": "Diff Checker",
+    "tagline": "Side-by-side text/code diff, semantic JSON compare & .patch export",
+    "category": "dev",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".txt",
+      ".json",
+      ".md",
+      ".ts",
+      ".js",
+      ".yaml",
+      ".yml",
+      ".env"
+    ],
+    "icon": "diff",
+    "maxFileSizeMB": 25,
+    "mobileMaxFileSizeMB": 10,
+    "maxBatchCount": 2,
+    "chainTargets": [
+      "json-formatter",
+      "compare-pdf"
+    ]
+  },
+  {
+    "id": "password-crypto-vault",
+    "slug": "password-generator",
+    "name": "Password, SHA-256 & AES-256 File Vault",
+    "shortName": "Crypto & Password",
+    "tagline": "CSPRNG passwords, file SHA-256/512 checksums, AES-256-GCM & UUID/ULID",
+    "category": "dev",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".txt",
+      ".amtenc",
+      ".zip",
+      ".pdf",
+      ".png",
+      ".jpg"
+    ],
+    "icon": "lock",
+    "maxFileSizeMB": 250,
+    "mobileMaxFileSizeMB": 100,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "protect-pdf",
+      "jwt-decoder",
+      "cyber-transform"
+    ]
+  },
+  {
+    "id": "regex-workbench",
+    "slug": "regex-tester",
+    "name": "Regex Tester & Cron Schedule Explainer",
+    "shortName": "Regex & Cron",
+    "tagline": "Live regex capture groups, replace preview, ReDoS guard & Cron runs",
+    "category": "dev",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".txt",
+      ".log"
+    ],
+    "icon": "sliders",
+    "maxFileSizeMB": 10,
+    "mobileMaxFileSizeMB": 5,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "diff-checker",
+      "json-formatter",
+      "cyber-transform"
+    ]
+  },
+  {
+    "id": "encode-transform-lab",
+    "slug": "cyber-transform",
+    "name": "Base64, Cyber Transform & OKLCH Color Lab",
+    "shortName": "Encode & Color",
+    "tagline": "Chainable Base64/URL/Hex/Gzip/Case pipeline + OKLCH & WCAG 2.2 checker",
+    "category": "dev",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".txt"
+    ],
+    "icon": "sliders",
+    "maxFileSizeMB": 10,
+    "mobileMaxFileSizeMB": 5,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "jwt-decoder",
+      "json-formatter",
+      "password-generator"
+    ]
+  },
+  {
+    "id": "pdf-impose-nup",
+    "slug": "nup-pdf",
+    "name": "PDF N-Up, Booklet & Bates Numbering",
+    "shortName": "N-Up & Bates PDF",
+    "tagline": "Vector 2/4/6/9-Up sheets, duplex saddle-stitch booklets & legal Bates",
+    "category": "pdf",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".pdf"
+    ],
+    "icon": "organize",
+    "maxFileSizeMB": 150,
+    "mobileMaxFileSizeMB": 50,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "compress-pdf",
+      "protect-pdf",
+      "watermark-pdf",
+      "merge-pdf"
+    ]
   }
 ];
 
@@ -1304,6 +1468,83 @@ export const PRESET_LITE_LIST: PresetLiteMeta[] = [
     "label": "Remove Text & Stamps from Photo",
     "shortLabel": "Erase Text/Stamps",
     "badge": "MODE: PRECISION DETAIL ERASER (28PX)"
+  },
+  {
+    "slug": "json-to-yaml",
+    "parentToolId": "json-yaml-workbench",
+    "label": "JSON to YAML Converter",
+    "shortLabel": "JSON to YAML",
+    "badge": "CONVERT: JSON → YAML"
+  },
+  {
+    "slug": "json-to-typescript",
+    "parentToolId": "json-yaml-workbench",
+    "label": "JSON to TypeScript & Zod",
+    "shortLabel": "JSON to TS/Zod",
+    "badge": "OUTPUT: TYPESCRIPT + ZOD SCHEMA"
+  },
+  {
+    "slug": "jwt-verifier",
+    "parentToolId": "jwt-auth-inspector",
+    "label": "JWT Signature Verifier",
+    "shortLabel": "JWT Verify",
+    "badge": "ENGINE: SUBTLECRYPTO SIGNATURE VERIFY"
+  },
+  {
+    "slug": "json-diff",
+    "parentToolId": "text-diff",
+    "label": "Semantic JSON Diff Checker",
+    "shortLabel": "JSON Diff",
+    "badge": "MODE: SEMANTIC JSON (KEY-ORDER FREE)"
+  },
+  {
+    "slug": "sha256-file-checksum",
+    "parentToolId": "password-crypto-vault",
+    "label": "SHA-256 / SHA-512 File Checksum",
+    "shortLabel": "SHA-256 Checksum",
+    "badge": "CRYPTO: SUBTLECRYPTO SHA-256 / 512"
+  },
+  {
+    "slug": "encrypt-file-aes256",
+    "parentToolId": "password-crypto-vault",
+    "label": "AES-256-GCM File Encryptor",
+    "shortLabel": "Encrypt File AES",
+    "badge": "VAULT: PBKDF2-600K + AES-256-GCM"
+  },
+  {
+    "slug": "cron-expression-generator",
+    "parentToolId": "regex-workbench",
+    "label": "Cron Expression Explainer",
+    "shortLabel": "Cron Explainer",
+    "badge": "SCHEDULER: 5-FIELD CRON + NEXT 10 UTC"
+  },
+  {
+    "slug": "base64-encode-decode",
+    "parentToolId": "encode-transform-lab",
+    "label": "Base64 Encode & Decode",
+    "shortLabel": "Base64 Lab",
+    "badge": "PIPELINE: UTF-8 BASE64 / BASE64URL"
+  },
+  {
+    "slug": "color-converter",
+    "parentToolId": "encode-transform-lab",
+    "label": "OKLCH & WCAG Contrast Checker",
+    "shortLabel": "OKLCH & WCAG",
+    "badge": "STUDIO: TAILWIND V4 OKLCH + WCAG 2.2"
+  },
+  {
+    "slug": "bates-numbering-pdf",
+    "parentToolId": "pdf-impose-nup",
+    "label": "Bates Numbering PDF",
+    "shortLabel": "Bates Number PDF",
+    "badge": "MODE: LEGAL BATES STAMPING"
+  },
+  {
+    "slug": "booklet-pdf",
+    "parentToolId": "pdf-impose-nup",
+    "label": "PDF Booklet Maker (Saddle-Stitch)",
+    "shortLabel": "Booklet PDF",
+    "badge": "MODE: DUPLEX SADDLE-STITCH BOOKLET"
   }
 ];
 
@@ -1329,6 +1570,13 @@ export const ACTIVE_HUB_LITE_LIST: ActiveHubLiteMeta[] = [
     "path": "/image-tools",
     "name": "Image Tools",
     "category": "image"
+  },
+  {
+    "id": "dev-tools",
+    "slug": "dev-tools",
+    "path": "/dev-tools",
+    "name": "Dev Tools",
+    "category": "dev"
   }
 ];
 

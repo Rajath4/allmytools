@@ -266,6 +266,41 @@
       "name": "Sihirli Silgi Fotoğraf",
       "tagline": "Fotoğraftan nesne, yazı ve lekeleri HD silin",
       "h1": "Sihirli Silgi Fotoğraf"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON Biçimlendirici, YAML ve TS",
+      "tagline": "JSON biçimlendirme, onarım, JSONPath, YAML/TOML ve Zod/TS",
+      "h1": "JSON Biçimlendirici, YAML ve TS"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT Çözücü ve İmza Doğrulayıcı",
+      "tagline": "Sızıntısız JWT denetimi ve Web Crypto imza doğrulama",
+      "h1": "JWT Çözücü ve İmza Doğrulayıcı"
+    },
+    "text-diff": {
+      "name": "Metin ve Anlamsal JSON Diff",
+      "tagline": "Yan yana karşılaştırma, anlamsal JSON Diff ve .patch",
+      "h1": "Metin ve Anlamsal JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Şifre, SHA-256 ve AES-256 Kasa",
+      "tagline": "CSPRNG şifre, dosya SHA-256/512 doğrulama ve AES-256-GCM",
+      "h1": "Şifre, SHA-256 ve AES-256 Kasa"
+    },
+    "regex-workbench": {
+      "name": "Regex Test ve Cron Açıklayıcı",
+      "tagline": "Regex yakalama grupları, canlı değiştirme ve 10 Cron zamanı",
+      "h1": "Regex Test ve Cron Açıklayıcı"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 Zinciri ve OKLCH Renk",
+      "tagline": "Zincirleme Base64/URL/Hex/Gzip ve WCAG 2.2 kontrast testi",
+      "h1": "Base64 Zinciri ve OKLCH Renk"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Kitapçık ve Bates Numara",
+      "tagline": "Vektör 2/4/6/9-Up sayfa, kitapçık ve hukuki Bates numarası",
+      "h1": "PDF N-Up, Kitapçık ve Bates Numara"
     }
   }
 }

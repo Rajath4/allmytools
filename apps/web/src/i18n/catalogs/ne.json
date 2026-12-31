@@ -266,6 +266,41 @@
       "name": "म्याजिक इरेजर तस्बिर",
       "tagline": "फोटोबाट अनावश्यक वस्तु र दाग HD मा मेटाउनुहोस्",
       "h1": "म्याजिक इरेजर तस्बिर"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON फर्म्याटर, YAML र TypeScript",
+      "tagline": "JSON फर्म्याट, मर्मत, JSONPath, YAML/TOML र Zod/TS",
+      "h1": "JSON फर्म्याटर, YAML र TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT डिकोडर र हस्ताक्षर प्रमाणीकरण",
+      "tagline": "शून्य-लिक JWT जाँच र Web Crypto हस्ताक्षर प्रमाणीकरण",
+      "h1": "JWT डिकोडर र हस्ताक्षर प्रमाणीकरण"
+    },
+    "text-diff": {
+      "name": "पाठ र सिम्यान्टिक JSON Diff",
+      "tagline": "छेउछाउ तुलना, सिम्यान्टिक JSON Diff र .patch निर्यात",
+      "h1": "पाठ र सिम्यान्टिक JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "पासवर्ड, SHA-256 र AES-256 भल्ट",
+      "tagline": "CSPRNG पासवर्ड, फाइल SHA-256/512 र AES-256 इन्क्रिप्सन",
+      "h1": "पासवर्ड, SHA-256 र AES-256 भल्ट"
+    },
+    "regex-workbench": {
+      "name": "Regex परीक्षक र Cron तालिका",
+      "tagline": "लाइभ Regex समूह र आगामी १० Cron UTC समयहरू",
+      "h1": "Regex परीक्षक र Cron तालिका"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 शृङ्खला र OKLCH रङ",
+      "tagline": "शृङ्खला Base64/URL/Hex/Gzip र WCAG 2.2 कन्ट्रास्ट",
+      "h1": "Base64 शृङ्खला र OKLCH रङ"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, पुस्तिका र बेट्स नम्बर",
+      "tagline": "भेक्टर 2/4/6/9-Up पाना, डुप्लेक्स पुस्तिका र कानुनी Bates",
+      "h1": "PDF N-Up, पुस्तिका र बेट्स नम्बर"
     }
   }
 }

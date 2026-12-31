@@ -29,6 +29,9 @@ importers:
       '@allmytools/core-shell':
         specifier: workspace:*
         version: link:../../packages/core-shell
+      '@allmytools/encode-transform-lab':
+        specifier: workspace:*
+        version: link:../../tools/encode-transform-lab
       '@allmytools/favicon-icon-generator':
         specifier: workspace:*
         version: link:../../tools/favicon-icon-generator
@@ -68,12 +71,21 @@ importers:
       '@allmytools/jpg-to-pdf':
         specifier: workspace:*
         version: link:../../tools/jpg-to-pdf
+      '@allmytools/json-yaml-workbench':
+        specifier: workspace:*
+        version: link:../../tools/json-yaml-workbench
+      '@allmytools/jwt-auth-inspector':
+        specifier: workspace:*
+        version: link:../../tools/jwt-auth-inspector
       '@allmytools/magic-eraser':
         specifier: workspace:*
         version: link:../../tools/magic-eraser
       '@allmytools/ocr-pdf':
         specifier: workspace:*
         version: link:../../tools/ocr-pdf
+      '@allmytools/password-crypto-vault':
+        specifier: workspace:*
+        version: link:../../tools/password-crypto-vault
       '@allmytools/pdf-compare':
         specifier: workspace:*
         version: link:../../tools/pdf-compare
@@ -89,6 +101,9 @@ importers:
       '@allmytools/pdf-forms':
         specifier: workspace:*
         version: link:../../tools/pdf-forms
+      '@allmytools/pdf-impose-nup':
+        specifier: workspace:*
+        version: link:../../tools/pdf-impose-nup
       '@allmytools/pdf-merge':
         specifier: workspace:*
         version: link:../../tools/pdf-merge
@@ -125,12 +140,18 @@ importers:
       '@allmytools/pdf-watermark':
         specifier: workspace:*
         version: link:../../tools/pdf-watermark
+      '@allmytools/regex-workbench':
+        specifier: workspace:*
+        version: link:../../tools/regex-workbench
       '@allmytools/scan-to-pdf':
         specifier: workspace:*
         version: link:../../tools/scan-to-pdf
       '@allmytools/storage-opfs':
         specifier: workspace:*
         version: link:../../packages/storage-opfs
+      '@allmytools/text-diff':
+        specifier: workspace:*
+        version: link:../../tools/text-diff
       '@allmytools/ui-primitives':
         specifier: workspace:*
         version: link:../../packages/ui-primitives
@@ -229,6 +250,21 @@ importers:
         version: 1.31.1
       preact:
         specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/encode-transform-lab:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      fflate:
+        specifier: ^0.8.2
+        version: 0.8.4
+      preact:
+        specifier: ^11.0.0
         version: 11.3.0(preact-render-to-string@6.8.4)
 
   tools/favicon-icon-generator:
@@ -486,6 +522,30 @@ importers:
         specifier: '>=10'
         version: 11.3.0(preact-render-to-string@6.8.4)
 
+  tools/json-yaml-workbench:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.0.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/jwt-auth-inspector:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.0.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
   tools/magic-eraser:
     dependencies:
       '@allmytools/core-shell':
@@ -533,6 +593,18 @@ importers:
       tesseract.js:
         specifier: ^6.0.1
         version: 6.0.1
+
+  tools/password-crypto-vault:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.0.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
 
   tools/pdf-compare:
     dependencies:
@@ -652,6 +724,24 @@ importers:
         version: 2.12.0(preact@11.3.0)
       preact:
         specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/pdf-impose-nup:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/pdf-shared-engine':
+        specifier: workspace:*
+        version: link:../pdf-shared-engine
+      '@allmytools/storage-opfs':
+        specifier: workspace:*
+        version: link:../../packages/storage-opfs
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.0.0
         version: 11.3.0(preact-render-to-string@6.8.4)
 
   tools/pdf-merge:
@@ -942,6 +1032,18 @@ importers:
         specifier: '>=10'
         version: 11.3.0(preact-render-to-string@6.8.4)
 
+  tools/regex-workbench:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.0.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
   tools/scan-to-pdf:
     dependencies:
       '@allmytools/core-shell':
@@ -964,6 +1066,18 @@ importers:
         version: 2.12.0(preact@11.3.0)
       preact:
         specifier: '>=10'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/text-diff:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.0.0
         version: 11.3.0(preact-render-to-string@6.8.4)
 
 packages:

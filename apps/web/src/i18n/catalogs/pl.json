@@ -266,6 +266,41 @@
       "name": "Magiczna Gumka Zdjęć",
       "tagline": "Usuwaj obiekty, tekst i skazy w pełnym HD",
       "h1": "Magiczna Gumka Zdjęć"
+    },
+    "json-yaml-workbench": {
+      "name": "Formater JSON, YAML i TypeScript",
+      "tagline": "Formatowanie, naprawa JSON, JSONPath, YAML/TOML i Zod/TS",
+      "h1": "Formater JSON, YAML i TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "Dekoder i Weryfikator JWT",
+      "tagline": "Lokalny audyt JWT i weryfikacja podpisu Web Crypto",
+      "h1": "Dekoder i Weryfikator JWT"
+    },
+    "text-diff": {
+      "name": "Porównywarka Diff i JSON Diff",
+      "tagline": "Diff obok siebie, semantyczny JSON Diff i eksport .patch",
+      "h1": "Porównywarka Diff i JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Hasła, SHA-256 i Sejf AES-256",
+      "tagline": "Hasła CSPRNG, sumy SHA-256/512 i szyfrowanie AES-256-GCM",
+      "h1": "Hasła, SHA-256 i Sejf AES-256"
+    },
+    "regex-workbench": {
+      "name": "Tester Regex i Wyjaśnienie Cron",
+      "tagline": "Grupy przechwytujące Regex, podgląd zamiany i 10 dat Cron",
+      "h1": "Tester Regex i Wyjaśnienie Cron"
+    },
+    "encode-transform-lab": {
+      "name": "Pipeline Base64 i Kolory OKLCH",
+      "tagline": "Łańcuch Base64/URL/Hex/Gzip i kontrast WCAG 2.2 OKLCH",
+      "h1": "Pipeline Base64 i Kolory OKLCH"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Broszura i Numeracja Bates",
+      "tagline": "Wektorowy N-Up 2/4/6/9, broszura dwustronna i Bates",
+      "h1": "PDF N-Up, Broszura i Numeracja Bates"
     }
   }
 }

@@ -266,6 +266,41 @@
       "name": "Сиқырлы өшіргіш фото",
       "tagline": "Фотодан нысан, мәтін мен дақтарды HD өшіріңіз",
       "h1": "Сиқырлы өшіргіш фото"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON Пішімдеу, YAML және TypeScript",
+      "tagline": "JSON пішімдеу, жөндеу, JSONPath, YAML/TOML және Zod/TS",
+      "h1": "JSON Пішімдеу, YAML және TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT Декодер және Қолтаңба Тексеру",
+      "tagline": "Ағусыз JWT аудиті және Web Crypto қолтаңба тексеру",
+      "h1": "JWT Декодер және Қолтаңба Тексеру"
+    },
+    "text-diff": {
+      "name": "Мәтін және Семантикалық JSON Diff",
+      "tagline": "Қатар салыстыру, семантикалық JSON Diff және .patch",
+      "h1": "Мәтін және Семантикалық JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Құпиясөз, SHA-256 және AES-256",
+      "tagline": "CSPRNG құпиясөздер, SHA-256/512 тексеру және AES-256",
+      "h1": "Құпиясөз, SHA-256 және AES-256"
+    },
+    "regex-workbench": {
+      "name": "Regex Тексеру және Cron Кестесі",
+      "tagline": "Regex топтары, ауыстыру және келесі 10 Cron уақыты",
+      "h1": "Regex Тексеру және Cron Кестесі"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 Тізбегі және OKLCH Түс",
+      "tagline": "Тізбекті Base64/URL/Hex/Gzip және WCAG 2.2 контраст",
+      "h1": "Base64 Тізбегі және OKLCH Түс"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Буклет және Bates Нөмір",
+      "tagline": "Векторлық 2/4/6/9-Up парақ, буклет және заңды Bates",
+      "h1": "PDF N-Up, Буклет және Bates Нөмір"
     }
   }
 }

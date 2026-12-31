@@ -129,7 +129,6 @@ const hrefOf = (id: string) => {
     data-amt-locale={locale}
     data-amt-paths={isLocalized ? JSON.stringify(buildToolPathMap(locale)) : undefined}
     data-amt-names={isLocalized ? JSON.stringify(Object.fromEntries(TOOL_REGISTRY.map((tool) => [tool.slug, t.toolPrefix[tool.id]?.name || tool.shortName]))) : undefined}
-    data-amt-taglines={isLocalized ? JSON.stringify(Object.fromEntries(TOOL_REGISTRY.map((tool) => [tool.slug, t.toolPrefix[tool.id]?.tagline || tool.tagline]))) : undefined}
     data-amt-palette={isLocalized ? JSON.stringify({ ...paletteCopy(locale), placeholder: t.searchPlaceholder, privacyPage: t.privacyArchitecture, offlinePage: t.offlineMode, pdfHub: t.navPdfTools, imageHub: t.navImageTools, homeHub: t.home }) : undefined}
     data-amt-continue={isLocalized ? t.continueIn : undefined}
     data-amt-opening={isLocalized ? t.opening : undefined}
@@ -302,6 +301,7 @@ const hrefOf = (id: string) => {
               <a href={hrefOf('pdf-organize')} class="hover:text-ink">{nameOf('pdf-organize')}</a>
               <a href={hrefOf('pdf-crop')} class="hover:text-ink">{nameOf('pdf-crop')}</a>
               <a href={hrefOf('pdf-compress')} class="hover:text-ink">{nameOf('pdf-compress')}</a>
+              <a href={hrefOf('pdf-impose-nup')} class="hover:text-ink">{nameOf('pdf-impose-nup')}</a>
               <a href={hrefOf('pdf-repair')} class="hover:text-ink">{nameOf('pdf-repair')}</a>
             </div>
           </div>
@@ -331,6 +331,13 @@ const hrefOf = (id: string) => {
               <a href={hrefOf('pdf-protect')} class="hover:text-ink">{nameOf('pdf-protect')}</a>
               <a href={hrefOf('pdf-unlock')} class="hover:text-ink">{nameOf('pdf-unlock')}</a>
               <a href={hrefOf('pdf-forms')} class="hover:text-ink">{nameOf('pdf-forms')}</a>
+              <a href={hrefOf('json-yaml-workbench')} class="hover:text-ink">{nameOf('json-yaml-workbench')}</a>
+              <a href={hrefOf('jwt-auth-inspector')} class="hover:text-ink">{nameOf('jwt-auth-inspector')}</a>
+              <a href={hrefOf('text-diff')} class="hover:text-ink">{nameOf('text-diff')}</a>
+              <a href={hrefOf('password-crypto-vault')} class="hover:text-ink">{nameOf('password-crypto-vault')}</a>
+              <a href={hrefOf('regex-workbench')} class="hover:text-ink">{nameOf('regex-workbench')}</a>
+              <a href={hrefOf('encode-transform-lab')} class="hover:text-ink">{nameOf('encode-transform-lab')}</a>
+              <a href={getLocalizedHubPath('dev-tools', locale)} class="hover:text-ink">Dev Tools</a>
               <a href={pdfHubHref} class="hover:text-ink">{t.allPdfTools}</a>
               <a href={imageHubHref} class="hover:text-ink">{t.allImageTools}</a>
             </div>

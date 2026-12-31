@@ -1557,6 +1557,321 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       { slug: 'remove-watermark-from-photo', defaultConfig: { brushSize: 28 }, seoKey: 'preset.remove_watermark_from_photo' },
     ],
   },
+  // ── Wave 2D: Enterprise Developer, Security, Crypto & PDF Imposition Studios ──
+  {
+    id: 'json-yaml-workbench',
+    slug: 'json-formatter',
+    name: 'JSON, YAML & TypeScript Workbench',
+    shortName: 'JSON Formatter',
+    tagline: 'Format, auto-repair, JSONPath query, YAML/TOML/CSV/XML & Zod/TS gen',
+    description:
+      'Format, minify, deep-sort, and auto-repair JSON locally, query with JSONPath, convert seamlessly to YAML, TOML, CSV, or XML, and generate TypeScript interfaces and Zod schemas with zero uploads.',
+    category: 'dev',
+    phase: 2,
+    acceptsMime: ['application/json', 'text/plain', 'application/x-yaml', 'text/yaml'],
+    acceptsExt: ['.json', '.yaml', '.yml', '.txt'],
+    maxFileSizeMB: 50,
+    mobileMaxFileSizeMB: 20,
+    maxBatchCount: 1,
+    requiresCOI: false,
+    icon: 'code',
+    engines: [],
+    chainTargets: ['diff-checker', 'jwt-decoder', 'cyber-transform'],
+    defaultConfig: { outputFormat: 'json' },
+    seo: {
+      title: 'JSON Formatter, YAML & TypeScript Gen | allmytools.app',
+      h1: 'Format, Repair & Convert JSON Locally',
+      metaDescription:
+        'Format, minify, auto-repair, query JSONPath, convert JSON to YAML/TOML/CSV/XML, and generate TypeScript & Zod schemas offline in your browser. Zero uploads.',
+      highlights: ['Auto-Repair Trailing Commas & JSON5', 'JSON ↔ YAML / TOML / CSV / XML', 'Live JSONPath Filter', 'TypeScript Interface & Zod Generator'],
+      howToSteps: [
+        { title: 'Paste or open any JSON or YAML file', body: 'Production API payloads, configs, and secrets stay strictly inside browser memory with 0 bytes uploaded.' },
+        { title: 'Format, filter, or pick target format', body: 'Switch between Pretty JSON, Minify, YAML, TOML, CSV, XML, TypeScript interfaces, or Zod schemas live.' },
+        { title: 'Copy or download cleanly', body: 'Auto-repair rescues trailing commas and single-quoted keys automatically without mutating source files.' },
+      ],
+      edgeCases: [
+        { title: 'Zero API key or payload telemetry', body: 'Unlike ad-funded JSON formatters that log pasted API responses, our CSP enforces zero outbound requests.' },
+        { title: 'Deterministic deep key sorting', body: 'Toggle Sort Keys before comparing configs in Diff Checker to eliminate noisy key-order diffs.' },
+      ],
+      qa: [
+        { q: 'Is it safe to paste confidential API responses or .env configs?', a: 'Yes—100% of parsing, formatting, and schema inference executes locally in JavaScript with 0 bytes uploaded.' },
+        { q: 'Can it convert JSON directly into TypeScript interfaces and Zod schemas?', a: 'Yes—click TypeScript or Zod Schema in the toolbar for instant typed output.' },
+      ],
+    },
+    presets: [
+      { slug: 'json-to-yaml', defaultConfig: { outputFormat: 'yaml' }, seoKey: 'preset.json_to_yaml' },
+      { slug: 'json-to-typescript', defaultConfig: { outputFormat: 'typescript' }, seoKey: 'preset.json_to_typescript' },
+    ],
+  },
+  {
+    id: 'jwt-auth-inspector',
+    slug: 'jwt-decoder',
+    name: 'JWT Decoder & Web Crypto Verifier',
+    shortName: 'JWT Decoder',
+    tagline: 'Zero-leak JWT inspector, security audit & HS256/RS256/ES256 verify',
+    description:
+      'Decode OAuth2 and OIDC JSON Web Tokens locally without leaking bearer tokens to third-party servers. Inspect header/payload claims, audit alg=none or missing exp risks, and verify HS256/384/512 or RS256/ES256 JWK signatures via Web Crypto.',
+    category: 'dev',
+    phase: 2,
+    acceptsMime: ['text/plain'],
+    acceptsExt: ['.jwt', '.txt'],
+    maxFileSizeMB: 5,
+    mobileMaxFileSizeMB: 5,
+    maxBatchCount: 1,
+    requiresCOI: false,
+    icon: 'shield',
+    engines: [],
+    chainTargets: ['json-formatter', 'cyber-transform', 'password-generator'],
+    defaultConfig: { autoVerify: false },
+    seo: {
+      title: 'JWT Decoder & Signature Verifier Local | allmytools.app',
+      h1: 'Decode & Verify JWT Tokens Locally',
+      metaDescription:
+        'Inspect JWT headers, claims, and expiration timestamps offline with zero token leakage. Verify HS256/512 secrets and RS256/ES256 public JWKs via Web Crypto.',
+      highlights: ['0 B Uploaded — Zero Token Leak', 'Live Expiration & alg=none Audit', 'Web Crypto HS256/384/512 Verify', 'Public JWK RS256 & ES256 Verify'],
+      howToSteps: [
+        { title: 'Paste any Bearer or OIDC JWT', body: 'Leading "Bearer " prefixes strip automatically while keeping production credentials 100% local.' },
+        { title: 'Inspect decoded claims & security audit', body: 'Flags alg=none tokens, expired windows, missing exp claims, and accidentally embedded secret keys.' },
+        { title: 'Verify cryptographic signature locally', body: 'Supply an HMAC shared secret or asymmetric public JWK to validate via SubtleCrypto.' },
+      ],
+      edgeCases: [
+        { title: 'Why zero-egress matters for JWTs', body: 'Production bearer tokens grant live account access; inspecting them under strict zero-egress CSP prevents third-party analytics leakage.' },
+        { title: 'Minting local test tokens', body: 'Click Mint Fresh Test JWT to sign an HS256 development token locally with your test secret.' },
+      ],
+      qa: [
+        { q: 'Are my JWT tokens or HMAC secrets ever transmitted?', a: 'Never. Decoding and Web Crypto HMAC/RSA/ECDSA verification execute strictly inside browser RAM with zero network calls.' },
+        { q: 'Does it verify RS256 and ES256 public keys?', a: 'Yes—switch to Public JWK mode and paste your JWKS key object to verify RS256/384/512 or ES256/384 signatures.' },
+      ],
+    },
+    presets: [
+      { slug: 'jwt-verifier', defaultConfig: { autoVerify: true }, seoKey: 'preset.jwt_verifier' },
+    ],
+  },
+  {
+    id: 'text-diff',
+    slug: 'diff-checker',
+    name: 'Diff Checker & Semantic JSON Diff',
+    shortName: 'Diff Checker',
+    tagline: 'Side-by-side text/code diff, semantic JSON compare & .patch export',
+    description:
+      'Compare code, configs, contracts, and JSON documents side-by-side or as unified .patch files locally with zero NDA leaks. Supports semantic JSON comparison ignoring key order, whitespace ignore, and instant file loading.',
+    category: 'dev',
+    phase: 2,
+    acceptsMime: ['text/plain', 'application/json'],
+    acceptsExt: ['.txt', '.json', '.md', '.ts', '.js', '.yaml', '.yml', '.env'],
+    maxFileSizeMB: 25,
+    mobileMaxFileSizeMB: 10,
+    maxBatchCount: 2,
+    requiresCOI: false,
+    icon: 'diff',
+    engines: [],
+    chainTargets: ['json-formatter', 'compare-pdf'],
+    defaultConfig: { semanticJson: false },
+    seo: {
+      title: 'Diff Checker & Semantic JSON Diff Local | allmytools.app',
+      h1: 'Compare Text, Code & JSON Locally',
+      metaDescription:
+        'Side-by-side and unified diff checker for code, contracts, and configs with Semantic JSON mode ignoring key order and .patch export. Zero uploads.',
+      highlights: ['Side-by-Side & Unified Patch Views', 'Semantic JSON (Ignore Key Order)', 'Ignore Whitespace & Case Toggles', 'Download Standard .PATCH File'],
+      howToSteps: [
+        { title: 'Paste or load original & modified text', body: 'Confidential source code, .env files, and legal clauses stay strictly on your machine.' },
+        { title: 'Choose Split, Unified, or Semantic JSON', body: 'Enable Semantic JSON to canonicalize keys recursively and isolate true value changes.' },
+        { title: 'Copy or download standard .patch', body: 'Export a unified diff patch ready for code reviews or issue trackers.' },
+      ],
+      edgeCases: [
+        { title: 'Eliminating noisy key-order diffs', body: 'Semantic JSON mode parses and deep-sorts keys on both sides so reordered API fields never show as false diffs.' },
+        { title: 'Need visual PDF comparison instead?', body: 'Use our Compare PDF studio (/compare-pdf) to diff two PDF documents visually side-by-side.' },
+      ],
+      qa: [
+        { q: 'Is it safe to compare proprietary source code or legal drafts?', a: 'Yes—all LCS diff computation executes strictly in local browser memory with zero network uploads.' },
+        { q: 'Can I export a standard Git-compatible unified patch?', a: 'Yes—click Copy Patch or Download .PATCH for a standard unified diff output.' },
+      ],
+    },
+    presets: [
+      { slug: 'json-diff', defaultConfig: { semanticJson: true }, seoKey: 'preset.json_diff' },
+    ],
+  },
+  {
+    id: 'password-crypto-vault',
+    slug: 'password-generator',
+    name: 'Password, SHA-256 & AES-256 File Vault',
+    shortName: 'Crypto & Password',
+    tagline: 'CSPRNG passwords, file SHA-256/512 checksums, AES-256-GCM & UUID/ULID',
+    description:
+      'Generate unbiased hardware-CSPRNG passwords and Diceware passphrases with live entropy bits, verify local file SHA-256/512 checksums, encrypt/decrypt any file with PBKDF2 + AES-256-GCM, and bulk generate UUID v4 / ULIDs locally.',
+    category: 'dev',
+    phase: 2,
+    acceptsMime: ['application/octet-stream', 'text/plain'],
+    acceptsExt: ['.txt', '.amtenc', '.zip', '.pdf', '.png', '.jpg'],
+    maxFileSizeMB: 250,
+    mobileMaxFileSizeMB: 100,
+    maxBatchCount: 1,
+    requiresCOI: false,
+    icon: 'lock',
+    engines: [],
+    chainTargets: ['protect-pdf', 'jwt-decoder', 'cyber-transform'],
+    defaultConfig: { tab: 'password' },
+    seo: {
+      title: 'Password Generator, SHA-256 & AES Vault | allmytools.app',
+      h1: 'CSPRNG Passwords, File Hash & AES-256 Vault',
+      metaDescription:
+        'Generate unbiased CSPRNG passwords and Diceware passphrases, compute file SHA-256/512 checksums, and encrypt files locally with AES-256-GCM. Zero uploads.',
+      highlights: ['Unbiased Web Crypto CSPRNG', 'SHA-256/384/512 File Checksum Match', 'PBKDF2 (600k) + AES-256-GCM Vault', 'Bulk UUID v4 & Sortable ULIDs'],
+      howToSteps: [
+        { title: 'Pick Password, Checksum, Vault, or IDs', body: 'All cryptographic primitives run on native hardware-accelerated Web Crypto SubtleCrypto.' },
+        { title: 'Verify checksums or encrypt any file', body: 'Paste an expected publisher SHA-256 for instant verification, or wrap sensitive files into authenticated .amtenc vaults.' },
+        { title: 'Copy or download cleanly offline', body: 'Zero secrets, passphrases, or files ever touch the network.' },
+      ],
+      edgeCases: [
+        { title: 'Rejection-sampled zero modulo bias', body: 'Password generation uses 32-bit rejection sampling on crypto.getRandomValues so every symbol has mathematically equal probability.' },
+        { title: 'Authenticated AES-256-GCM integrity', body: 'Encrypted .amtenc vaults include a 128-bit random salt, 96-bit IV, 600,000 PBKDF2-SHA256 iterations, and GCM tamper detection.' },
+      ],
+      qa: [
+        { q: 'Can I decrypt my .amtenc file later completely offline?', a: 'Yes—open the AES-256-GCM File Vault tab in Decrypt mode (even in Airplane Mode) and enter your passphrase to restore the exact original bytes.' },
+        { q: 'How large of a file can I SHA-256 hash?', a: 'Any local file up to browser RAM limits hashes in milliseconds via native SubtleCrypto.' },
+      ],
+    },
+    presets: [
+      { slug: 'sha256-file-checksum', defaultConfig: { tab: 'hash' }, seoKey: 'preset.sha256_file_checksum' },
+      { slug: 'encrypt-file-aes256', defaultConfig: { tab: 'aes' }, seoKey: 'preset.encrypt_file_aes256' },
+    ],
+  },
+  {
+    id: 'regex-workbench',
+    slug: 'regex-tester',
+    name: 'Regex Tester & Cron Schedule Explainer',
+    shortName: 'Regex & Cron',
+    tagline: 'Live regex capture groups, replace preview, ReDoS guard & Cron runs',
+    description:
+      'Test JavaScript regular expressions with named capture groups, live replacement previews, built-in presets, and a 250ms ReDoS timeout guard—plus explain 5-field Cron schedules and compute the next 10 UTC run timestamps locally.',
+    category: 'dev',
+    phase: 2,
+    acceptsMime: ['text/plain'],
+    acceptsExt: ['.txt', '.log'],
+    maxFileSizeMB: 10,
+    mobileMaxFileSizeMB: 5,
+    maxBatchCount: 1,
+    requiresCOI: false,
+    icon: 'sliders',
+    engines: [],
+    chainTargets: ['diff-checker', 'json-formatter', 'cyber-transform'],
+    defaultConfig: { tab: 'regex' },
+    seo: {
+      title: 'Regex Tester & Cron Schedule Explainer | allmytools.app',
+      h1: 'Test Regular Expressions & Cron Locally',
+      metaDescription:
+        'Debug regex patterns with named capture groups, live replacement preview, and 250ms ReDoS guard—or explain 5-field Cron schedules with next 10 UTC runs.',
+      highlights: ['Named & Indexed Capture Group Table', 'Live Replacement ($1 / $<name>)', '250ms ReDoS Freeze Guard', '5-Field Cron Next 10 UTC Runs'],
+      howToSteps: [
+        { title: 'Pick Regex Tester or Cron Explainer', body: 'Start with built-in Email, ISO Date, SemVer, IPv4, or common Cron presets in 1 click.' },
+        { title: 'Inspect capture groups or next runs', body: 'See exact start..end match offsets, named groups, live replace output, or the next 10 UTC cron timestamps.' },
+        { title: 'Iterate safely on private logs', body: 'Paste internal server logs or production patterns knowing 0 bytes leave your machine.' },
+      ],
+      edgeCases: [
+        { title: 'Protecting browser tabs from ReDoS', body: 'Match enumeration enforces a 500-match / 250ms execution ceiling so catastrophic expressions never freeze your browser.' },
+        { title: 'POSIX Cron day-of-month + day-of-week rule', body: 'Matches standard Vixie/POSIX cron OR-semantics when both day-of-month and day-of-week are constrained.' },
+      ],
+      qa: [
+        { q: 'Does the regex tester support named capture groups?', a: 'Yes—named groups like `(?<year>\\d{4})` appear cleanly in both the match table and `$<year>` replacement previews.' },
+        { q: 'Are Cron run times displayed in UTC?', a: 'Yes—all 10 upcoming execution timestamps compute deterministically in UTC to match cloud CI/CD and Kubernetes CronJobs.' },
+      ],
+    },
+    presets: [
+      { slug: 'cron-expression-generator', defaultConfig: { tab: 'cron' }, seoKey: 'preset.cron_expression_generator' },
+    ],
+  },
+  {
+    id: 'encode-transform-lab',
+    slug: 'cyber-transform',
+    name: 'Base64, Cyber Transform & OKLCH Color Lab',
+    shortName: 'Encode & Color',
+    tagline: 'Chainable Base64/URL/Hex/Gzip/Case pipeline + OKLCH & WCAG 2.2 checker',
+    description:
+      'Chain Base64, Base64URL, URL, HTML, Hex, Gzip, ROT13, and camel/snake/kebab case transformations locally, or convert Hex/RGB/HSL to Tailwind v4 OKLCH with live WCAG 2.2 AA/AAA contrast compliance badges.',
+    category: 'dev',
+    phase: 2,
+    acceptsMime: ['text/plain'],
+    acceptsExt: ['.txt'],
+    maxFileSizeMB: 10,
+    mobileMaxFileSizeMB: 5,
+    maxBatchCount: 1,
+    requiresCOI: false,
+    icon: 'sliders',
+    engines: [],
+    chainTargets: ['jwt-decoder', 'json-formatter', 'password-generator'],
+    defaultConfig: { tab: 'pipeline', ops: ['base64-encode'] },
+    seo: {
+      title: 'Base64 Encoder, Cyber Transform & OKLCH | allmytools.app',
+      h1: 'Chainable Encoding & OKLCH Color Studio',
+      metaDescription:
+        'Chain Base64, URL, Hex, HTML, Gzip, and case transforms offline—plus convert colors to Tailwind v4 OKLCH and verify WCAG 2.2 AA/AAA contrast locally.',
+      highlights: ['16 Chainable Local Operations', 'Real Gzip ↔ Base64 via fflate', 'Exact sRGB → OKLCH Converter', 'Live WCAG 2.2 AA & AAA Ratio'],
+      howToSteps: [
+        { title: 'Build a transform chain or pick Color Lab', body: 'Stack Base64, URL, Hex, Gzip, and Case transforms sequentially with live output.' },
+        { title: 'Verify OKLCH & WCAG 2.2 contrast', body: 'Inspect exact optical contrast ratios (AA 4.5:1, AAA 7:1) and copy Tailwind v4 `oklch()` tokens.' },
+        { title: 'Copy results with zero telemetry', body: 'All UTF-8 encoding, gzip compression, and color math run locally.' },
+      ],
+      edgeCases: [
+        { title: 'Full UTF-8 & emoji Base64 safety', body: 'Encodes strings via TextEncoder before Base64 so international scripts and emoji never throw Latin1 errors.' },
+        { title: 'Exact Ottosson OKLab matrix', body: 'Computes perceptual OKLCH lightness, chroma, and hue directly from linearized sRGB channels.' },
+      ],
+      qa: [
+        { q: 'Can I chain Gzip compression and Base64 decoding together?', a: 'Yes—add Gzip → Base64 or Base64 → Gunzip steps right inside the recipe bar.' },
+        { q: 'Are WCAG 2.2 AA and AAA checks accurate?', a: 'Yes—uses official W3C sRGB linearization and relative luminance ratios with live pass/fail cards.' },
+      ],
+    },
+    presets: [
+      { slug: 'base64-encode-decode', defaultConfig: { tab: 'pipeline', ops: ['base64-encode'] }, seoKey: 'preset.base64_encode_decode' },
+      { slug: 'color-converter', defaultConfig: { tab: 'color' }, seoKey: 'preset.color_converter' },
+    ],
+  },
+  {
+    id: 'pdf-impose-nup',
+    slug: 'nup-pdf',
+    name: 'PDF N-Up, Booklet & Bates Numbering',
+    shortName: 'N-Up & Bates PDF',
+    tagline: 'Vector 2/4/6/9-Up sheets, duplex saddle-stitch booklets & legal Bates',
+    description:
+      'Impose 2, 4, 6, or 9 PDF pages per sheet in pure vector fidelity, reorder spreads for double-sided saddle-stitch booklet folding, or stamp sequential Legal Bates Numbers (EXHIBIT-0001) locally with zero uploads.',
+    category: 'pdf',
+    phase: 2,
+    acceptsMime: ['application/pdf'],
+    acceptsExt: ['.pdf'],
+    maxFileSizeMB: 150,
+    mobileMaxFileSizeMB: 50,
+    maxBatchCount: 1,
+    requiresCOI: false,
+    sampleAssetUrl: '/samples/sample-document.pdf',
+    sampleAssetName: 'sample-document.pdf',
+    icon: 'organize',
+    engines: [],
+    chainTargets: ['compress-pdf', 'protect-pdf', 'watermark-pdf', 'merge-pdf'],
+    defaultConfig: { mode: 'nup', pagesPerSheet: 2 },
+    seo: {
+      title: 'PDF N-Up, Booklet & Bates Numbering Free | allmytools.app',
+      h1: 'N-Up Sheets, Booklets & Legal Bates PDF',
+      metaDescription:
+        'Place 2, 4, 6, or 9 PDF pages per sheet, create duplex saddle-stitch booklets, or apply Legal Bates Numbering (EXHIBIT-0001) in pure vector locally.',
+      highlights: ['Pure Vector 2/4/6/9-Up Sheets', 'Duplex Saddle-Stitch Booklet Order', 'Legal Bates Numbering (EXHIBIT-0001)', 'Zero Rasterization or Watermarks'],
+      howToSteps: [
+        { title: 'Drop any PDF locally', body: 'Legal exhibits, lecture slides, and zines stay strictly on your machine.' },
+        { title: 'Choose N-Up Grid, Booklet, or Bates', body: 'Pick 2/4/6/9 pages per A4/Letter sheet, automatic 4-page booklet imposition, or Bates prefix/padding.' },
+        { title: 'Download print-ready vector PDF', body: 'Preserves crisp selectable vector text and sharp graphics without raster blurring.' },
+      ],
+      edgeCases: [
+        { title: 'Automatic booklet 4-page padding', body: 'Documents whose page count is not divisible by 4 are padded with clean blank inner backs so cover pages fold accurately.' },
+        { title: 'Opaque backing on Legal Bates stamps', body: 'Bates labels include a subtle white backing pill so serial numbers remain legible over dense scanned exhibits.' },
+      ],
+      qa: [
+        { q: 'Does N-Up imposition rasterize PDF text?', a: 'Never. Pages are embedded as true vector PDF XObjects so text stays razor-sharp at any print zoom.' },
+        { q: 'Is Bates numbering free without Adobe Acrobat Pro?', a: 'Yes—stamp unlimited discovery pages locally with custom prefix, start number, padding, and corner alignment.' },
+      ],
+    },
+    presets: [
+      { slug: 'bates-numbering-pdf', defaultConfig: { mode: 'bates' }, seoKey: 'preset.bates_numbering_pdf' },
+      { slug: 'booklet-pdf', defaultConfig: { mode: 'booklet' }, seoKey: 'preset.booklet_pdf' },
+    ],
+  },
 ];
 
 export const HUB_DEFINITIONS: HubDefinition[] = [
@@ -1610,6 +1925,18 @@ export const HUB_DEFINITIONS: HubDefinition[] = [
       'jpg-to-pdf',
       'pdf-to-jpg',
     ],
+  },
+  {
+    id: 'dev-tools',
+    slug: 'dev-tools',
+    path: '/dev-tools',
+    name: 'Dev Tools',
+    title: 'Free Local Developer & Crypto Tools | allmytools.app',
+    h1: 'Developer, JSON, Diff & Crypto Workbench',
+    metaDescription:
+      'Format & repair JSON/YAML, decode & verify JWTs via Web Crypto, compare diffs, test regex/cron, hash & AES-256 encrypt files locally. Zero uploads.',
+    category: 'dev',
+    toolIds: TOOL_REGISTRY.filter((t) => t.category === 'dev').map((t) => t.id),
   },
 ];
 
@@ -1711,7 +2038,7 @@ export function getLocaleSwitchPath(pathname: string, target: LocaleCode): strin
   if (rest.length === 0) return getLocaleHomePath(target);
   const slug = rest[0];
   const enSlug = resolveEnglishSlug(current, slug) || slug;
-  if (enSlug === 'pdf-tools' || enSlug === 'image-tools' || TOOL_REGISTRY.some((t) => t.slug === enSlug)) {
+  if (HUB_DEFINITIONS.some((h) => h.slug === enSlug) || TOOL_REGISTRY.some((t) => t.slug === enSlug)) {
     return getLocalizedToolPath(enSlug, target);
   }
   const preset = getPresetBySlug(enSlug);
@@ -1832,7 +2159,7 @@ export function buildCommandPaletteIndex(
       href: h.id === 'home' ? prefix || '/' : localePrefix ? getLocalizedHubPath(h.path.slice(1) as 'pdf-tools' | 'image-tools', localePrefix as LocaleCode) : h.path,
       group: 'Hubs',
       keywords: [h.id, h.name, h.category || 'all'],
-      icon: h.category === 'image' ? 'cutout' : 'merge',
+      icon: h.category === 'image' ? 'cutout' : h.category === 'dev' ? 'code' : h.category === 'video' ? 'video' : h.category === 'audio' ? 'audio' : 'merge',
     });
   }
 

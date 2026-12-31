@@ -266,6 +266,41 @@
       "name": "Magischer Radierer",
       "tagline": "Objekte, Text & Flecken lokal in HD entfernen",
       "h1": "Magischer Radierer"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON Formatierer, YAML & TypeScript",
+      "tagline": "JSON formatieren, reparieren, JSONPath, YAML/TOML & Zod/TS",
+      "h1": "JSON Formatierer, YAML & TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT Dekodierer & Signaturprüfer",
+      "tagline": "Zero-Leak JWT-Audit & Web Crypto HS256/RS256 Prüfung",
+      "h1": "JWT Dekodierer & Signaturprüfer"
+    },
+    "text-diff": {
+      "name": "Text-Vergleich & Semantischer Diff",
+      "tagline": "Side-by-Side Diff, semantischer JSON-Vergleich & .patch",
+      "h1": "Text-Vergleich & Semantischer Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Passwort, SHA-256 & AES-256 Tresor",
+      "tagline": "CSPRNG-Passwörter, Datei-SHA-256/512 & AES-256-GCM",
+      "h1": "Passwort, SHA-256 & AES-256 Tresor"
+    },
+    "regex-workbench": {
+      "name": "Regex-Tester & Cron-Planer",
+      "tagline": "Regex-Capture-Gruppen, Ersetzen & nächste 10 Cron-Läufe",
+      "h1": "Regex-Tester & Cron-Planer"
+    },
+    "encode-transform-lab": {
+      "name": "Base64-Pipeline & OKLCH Kontrast",
+      "tagline": "Verkettbares Base64/URL/Hex/Gzip & WCAG 2.2 Kontrast",
+      "h1": "Base64-Pipeline & OKLCH Kontrast"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Broschüre & Bates-Nummern",
+      "tagline": "Vektor 2/4/6/9-Up Druckbogen, Broschüre & Bates-Stempel",
+      "h1": "PDF N-Up, Broschüre & Bates-Nummern"
     }
   }
 }

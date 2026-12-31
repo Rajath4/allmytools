@@ -266,6 +266,41 @@
       "name": "Magic Eraser ng Larawan",
       "tagline": "Alisin ang bagay, teksto at mantsa sa buong HD",
       "h1": "Magic Eraser ng Larawan"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON Formatter, YAML at TypeScript",
+      "tagline": "I-format, ayusin JSON, JSONPath, YAML/TOML at Zod/TS",
+      "h1": "JSON Formatter, YAML at TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT Decoder at Signature Verifier",
+      "tagline": "Zero-leak JWT audit at Web Crypto signature verify",
+      "h1": "JWT Decoder at Signature Verifier"
+    },
+    "text-diff": {
+      "name": "Diff Checker at Semantic JSON Diff",
+      "tagline": "Magkatabing diff, semantic JSON compare at .patch file",
+      "h1": "Diff Checker at Semantic JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Password, SHA-256 at AES-256 Vault",
+      "tagline": "CSPRNG password, file SHA-256/512 at AES-256-GCM",
+      "h1": "Password, SHA-256 at AES-256 Vault"
+    },
+    "regex-workbench": {
+      "name": "Regex Tester at Cron Explainer",
+      "tagline": "Live Regex capture groups at susunod na 10 Cron UTC",
+      "h1": "Regex Tester at Cron Explainer"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 Pipeline at OKLCH Color Lab",
+      "tagline": "Chainable Base64/URL/Hex/Gzip at WCAG 2.2 contrast",
+      "h1": "Base64 Pipeline at OKLCH Color Lab"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Booklet at Bates Number",
+      "tagline": "Vector 2/4/6/9-Up sheet, booklet at legal Bates stamp",
+      "h1": "PDF N-Up, Booklet at Bates Number"
     }
   }
 }

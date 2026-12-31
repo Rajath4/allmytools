@@ -266,6 +266,41 @@
       "name": "میجک ایریزر تصویر",
       "tagline": "تصویر سے اشیا، متن اور داغ اصل HD میں مٹائیں",
       "h1": "میجک ایریزر تصویر"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON فارمیٹر، YAML اور TypeScript",
+      "tagline": "JSON فارمیٹ، مرمت، JSONPath، YAML/TOML اور Zod/TS",
+      "h1": "JSON فارمیٹر، YAML اور TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT ڈیکوڈر اور سگنیچر تصدیق",
+      "tagline": "زیرو لیک JWT معائنہ اور Web Crypto سگنیچر تصدیق",
+      "h1": "JWT ڈیکوڈر اور سگنیچر تصدیق"
+    },
+    "text-diff": {
+      "name": "متن اور سیمینٹک JSON Diff",
+      "tagline": "آمنے سامنے موازنہ، سیمینٹک JSON Diff اور .patch برآمد",
+      "h1": "متن اور سیمینٹک JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "پاس ورڈ، SHA-256 اور AES والٹ",
+      "tagline": "CSPRNG پاس ورڈ، فائل SHA-256/512 اور AES-256 انکرپشن",
+      "h1": "پاس ورڈ، SHA-256 اور AES والٹ"
+    },
+    "regex-workbench": {
+      "name": "Regex ٹیسٹر اور Cron شیڈول",
+      "tagline": "لائیو Regex کیپچر گروپس اور اگلے 10 Cron اوقات UTC",
+      "h1": "Regex ٹیسٹر اور Cron شیڈول"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 پائپ لائن اور OKLCH رنگ",
+      "tagline": "چین ایبل Base64/URL/Hex/Gzip اور WCAG 2.2 کنٹراسٹ",
+      "h1": "Base64 پائپ لائن اور OKLCH رنگ"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up، بُکلیٹ اور بیٹس نمبرنگ",
+      "tagline": "ویکٹر 2/4/6/9-Up شیٹس، ڈوپلیکس بُکلیٹ اور قانونی Bates",
+      "h1": "PDF N-Up، بُکلیٹ اور بیٹس نمبرنگ"
     }
   }
 }

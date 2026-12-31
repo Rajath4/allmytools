@@ -266,6 +266,41 @@
       "name": "照片魔法橡皮擦",
       "tagline": "本地原寸画笔消除物体、文字与瑕疵",
       "h1": "照片魔法橡皮擦"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON 格式化与 YAML/TS 转换",
+      "tagline": "本地格式化、自动修复 JSON、JSONPath 与 Zod/TS 生成",
+      "h1": "JSON 格式化与 YAML/TS 转换"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT 本地解码与签名验签",
+      "tagline": "零泄露 JWT 载荷审计与 Web Crypto 签名校验",
+      "h1": "JWT 本地解码与签名验签"
+    },
+    "text-diff": {
+      "name": "文本与语义 JSON 对比 Diff",
+      "tagline": "左右分栏对比、忽略键顺序语义 JSON 对比与 .patch",
+      "h1": "文本与语义 JSON 对比 Diff"
+    },
+    "password-crypto-vault": {
+      "name": "密码生成、SHA-256 与 AES 加密",
+      "tagline": "硬件随机密码、文件 SHA-256/512 校验与 AES-256 加密",
+      "h1": "密码生成、SHA-256 与 AES 加密"
+    },
+    "regex-workbench": {
+      "name": "正则表达式与 Cron 定时解析",
+      "tagline": "实时正则捕获组、替换预览与 Cron 未来 10 次触发",
+      "h1": "正则表达式与 Cron 定时解析"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 链式编解码与 OKLCH 配色",
+      "tagline": "链式 Base64/URL/Hex/Gzip 转换与 WCAG 2.2 对比度",
+      "h1": "Base64 链式编解码与 OKLCH 配色"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF 拼版 N-Up、小册子与贝茨编号",
+      "tagline": "矢量 2/4/6/9 合一拼版、骑马钉小册子与法律编号",
+      "h1": "PDF 拼版 N-Up、小册子与贝茨编号"
     }
   }
 }

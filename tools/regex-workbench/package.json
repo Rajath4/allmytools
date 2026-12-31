@@ -1,0 +1,18 @@
+{
+  "name": "@allmytools/regex-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/Studio.tsx",
+    "./manifest": "./manifest.ts",
+    "./engine": "./src/engine.ts"
+  },
+  "dependencies": {
+    "@allmytools/core-shell": "workspace:*",
+    "@allmytools/ui-primitives": "workspace:*"
+  },
+  "peerDependencies": {
+    "preact": "^11.0.0"
+  }
+}

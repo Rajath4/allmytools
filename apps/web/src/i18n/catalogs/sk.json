@@ -266,6 +266,41 @@
       "name": "Čarovná Guma Fotiek",
       "tagline": "Odstráňte objekty, text a chyby lokálne v HD",
       "h1": "Čarovná Guma Fotiek"
+    },
+    "json-yaml-workbench": {
+      "name": "Formátovač JSON, YAML a TypeScript",
+      "tagline": "Formátovanie, oprava JSON, JSONPath, YAML/TOML a Zod/TS",
+      "h1": "Formátovač JSON, YAML a TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "Dekodér a Overenie JWT Lokálne",
+      "tagline": "Bezpečný audit JWT a overenie podpisu cez Web Crypto",
+      "h1": "Dekodér a Overenie JWT Lokálne"
+    },
+    "text-diff": {
+      "name": "Porovnanie Textu a JSON Diff",
+      "tagline": "Porovnanie vedľa seba, sémantický JSON Diff a .patch",
+      "h1": "Porovnanie Textu a JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Heslá, SHA-256 a Trezor AES-256",
+      "tagline": "CSPRNG heslá, kontrola SHA-256/512 a šifrovanie AES-256",
+      "h1": "Heslá, SHA-256 a Trezor AES-256"
+    },
+    "regex-workbench": {
+      "name": "Tester Regex a Plánovač Cron",
+      "tagline": "Skupiny Regex, živé nahradenie a 10 časov Cron UTC",
+      "h1": "Tester Regex a Plánovač Cron"
+    },
+    "encode-transform-lab": {
+      "name": "Reťazec Base64 a Farby OKLCH",
+      "tagline": "Reťazenie Base64/URL/Hex/Gzip a kontrast WCAG 2.2 OKLCH",
+      "h1": "Reťazec Base64 a Farby OKLCH"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Brožúra a Bates Čísla",
+      "tagline": "Vektorový N-Up 2/4/6/9, brožúra a právne Bates pečiatky",
+      "h1": "PDF N-Up, Brožúra a Bates Čísla"
     }
   }
 }

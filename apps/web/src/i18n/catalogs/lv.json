@@ -266,6 +266,41 @@
       "name": "Maģiskā Dzēšgumija Foto",
       "tagline": "Noņemiet objektus, tekstu un defektus pilnā HD",
       "h1": "Maģiskā Dzēšgumija Foto"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON Formatētājs, YAML un TypeScript",
+      "tagline": "JSON formatēšana, labošana, JSONPath, YAML un Zod/TS",
+      "h1": "JSON Formatētājs, YAML un TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT Dekoderis un Paraksta Pārbaude",
+      "tagline": "Drošs lokāls JWT audits un Web Crypto paraksta pārbaude",
+      "h1": "JWT Dekoderis un Paraksta Pārbaude"
+    },
+    "text-diff": {
+      "name": "Teksta un Semantiskais JSON Diff",
+      "tagline": "Salīdzinājums blakus, semantiskais JSON Diff un .patch",
+      "h1": "Teksta un Semantiskais JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Paroles, SHA-256 un AES-256 Seifs",
+      "tagline": "CSPRNG paroles, SHA-256/512 kontrolsumma un AES-256",
+      "h1": "Paroles, SHA-256 un AES-256 Seifs"
+    },
+    "regex-workbench": {
+      "name": "Regex Pārbaudītājs un Cron Plānotājs",
+      "tagline": "Regex grupas, aizstāšana tiešraidē un 10 nākamie Cron",
+      "h1": "Regex Pārbaudītājs un Cron Plānotājs"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 Ķēde un OKLCH Krāsas",
+      "tagline": "Ķēdes Base64/URL/Hex/Gzip un WCAG 2.2 kontrasta koeficients",
+      "h1": "Base64 Ķēde un OKLCH Krāsas"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Buklets un Bates Numuri",
+      "tagline": "Vektora 2/4/6/9-Up lapas, abpusējs buklets un Bates",
+      "h1": "PDF N-Up, Buklets un Bates Numuri"
     }
   }
 }

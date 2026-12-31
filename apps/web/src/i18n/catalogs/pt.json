@@ -266,6 +266,41 @@
       "name": "Borracha Mágica Fotos",
       "tagline": "Remova objetos, textos e manchas em HD local",
       "h1": "Borracha Mágica Fotos"
+    },
+    "json-yaml-workbench": {
+      "name": "Formatador JSON, YAML e TypeScript",
+      "tagline": "Formate, repare JSON, JSONPath, YAML/TOML/CSV e Zod/TS",
+      "h1": "Formatador JSON, YAML e TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "Decodificador e Verificador JWT",
+      "tagline": "Inspecione e verifique JWT HS256/RS256 localmente sem vazamentos",
+      "h1": "Decodificador e Verificador JWT"
+    },
+    "text-diff": {
+      "name": "Comparador Diff e JSON Semântico",
+      "tagline": "Diff lado a lado, JSON semântico e exportação .patch",
+      "h1": "Comparador Diff e JSON Semântico"
+    },
+    "password-crypto-vault": {
+      "name": "Gerador Senhas, SHA-256 e AES-256",
+      "tagline": "Senhas CSPRNG, checksum SHA-256/512 e cofre AES-256-GCM",
+      "h1": "Gerador Senhas, SHA-256 e AES-256"
+    },
+    "regex-workbench": {
+      "name": "Testador Regex e Explicador Cron",
+      "tagline": "Grupos Regex, substituição ao vivo e próximas 10 execuções Cron",
+      "h1": "Testador Regex e Explicador Cron"
+    },
+    "encode-transform-lab": {
+      "name": "Base64, Transformação e Cor OKLCH",
+      "tagline": "Cadeia Base64/URL/Hex/Gzip e contraste WCAG 2.2 OKLCH",
+      "h1": "Base64, Transformação e Cor OKLCH"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Livreto e Numeração Bates",
+      "tagline": "Imposição vetorial 2/4/6/9-Up, livretos e Bates jurídico",
+      "h1": "PDF N-Up, Livreto e Numeração Bates"
     }
   }
 }

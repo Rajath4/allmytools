@@ -266,6 +266,41 @@
       "name": "Чарівна гумка фото",
       "tagline": "Видаляйте об’єкти, текст і дефекти в HD",
       "h1": "Чарівна гумка фото"
+    },
+    "json-yaml-workbench": {
+      "name": "Форматування JSON, YAML і TypeScript",
+      "tagline": "Форматування, ремонт JSON, JSONPath, YAML/TOML і Zod/TS",
+      "h1": "Форматування JSON, YAML і TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT Декодер і Перевірка Підпису",
+      "tagline": "Локальний аудит JWT та перевірка підпису в Web Crypto",
+      "h1": "JWT Декодер і Перевірка Підпису"
+    },
+    "text-diff": {
+      "name": "Порівняння Тексту й JSON Diff",
+      "tagline": "Порівняння поруч, семантичний JSON Diff та експорт .patch",
+      "h1": "Порівняння Тексту й JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Паролі, SHA-256 та Шифрування AES",
+      "tagline": "CSPRNG паролі, хеш файлів SHA-256/512 та AES-256-GCM",
+      "h1": "Паролі, SHA-256 та Шифрування AES"
+    },
+    "regex-workbench": {
+      "name": "Тестер Regex і Парсер Cron",
+      "tagline": "Групи захоплення Regex, заміна та 10 запусків Cron UTC",
+      "h1": "Тестер Regex і Парсер Cron"
+    },
+    "encode-transform-lab": {
+      "name": "Конвеєр Base64 та Кольори OKLCH",
+      "tagline": "Ланцюжок Base64/URL/Hex/Gzip і контрастність WCAG 2.2",
+      "h1": "Конвеєр Base64 та Кольори OKLCH"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Буклет і Нумерація Bates",
+      "tagline": "Векторний N-Up 2/4/6/9, буклет для друку та Bates",
+      "h1": "PDF N-Up, Буклет і Нумерація Bates"
     }
   }
 }

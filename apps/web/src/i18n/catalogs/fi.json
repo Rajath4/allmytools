@@ -266,6 +266,41 @@
       "name": "Kuvan Taikapyyhekumi",
       "tagline": "Poista kohteet, teksti ja virheet täydessä HD:ssä",
       "h1": "Kuvan Taikapyyhekumi"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON Muotoilija, YAML & TypeScript",
+      "tagline": "Muotoile, korjaa JSON, JSONPath, YAML/TOML & Zod/TS",
+      "h1": "JSON Muotoilija, YAML & TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT Purkaja & Allekirjoitustarkistus",
+      "tagline": "Vuotamaton JWT-tarkistus & Web Crypto allekirjoitus",
+      "h1": "JWT Purkaja & Allekirjoitustarkistus"
+    },
+    "text-diff": {
+      "name": "Teksti Diff & Semanttinen JSON",
+      "tagline": "Rinnakkainen diff, semanttinen JSON-diff & .patch vienti",
+      "h1": "Teksti Diff & Semanttinen JSON"
+    },
+    "password-crypto-vault": {
+      "name": "Salasana, SHA-256 & AES-256 Holvi",
+      "tagline": "CSPRNG-salasanat, SHA-256/512 tarkistussumma & AES-256",
+      "h1": "Salasana, SHA-256 & AES-256 Holvi"
+    },
+    "regex-workbench": {
+      "name": "Regex Testaaja & Cron Selittäjä",
+      "tagline": "Regex-kaappausryhmät, korvaus & 10 seuraavaa Cron-aikaa",
+      "h1": "Regex Testaaja & Cron Selittäjä"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 Ketju & OKLCH Kontrasti",
+      "tagline": "Ketjutettava Base64/URL/Hex/Gzip & WCAG 2.2 kontrasti",
+      "h1": "Base64 Ketju & OKLCH Kontrasti"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Vihko & Bates Numerointi",
+      "tagline": "Vektori 2/4/6/9-Up arkit, vihkotulostus & Bates-leima",
+      "h1": "PDF N-Up, Vihko & Bates Numerointi"
     }
   }
 }

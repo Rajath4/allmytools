@@ -266,6 +266,41 @@
       "name": "മാജിക് ഇറേസർ ഫോട്ടോ",
       "tagline": "ഫോട്ടോയിലെ വസ്തുക്കളും പാടുകളും HD-യിൽ മായ്ക്കുക",
       "h1": "മാജിക് ഇറേസർ ഫോട്ടോ"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON ഫോർമാറ്റർ, YAML & TypeScript",
+      "tagline": "JSON ഫോർമാറ്റ്, റിപ്പയർ, JSONPath, YAML/TOML & Zod/TS",
+      "h1": "JSON ഫോർമാറ്റർ, YAML & TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT ഡീകോഡർ & സിഗ്നേച്ചർ പരിശോധന",
+      "tagline": "സീറോ-ലീക്ക് JWT പരിശോധനയും Web Crypto വെരിഫിക്കേഷനും",
+      "h1": "JWT ഡീകോഡർ & സിഗ്നേച്ചർ പരിശോധന"
+    },
+    "text-diff": {
+      "name": "ടെക്സ്റ്റ് & സെമാന്റിക് JSON Diff",
+      "tagline": "വശങ്ങളിലായി താരതമ്യം, JSON Diff & .patch ഡൗൺലോഡ്",
+      "h1": "ടെക്സ്റ്റ് & സെമാന്റിക് JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "പാസ്‌വേഡ്, SHA-256 & AES-256",
+      "tagline": "CSPRNG പാസ്‌വേഡ്, ഫയൽ SHA-256/512 & AES-256 എൻക്രിപ്ഷൻ",
+      "h1": "പാസ്‌വേഡ്, SHA-256 & AES-256"
+    },
+    "regex-workbench": {
+      "name": "Regex ടെസ്റ്റർ & Cron ഷെഡ്യൂൾ",
+      "tagline": "ലൈവ് Regex ഗ്രൂപ്പുകളും അടുത്ത 10 Cron UTC സമയങ്ങളും",
+      "h1": "Regex ടെസ്റ്റർ & Cron ഷെഡ്യൂൾ"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 പൈപ്പ്‌ലൈൻ & OKLCH നിറം",
+      "tagline": "ചെയിൻ Base64/URL/Hex/Gzip & WCAG 2.2 കോൺട്രാസ്റ്റ്",
+      "h1": "Base64 പൈപ്പ്‌ലൈൻ & OKLCH നിറം"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, ബുക്ക്‌ലെറ്റ് & ബേറ്റ്സ്",
+      "tagline": "വെക്റ്റർ 2/4/6/9-Up ഷീറ്റ്, ഡ്യൂപ്ലെക്സ് ബുക്ക്‌ലെറ്റ് & Bates",
+      "h1": "PDF N-Up, ബുക്ക്‌ലെറ്റ് & ബേറ്റ്സ്"
     }
   }
 }

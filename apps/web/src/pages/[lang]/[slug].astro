@@ -2,6 +2,7 @@
 import ToolLayout from '../../layouts/ToolLayout.astro';
 import PdfHubView from '../../views/PdfHubView.astro';
 import ImageHubView from '../../views/ImageHubView.astro';
+import CategoryHubView from '../../views/CategoryHubView.astro';
 import {
   LOCALE_META,
   LOCALIZED_SLUGS,
@@ -9,6 +10,7 @@ import {
   buildLocalizedToolDescription,
   buildLocalizedToolTitle,
   buildWebApplicationJsonLd,
+  getActiveCategoryHubs,
   getHubForCategory,
   getLocaleHomePath,
   getLocalizedHubPath,
@@ -22,29 +24,33 @@ import { I18N_STRINGS } from '../../i18n/dictionaries';
 export function getStaticPaths() {
   const paths: Array<{
     params: { lang: string; slug: string };
-    props: { lang: Exclude<LocaleCode, 'en'>; kind: 'tool' | 'pdf-hub' | 'image-hub'; tool?: ToolManifest };
+    props: { lang: Exclude<LocaleCode, 'en'>; kind: 'tool' | 'pdf-hub' | 'image-hub' | 'category-hub'; hubId?: string; tool?: ToolManifest };
   }> = [];
 
+  const activeHubs = getActiveCategoryHubs();
   for (const lang of Object.keys(LOCALIZED_SLUGS) as Array<Exclude<LocaleCode, 'en'>>) {
     for (const tool of TOOL_REGISTRY) {
       const slug = LOCALIZED_SLUGS[lang][tool.slug] || tool.slug;
       paths.push({ params: { lang, slug }, props: { lang, kind: 'tool', tool } });
     }
-    paths.push({
-      params: { lang, slug: LOCALIZED_SLUGS[lang]['pdf-tools'] || 'pdf-tools' },
-      props: { lang, kind: 'pdf-hub' },
-    });
-    paths.push({
-      params: { lang, slug: LOCALIZED_SLUGS[lang]['image-tools'] || 'image-tools' },
-      props: { lang, kind: 'image-hub' },
-    });
+    for (const hub of activeHubs) {
+      const slug = LOCALIZED_SLUGS[lang][hub.slug] || hub.slug;
+      if (hub.id === 'pdf-tools') {
+        paths.push({ params: { lang, slug }, props: { lang, kind: 'pdf-hub' } });
+      } else if (hub.id === 'image-tools') {
+        paths.push({ params: { lang, slug }, props: { lang, kind: 'image-hub' } });
+      } else {
+        paths.push({ params: { lang, slug }, props: { lang, kind: 'category-hub', hubId: hub.id } });
+      }
+    }
   }
   return paths;
 }
 
-const { lang, kind, tool } = Astro.props as {
+const { lang, kind, hubId, tool } = Astro.props as {
   lang: Exclude<LocaleCode, 'en'>;
-  kind: 'tool' | 'pdf-hub' | 'image-hub';
+  kind: 'tool' | 'pdf-hub' | 'image-hub' | 'category-hub';
+  hubId?: string;
   tool?: ToolManifest;
 };
 
@@ -85,6 +91,7 @@ const jsonLd = tool
 
 {kind === 'pdf-hub' && <PdfHubView locale={lang} />}
 {kind === 'image-hub' && <ImageHubView locale={lang} />}
+{kind === 'category-hub' && hubId && <CategoryHubView hubId={hubId} locale={lang} />}
 {kind === 'tool' && tool && (
   <ToolLayout
     tool={tool}

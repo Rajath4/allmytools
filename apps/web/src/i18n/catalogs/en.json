@@ -266,6 +266,41 @@
       "name": "Magic Eraser (Object & Blemish Remover)",
       "tagline": "Brush-erase objects, text, dust & wires via Telea FMM inpainting",
       "h1": "Remove Objects, Text & Blemishes Locally"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON, YAML & TypeScript Workbench",
+      "tagline": "Format, auto-repair, JSONPath query, YAML/TOML/CSV/XML & Zod/TS gen",
+      "h1": "Format, Repair & Convert JSON Locally"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT Decoder & Web Crypto Verifier",
+      "tagline": "Zero-leak JWT inspector, security audit & HS256/RS256/ES256 verify",
+      "h1": "Decode & Verify JWT Tokens Locally"
+    },
+    "text-diff": {
+      "name": "Diff Checker & Semantic JSON Diff",
+      "tagline": "Side-by-side text/code diff, semantic JSON compare & .patch export",
+      "h1": "Compare Text, Code & JSON Locally"
+    },
+    "password-crypto-vault": {
+      "name": "Password, SHA-256 & AES-256 File Vault",
+      "tagline": "CSPRNG passwords, file SHA-256/512 checksums, AES-256-GCM & UUID/ULID",
+      "h1": "CSPRNG Passwords, File Hash & AES-256 Vault"
+    },
+    "regex-workbench": {
+      "name": "Regex Tester & Cron Schedule Explainer",
+      "tagline": "Live regex capture groups, replace preview, ReDoS guard & Cron runs",
+      "h1": "Test Regular Expressions & Cron Locally"
+    },
+    "encode-transform-lab": {
+      "name": "Base64, Cyber Transform & OKLCH Color Lab",
+      "tagline": "Chainable Base64/URL/Hex/Gzip/Case pipeline + OKLCH & WCAG 2.2 checker",
+      "h1": "Chainable Encoding & OKLCH Color Studio"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Booklet & Bates Numbering",
+      "tagline": "Vector 2/4/6/9-Up sheets, duplex saddle-stitch booklets & legal Bates",
+      "h1": "N-Up Sheets, Booklets & Legal Bates PDF"
     }
   }
 }

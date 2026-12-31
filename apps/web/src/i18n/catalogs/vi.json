@@ -266,6 +266,41 @@
       "name": "Tẩy Vật Thể Ảnh HD",
       "tagline": "Xóa vật thể, chữ & vết bẩn giữ nguyên độ nét",
       "h1": "Tẩy Vật Thể Ảnh HD"
+    },
+    "json-yaml-workbench": {
+      "name": "Định Dạng JSON, YAML & TypeScript",
+      "tagline": "Định dạng, sửa lỗi JSON, JSONPath, YAML/TOML và Zod/TS",
+      "h1": "Định Dạng JSON, YAML & TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "Giải Mã & Xác Thực JWT Cục Bộ",
+      "tagline": "Kiểm tra JWT không rò rỉ và xác minh chữ ký Web Crypto",
+      "h1": "Giải Mã & Xác Thực JWT Cục Bộ"
+    },
+    "text-diff": {
+      "name": "So Sánh Diff & JSON Ngữ Nghĩa",
+      "tagline": "So sánh song song, JSON bỏ qua thứ tự khóa và xuất .patch",
+      "h1": "So Sánh Diff & JSON Ngữ Nghĩa"
+    },
+    "password-crypto-vault": {
+      "name": "Mật Khẩu, SHA-256 & Mã Hóa AES-256",
+      "tagline": "Mật khẩu CSPRNG, kiểm tra SHA-256/512 và mã hóa AES-256",
+      "h1": "Mật Khẩu, SHA-256 & Mã Hóa AES-256"
+    },
+    "regex-workbench": {
+      "name": "Kiểm Tra Regex & Giải Thích Cron",
+      "tagline": "Nhóm bắt Regex, thay thế trực tiếp và 10 lịch chạy Cron UTC",
+      "h1": "Kiểm Tra Regex & Giải Thích Cron"
+    },
+    "encode-transform-lab": {
+      "name": "Chuỗi Base64 & Màu OKLCH WCAG",
+      "tagline": "Chuỗi Base64/URL/Hex/Gzip và kiểm tra độ tương phản WCAG",
+      "h1": "Chuỗi Base64 & Màu OKLCH WCAG"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Sách Gấp & Đánh Số Bates",
+      "tagline": "Dàn trang vector 2/4/6/9-Up, sách gấp đôi và số Bates",
+      "h1": "PDF N-Up, Sách Gấp & Đánh Số Bates"
     }
   }
 }

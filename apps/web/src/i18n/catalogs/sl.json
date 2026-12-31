@@ -266,6 +266,41 @@
       "name": "Čarobna Radirka Slik",
       "tagline": "Odstranite predmete, besedilo in madeže v HD",
       "h1": "Čarobna Radirka Slik"
+    },
+    "json-yaml-workbench": {
+      "name": "Oblikovalnik JSON, YAML in TS",
+      "tagline": "Oblikovanje, popravilo JSON, JSONPath, YAML in Zod/TS",
+      "h1": "Oblikovalnik JSON, YAML in TS"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT Dekoder in Preverjanje Podpisa",
+      "tagline": "Varna lokalna revizija JWT in Web Crypto preverjanje",
+      "h1": "JWT Dekoder in Preverjanje Podpisa"
+    },
+    "text-diff": {
+      "name": "Primerjava Besedila in JSON Diff",
+      "tagline": "Primerjava vzporedno, semantični JSON Diff in .patch",
+      "h1": "Primerjava Besedila in JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Gesla, SHA-256 in Trezor AES-256",
+      "tagline": "CSPRNG gesla, SHA-256/512 kontrolna vsota in AES-256",
+      "h1": "Gesla, SHA-256 in Trezor AES-256"
+    },
+    "regex-workbench": {
+      "name": "Regex Preverjevalnik in Cron",
+      "tagline": "Regex skupine, zamenjava v živo in 10 naslednjih Cron",
+      "h1": "Regex Preverjevalnik in Cron"
+    },
+    "encode-transform-lab": {
+      "name": "Veriga Base64 in Barve OKLCH",
+      "tagline": "Verižni Base64/URL/Hex/Gzip in WCAG 2.2 kontrast",
+      "h1": "Veriga Base64 in Barve OKLCH"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Brošura in Bates Številke",
+      "tagline": "Vektorski 2/4/6/9-Up listi, brošura in pravni Bates",
+      "h1": "PDF N-Up, Brošura in Bates Številke"
     }
   }
 }

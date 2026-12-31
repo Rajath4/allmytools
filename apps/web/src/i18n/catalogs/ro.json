@@ -266,6 +266,41 @@
       "name": "Radieră Magică Foto",
       "tagline": "Șterge obiecte, text și imperfecțiuni în HD",
       "h1": "Radieră Magică Foto"
+    },
+    "json-yaml-workbench": {
+      "name": "Formatare JSON, YAML și TypeScript",
+      "tagline": "Formatare, reparare JSON, JSONPath, YAML/TOML și Zod/TS",
+      "h1": "Formatare JSON, YAML și TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "Decodor și Verificator JWT Local",
+      "tagline": "Audit JWT fără scurgeri și verificare semnătură Web Crypto",
+      "h1": "Decodor și Verificator JWT Local"
+    },
+    "text-diff": {
+      "name": "Comparare Diff și JSON Semantic",
+      "tagline": "Diff alăturat, JSON semantic și export fișier .patch",
+      "h1": "Comparare Diff și JSON Semantic"
+    },
+    "password-crypto-vault": {
+      "name": "Parole, SHA-256 și Seif AES-256",
+      "tagline": "Parole CSPRNG, checksum SHA-256/512 și criptare AES-256",
+      "h1": "Parole, SHA-256 și Seif AES-256"
+    },
+    "regex-workbench": {
+      "name": "Tester Regex și Explicator Cron",
+      "tagline": "Grupuri Regex, înlocuire live și 10 rulări Cron UTC",
+      "h1": "Tester Regex și Explicator Cron"
+    },
+    "encode-transform-lab": {
+      "name": "Lanț Base64 și Culori OKLCH WCAG",
+      "tagline": "Lanț Base64/URL/Hex/Gzip și raport contrast WCAG 2.2",
+      "h1": "Lanț Base64 și Culori OKLCH WCAG"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Broșură și Numerotare Bates",
+      "tagline": "Impoziție vectorială 2/4/6/9-Up, broșură duplex și Bates",
+      "h1": "PDF N-Up, Broșură și Numerotare Bates"
     }
   }
 }

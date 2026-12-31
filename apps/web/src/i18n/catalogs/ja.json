@@ -266,6 +266,41 @@
       "name": "写真マジック消しゴム",
       "tagline": "不要物・文字・ホコリを原寸HDで自然消去",
       "h1": "写真マジック消しゴム"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON整形・YAML・TypeScript変換",
+      "tagline": "JSON整形・自動修復・JSONPath・YAML/TOML/CSV・Zod生成",
+      "h1": "JSON整形・YAML・TypeScript変換"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWTローカルデコード・署名検証",
+      "tagline": "トークン流出ゼロでJWT監査とWeb Crypto署名検証",
+      "h1": "JWTローカルデコード・署名検証"
+    },
+    "text-diff": {
+      "name": "テキスト＆意味的JSON差分Diff",
+      "tagline": "左右比較・キー順無視JSON差分・.patch出力",
+      "h1": "テキスト＆意味的JSON差分Diff"
+    },
+    "password-crypto-vault": {
+      "name": "パスワード・SHA-256・AES-256暗号化",
+      "tagline": "CSPRNGパスワード・ファイルSHA-256照合・AES-256暗号化",
+      "h1": "パスワード・SHA-256・AES-256暗号化"
+    },
+    "regex-workbench": {
+      "name": "正規表現テスト＆Cron実行予測",
+      "tagline": "正規表現キャプチャ・置換プレビュー・Cron次回10件UTC",
+      "h1": "正規表現テスト＆Cron実行予測"
+    },
+    "encode-transform-lab": {
+      "name": "Base64連続変換＆OKLCHコントラスト",
+      "tagline": "Base64/URL/Hex/Gzip連結変換とWCAG 2.2コントラスト比",
+      "h1": "Base64連続変換＆OKLCHコントラスト"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF割付N-Up・製本・ベイツ番号",
+      "tagline": "ベクター2/4/6/9面付・中綴じ製本・法務ベイツ番号",
+      "h1": "PDF割付N-Up・製本・ベイツ番号"
     }
   }
 }

@@ -266,6 +266,41 @@
       "name": "Varázsradír Fotókhoz",
       "tagline": "Tárgyak, szöveg és hibák törlése teljes HD-ben",
       "h1": "Varázsradír Fotókhoz"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON Formázó, YAML és TypeScript",
+      "tagline": "JSON formázás, javítás, JSONPath, YAML/TOML és Zod/TS",
+      "h1": "JSON Formázó, YAML és TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT Dekódoló és Aláírás-ellenőrző",
+      "tagline": "Szivárgásmentes JWT audit és Web Crypto aláírás-ellenőrzés",
+      "h1": "JWT Dekódoló és Aláírás-ellenőrző"
+    },
+    "text-diff": {
+      "name": "Szöveg Diff és Szemantikus JSON",
+      "tagline": "Egymás melletti diff, szemantikus JSON és .patch export",
+      "h1": "Szöveg Diff és Szemantikus JSON"
+    },
+    "password-crypto-vault": {
+      "name": "Jelszó, SHA-256 és AES-256 Széf",
+      "tagline": "CSPRNG jelszavak, SHA-256/512 ellenőrzőösszeg és AES-256",
+      "h1": "Jelszó, SHA-256 és AES-256 Széf"
+    },
+    "regex-workbench": {
+      "name": "Regex Tesztelő és Cron Magyarázó",
+      "tagline": "Regex csoportok, élő csere és 10 következő Cron futás",
+      "h1": "Regex Tesztelő és Cron Magyarázó"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 Lánc és OKLCH Kontraszt",
+      "tagline": "Láncolható Base64/URL/Hex/Gzip és WCAG 2.2 kontraszt",
+      "h1": "Base64 Lánc és OKLCH Kontraszt"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Füzet és Bates Számozás",
+      "tagline": "Vektoros 2/4/6/9-Up ív, füzet hajtás és jogi Bates",
+      "h1": "PDF N-Up, Füzet és Bates Számozás"
     }
   }
 }

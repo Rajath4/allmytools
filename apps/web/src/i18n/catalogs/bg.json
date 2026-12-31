@@ -266,6 +266,41 @@
       "name": "Магическа гума за снимки",
       "tagline": "Премахвайте обекти, текст и дефекти в HD",
       "h1": "Магическа гума за снимки"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON Форматиране, YAML и TS",
+      "tagline": "Форматиране, поправка на JSON, JSONPath, YAML и Zod/TS",
+      "h1": "JSON Форматиране, YAML и TS"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT Декодер и Проверка Подпис",
+      "tagline": "Локален JWT одит и криптографска проверка в Web Crypto",
+      "h1": "JWT Декодер и Проверка Подпис"
+    },
+    "text-diff": {
+      "name": "Сравнение Текст и JSON Diff",
+      "tagline": "Сравнение едно до друго, семантичен JSON Diff и .patch",
+      "h1": "Сравнение Текст и JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Пароли, SHA-256 и AES-256 Сейф",
+      "tagline": "CSPRNG пароли, SHA-256/512 контролна сума и AES-256",
+      "h1": "Пароли, SHA-256 и AES-256 Сейф"
+    },
+    "regex-workbench": {
+      "name": "Regex Тестер и Cron Обяснение",
+      "tagline": "Regex групи, преглед на замяна и 10 Cron изпълнения",
+      "h1": "Regex Тестер и Cron Обяснение"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 Верига и OKLCH Контраст",
+      "tagline": "Верижен Base64/URL/Hex/Gzip и WCAG 2.2 контраст",
+      "h1": "Base64 Верига и OKLCH Контраст"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Брошура и Bates Номера",
+      "tagline": "Векторен 2/4/6/9-Up печат, брошура и правни Bates",
+      "h1": "PDF N-Up, Брошура и Bates Номера"
     }
   }
 }

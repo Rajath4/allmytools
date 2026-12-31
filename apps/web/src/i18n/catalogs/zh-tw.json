@@ -266,6 +266,41 @@
       "name": "照片魔法橡皮擦",
       "tagline": "本地原尺寸筆刷消除物體、文字與瑕疵",
       "h1": "照片魔法橡皮擦"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON 格式化與 YAML/TS 轉換",
+      "tagline": "本地格式化、自動修復 JSON、JSONPath 與 Zod/TS 產生",
+      "h1": "JSON 格式化與 YAML/TS 轉換"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT 本地解碼與簽章驗證",
+      "tagline": "零外洩 JWT 稽核與 Web Crypto 簽章驗證",
+      "h1": "JWT 本地解碼與簽章驗證"
+    },
+    "text-diff": {
+      "name": "文字與語意 JSON 比對 Diff",
+      "tagline": "並排比對、忽略鍵順序語意 JSON 比對與 .patch",
+      "h1": "文字與語意 JSON 比對 Diff"
+    },
+    "password-crypto-vault": {
+      "name": "密碼產生、SHA-256 與 AES 加密",
+      "tagline": "CSPRNG 密碼、檔案 SHA-256/512 與 AES-256 加密",
+      "h1": "密碼產生、SHA-256 與 AES 加密"
+    },
+    "regex-workbench": {
+      "name": "正規表達式與 Cron 排程解析",
+      "tagline": "即時正規捕獲群組、取代預覽與 Cron 排程預測",
+      "h1": "正規表達式與 Cron 排程解析"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 鏈式編解碼與 OKLCH 色彩",
+      "tagline": "鏈式 Base64/URL/Hex/Gzip 與 WCAG 2.2 對比檢測",
+      "h1": "Base64 鏈式編解碼與 OKLCH 色彩"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF 拼版 N-Up、小冊子與貝茲編號",
+      "tagline": "向量 2/4/6/9 合一拼版、騎馬釘小冊子與法律編號",
+      "h1": "PDF 拼版 N-Up、小冊子與貝茲編號"
     }
   }
 }

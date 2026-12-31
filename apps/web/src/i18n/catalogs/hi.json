@@ -266,6 +266,41 @@
       "name": "फोटो मैजिक इरेज़र",
       "tagline": "ऑब्जेक्ट, टेक्स्ट और दाग को मूल HD में मिटाएं",
       "h1": "फोटो मैजिक इरेज़र"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON फ़ॉर्मेटर, YAML और TypeScript",
+      "tagline": "JSON फ़ॉर्मेट, रिपेयर, JSONPath, YAML/TOML और Zod/TS",
+      "h1": "JSON फ़ॉर्मेटर, YAML और TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT डिकोडर और सिग्नेचर सत्यापन",
+      "tagline": "ज़ीरो-लीक JWT जांच और Web Crypto सिग्नेचर वेरिफ़िकेशन",
+      "h1": "JWT डिकोडर और सिग्नेचर सत्यापन"
+    },
+    "text-diff": {
+      "name": "टेक्स्ट और सेमैंटिक JSON Diff",
+      "tagline": "साइड-बाय-साइड Diff, सेमैंटिक JSON तुलना और .patch निर्यात",
+      "h1": "टेक्स्ट और सेमैंटिक JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "पासवर्ड, SHA-256 और AES-256 वॉल्ट",
+      "tagline": "CSPRNG पासवर्ड, फ़ाइल SHA-256/512 और AES-256 एन्क्रिप्शन",
+      "h1": "पासवर्ड, SHA-256 और AES-256 वॉल्ट"
+    },
+    "regex-workbench": {
+      "name": "Regex टेस्टर और Cron शेड्यूल",
+      "tagline": "लाइव Regex कैप्चर ग्रुप और अगले 10 Cron समय (UTC)",
+      "h1": "Regex टेस्टर और Cron शेड्यूल"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 पाइपलाइन और OKLCH रंग",
+      "tagline": "चेनेबल Base64/URL/Hex/Gzip और WCAG 2.2 कंट्रास्ट जांच",
+      "h1": "Base64 पाइपलाइन और OKLCH रंग"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, बुकलेट और बेट्स नंबरिंग",
+      "tagline": "वेक्टर 2/4/6/9-Up शीट, डुप्लेक्स बुकलेट और लीगल Bates",
+      "h1": "PDF N-Up, बुकलेट और बेट्स नंबरिंग"
     }
   }
 }

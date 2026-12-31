@@ -266,6 +266,41 @@
       "name": "الممحاة السحرية للصور",
       "tagline": "إزالة العناصر والنصوص والشوائب بدقة كاملة",
       "h1": "الممحاة السحرية للصور"
+    },
+    "json-yaml-workbench": {
+      "name": "منسق JSON وتحويل YAML وTypeScript",
+      "tagline": "تنسيق وإصلاح JSON وتحويل YAML/TOML/CSV وتوليد TypeScript",
+      "h1": "منسق JSON وتحويل YAML وTypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "فك تشفير والتحقق من JWT محلياً",
+      "tagline": "فحص وتدقيق رموز JWT والتحقق عبر Web Crypto دون تسريب",
+      "h1": "فك تشفير والتحقق من JWT محلياً"
+    },
+    "text-diff": {
+      "name": "مقارن النصوص وJSON الدلالي",
+      "tagline": "مقارنة جنبًا إلى جنب وتصدير .patch ومقارنة JSON دلالية",
+      "h1": "مقارن النصوص وJSON الدلالي"
+    },
+    "password-crypto-vault": {
+      "name": "مولد كلمات السر وSHA-256 وAES-256",
+      "tagline": "كلمات مرور CSPRNG وتدقيق SHA-256 وتشفير ملفات AES-256",
+      "h1": "مولد كلمات السر وSHA-256 وAES-256"
+    },
+    "regex-workbench": {
+      "name": "مختبر Regex وشرح جداول Cron",
+      "tagline": "اختبار التعبيرات النمطية وحساب مواعيد Cron القادمة",
+      "h1": "مختبر Regex وشرح جداول Cron"
+    },
+    "encode-transform-lab": {
+      "name": "تشفير Base64 وألوان OKLCH وWCAG",
+      "tagline": "سلاسل تحويل Base64/URL/Hex/Gzip وفحص تباين WCAG 2.2",
+      "h1": "تشفير Base64 وألوان OKLCH وWCAG"
+    },
+    "pdf-impose-nup": {
+      "name": "تجميع صفحات PDF وكتيب وترقيم Bates",
+      "tagline": "تخطيط 2/4/6/9 صفحات بالورقة وكتيبات الطباعة وترقيم Bates",
+      "h1": "تجميع صفحات PDF وكتيب وترقيم Bates"
     }
   }
 }

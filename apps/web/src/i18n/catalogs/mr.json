@@ -266,6 +266,41 @@
       "name": "मॅजिक इरेझर फोटो",
       "tagline": "फोटोमधील वस्तू, मजकूर व डाग मूळ HD मध्ये हटवा",
       "h1": "मॅजिक इरेझर फोटो"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON फॉरमॅटर, YAML आणि TypeScript",
+      "tagline": "JSON फॉरमॅट, दुरुस्ती, JSONPath, YAML/TOML आणि Zod/TS",
+      "h1": "JSON फॉरमॅटर, YAML आणि TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT डीकोडर आणि स्वाक्षरी तपासणी",
+      "tagline": "झिरो-लीक JWT तपासणी आणि Web Crypto सिग्नेचर पडताळणी",
+      "h1": "JWT डीकोडर आणि स्वाक्षरी तपासणी"
+    },
+    "text-diff": {
+      "name": "मजकूर आणि सिमैंटिक JSON Diff",
+      "tagline": "शेजारी तुलना, सिमैंटिक JSON Diff आणि .patch डाउनलोड",
+      "h1": "मजकूर आणि सिमैंटिक JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "पासवर्ड, SHA-256 आणि AES-256",
+      "tagline": "CSPRNG पासवर्ड, फाइल SHA-256/512 आणि AES-256 एन्क्रिप्शन",
+      "h1": "पासवर्ड, SHA-256 आणि AES-256"
+    },
+    "regex-workbench": {
+      "name": "Regex टेस्टर आणि Cron वेळापत्रक",
+      "tagline": "लाइव्ह Regex गट आणि पुढील 10 Cron UTC वेळा",
+      "h1": "Regex टेस्टर आणि Cron वेळापत्रक"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 साखळी आणि OKLCH रंग",
+      "tagline": "Base64/URL/Hex/Gzip रूपांतरण आणि WCAG 2.2 कॉन्ट्रास्ट",
+      "h1": "Base64 साखळी आणि OKLCH रंग"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, पुस्तिका आणि बेट्स नंबर",
+      "tagline": "वेक्टर 2/4/6/9-Up शीट, डुप्लेक्स पुस्तिका आणि कायदेशीर Bates",
+      "h1": "PDF N-Up, पुस्तिका आणि बेट्स नंबर"
     }
   }
 }

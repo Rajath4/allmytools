@@ -266,6 +266,41 @@
       "name": "ಮ್ಯಾಜಿಕ್ ಎರೇಸರ್ ಫೋಟೋ",
       "tagline": "ಫೋಟೋದಿಂದ ವಸ್ತುಗಳು, ಪಠ್ಯ & ಕಲೆ HDನಲ್ಲಿ ತೆಗೆಯಿರಿ",
       "h1": "ಮ್ಯಾಜಿಕ್ ಎರೇಸರ್ ಫೋಟೋ"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON ಫಾರ್ಮ್ಯಾಟರ್, YAML & TS",
+      "tagline": "JSON ಫಾರ್ಮ್ಯಾಟ್, ದುರಸ್ತಿ, JSONPath, YAML/TOML & Zod/TS",
+      "h1": "JSON ಫಾರ್ಮ್ಯಾಟರ್, YAML & TS"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT ಡಿಕೋಡರ್ & ಸಹಿ ಪರಿಶೀಲನೆ",
+      "tagline": "ಶೂನ್ಯ-ಸೋರಿಕೆ JWT ತಪಾಸಣೆ & Web Crypto ಸಹಿ ಪರಿಶೀಲನೆ",
+      "h1": "JWT ಡಿಕೋಡರ್ & ಸಹಿ ಪರಿಶೀಲನೆ"
+    },
+    "text-diff": {
+      "name": "ಪಠ್ಯ & ಸೆಮ್ಯಾಂಟಿಕ್ JSON Diff",
+      "tagline": "ಅಕ್ಕಪಕ್ಕ ಹೋಲಿಕೆ, ಸೆಮ್ಯಾಂಟಿಕ್ JSON Diff & .patch ರಫ್ತು",
+      "h1": "ಪಠ್ಯ & ಸೆಮ್ಯಾಂಟಿಕ್ JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "ಪಾಸ್‌ವರ್ಡ್, SHA-256 & AES-256",
+      "tagline": "CSPRNG ಪಾಸ್‌ವರ್ಡ್, ಫೈಲ್ SHA-256/512 & AES-256 ಗೂಢಲಿಪಿ",
+      "h1": "ಪಾಸ್‌ವರ್ಡ್, SHA-256 & AES-256"
+    },
+    "regex-workbench": {
+      "name": "Regex ಟೆಸ್ಟರ್ & Cron ವೇಳಾಪಟ್ಟಿ",
+      "tagline": "ಲೈವ್ Regex ಗುಂಪುಗಳು & ಮುಂದಿನ 10 Cron UTC ಸಮಯಗಳು",
+      "h1": "Regex ಟೆಸ್ಟರ್ & Cron ವೇಳಾಪಟ್ಟಿ"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 ಸರಪಳಿ & OKLCH ಬಣ್ಣ",
+      "tagline": "ಸರಪಳಿ Base64/URL/Hex/Gzip & WCAG 2.2 ಕಾಂಟ್ರಾಸ್ಟ್",
+      "h1": "Base64 ಸರಪಳಿ & OKLCH ಬಣ್ಣ"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, ಬುಕ್ಲೆಟ್ & ಬೇಟ್ಸ್ ಸಂಖ್ಯೆ",
+      "tagline": "ವೆಕ್ಟರ್ 2/4/6/9-Up ಶೀಟ್, ಬುಕ್ಲೆಟ್ & ಕಾನೂನು Bates",
+      "h1": "PDF N-Up, ಬುಕ್ಲೆಟ್ & ಬೇಟ್ಸ್ ಸಂಖ್ಯೆ"
     }
   }
 }

@@ -266,6 +266,41 @@
       "name": "ম্যাজিক ইরেজার ছবি",
       "tagline": "ছবি থেকে অবাঞ্ছিত বস্তু ও দাগ HD-তে মুছুন",
       "h1": "ম্যাজিক ইরেজার ছবি"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON ফরম্যাটার, YAML ও TypeScript",
+      "tagline": "JSON ফরম্যাট, মেরামত, JSONPath, YAML/TOML ও Zod/TS",
+      "h1": "JSON ফরম্যাটার, YAML ও TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT ডিকোডার ও সিগনেচার যাচাই",
+      "tagline": "জিরো-লিক JWT নিরীক্ষা ও Web Crypto সিগনেচার যাচাই",
+      "h1": "JWT ডিকোডার ও সিগনেচার যাচাই"
+    },
+    "text-diff": {
+      "name": "টেক্সট ও সেমান্টিক JSON Diff",
+      "tagline": "পাশাপাশি তুলনা, সেমান্টিক JSON Diff ও .patch ডাউনলোড",
+      "h1": "টেক্সট ও সেমান্টিক JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "পাসওয়ার্ড, SHA-256 ও AES ভল্ট",
+      "tagline": "CSPRNG পাসওয়ার্ড, ফাইল SHA-256/512 ও AES-256 এনক্রিপশন",
+      "h1": "পাসওয়ার্ড, SHA-256 ও AES ভল্ট"
+    },
+    "regex-workbench": {
+      "name": "Regex টেস্টার ও Cron সময়সূচি",
+      "tagline": "লাইভ Regex ক্যাপচার গ্রুপ ও পরবর্তী ১০টি Cron সময়",
+      "h1": "Regex টেস্টার ও Cron সময়সূচি"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 পাইপলাইন ও OKLCH রঙ",
+      "tagline": "চেইন Base64/URL/Hex/Gzip এবং WCAG 2.2 কনট্রাস্ট যাচাই",
+      "h1": "Base64 পাইপলাইন ও OKLCH রঙ"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, বুকলেট ও বেটস নম্বর",
+      "tagline": "ভেক্টর 2/4/6/9-Up শিট, ডুপ্লেক্স বুকলেট ও লিগ্যাল Bates",
+      "h1": "PDF N-Up, বুকলেট ও বেটস নম্বর"
     }
   }
 }

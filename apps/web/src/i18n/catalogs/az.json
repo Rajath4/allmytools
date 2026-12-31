@@ -266,6 +266,41 @@
       "name": "Sehrli Pozan Foto",
       "tagline": "Fotodan obyekt, mətn və ləkələri HD silin",
       "h1": "Sehrli Pozan Foto"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON Formatla, YAML və TypeScript",
+      "tagline": "JSON formatlama, təmir, JSONPath, YAML/TOML və Zod/TS",
+      "h1": "JSON Formatla, YAML və TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT Dekoder və İmza Yoxlama",
+      "tagline": "Sızmasız JWT auditi və Web Crypto imza təsdiqi",
+      "h1": "JWT Dekoder və İmza Yoxlama"
+    },
+    "text-diff": {
+      "name": "Mətn və Semantik JSON Diff",
+      "tagline": "Yan-yana müqayisə, semantik JSON Diff və .patch yükləmə",
+      "h1": "Mətn və Semantik JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Şifrə, SHA-256 və AES-256 Seyf",
+      "tagline": "CSPRNG şifrələr, fayl SHA-256/512 və AES-256 şifrələmə",
+      "h1": "Şifrə, SHA-256 və AES-256 Seyf"
+    },
+    "regex-workbench": {
+      "name": "Regex Testi və Cron İzahı",
+      "tagline": "Regex qrupları, canlı əvəzləmə və 10 növbəti Cron vaxtı",
+      "h1": "Regex Testi və Cron İzahı"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 Zənciri və OKLCH Rəng",
+      "tagline": "Zəncirvari Base64/URL/Hex/Gzip və WCAG 2.2 kontrast",
+      "h1": "Base64 Zənciri və OKLCH Rəng"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Buklet və Bates Nömrə",
+      "tagline": "Vektor 2/4/6/9-Up vərəq, buklet və hüquqi Bates nömrəsi",
+      "h1": "PDF N-Up, Buklet və Bates Nömrə"
     }
   }
 }

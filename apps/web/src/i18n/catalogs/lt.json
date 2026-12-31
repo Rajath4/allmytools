@@ -266,6 +266,41 @@
       "name": "Stebuklingas Trintukas",
       "tagline": "Pašalinkite objektus, tekstą ir dėmes HD raiška",
       "h1": "Stebuklingas Trintukas"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON Formatuoklis, YAML ir TS",
+      "tagline": "JSON formatavimas, taisymas, JSONPath, YAML ir Zod/TS",
+      "h1": "JSON Formatuoklis, YAML ir TS"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT Dekoderis ir Parašo Tikrinimas",
+      "tagline": "Saugus vietinis JWT auditas ir Web Crypto patikra",
+      "h1": "JWT Dekoderis ir Parašo Tikrinimas"
+    },
+    "text-diff": {
+      "name": "Teksto ir Semantinis JSON Diff",
+      "tagline": "Palyginimas greta, semantinis JSON Diff ir .patch eksportas",
+      "h1": "Teksto ir Semantinis JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Slaptažodžiai, SHA-256 ir AES-256",
+      "tagline": "CSPRNG slaptažodžiai, SHA-256/512 kontrolinė suma ir AES",
+      "h1": "Slaptažodžiai, SHA-256 ir AES-256"
+    },
+    "regex-workbench": {
+      "name": "Regex Tikrintuvas ir Cron Tvarkaraštis",
+      "tagline": "Regex grupės, keitimas gyvai ir 10 artimiausių Cron laikų",
+      "h1": "Regex Tikrintuvas ir Cron Tvarkaraštis"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 Grandinė ir OKLCH Spalvos",
+      "tagline": "Grandininis Base64/URL/Hex/Gzip ir WCAG 2.2 kontrastas",
+      "h1": "Base64 Grandinė ir OKLCH Spalvos"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Bukletas ir Bates Numeriai",
+      "tagline": "Vektorinis 2/4/6/9-Up maketas, bukletas ir teisinis Bates",
+      "h1": "PDF N-Up, Bukletas ir Bates Numeriai"
     }
   }
 }

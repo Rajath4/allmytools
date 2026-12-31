@@ -266,6 +266,41 @@
       "name": "Magisk Viskelæder Foto",
       "tagline": "Fjern objekter, tekst & pletter lokalt i HD",
       "h1": "Magisk Viskelæder Foto"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON Formatering, YAML & TypeScript",
+      "tagline": "Formater, reparer JSON, JSONPath, YAML/TOML & Zod/TS",
+      "h1": "JSON Formatering, YAML & TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT Afkoder & Signaturtjek",
+      "tagline": "Lækagefri JWT-tjek & Web Crypto signaturverificering",
+      "h1": "JWT Afkoder & Signaturtjek"
+    },
+    "text-diff": {
+      "name": "Tekst Diff & Semantisk JSON Diff",
+      "tagline": "Side-om-side diff, semantisk JSON-diff & .patch eksport",
+      "h1": "Tekst Diff & Semantisk JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Adgangskode, SHA-256 & AES Boks",
+      "tagline": "CSPRNG adgangskoder, SHA-256/512 tjeksum & AES-256-GCM",
+      "h1": "Adgangskode, SHA-256 & AES Boks"
+    },
+    "regex-workbench": {
+      "name": "Regex Tester & Cron Forklarer",
+      "tagline": "Regex grupper, live erstatning & 10 næste Cron kørsler",
+      "h1": "Regex Tester & Cron Forklarer"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 Kæde & OKLCH Kontrast",
+      "tagline": "Kædet Base64/URL/Hex/Gzip & WCAG 2.2 kontrasttjek",
+      "h1": "Base64 Kæde & OKLCH Kontrast"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Hæfte & Bates Numre",
+      "tagline": "Vektor 2/4/6/9-Up ark, dobbeltsidet hæfte & Bates",
+      "h1": "PDF N-Up, Hæfte & Bates Numre"
     }
   }
 }

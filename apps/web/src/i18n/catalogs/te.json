@@ -266,6 +266,41 @@
       "name": "మ్యాజిక్ ఎరేజర్ ఫోటో",
       "tagline": "ఫోటో నుండి వస్తువులు, టెక్స్ట్ HDలో తొలగించండి",
       "h1": "మ్యాజిక్ ఎరేజర్ ఫోటో"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON ఫార్మాటర్, YAML & TypeScript",
+      "tagline": "JSON ఫార్మాట్, రిపేర్, JSONPath, YAML/TOML & Zod/TS",
+      "h1": "JSON ఫార్మాటర్, YAML & TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT డికోడర్ & సిగ్నేచర్ తనిఖీ",
+      "tagline": "జీరో-లీక్ JWT ఆడిట్ & Web Crypto సిగ్నేచర్ వెరిఫై",
+      "h1": "JWT డికోడర్ & సిగ్నేచర్ తనిఖీ"
+    },
+    "text-diff": {
+      "name": "టెక్స్ట్ & సెమాంటిక్ JSON Diff",
+      "tagline": "పక్కపక్కన పోలిక, సెమాంటిక్ JSON Diff & .patch డౌన్‌లోడ్",
+      "h1": "టెక్స్ట్ & సెమాంటిక్ JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "పాస్‌వర్డ్, SHA-256 & AES-256",
+      "tagline": "CSPRNG పాస్‌వర్డ్, ఫైల్ SHA-256/512 & AES-256 ఎన్‌క్రిప్షన్",
+      "h1": "పాస్‌వర్డ్, SHA-256 & AES-256"
+    },
+    "regex-workbench": {
+      "name": "Regex టెస్టర్ & Cron షెడ్యూల్",
+      "tagline": "లైవ్ Regex క్యాప్చర్ గ్రూప్స్ & తదుపరి 10 Cron సమయాలు",
+      "h1": "Regex టెస్టర్ & Cron షెడ్యూల్"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 పైప్‌లైన్ & OKLCH రంగులు",
+      "tagline": "చైన్ Base64/URL/Hex/Gzip & WCAG 2.2 కాంట్రాస్ట్ తనిఖీ",
+      "h1": "Base64 పైప్‌లైన్ & OKLCH రంగులు"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, బుక్‌లెట్ & బేట్స్ నంబర్",
+      "tagline": "వెక్టర్ 2/4/6/9-Up షీట్, డ్యూప్లెక్స్ బుక్‌లెట్ & లీగల్ Bates",
+      "h1": "PDF N-Up, బుక్‌లెట్ & బేట్స్ నంబర్"
     }
   }
 }

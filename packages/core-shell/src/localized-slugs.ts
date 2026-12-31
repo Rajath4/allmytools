@@ -33,12 +33,20 @@ export const EN_TOOL_SLUGS = [
   "image-to-text",
   "image-to-svg",
   "upscale-image",
-  "remove-object-from-photo"
+  "remove-object-from-photo",
+  "json-formatter",
+  "jwt-decoder",
+  "diff-checker",
+  "password-generator",
+  "regex-tester",
+  "cyber-transform",
+  "nup-pdf"
 ] as const;
 
 export const EN_HUB_SLUGS = [
   "pdf-tools",
-  "image-tools"
+  "image-tools",
+  "dev-tools"
 ] as const;
 
 export type LocalizedSlugMap = Record<string, string>;
@@ -79,7 +87,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "imagen-a-texto",
     "image-to-svg": "imagen-a-svg",
     "upscale-image": "ampliar-imagen",
-    "remove-object-from-photo": "borrar-objetos-foto"
+    "remove-object-from-photo": "borrar-objetos-foto",
+    "json-formatter": "formateador-json",
+    "jwt-decoder": "decodificador-jwt",
+    "diff-checker": "comparador-texto",
+    "password-generator": "generador-contrasenas",
+    "regex-tester": "probador-regex",
+    "cyber-transform": "codificador-base64",
+    "nup-pdf": "pdf-varias-paginas",
+    "dev-tools": "herramientas-dev"
   },
   "de": {
     "remove-background": "hintergrund-entfernen",
@@ -115,7 +131,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "bild-zu-text",
     "image-to-svg": "bild-zu-svg",
     "upscale-image": "bild-vergroessern",
-    "remove-object-from-photo": "objekte-entfernen-foto"
+    "remove-object-from-photo": "objekte-entfernen-foto",
+    "json-formatter": "json-formatierer",
+    "jwt-decoder": "jwt-dekodierer",
+    "diff-checker": "text-vergleich",
+    "password-generator": "passwort-generator",
+    "regex-tester": "regex-tester-lokal",
+    "cyber-transform": "base64-kodierer",
+    "nup-pdf": "pdf-broschuere-nup",
+    "dev-tools": "entwickler-tools"
   },
   "fr": {
     "remove-background": "supprimer-fond",
@@ -151,7 +175,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "image-en-texte",
     "image-to-svg": "image-en-svg",
     "upscale-image": "agrandir-image",
-    "remove-object-from-photo": "gomme-magique-photo"
+    "remove-object-from-photo": "gomme-magique-photo",
+    "json-formatter": "formateur-json",
+    "jwt-decoder": "decodeur-jwt",
+    "diff-checker": "comparateur-texte",
+    "password-generator": "generateur-mot-de-passe",
+    "regex-tester": "testeur-regex",
+    "cyber-transform": "encodeur-base64",
+    "nup-pdf": "pdf-imposition-livret",
+    "dev-tools": "outils-developpeur"
   },
   "pt": {
     "remove-background": "remover-fundo",
@@ -187,7 +219,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "imagem-para-texto",
     "image-to-svg": "imagem-para-svg",
     "upscale-image": "ampliar-imagem",
-    "remove-object-from-photo": "remover-objetos-foto"
+    "remove-object-from-photo": "remover-objetos-foto",
+    "json-formatter": "formatador-json",
+    "jwt-decoder": "decodificador-jwt",
+    "diff-checker": "comparador-texto",
+    "password-generator": "gerador-senhas",
+    "regex-tester": "testador-regex",
+    "cyber-transform": "codificador-base64",
+    "nup-pdf": "pdf-varias-paginas",
+    "dev-tools": "ferramentas-dev"
   },
   "hi": {
     "remove-background": "background-hataye",
@@ -223,7 +263,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "photo-se-text",
     "image-to-svg": "photo-se-svg",
     "upscale-image": "photo-upscale",
-    "remove-object-from-photo": "photo-object-hataye"
+    "remove-object-from-photo": "photo-object-hataye",
+    "json-formatter": "json-formatter-hindi",
+    "jwt-decoder": "jwt-decoder-hindi",
+    "diff-checker": "text-diff-hindi",
+    "password-generator": "password-banaye",
+    "regex-tester": "regex-tester-hindi",
+    "cyber-transform": "base64-encoder-hindi",
+    "nup-pdf": "pdf-booklet-bates",
+    "dev-tools": "developer-tools-hindi"
   },
   "ja": {
     "remove-background": "haikei-sakujo",
@@ -259,7 +307,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "gazou-moji-okoshi",
     "image-to-svg": "gazou-svg-henkan",
     "upscale-image": "gazou-kakudai",
-    "remove-object-from-photo": "shashin-keshigomu"
+    "remove-object-from-photo": "shashin-keshigomu",
+    "json-formatter": "json-seikei",
+    "jwt-decoder": "jwt-dekodo",
+    "diff-checker": "tekisuto-hikaku",
+    "password-generator": "pasuwado-seisei",
+    "regex-tester": "seiki-hyogen-tesuto",
+    "cyber-transform": "base64-henkan",
+    "nup-pdf": "pdf-waritsuke",
+    "dev-tools": "kaihatsu-tsuru"
   },
   "zh": {
     "remove-background": "yichu-beijing",
@@ -295,7 +351,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "tupian-zhuan-wenzi",
     "image-to-svg": "tupian-zhuan-svg",
     "upscale-image": "tupian-fangda",
-    "remove-object-from-photo": "tupian-mofa-xiangpi"
+    "remove-object-from-photo": "tupian-mofa-xiangpi",
+    "json-formatter": "json-geshihua",
+    "jwt-decoder": "jwt-jiema",
+    "diff-checker": "wenben-duibi",
+    "password-generator": "mima-shengchengqi",
+    "regex-tester": "zhengze-ceshi",
+    "cyber-transform": "base64-bianma",
+    "nup-pdf": "pdf-pinban",
+    "dev-tools": "kaifa-gongju"
   },
   "zh-tw": {
     "remove-background": "qu-bei",
@@ -331,7 +395,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "tupian-zhuan-wenzi",
     "image-to-svg": "tupian-zhuan-svg",
     "upscale-image": "tupian-fangda",
-    "remove-object-from-photo": "tupian-mofa-xiangpi"
+    "remove-object-from-photo": "tupian-mofa-xiangpi",
+    "json-formatter": "json-geshihua",
+    "jwt-decoder": "jwt-jiema",
+    "diff-checker": "wenben-duibi",
+    "password-generator": "mima-shengchengqi",
+    "regex-tester": "zhengze-ceshi",
+    "cyber-transform": "base64-bianma",
+    "nup-pdf": "pdf-pinban",
+    "dev-tools": "kaifa-gongju"
   },
   "ar": {
     "remove-background": "izalat-alkhalfia",
@@ -367,7 +439,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "sura-ila-nass",
     "image-to-svg": "sura-ila-svg",
     "upscale-image": "takbir-sura",
-    "remove-object-from-photo": "izalat-ashya-sura"
+    "remove-object-from-photo": "izalat-ashya-sura",
+    "json-formatter": "munassiq-json",
+    "jwt-decoder": "fakk-jwt",
+    "diff-checker": "muqarin-nusus",
+    "password-generator": "muwallid-kalimat-sir",
+    "regex-tester": "mukhtabir-regex",
+    "cyber-transform": "tashfir-base64",
+    "nup-pdf": "pdf-safahat-mutaaddida",
+    "dev-tools": "adawat-mutawir"
   },
   "id": {
     "remove-background": "hapus-latar",
@@ -403,7 +483,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "gambar-ke-teks",
     "image-to-svg": "gambar-ke-svg",
     "upscale-image": "perbesar-gambar",
-    "remove-object-from-photo": "hapus-objek-foto"
+    "remove-object-from-photo": "hapus-objek-foto",
+    "json-formatter": "format-json",
+    "jwt-decoder": "dekoder-jwt",
+    "diff-checker": "bandingkan-teks",
+    "password-generator": "pembuat-sandi",
+    "regex-tester": "uji-regex",
+    "cyber-transform": "enkode-base64",
+    "nup-pdf": "pdf-nup-buklet",
+    "dev-tools": "alat-developer"
   },
   "ru": {
     "remove-background": "udalit-fon",
@@ -439,7 +527,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "foto-v-tekst",
     "image-to-svg": "foto-v-svg",
     "upscale-image": "uvelichit-foto",
-    "remove-object-from-photo": "udalit-obekty-foto"
+    "remove-object-from-photo": "udalit-obekty-foto",
+    "json-formatter": "formatirovanie-json",
+    "jwt-decoder": "dekoder-jwt",
+    "diff-checker": "sravnenie-teksta",
+    "password-generator": "generator-parolej",
+    "regex-tester": "tester-regex",
+    "cyber-transform": "kodirovshik-base64",
+    "nup-pdf": "pdf-buklet-nup",
+    "dev-tools": "instrumenty-razrabotchika"
   },
   "ko": {
     "remove-background": "baegyeong-jegeo",
@@ -475,7 +571,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "imiji-tekseuteu",
     "image-to-svg": "imiji-svg-byeonhwan",
     "upscale-image": "imiji-hwakdae",
-    "remove-object-from-photo": "sajin-jiugae"
+    "remove-object-from-photo": "sajin-jiugae",
+    "json-formatter": "json-pomaeteo",
+    "jwt-decoder": "jwt-dikodeo",
+    "diff-checker": "tekseuteu-bigyo",
+    "password-generator": "bimilbeonho-saengseong",
+    "regex-tester": "jeonggyusik-teseuteo",
+    "cyber-transform": "base64-inkodeo",
+    "nup-pdf": "pdf-moajjigi",
+    "dev-tools": "gaebalja-dogu"
   },
   "it": {
     "remove-background": "rimuovi-sfondo",
@@ -511,7 +615,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "immagine-in-testo",
     "image-to-svg": "immagine-in-svg",
     "upscale-image": "ingrandisci-immagine",
-    "remove-object-from-photo": "rimuovi-oggetti-foto"
+    "remove-object-from-photo": "rimuovi-oggetti-foto",
+    "json-formatter": "formattatore-json",
+    "jwt-decoder": "decodificatore-jwt",
+    "diff-checker": "confronta-testo",
+    "password-generator": "generatore-password",
+    "regex-tester": "tester-regex-it",
+    "cyber-transform": "codificatore-base64",
+    "nup-pdf": "pdf-opuscolo-nup",
+    "dev-tools": "strumenti-sviluppatori"
   },
   "tr": {
     "remove-background": "arka-plan-kaldir",
@@ -547,7 +659,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "resimden-metin",
     "image-to-svg": "resim-svg-donustur",
     "upscale-image": "resim-buyut",
-    "remove-object-from-photo": "fotograftan-nesne-sil"
+    "remove-object-from-photo": "fotograftan-nesne-sil",
+    "json-formatter": "json-bicimlendirici",
+    "jwt-decoder": "jwt-cozucu",
+    "diff-checker": "metin-karsilastir",
+    "password-generator": "sifre-olusturucu",
+    "regex-tester": "regex-test-araci",
+    "cyber-transform": "base64-kodlayici",
+    "nup-pdf": "pdf-kitapcik-nup",
+    "dev-tools": "gelistirici-araclari"
   },
   "vi": {
     "remove-background": "xoa-nen",
@@ -583,7 +703,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "anh-sang-van-ban",
     "image-to-svg": "anh-sang-svg",
     "upscale-image": "phong-to-anh",
-    "remove-object-from-photo": "xoa-vat-the-anh"
+    "remove-object-from-photo": "xoa-vat-the-anh",
+    "json-formatter": "dinh-dang-json",
+    "jwt-decoder": "giai-ma-jwt",
+    "diff-checker": "so-sanh-van-ban",
+    "password-generator": "tao-mat-khau",
+    "regex-tester": "kiem-tra-regex",
+    "cyber-transform": "ma-hoa-base64",
+    "nup-pdf": "pdf-dan-trang-nup",
+    "dev-tools": "cong-cu-lap-trinh"
   },
   "bn": {
     "remove-background": "background-soran",
@@ -619,7 +747,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "chobi-theke-lekha",
     "image-to-svg": "chobi-theke-svg",
     "upscale-image": "chobi-boro-korun",
-    "remove-object-from-photo": "chobi-object-muchun"
+    "remove-object-from-photo": "chobi-object-muchun",
+    "json-formatter": "json-formater",
+    "jwt-decoder": "jwt-dikodar",
+    "diff-checker": "tekst-tulona",
+    "password-generator": "pasoyard-toiri",
+    "regex-tester": "regex-parikkha",
+    "cyber-transform": "base64-enkodar",
+    "nup-pdf": "pdf-buklet-nup",
+    "dev-tools": "debhelapar-tuls"
   },
   "th": {
     "remove-background": "lop-phuen-lang",
@@ -655,7 +791,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "rup-pen-khokhwam",
     "image-to-svg": "rup-pen-svg",
     "upscale-image": "khayai-rup",
-    "remove-object-from-photo": "lop-watthu-rup"
+    "remove-object-from-photo": "lop-watthu-rup",
+    "json-formatter": "jat-rup-json",
+    "jwt-decoder": "thot-rahat-jwt",
+    "diff-checker": "priap-thiap-khokhwam",
+    "password-generator": "sang-rahat-phan",
+    "regex-tester": "thotsop-regex",
+    "cyber-transform": "khao-rahat-base64",
+    "nup-pdf": "pdf-nangsu-nup",
+    "dev-tools": "khrueang-mue-nak-phatthana"
   },
   "pl": {
     "remove-background": "usun-tlo",
@@ -691,7 +835,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "obraz-na-tekst",
     "image-to-svg": "obraz-na-svg",
     "upscale-image": "powieksz-obraz",
-    "remove-object-from-photo": "usun-obiekty-zdjecie"
+    "remove-object-from-photo": "usun-obiekty-zdjecie",
+    "json-formatter": "formater-json",
+    "jwt-decoder": "dekoder-jwt",
+    "diff-checker": "porownanie-tekstu",
+    "password-generator": "generator-hasel",
+    "regex-tester": "tester-regex-pl",
+    "cyber-transform": "koder-base64",
+    "nup-pdf": "pdf-broszura-nup",
+    "dev-tools": "narzedzia-programisty"
   },
   "nl": {
     "remove-background": "achtergrond-verwijderen",
@@ -727,7 +879,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "afbeelding-naar-tekst",
     "image-to-svg": "afbeelding-naar-svg",
     "upscale-image": "afbeelding-vergroten",
-    "remove-object-from-photo": "objecten-verwijderen-foto"
+    "remove-object-from-photo": "objecten-verwijderen-foto",
+    "json-formatter": "json-opmaken",
+    "jwt-decoder": "jwt-decoderen",
+    "diff-checker": "tekst-vergelijken",
+    "password-generator": "wachtwoord-generator",
+    "regex-tester": "regex-testen",
+    "cyber-transform": "base64-coderen",
+    "nup-pdf": "pdf-boekje-nup",
+    "dev-tools": "ontwikkelaars-tools"
   },
   "ms": {
     "remove-background": "buang-latar",
@@ -763,7 +923,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "imej-ke-teks",
     "image-to-svg": "imej-ke-svg",
     "upscale-image": "besarkan-imej",
-    "remove-object-from-photo": "buang-objek-foto"
+    "remove-object-from-photo": "buang-objek-foto",
+    "json-formatter": "format-json-ms",
+    "jwt-decoder": "penyahkod-jwt",
+    "diff-checker": "banding-teks",
+    "password-generator": "penjana-kata-laluan",
+    "regex-tester": "penguji-regex",
+    "cyber-transform": "pengekod-base64",
+    "nup-pdf": "pdf-buku-kecil",
+    "dev-tools": "alat-pembangun"
   },
   "uk": {
     "remove-background": "vydalyty-fon",
@@ -799,7 +967,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "foto-v-tekst",
     "image-to-svg": "foto-v-svg",
     "upscale-image": "zbilshyty-foto",
-    "remove-object-from-photo": "vydalyty-obekty-foto"
+    "remove-object-from-photo": "vydalyty-obekty-foto",
+    "json-formatter": "formatuvannia-json",
+    "jwt-decoder": "dekoder-jwt-uk",
+    "diff-checker": "porivniannia-tekstu",
+    "password-generator": "henerator-paroliv",
+    "regex-tester": "tester-regex-uk",
+    "cyber-transform": "koduvach-base64",
+    "nup-pdf": "pdf-buklet-nup-uk",
+    "dev-tools": "instrumenty-rozrobnyka"
   },
   "fa": {
     "remove-background": "hazf-paszamine",
@@ -835,7 +1011,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "aks-be-matn",
     "image-to-svg": "aks-be-svg",
     "upscale-image": "bozorg-kardan-aks",
-    "remove-object-from-photo": "hazf-ashya-aks"
+    "remove-object-from-photo": "hazf-ashya-aks",
+    "json-formatter": "format-json-fa",
+    "jwt-decoder": "ramzgoshayi-jwt",
+    "diff-checker": "moghayese-matn",
+    "password-generator": "sakht-ramz",
+    "regex-tester": "test-regex-fa",
+    "cyber-transform": "tabdil-base64",
+    "nup-pdf": "pdf-daftarche-nup",
+    "dev-tools": "abzar-barnamenevisi"
   },
   "ur": {
     "remove-background": "background-hataein",
@@ -871,7 +1055,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "tasveer-se-text",
     "image-to-svg": "tasveer-se-svg",
     "upscale-image": "tasveer-bari",
-    "remove-object-from-photo": "tasveer-object-hatayen"
+    "remove-object-from-photo": "tasveer-object-hatayen",
+    "json-formatter": "json-formatter-ur",
+    "jwt-decoder": "jwt-decoder-ur",
+    "diff-checker": "matn-muqabla",
+    "password-generator": "password-banayen",
+    "regex-tester": "regex-test-ur",
+    "cyber-transform": "base64-encoder-ur",
+    "nup-pdf": "pdf-booklet-ur",
+    "dev-tools": "developer-tools-ur"
   },
   "ta": {
     "remove-background": "pinpulam-neekku",
@@ -907,7 +1099,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "padam-ezhuthu",
     "image-to-svg": "padam-svg",
     "upscale-image": "padam-peridakku",
-    "remove-object-from-photo": "padam-porul-neekku"
+    "remove-object-from-photo": "padam-porul-neekku",
+    "json-formatter": "json-vadivam",
+    "jwt-decoder": "jwt-thirappu",
+    "diff-checker": "urai-oppeedu",
+    "password-generator": "kadavu-sol-uruvakku",
+    "regex-tester": "regex-sothanai",
+    "cyber-transform": "base64-maatru",
+    "nup-pdf": "pdf-kaiyedu-nup",
+    "dev-tools": "developer-karuvigal"
   },
   "te": {
     "remove-background": "nepathya-tolaginchu",
@@ -943,7 +1143,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "bomma-nundi-text",
     "image-to-svg": "bomma-nundi-svg",
     "upscale-image": "bomma-peddadi",
-    "remove-object-from-photo": "bomma-object-tolaginchu"
+    "remove-object-from-photo": "bomma-object-tolaginchu",
+    "json-formatter": "json-pharmat",
+    "jwt-decoder": "jwt-dikodar",
+    "diff-checker": "tekst-polika",
+    "password-generator": "pasvard-tayaru",
+    "regex-tester": "regex-pariksha",
+    "cyber-transform": "base64-enkodar",
+    "nup-pdf": "pdf-buklet-nup",
+    "dev-tools": "dev-sadhanalu"
   },
   "mr": {
     "remove-background": "background-kadha",
@@ -979,7 +1187,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "chitra-te-majkur",
     "image-to-svg": "chitra-te-svg",
     "upscale-image": "chitra-mothe",
-    "remove-object-from-photo": "chitra-vastu-kadha"
+    "remove-object-from-photo": "chitra-vastu-kadha",
+    "json-formatter": "json-format-mr",
+    "jwt-decoder": "jwt-decoder-mr",
+    "diff-checker": "majkur-tulana",
+    "password-generator": "password-banva",
+    "regex-tester": "regex-tapasani",
+    "cyber-transform": "base64-rupantar",
+    "nup-pdf": "pdf-pustika-nup",
+    "dev-tools": "developer-sadhane"
   },
   "gu": {
     "remove-background": "background-dur-karo",
@@ -1015,7 +1231,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "chitra-thi-text",
     "image-to-svg": "chitra-thi-svg",
     "upscale-image": "chitra-motu",
-    "remove-object-from-photo": "chitra-vastu-kadho"
+    "remove-object-from-photo": "chitra-vastu-kadho",
+    "json-formatter": "json-format-gu",
+    "jwt-decoder": "jwt-decoder-gu",
+    "diff-checker": "tekst-sarkhamani",
+    "password-generator": "password-banavo",
+    "regex-tester": "regex-tapas",
+    "cyber-transform": "base64-rupantar",
+    "nup-pdf": "pdf-buklet-nup",
+    "dev-tools": "developer-sadhano"
   },
   "fil": {
     "remove-background": "alisin-background",
@@ -1051,7 +1275,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "larawan-sa-teksto",
     "image-to-svg": "larawan-sa-svg",
     "upscale-image": "palakihin-larawan",
-    "remove-object-from-photo": "alisin-bagay-larawan"
+    "remove-object-from-photo": "alisin-bagay-larawan",
+    "json-formatter": "format-ng-json",
+    "jwt-decoder": "decoder-ng-jwt",
+    "diff-checker": "ihambing-teksto",
+    "password-generator": "gumawa-password",
+    "regex-tester": "subukan-regex",
+    "cyber-transform": "base64-encoder-fil",
+    "nup-pdf": "pdf-booklet-fil",
+    "dev-tools": "mga-tool-developer"
   },
   "he": {
     "remove-background": "hasarat-reka",
@@ -1087,7 +1319,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "tmuna-le-tekst",
     "image-to-svg": "tmuna-le-svg",
     "upscale-image": "hagdalat-tmuna",
-    "remove-object-from-photo": "hasarat-hafatzim-tmuna"
+    "remove-object-from-photo": "hasarat-hafatzim-tmuna",
+    "json-formatter": "itzuv-json",
+    "jwt-decoder": "peanuach-jwt",
+    "diff-checker": "hashvaat-tekst",
+    "password-generator": "meholl-sismot",
+    "regex-tester": "bdikat-regex",
+    "cyber-transform": "kidud-base64",
+    "nup-pdf": "pdf-hoveret-nup",
+    "dev-tools": "klei-pituach"
   },
   "cs": {
     "remove-background": "odstranit-pozadi",
@@ -1123,7 +1363,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "obrazek-na-text",
     "image-to-svg": "obrazek-na-svg",
     "upscale-image": "zvetsit-obrazek",
-    "remove-object-from-photo": "odstranit-objekty-foto"
+    "remove-object-from-photo": "odstranit-objekty-foto",
+    "json-formatter": "formatovac-json",
+    "jwt-decoder": "dekoder-jwt-cs",
+    "diff-checker": "porovnani-textu",
+    "password-generator": "generator-hesel",
+    "regex-tester": "tester-regex-cs",
+    "cyber-transform": "koder-base64-cs",
+    "nup-pdf": "pdf-brozura-nup",
+    "dev-tools": "vyvojarske-nastroje"
   },
   "ro": {
     "remove-background": "elimina-fundal",
@@ -1159,7 +1407,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "imagine-in-text",
     "image-to-svg": "imagine-in-svg",
     "upscale-image": "mareste-imagine",
-    "remove-object-from-photo": "sterge-obiecte-foto"
+    "remove-object-from-photo": "sterge-obiecte-foto",
+    "json-formatter": "formatare-json",
+    "jwt-decoder": "decodor-jwt",
+    "diff-checker": "comparare-text",
+    "password-generator": "generator-parole",
+    "regex-tester": "tester-regex-ro",
+    "cyber-transform": "codificator-base64",
+    "nup-pdf": "pdf-brosura-nup",
+    "dev-tools": "unelte-dezvoltatori"
   },
   "sv": {
     "remove-background": "ta-bort-bakgrund",
@@ -1195,7 +1451,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "bild-till-text",
     "image-to-svg": "bild-till-svg",
     "upscale-image": "forstora-bild",
-    "remove-object-from-photo": "ta-bort-objekt-foto"
+    "remove-object-from-photo": "ta-bort-objekt-foto",
+    "json-formatter": "formatera-json",
+    "jwt-decoder": "avkoda-jwt",
+    "diff-checker": "jamfor-text",
+    "password-generator": "losenordsgenerator",
+    "regex-tester": "testa-regex",
+    "cyber-transform": "base64-kodare",
+    "nup-pdf": "pdf-hafte-nup",
+    "dev-tools": "utvecklarverktyg"
   },
   "hu": {
     "remove-background": "hatter-eltavolitasa",
@@ -1231,7 +1495,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "kep-szovegge",
     "image-to-svg": "kep-svg-be",
     "upscale-image": "kep-nagyitas",
-    "remove-object-from-photo": "targy-eltavolitas-foto"
+    "remove-object-from-photo": "targy-eltavolitas-foto",
+    "json-formatter": "json-formazo",
+    "jwt-decoder": "jwt-dekodolo",
+    "diff-checker": "szoveg-osszehasonlitas",
+    "password-generator": "jelszo-generator",
+    "regex-tester": "regex-tesztelo",
+    "cyber-transform": "base64-kodolo",
+    "nup-pdf": "pdf-fuzet-nup",
+    "dev-tools": "fejlesztoi-eszkozok"
   },
   "el": {
     "remove-background": "afairesi-fontoy",
@@ -1267,7 +1539,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "eikona-se-keimeno",
     "image-to-svg": "eikona-se-svg",
     "upscale-image": "megethynsi-eikonas",
-    "remove-object-from-photo": "afairesi-antikeimenon-foto"
+    "remove-object-from-photo": "afairesi-antikeimenon-foto",
+    "json-formatter": "morfopoiisi-json",
+    "jwt-decoder": "apokodikopoiisi-jwt",
+    "diff-checker": "sygkrisi-keimenou",
+    "password-generator": "dimiourgia-kodikou",
+    "regex-tester": "dokimi-regex",
+    "cyber-transform": "kodikopoiisi-base64",
+    "nup-pdf": "pdf-fylladio-nup",
+    "dev-tools": "ergaleia-programmatisti"
   },
   "ml": {
     "remove-background": "pashchathalam-neekkam",
@@ -1303,7 +1583,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "chithram-text",
     "image-to-svg": "chithram-svg",
     "upscale-image": "chithram-valuthakkuka",
-    "remove-object-from-photo": "chithram-object-neekkam"
+    "remove-object-from-photo": "chithram-object-neekkam",
+    "json-formatter": "json-format-ml",
+    "jwt-decoder": "jwt-decoder-ml",
+    "diff-checker": "tekst-tharathamyam",
+    "password-generator": "password-nirmikkuka",
+    "regex-tester": "regex-parishodhana",
+    "cyber-transform": "base64-maattam",
+    "nup-pdf": "pdf-booklet-ml",
+    "dev-tools": "developer-tools-ml"
   },
   "kn": {
     "remove-background": "hinnale-tegeyi",
@@ -1339,7 +1627,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "chitra-text",
     "image-to-svg": "chitra-svg",
     "upscale-image": "chitra-doddadu",
-    "remove-object-from-photo": "chitra-vastu-tege"
+    "remove-object-from-photo": "chitra-vastu-tege",
+    "json-formatter": "json-format-kn",
+    "jwt-decoder": "jwt-decoder-kn",
+    "diff-checker": "pathya-holike",
+    "password-generator": "password-rachisu",
+    "regex-tester": "regex-parikshe",
+    "cyber-transform": "base64-badalisu",
+    "nup-pdf": "pdf-booklet-kn",
+    "dev-tools": "developer-sadhanagalu"
   },
   "pa": {
     "remove-background": "background-hatao",
@@ -1375,7 +1671,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "tasveer-ton-text",
     "image-to-svg": "tasveer-ton-svg",
     "upscale-image": "tasveer-vaddi",
-    "remove-object-from-photo": "tasveer-object-hatao"
+    "remove-object-from-photo": "tasveer-object-hatao",
+    "json-formatter": "json-format-pa",
+    "jwt-decoder": "jwt-decoder-pa",
+    "diff-checker": "tekst-tulna",
+    "password-generator": "password-banao",
+    "regex-tester": "regex-test-pa",
+    "cyber-transform": "base64-encoder-pa",
+    "nup-pdf": "pdf-booklet-pa",
+    "dev-tools": "developer-tools-pa"
   },
   "da": {
     "remove-background": "fjern-baggrund",
@@ -1411,7 +1715,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "billede-til-tekst",
     "image-to-svg": "billede-til-svg",
     "upscale-image": "forstoer-billede",
-    "remove-object-from-photo": "fjern-objekter-foto"
+    "remove-object-from-photo": "fjern-objekter-foto",
+    "json-formatter": "formater-json",
+    "jwt-decoder": "afkod-jwt",
+    "diff-checker": "sammenlign-tekst",
+    "password-generator": "adgangskode-generator",
+    "regex-tester": "test-regex-da",
+    "cyber-transform": "base64-koder",
+    "nup-pdf": "pdf-haefte-nup",
+    "dev-tools": "udviklervaerktoejer"
   },
   "fi": {
     "remove-background": "poista-tausta",
@@ -1447,7 +1759,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "kuva-tekstiksi",
     "image-to-svg": "kuva-svg-muotoon",
     "upscale-image": "suurenna-kuva",
-    "remove-object-from-photo": "poista-kohteita-kuvasta"
+    "remove-object-from-photo": "poista-kohteita-kuvasta",
+    "json-formatter": "muotoile-json",
+    "jwt-decoder": "pura-jwt",
+    "diff-checker": "vertaa-tekstia",
+    "password-generator": "salasanageneraattori",
+    "regex-tester": "testaa-regex",
+    "cyber-transform": "base64-koodaus",
+    "nup-pdf": "pdf-vihko-nup",
+    "dev-tools": "kehittajatyokalut"
   },
   "nb": {
     "remove-background": "fjern-bakgrunn",
@@ -1483,7 +1803,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "bilde-til-tekst",
     "image-to-svg": "bilde-til-svg",
     "upscale-image": "forstoerr-bilde",
-    "remove-object-from-photo": "fjern-objekter-foto"
+    "remove-object-from-photo": "fjern-objekter-foto",
+    "json-formatter": "formater-json-nb",
+    "jwt-decoder": "dekod-jwt",
+    "diff-checker": "sammenlign-tekst-nb",
+    "password-generator": "passordgenerator",
+    "regex-tester": "test-regex-nb",
+    "cyber-transform": "base64-koder-nb",
+    "nup-pdf": "pdf-hefte-nup",
+    "dev-tools": "utviklerverktoy"
   },
   "sk": {
     "remove-background": "odstranit-pozadie",
@@ -1519,7 +1847,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "obrazok-na-text",
     "image-to-svg": "obrazok-na-svg",
     "upscale-image": "zvacsenie-obrazka",
-    "remove-object-from-photo": "odstranit-objekty-foto"
+    "remove-object-from-photo": "odstranit-objekty-foto",
+    "json-formatter": "formatovac-json-sk",
+    "jwt-decoder": "dekoder-jwt-sk",
+    "diff-checker": "porovnanie-textu",
+    "password-generator": "generator-hesiel",
+    "regex-tester": "tester-regex-sk",
+    "cyber-transform": "koder-base64-sk",
+    "nup-pdf": "pdf-brozura-sk",
+    "dev-tools": "vyvojarske-nastroje-sk"
   },
   "bg": {
     "remove-background": "premahni-fon",
@@ -1555,7 +1891,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "snimka-v-tekst",
     "image-to-svg": "snimka-v-svg",
     "upscale-image": "uvelichavane-snimka",
-    "remove-object-from-photo": "premahvane-obekti-snimka"
+    "remove-object-from-photo": "premahvane-obekti-snimka",
+    "json-formatter": "formatirane-json",
+    "jwt-decoder": "dekoder-jwt-bg",
+    "diff-checker": "sravnenie-tekst",
+    "password-generator": "generator-paroli",
+    "regex-tester": "tester-regex-bg",
+    "cyber-transform": "kodirane-base64",
+    "nup-pdf": "pdf-broshura-nup",
+    "dev-tools": "instrumenti-razrabotchitsi"
   },
   "hr": {
     "remove-background": "ukloni-pozadinu",
@@ -1591,7 +1935,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "slika-u-tekst",
     "image-to-svg": "slika-u-svg",
     "upscale-image": "povecaj-sliku",
-    "remove-object-from-photo": "ukloni-objekte-slika"
+    "remove-object-from-photo": "ukloni-objekte-slika",
+    "json-formatter": "formatiraj-json",
+    "jwt-decoder": "dekoder-jwt-hr",
+    "diff-checker": "usporedi-tekst",
+    "password-generator": "generator-lozinki",
+    "regex-tester": "tester-regex-hr",
+    "cyber-transform": "koder-base64-hr",
+    "nup-pdf": "pdf-brosura-hr",
+    "dev-tools": "alati-za-programere"
   },
   "sr": {
     "remove-background": "ukloni-pozadinu",
@@ -1627,7 +1979,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "slika-u-tekst",
     "image-to-svg": "slika-u-svg",
     "upscale-image": "uvecaj-sliku",
-    "remove-object-from-photo": "ukloni-objekte-slika"
+    "remove-object-from-photo": "ukloni-objekte-slika",
+    "json-formatter": "formatiraj-json-sr",
+    "jwt-decoder": "dekoder-jwt-sr",
+    "diff-checker": "uporedi-tekst",
+    "password-generator": "generator-lozinki-sr",
+    "regex-tester": "tester-regex-sr",
+    "cyber-transform": "koder-base64-sr",
+    "nup-pdf": "pdf-brosura-sr",
+    "dev-tools": "alati-programeri"
   },
   "ca": {
     "remove-background": "elimina-fons",
@@ -1663,7 +2023,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "imatge-a-text",
     "image-to-svg": "imatge-a-svg",
     "upscale-image": "ampliar-imatge",
-    "remove-object-from-photo": "esborrar-objectes-foto"
+    "remove-object-from-photo": "esborrar-objectes-foto",
+    "json-formatter": "formatador-json",
+    "jwt-decoder": "decodificador-jwt-ca",
+    "diff-checker": "comparador-text",
+    "password-generator": "generador-contrasenyes",
+    "regex-tester": "provador-regex",
+    "cyber-transform": "codificador-base64-ca",
+    "nup-pdf": "pdf-fulleto-nup",
+    "dev-tools": "eines-desenvolupador"
   },
   "sw": {
     "remove-background": "ondoa-mandhari",
@@ -1699,7 +2067,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "picha-hadi-maandishi",
     "image-to-svg": "picha-hadi-svg",
     "upscale-image": "kuza-picha",
-    "remove-object-from-photo": "ondoa-vitu-picha"
+    "remove-object-from-photo": "ondoa-vitu-picha",
+    "json-formatter": "panga-json",
+    "jwt-decoder": "fumbua-jwt",
+    "diff-checker": "linganisha-maandishi",
+    "password-generator": "tengeneza-nenosiri",
+    "regex-tester": "jaribu-regex",
+    "cyber-transform": "simba-base64",
+    "nup-pdf": "pdf-kijitabu-nup",
+    "dev-tools": "zana-za-waundaji"
   },
   "ne": {
     "remove-background": "background-hataune",
@@ -1735,7 +2111,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "tasbir-bata-text",
     "image-to-svg": "tasbir-bata-svg",
     "upscale-image": "tasbir-thulo",
-    "remove-object-from-photo": "tasbir-bastu-hataunuhos"
+    "remove-object-from-photo": "tasbir-bastu-hataunuhos",
+    "json-formatter": "json-format-ne",
+    "jwt-decoder": "jwt-decoder-ne",
+    "diff-checker": "path-tulana",
+    "password-generator": "password-banaunuhos",
+    "regex-tester": "regex-parikshan",
+    "cyber-transform": "base64-encoder-ne",
+    "nup-pdf": "pdf-booklet-ne",
+    "dev-tools": "developer-upakaran"
   },
   "uz": {
     "remove-background": "fonni-ochirish",
@@ -1771,7 +2155,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "rasmdan-matn",
     "image-to-svg": "rasmdan-svg",
     "upscale-image": "rasmni-kattalashtirish",
-    "remove-object-from-photo": "rasmdan-obyekt-ochirish"
+    "remove-object-from-photo": "rasmdan-obyekt-ochirish",
+    "json-formatter": "json-formatlash",
+    "jwt-decoder": "jwt-dekodlash",
+    "diff-checker": "matn-taqqoslash",
+    "password-generator": "parol-yaratish",
+    "regex-tester": "regex-tekshirish",
+    "cyber-transform": "base64-kodlash",
+    "nup-pdf": "pdf-buklet-uz",
+    "dev-tools": "dasturchi-vositalari"
   },
   "az": {
     "remove-background": "fonu-sil",
@@ -1807,7 +2199,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "sekilden-metn",
     "image-to-svg": "sekilden-svg",
     "upscale-image": "sekli-boyut",
-    "remove-object-from-photo": "sekilden-obyekt-sil"
+    "remove-object-from-photo": "sekilden-obyekt-sil",
+    "json-formatter": "json-formatla",
+    "jwt-decoder": "jwt-dekoder",
+    "diff-checker": "metn-muqayise",
+    "password-generator": "sifre-yarat",
+    "regex-tester": "regex-yoxla",
+    "cyber-transform": "base64-kodla",
+    "nup-pdf": "pdf-buklet-az",
+    "dev-tools": "proqramci-aletleri"
   },
   "kk": {
     "remove-background": "fondy-oshiru",
@@ -1843,7 +2243,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "suretten-matin",
     "image-to-svg": "suretten-svg",
     "upscale-image": "suretti-ulkejtu",
-    "remove-object-from-photo": "suretten-nysan-oshiru"
+    "remove-object-from-photo": "suretten-nysan-oshiru",
+    "json-formatter": "json-pishimdeu",
+    "jwt-decoder": "jwt-dekoder-kk",
+    "diff-checker": "matin-salystyru",
+    "password-generator": "qupiiasoz-zhasau",
+    "regex-tester": "regex-tekseru",
+    "cyber-transform": "base64-kodtau",
+    "nup-pdf": "pdf-buklet-kk",
+    "dev-tools": "azirleushi-quraldary"
   },
   "lt": {
     "remove-background": "pasalinti-fona",
@@ -1879,7 +2287,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "nuotrauka-i-teksta",
     "image-to-svg": "nuotrauka-i-svg",
     "upscale-image": "padidinti-nuotrauka",
-    "remove-object-from-photo": "pasalinti-objektus-foto"
+    "remove-object-from-photo": "pasalinti-objektus-foto",
+    "json-formatter": "formatuoti-json",
+    "jwt-decoder": "dekoduoti-jwt",
+    "diff-checker": "palyginti-teksta",
+    "password-generator": "slaptazodziu-generatorius",
+    "regex-tester": "tikrinti-regex",
+    "cyber-transform": "koduoti-base64",
+    "nup-pdf": "pdf-bukletas-nup",
+    "dev-tools": "kureju-irankiai"
   },
   "sl": {
     "remove-background": "odstrani-ozadje",
@@ -1915,7 +2331,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "slika-v-besedilo",
     "image-to-svg": "slika-v-svg",
     "upscale-image": "povecaj-sliko",
-    "remove-object-from-photo": "odstrani-predmete-foto"
+    "remove-object-from-photo": "odstrani-predmete-foto",
+    "json-formatter": "oblikuj-json",
+    "jwt-decoder": "dekodiraj-jwt",
+    "diff-checker": "primerjaj-besedilo",
+    "password-generator": "generator-gesel",
+    "regex-tester": "preveri-regex",
+    "cyber-transform": "kodiraj-base64",
+    "nup-pdf": "pdf-brosura-sl",
+    "dev-tools": "razvijalska-orodja"
   },
   "ka": {
     "remove-background": "fonis-washla",
@@ -1951,7 +2375,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "surati-teqstad",
     "image-to-svg": "surati-svg",
     "upscale-image": "suratis-gadideba",
-    "remove-object-from-photo": "obieqtis-tsashla-foto"
+    "remove-object-from-photo": "obieqtis-tsashla-foto",
+    "json-formatter": "json-formatireba",
+    "jwt-decoder": "jwt-dekodireba",
+    "diff-checker": "teqstis-shedareba",
+    "password-generator": "parolis-generatori",
+    "regex-tester": "regex-shemotsmeba",
+    "cyber-transform": "base64-kodireba",
+    "nup-pdf": "pdf-bukleti-nup",
+    "dev-tools": "developer-xelsatsyoebi"
   },
   "lv": {
     "remove-background": "nonemt-fonu",
@@ -1987,7 +2419,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "attels-uz-tekstu",
     "image-to-svg": "attels-uz-svg",
     "upscale-image": "palielinat-attelu",
-    "remove-object-from-photo": "nonemt-objektus-foto"
+    "remove-object-from-photo": "nonemt-objektus-foto",
+    "json-formatter": "formatet-json",
+    "jwt-decoder": "dekodet-jwt",
+    "diff-checker": "salidzinat-tekstu",
+    "password-generator": "parolu-generators",
+    "regex-tester": "parbaudit-regex",
+    "cyber-transform": "kodet-base64",
+    "nup-pdf": "pdf-buklets-nup",
+    "dev-tools": "izstradataju-riki"
   },
   "et": {
     "remove-background": "eemalda-taust",
@@ -2023,7 +2463,15 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "image-to-text": "pilt-tekstiks",
     "image-to-svg": "pilt-svg-ks",
     "upscale-image": "suurenda-pilti",
-    "remove-object-from-photo": "eemalda-objektid-foto"
+    "remove-object-from-photo": "eemalda-objektid-foto",
+    "json-formatter": "vorminda-json",
+    "jwt-decoder": "dekodeeri-jwt",
+    "diff-checker": "vordle-teksti",
+    "password-generator": "parooligeneraator",
+    "regex-tester": "testi-regex",
+    "cyber-transform": "kodeeri-base64",
+    "nup-pdf": "pdf-brosuur-nup",
+    "dev-tools": "arendaja-tooriistad"
   }
 };
 

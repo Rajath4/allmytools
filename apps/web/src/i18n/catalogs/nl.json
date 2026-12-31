@@ -266,6 +266,41 @@
       "name": "Magische Gum Foto",
       "tagline": "Verwijder objecten, tekst & vlekken lokaal HD",
       "h1": "Magische Gum Foto"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON Formatter, YAML & TypeScript",
+      "tagline": "JSON opmaken, herstellen, JSONPath, YAML/TOML & Zod/TS",
+      "h1": "JSON Formatter, YAML & TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT Decoder & Handtekening Check",
+      "tagline": "Zero-leak JWT inspectie & Web Crypto HS256/RS256 check",
+      "h1": "JWT Decoder & Handtekening Check"
+    },
+    "text-diff": {
+      "name": "Tekst Diff & Semantische JSON Diff",
+      "tagline": "Side-by-side diff, semantische JSON diff & .patch export",
+      "h1": "Tekst Diff & Semantische JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Wachtwoord, SHA-256 & AES-256 Kluis",
+      "tagline": "CSPRNG wachtwoorden, SHA-256/512 checksum & AES-256-GCM",
+      "h1": "Wachtwoord, SHA-256 & AES-256 Kluis"
+    },
+    "regex-workbench": {
+      "name": "Regex Tester & Cron Uitlegger",
+      "tagline": "Regex capture groepen, live vervangen & 10 Cron tijden UTC",
+      "h1": "Regex Tester & Cron Uitlegger"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 Pipeline & OKLCH Kleur Lab",
+      "tagline": "Keten Base64/URL/Hex/Gzip & WCAG 2.2 contrastverhouding",
+      "h1": "Base64 Pipeline & OKLCH Kleur Lab"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Boekje & Bates Nummering",
+      "tagline": "Vector 2/4/6/9-Up vellen, dubbelzijdig boekje & Bates",
+      "h1": "PDF N-Up, Boekje & Bates Nummering"
     }
   }
 }

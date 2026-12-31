@@ -266,6 +266,41 @@
       "name": "사진 매직 지우개",
       "tagline": "원본 해상도로 개체·텍스트·잡티 자연 제거",
       "h1": "사진 매직 지우개"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON 포매터·YAML·TypeScript 생성",
+      "tagline": "JSON 정리, 자동 복구, JSONPath, YAML/TOML/CSV 및 Zod/TS",
+      "h1": "JSON 포매터·YAML·TypeScript 생성"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT 로컬 디코더·서명 검증",
+      "tagline": "토큰 유출 없는 JWT 보안 감사 및 Web Crypto 서명 검증",
+      "h1": "JWT 로컬 디코더·서명 검증"
+    },
+    "text-diff": {
+      "name": "텍스트·시맨틱 JSON Diff 비교",
+      "tagline": "나란히 비교, 키 순서 무시 JSON Diff 및 .patch 저장",
+      "h1": "텍스트·시맨틱 JSON Diff 비교"
+    },
+    "password-crypto-vault": {
+      "name": "비밀번호·SHA-256·AES-256 암호화",
+      "tagline": "CSPRNG 비밀번호, 파일 SHA-256 검증 및 AES-256-GCM",
+      "h1": "비밀번호·SHA-256·AES-256 암호화"
+    },
+    "regex-workbench": {
+      "name": "정규식 테스터·Cron 일정 분석",
+      "tagline": "정규식 캡처 그룹, 실시간 치환 및 Cron 다음 10회 UTC",
+      "h1": "정규식 테스터·Cron 일정 분석"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 파이프라인·OKLCH 대비",
+      "tagline": "연쇄 Base64/URL/Hex/Gzip 변환 및 WCAG 2.2 명암비",
+      "h1": "Base64 파이프라인·OKLCH 대비"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up·소책자·베이츠 번호",
+      "tagline": "벡터 2/4/6/9면 분할, 양면 소책자 및 법률 베이츠 번호",
+      "h1": "PDF N-Up·소책자·베이츠 번호"
     }
   }
 }

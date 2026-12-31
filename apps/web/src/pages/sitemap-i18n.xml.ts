@@ -3,6 +3,7 @@ import {
   LOCALIZED_SLUGS,
   TOOL_REGISTRY,
   buildCanonicalUrl,
+  getActiveCategoryHubs,
   getLocalizedHubPath,
   getLocalizedToolPath,
   type LocaleCode,
@@ -11,10 +12,12 @@ import {
 export const GET: APIRoute = () => {
   const lastmod = new Date().toISOString().split('T')[0];
   const urls: string[] = [];
+  const activeHubs = getActiveCategoryHubs();
   for (const lang of Object.keys(LOCALIZED_SLUGS) as Array<Exclude<LocaleCode, 'en'>>) {
     urls.push(buildCanonicalUrl(`/${lang}`));
-    urls.push(buildCanonicalUrl(getLocalizedHubPath('pdf-tools', lang)));
-    urls.push(buildCanonicalUrl(getLocalizedHubPath('image-tools', lang)));
+    for (const hub of activeHubs) {
+      urls.push(buildCanonicalUrl(getLocalizedHubPath(hub.slug, lang)));
+    }
     for (const tool of TOOL_REGISTRY) {
       urls.push(buildCanonicalUrl(getLocalizedToolPath(tool.slug, lang)));
     }

@@ -266,6 +266,41 @@
       "name": "Μαγική Γόμα Φωτογραφιών",
       "tagline": "Αφαιρέστε αντικείμενα, κείμενο & ψεγάδια σε HD",
       "h1": "Μαγική Γόμα Φωτογραφιών"
+    },
+    "json-yaml-workbench": {
+      "name": "Μορφοποίηση JSON, YAML & TypeScript",
+      "tagline": "Μορφοποίηση, διόρθωση JSON, JSONPath, YAML/TOML & Zod/TS",
+      "h1": "Μορφοποίηση JSON, YAML & TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "Αποκωδικοποιητής & Έλεγχος JWT",
+      "tagline": "Έλεγχος JWT χωρίς διαρροή με Web Crypto επαλήθευση",
+      "h1": "Αποκωδικοποιητής & Έλεγχος JWT"
+    },
+    "text-diff": {
+      "name": "Σύγκριση Diff & Σημασιολογικό JSON",
+      "tagline": "Σύγκριση δίπλα-δίπλα, JSON Diff & εξαγωγή .patch",
+      "h1": "Σύγκριση Diff & Σημασιολογικό JSON"
+    },
+    "password-crypto-vault": {
+      "name": "Κωδικοί, SHA-256 & Θησαυροφυλάκιο AES",
+      "tagline": "Κωδικοί CSPRNG, έλεγχος SHA-256/512 & κρυπτογράφηση AES",
+      "h1": "Κωδικοί, SHA-256 & Θησαυροφυλάκιο AES"
+    },
+    "regex-workbench": {
+      "name": "Δοκιμή Regex & Εξήγηση Cron",
+      "tagline": "Ομάδες Regex, ζωντανή αντικατάσταση & 10 εκτελέσεις Cron",
+      "h1": "Δοκιμή Regex & Εξήγηση Cron"
+    },
+    "encode-transform-lab": {
+      "name": "Αλυσίδα Base64 & Χρώματα OKLCH",
+      "tagline": "Αλυσιδωτό Base64/URL/Hex/Gzip & αντίθεση WCAG 2.2",
+      "h1": "Αλυσίδα Base64 & Χρώματα OKLCH"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Φυλλάδιο & Αρίθμηση Bates",
+      "tagline": "Διανυσματικό 2/4/6/9-Up, φυλλάδιο & νομική αρίθμηση Bates",
+      "h1": "PDF N-Up, Φυλλάδιο & Αρίθμηση Bates"
     }
   }
 }

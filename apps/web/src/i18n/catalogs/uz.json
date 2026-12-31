@@ -266,6 +266,41 @@
       "name": "Sehrli O‘chirgich Rasm",
       "tagline": "Rasmdan obyekt, matn va dog‘larni HD o‘chiring",
       "h1": "Sehrli O‘chirgich Rasm"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON Formatlash, YAML va TypeScript",
+      "tagline": "JSON formatlash, tuzatish, JSONPath, YAML/TOML va Zod/TS",
+      "h1": "JSON Formatlash, YAML va TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT Dekoder va Imzo Tekshirish",
+      "tagline": "Sizib chiqishsiz JWT auditi va Web Crypto imzo tekshiruvi",
+      "h1": "JWT Dekoder va Imzo Tekshirish"
+    },
+    "text-diff": {
+      "name": "Matn va Semantik JSON Diff",
+      "tagline": "Yonma-yon taqqoslash, semantik JSON Diff va .patch fayl",
+      "h1": "Matn va Semantik JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Parol, SHA-256 va AES-256 Xavfsiz",
+      "tagline": "CSPRNG parollar, fayl SHA-256/512 va AES-256 shifrlash",
+      "h1": "Parol, SHA-256 va AES-256 Xavfsiz"
+    },
+    "regex-workbench": {
+      "name": "Regex Tekshirish va Cron Tushuntirish",
+      "tagline": "Regex guruhlari, jonli almashtirish va 10 Cron vaqti UTC",
+      "h1": "Regex Tekshirish va Cron Tushuntirish"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 Zanjiri va OKLCH Ranglar",
+      "tagline": "Zanjirli Base64/URL/Hex/Gzip va WCAG 2.2 kontrast nisbati",
+      "h1": "Base64 Zanjiri va OKLCH Ranglar"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Buklet va Bates Raqam",
+      "tagline": "Vektor 2/4/6/9-Up varaq, buklet va yuridik Bates raqami",
+      "h1": "PDF N-Up, Buklet va Bates Raqam"
     }
   }
 }

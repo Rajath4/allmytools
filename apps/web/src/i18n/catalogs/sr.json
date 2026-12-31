@@ -266,6 +266,41 @@
       "name": "Чаробна гумица слика",
       "tagline": "Уклоните објекте, текст и мрље у пуном HD-у",
       "h1": "Чаробна гумица слика"
+    },
+    "json-yaml-workbench": {
+      "name": "JSON Форматер, YAML и TypeScript",
+      "tagline": "Форматирање, поправка JSON-а, JSONPath, YAML и Zod/TS",
+      "h1": "JSON Форматер, YAML и TypeScript"
+    },
+    "jwt-auth-inspector": {
+      "name": "JWT Декодер и Провера Потписа",
+      "tagline": "Сигурна локална провера JWT-а преко Web Crypto",
+      "h1": "JWT Декодер и Провера Потписа"
+    },
+    "text-diff": {
+      "name": "Поређење Текста и JSON Diff",
+      "tagline": "Поређење једно уз друго, семантички JSON Diff и .patch",
+      "h1": "Поређење Текста и JSON Diff"
+    },
+    "password-crypto-vault": {
+      "name": "Лозинке, SHA-256 и AES-256 Трезор",
+      "tagline": "CSPRNG лозинке, SHA-256/512 контролни збир и AES-256",
+      "h1": "Лозинке, SHA-256 и AES-256 Трезор"
+    },
+    "regex-workbench": {
+      "name": "Regex Тестер и Cron Објашњење",
+      "tagline": "Regex групе, замена уживо и 10 наредних Cron термина",
+      "h1": "Regex Тестер и Cron Објашњење"
+    },
+    "encode-transform-lab": {
+      "name": "Base64 Ланац и OKLCH Контраст",
+      "tagline": "Ланчани Base64/URL/Hex/Gzip и WCAG 2.2 контраст",
+      "h1": "Base64 Ланац и OKLCH Контраст"
+    },
+    "pdf-impose-nup": {
+      "name": "PDF N-Up, Брошура и Bates Бројеви",
+      "tagline": "Векторски 2/4/6/9-Up листови, брошура и правни Bates",
+      "h1": "PDF N-Up, Брошура и Bates Бројеви"
     }
   }
 }
