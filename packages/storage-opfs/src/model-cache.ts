@@ -294,6 +294,35 @@ export async function inspectOpfsHealth(): Promise<OpfsHealthReport> {
   };
 }
 
+export async function evictCachedModel(fileName: string): Promise<boolean> {
+  const dir = await getOpfsSubdir(MODELS_DIR);
+  if (!dir) return false;
+  try {
+    await dir.removeEntry(fileName);
+    for (const [key, rec] of memoryLedger.entries()) {
+      if (rec.name === fileName) memoryLedger.delete(key);
+    }
+    try {
+      if (typeof sessionStorage !== 'undefined') {
+        const existing = readLedgerFromSession();
+        let changed = false;
+        for (const [key, rec] of Object.entries(existing)) {
+          if (rec.name === fileName) {
+            delete existing[key];
+            changed = true;
+          }
+        }
+        if (changed) sessionStorage.setItem(LEDGER_KEY, JSON.stringify(existing));
+      }
+    } catch {
+      // ignore
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function clearAllOpfsCache(): Promise<void> {
   if (typeof navigator === 'undefined' || !navigator.storage?.getDirectory) return;
   try {

@@ -9,6 +9,7 @@ import {
   buildLocalizedToolDescription,
   buildLocalizedToolTitle,
   buildWebApplicationJsonLd,
+  getHubForCategory,
   getLocaleHomePath,
   getLocalizedHubPath,
   getLocalizedToolPath,
@@ -54,7 +55,14 @@ const canonicalPath = tool ? getLocalizedToolPath(tool.slug, lang) : '';
 const title = tool ? buildLocalizedToolTitle(loc?.name || tool.name, lang) : '';
 const h1 = tool ? loc?.h1 || tool.seo.h1 : '';
 const description = tool ? buildLocalizedToolDescription(h1, loc?.tagline || tool.tagline, lang) : '';
-const ogImage = tool?.id === 'bg-remover' ? '/og-remove-bg.jpg' : '/og-pdf-tools.jpg';
+const hubMeta = tool ? getHubForCategory(tool.category) : getHubForCategory('pdf');
+const ogImage = hubMeta.ogImage;
+const hubName =
+  hubMeta.hubId === 'image-tools'
+    ? t.navImageTools
+    : hubMeta.hubId === 'pdf-tools'
+      ? t.navPdfTools
+      : hubMeta.name;
 const jsonLd = tool
   ? buildWebApplicationJsonLd({
       name: loc?.name || tool.name,
@@ -66,8 +74,8 @@ const jsonLd = tool
       breadcrumbs: [
         { name: t.home, url: getLocaleHomePath(lang) },
         {
-          name: tool.category === 'image' ? t.navImageTools : t.navPdfTools,
-          url: getLocalizedHubPath(tool.category === 'image' ? 'image-tools' : 'pdf-tools', lang),
+          name: hubName,
+          url: getLocalizedHubPath(hubMeta.slug, lang),
         },
         { name: loc?.name || tool.name, url: canonicalPath },
       ],

@@ -1,3 +1,5 @@
+import type { ToolCategory } from './manifest';
+
 export const SITE_URL = 'https://allmytools.app';
 export const SITE_NAME = 'allmytools.app';
 
@@ -312,13 +314,23 @@ export function buildWebSiteJsonLd(
   };
 }
 
+const CATEGORY_SUB_LABEL: Record<ToolCategory, string> = {
+  image: 'Image Editing',
+  pdf: 'PDF Utilities',
+  video: 'Video Utilities',
+  audio: 'Audio & Speech Utilities',
+  data: 'Data & Archive Utilities',
+  dev: 'Developer Utilities',
+  workflow: 'Local Workflow Automation',
+};
+
 export function buildWebApplicationJsonLd(opts: {
   name: string;
   description: string;
   url: string;
   breadcrumbs: Array<{ name: string; url: string }>;
   locale?: string;
-  category?: 'image' | 'pdf';
+  category?: ToolCategory;
   featureList?: string[];
   screenshot?: string;
 }): Record<string, unknown> {
@@ -333,7 +345,7 @@ export function buildWebApplicationJsonLd(opts: {
         description: opts.description,
         url: canonical,
         applicationCategory: 'UtilitiesApplication',
-        ...(opts.category ? { applicationSubCategory: opts.category === 'image' ? 'Image Editing' : 'PDF Utilities' } : {}),
+        ...(opts.category ? { applicationSubCategory: CATEGORY_SUB_LABEL[opts.category] || 'Utilities' } : {}),
         operatingSystem: 'Any (WebGPU / WebAssembly Browser)',
         browserRequirements: 'Requires JavaScript and WebAssembly. WebGPU optional for hardware acceleration.',
         inLanguage: opts.locale || 'en',

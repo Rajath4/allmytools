@@ -14,3 +14,7 @@ export * from './ChainBar';
 export * from './UnlockPdfModal';
 export * from './PrivacyAuditDrawer';
 export * from './CommandPalette';
+export * from './BatchQueueTable';
+export * from './CompareLoupe';
+export * from './ModelDownloadCard';
+export * from './CodeWorkbench';

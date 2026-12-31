@@ -9,7 +9,32 @@ const LIMITS = {
   htmlGzBytes: 18 * 1024,
   cssGzBytes: 14 * 1024,
   islandGzBytes: 35 * 1024,
+  maxStaticFilesFree: 19_000,
+  maxSingleAssetBytes: 25 * 1024 * 1024,
 };
+
+function countDistAssets(dir) {
+  let count = 0;
+  let largestBytes = 0;
+  let largestPath = '';
+  const walk = (cur) => {
+    for (const entry of fs.readdirSync(cur, { withFileTypes: true })) {
+      const full = path.join(cur, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else {
+        count += 1;
+        const size = fs.statSync(full).size;
+        if (size > largestBytes) {
+          largestBytes = size;
+          largestPath = path.relative(dir, full);
+        }
+      }
+    }
+  };
+  if (fs.existsSync(dir)) walk(dir);
+  return { count, largestBytes, largestPath };
+}
 
 function gzSize(buf) {
   return zlib.gzipSync(buf, { level: 9 }).byteLength;
@@ -301,9 +326,16 @@ if (fs.existsSync(i18nSitemapPath)) {
   }
 }
 
+// 6. Verify Cloudflare Static Assets file-count ceiling (20,000 Free / 100,000 Paid)
+const assetStats = countDistAssets(DIST_DIR);
+if (assetStats.count > LIMITS.maxStaticFilesFree) {
+  errors.push(`Static asset count (${assetStats.count}) exceeded Cloudflare Free safety threshold (${LIMITS.maxStaticFilesFree})`);
+}
+
 console.log('=== allmytools.app CI Budget Report ===');
 console.log(`EN Routes verified : ${ALL_EN_ROUTES.length}`);
 console.log(`i18n Routes verified: ${REQUIRED_I18N_ROUTES.length}`);
+console.log(`Total dist files   : ${assetStats.count} / 20,000 Free cap`);
 console.log(`Worst HTML (gz)    : ${(maxHtmlGz / 1024).toFixed(2)} KB / 18.00 KB (${worstHtmlRoute})`);
 console.log(`Worst CSS (gz)     : ${(maxCssGz / 1024).toFixed(2)} KB / 14.00 KB (${worstCssFile})`);
 console.log(`Largest JS (gz)    : ${(maxIslandGz / 1024).toFixed(2)} KB / 35.00 KB (${worstIslandFile})`);

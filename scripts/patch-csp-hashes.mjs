@@ -1,10 +1,25 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { registerHooks } from 'node:module';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST_DIR = path.join(ROOT, 'apps/web/dist');
 const HEADERS_OUT = path.join(DIST_DIR, '_headers');
+const CORE_SRC = path.join(ROOT, 'packages/core-shell/src');
+
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier.startsWith('.') && context.parentURL?.startsWith('file://') && !path.extname(specifier)) {
+      const parentDir = path.dirname(new URL(context.parentURL).pathname);
+      const tsCandidate = path.resolve(parentDir, `${specifier}.ts`);
+      if (fs.existsSync(tsCandidate)) {
+        return { url: new URL(`file://${tsCandidate}`).href, shortCircuit: true };
+      }
+    }
+    return nextResolve(specifier, context);
+  },
+});
 
 function walkHtml(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -40,55 +55,98 @@ const scriptSrc = scriptSrcHashes
   ? `'self' ${scriptSrcHashes} 'wasm-unsafe-eval'`
   : `'self' 'wasm-unsafe-eval'`;
 
-const csp = [
-  `default-src 'self'`,
-  `script-src ${scriptSrc}`,
-  `style-src 'self' 'unsafe-inline'`,
-  `img-src 'self' blob: data:`,
-  `font-src 'self'`,
-  `media-src 'self' blob:`,
-  `worker-src 'self' blob:`,
-  `connect-src 'self' https://models.allmytools.app blob: data:`,
-  `manifest-src 'self'`,
-  `form-action 'self'`,
-  `object-src 'none'`,
-  `base-uri 'self'`,
-  `frame-ancestors 'none'`,
-].join('; ');
+function buildCsp(connectSrc) {
+  return [
+    `default-src 'self'`,
+    `script-src ${scriptSrc}`,
+    `style-src 'self' 'unsafe-inline'`,
+    `img-src 'self' blob: data:`,
+    `font-src 'self'`,
+    `media-src 'self' blob:`,
+    `worker-src 'self' blob:`,
+    `connect-src ${connectSrc}`,
+    `manifest-src 'self'`,
+    `form-action 'self'`,
+    `object-src 'none'`,
+    `base-uri 'self'`,
+    `frame-ancestors 'none'`,
+  ].join('; ');
+}
 
-function loadScanCameraPaths() {
-  const slugPath = path.join(ROOT, 'packages/core-shell/src/localized-slugs.ts');
-  const source = fs.readFileSync(slugPath, 'utf8');
-  const start = source.indexOf('export const LOCALIZED_SLUGS');
-  const assign = source.indexOf('= {', start);
-  let depth = 0;
-  let end = -1;
-  for (let i = assign + 2; i < source.length; i += 1) {
-    if (source[i] === '{') depth += 1;
-    if (source[i] === '}') {
-      depth -= 1;
-      if (depth === 0) {
-        end = i;
-        break;
-      }
-    }
-  }
-  const localizedSlugs = Function(`return ${source.slice(assign + 2, end + 1)}`)();
-  const routes = ['/scan-to-pdf*'];
-  for (const [locale, map] of Object.entries(localizedSlugs)) {
-    const slug = map['scan-to-pdf'];
-    if (slug) routes.push(`/${locale}/${slug}*`);
+const localCsp = buildCsp(`'self' https://models.allmytools.app blob: data:`);
+const hybridCsp = buildCsp(`'self' https://models.allmytools.app https://api.allmytools.app blob: data:`);
+
+const { TOOL_REGISTRY, LOCALIZED_SLUGS } = await import(
+  new URL(`file://${path.join(CORE_SRC, 'registry.ts')}`).href
+);
+
+function expandAllLocalePaths(enSlug) {
+  const routes = [`/${enSlug}*`];
+  for (const [locale, map] of Object.entries(LOCALIZED_SLUGS)) {
+    const localized = map[enSlug];
+    if (localized) routes.push(`/${locale}/${localized}*`);
   }
   return routes;
 }
 
-const cameraHeaderBlocks = loadScanCameraPaths()
-  .map((route) => `${route}\n  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()`)
+function formatPermissionsPolicy(perms) {
+  const set = new Set(perms || []);
+  const camera = set.has('camera') ? '(self)' : '()';
+  const mic = set.has('microphone') ? '(self)' : '()';
+  const display = set.has('display-capture') ? '(self)' : null;
+  const parts = [
+    `camera=${camera}`,
+    `microphone=${mic}`,
+    `geolocation=()`,
+    `payment=()`,
+  ];
+  if (display) parts.push(`display-capture=${display}`);
+  return parts.join(', ');
+}
+
+// Build registry-driven per-route header blocks across all 56 locales
+const dynamicRouteRules = new Map();
+function addHeader(route, headerLine) {
+  if (!dynamicRouteRules.has(route)) dynamicRouteRules.set(route, []);
+  const list = dynamicRouteRules.get(route);
+  if (!list.includes(headerLine)) list.push(headerLine);
+}
+
+// Reserve Wave 2B multi-threaded video fallback path cleanly
+addHeader('/convert-video*', 'Cross-Origin-Opener-Policy: same-origin');
+addHeader('/convert-video*', 'Cross-Origin-Embedder-Policy: require-corp');
+
+for (const tool of TOOL_REGISTRY) {
+  const hasCoi = Boolean(tool.requiresCOI);
+  const hasPerms = Array.isArray(tool.permissions) && tool.permissions.length > 0;
+  const isHybrid = tool.executionMode === 'hybrid' || tool.executionMode === 'server';
+  if (!hasCoi && !hasPerms && !isHybrid) continue;
+
+  const slugs = [tool.slug, ...(tool.presets || []).map((p) => p.slug)];
+  for (const slug of slugs) {
+    const routes = slug === tool.slug ? expandAllLocalePaths(slug) : [`/${slug}*`];
+    for (const route of routes) {
+      if (hasCoi) {
+        addHeader(route, 'Cross-Origin-Opener-Policy: same-origin');
+        addHeader(route, 'Cross-Origin-Embedder-Policy: require-corp');
+      }
+      if (hasPerms) {
+        addHeader(route, `Permissions-Policy: ${formatPermissionsPolicy(tool.permissions)}`);
+      }
+      if (isHybrid) {
+        addHeader(route, `Content-Security-Policy: ${hybridCsp};`);
+      }
+    }
+  }
+}
+
+const dynamicBlocks = [...dynamicRouteRules.entries()]
+  .map(([route, lines]) => `${route}\n${lines.map((l) => `  ${l}`).join('\n')}`)
   .join('\n\n');
 
 const headersContent = `/*
   Cache-Control: public, max-age=0, must-revalidate
-  Content-Security-Policy: ${csp};
+  Content-Security-Policy: ${localCsp};
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -202,12 +260,8 @@ const headersContent = `/*
 /sw.js
   Cache-Control: no-cache, must-revalidate
 
-/convert-video*
-  Cross-Origin-Opener-Policy: same-origin
-  Cross-Origin-Embedder-Policy: require-corp
-
-${cameraHeaderBlocks}
+${dynamicBlocks}
 `;
 
 fs.writeFileSync(HEADERS_OUT, headersContent);
-console.log(`[patch-csp-hashes] Scanned ${htmlFiles.length} HTML pages, locked ${hashes.size} inline script SHA-256 hash(es) into dist/_headers (no 'unsafe-inline' in script-src).`);
+console.log(`[patch-csp-hashes] Scanned ${htmlFiles.length} HTML pages, locked ${hashes.size} inline script SHA-256 hash(es) & ${dynamicRouteRules.size} scoped route rule(s) into dist/_headers.`);

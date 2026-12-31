@@ -3,6 +3,7 @@ import type {
   HubDefinition,
   LocaleCode,
   RouteDescriptor,
+  ToolCategory,
   ToolManifest,
   ToolPreset,
 } from './manifest';
@@ -867,6 +868,7 @@ export const TOOL_REGISTRY: ToolManifest[] = [
     mobileMaxFileSizeMB: 25,
     maxBatchCount: 50,
     requiresCOI: false,
+    permissions: ['camera'],
     sampleAssetUrl: '/samples/sample-document-page.jpg',
     sampleAssetName: 'sample-document-page.jpg',
     icon: 'scan',
@@ -1044,6 +1046,33 @@ export const TRUST_PAGES = [
   },
 ];
 
+export interface CategoryHubMeta {
+  hubId: string;
+  slug: string;
+  name: string;
+  ogImage: string;
+}
+
+const CATEGORY_HUB_META: Record<ToolCategory, CategoryHubMeta> = {
+  image: { hubId: 'image-tools', slug: 'image-tools', name: 'Image Tools', ogImage: '/og-remove-bg.jpg' },
+  pdf: { hubId: 'pdf-tools', slug: 'pdf-tools', name: 'PDF Tools', ogImage: '/og-pdf-tools.jpg' },
+  video: { hubId: 'video-tools', slug: 'video-tools', name: 'Video Tools', ogImage: '/og-card.jpg' },
+  audio: { hubId: 'audio-tools', slug: 'audio-tools', name: 'Audio Tools', ogImage: '/og-card.jpg' },
+  data: { hubId: 'data-tools', slug: 'data-tools', name: 'Data & Privacy Tools', ogImage: '/og-card.jpg' },
+  dev: { hubId: 'dev-tools', slug: 'dev-tools', name: 'Developer Tools', ogImage: '/og-card.jpg' },
+  workflow: { hubId: 'workflows', slug: 'workflows', name: 'Workflows', ogImage: '/og-card.jpg' },
+};
+
+export function getHubForCategory(category: ToolCategory): CategoryHubMeta {
+  const meta = CATEGORY_HUB_META[category] || CATEGORY_HUB_META.pdf;
+  const active = HUB_DEFINITIONS.find((h) => h.id === meta.hubId);
+  return active ? meta : CATEGORY_HUB_META.pdf;
+}
+
+export function getActiveCategoryHubs(): HubDefinition[] {
+  return HUB_DEFINITIONS.filter((h) => Boolean(h.category) && h.toolIds.length > 0);
+}
+
 export function getToolById(id: string): ToolManifest | undefined {
   return TOOL_REGISTRY.find((t) => t.id === id);
 }
@@ -1070,7 +1099,7 @@ export function getLocalizedToolPath(enSlug: string, locale: LocaleCode): string
   return `/${locale}/${getLocalizedSlug(enSlug, locale)}`;
 }
 
-export function getLocalizedHubPath(hubSlug: 'pdf-tools' | 'image-tools' | '', locale: LocaleCode): string {
+export function getLocalizedHubPath(hubSlug: string, locale: LocaleCode): string {
   if (!hubSlug) return locale === 'en' ? '/' : `/${locale}`;
   return getLocalizedToolPath(hubSlug, locale);
 }
@@ -1133,7 +1162,7 @@ export function getHomeHreflangAlternates(): Array<{ hreflang: string; href: str
   return alts;
 }
 
-export function getHubHreflangAlternates(hubSlug: 'pdf-tools' | 'image-tools'): Array<{ hreflang: string; href: string }> {
+export function getHubHreflangAlternates(hubSlug: string): Array<{ hreflang: string; href: string }> {
   const alts: Array<{ hreflang: string; href: string }> = [
     { hreflang: 'x-default', href: buildCanonicalUrl(`/${hubSlug}`) },
   ];

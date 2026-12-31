@@ -6,6 +6,7 @@ export default defineConfig({
     alias: {
       '@allmytools/core-shell/client': path.resolve(__dirname, 'packages/core-shell/src/client.ts'),
       '@allmytools/core-shell': path.resolve(__dirname, 'packages/core-shell/src/index.ts'),
+      '@allmytools/ai-runtime': path.resolve(__dirname, 'packages/ai-runtime/src/index.ts'),
       '@allmytools/storage-opfs': path.resolve(__dirname, 'packages/storage-opfs/src/index.ts'),
       '@allmytools/worker-bridge': path.resolve(__dirname, 'packages/worker-bridge/src/index.ts'),
       '@allmytools/pdf-shared-engine/thumbnails': path.resolve(__dirname, 'tools/pdf-shared-engine/src/thumbnail-renderer.ts'),

@@ -6,6 +6,7 @@ import {
   PRESET_DEFINITIONS,
   TOOL_REGISTRY,
   buildWebApplicationJsonLd,
+  getHubForCategory,
   getToolById,
   getToolHreflangAlternates,
   type AlternativePageDef,
@@ -40,10 +41,11 @@ const tool = isAlternative ? undefined : props.tool;
 const isPreset = props.kind === 'preset';
 const preset = isPreset ? props.preset : undefined;
 
-const hubPath = tool ? (tool.category === 'image' ? '/image-tools' : '/pdf-tools') : '/pdf-tools';
-const hubName = tool ? (tool.category === 'image' ? 'Image Tools' : 'PDF Tools') : 'PDF Tools';
+const hubMeta = tool ? getHubForCategory(tool.category) : getHubForCategory('pdf');
+const hubPath = `/${hubMeta.slug}`;
+const hubName = hubMeta.name;
 const canonicalPath = tool ? (isPreset ? `/${preset!.slug}` : `/${tool.slug}`) : '';
-const ogImage = tool?.id === 'bg-remover' ? '/og-remove-bg.jpg' : '/og-pdf-tools.jpg';
+const ogImage = hubMeta.ogImage;
 const jsonLd = tool
   ? buildWebApplicationJsonLd({
       name: isPreset ? preset!.label : tool.name,

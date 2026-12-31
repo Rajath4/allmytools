@@ -12,6 +12,7 @@ import {
   getLocaleHomePath,
   getLocalizedHubPath,
   getLocalizedToolPath,
+  getToolById,
   type LocaleCode,
   type ToolManifest,
 } from '@allmytools/core-shell';
@@ -28,7 +29,7 @@ const dropzone = dropzoneBundle(locale);
 const hub = HUB_DEFINITIONS.find((h) => h.id === 'pdf-tools')!;
 const tools = TOOL_REGISTRY.filter((item) => item.category === 'pdf');
 const byId = new Map<string, ToolManifest>(tools.map((item) => [item.id, item]));
-const presets = locale === 'en' ? PRESET_DEFINITIONS.filter((p) => p.parentToolId !== 'bg-remover') : [];
+const presets = locale === 'en' ? PRESET_DEFINITIONS.filter((p) => getToolById(p.parentToolId)?.category === 'pdf') : [];
 const homeHref = getLocaleHomePath(locale);
 const hubPath = getLocalizedHubPath('pdf-tools', locale);
 

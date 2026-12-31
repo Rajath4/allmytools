@@ -6,11 +6,13 @@ import {
   SITE_NAME,
   TOOL_REGISTRY,
   buildCanonicalUrl,
+  getActiveCategoryHubs,
   getLocaleHomePath,
   getLocaleSwitchPath,
   getLocalizedHubPath,
   getLocalizedToolPath,
   type LocaleCode,
+  type ToolExecutionMode,
 } from '@allmytools/core-shell';
 import { I18N_STRINGS } from '../i18n/dictionaries';
 import { paletteCopy } from '../i18n/palette-copy';
@@ -28,6 +30,7 @@ export interface Props {
   preloadImage?: string;
   preloadImages?: string[];
   robots?: string;
+  executionMode?: ToolExecutionMode;
 }
 
 const {
@@ -41,7 +44,12 @@ const {
   preloadImage,
   preloadImages,
   robots = 'index, follow, max-image-preview:large, max-snippet:-1',
+  executionMode = 'local',
 } = Astro.props;
+
+const activeHubs = getActiveCategoryHubs();
+const hubLabel = (hubId: string, fallback: string) =>
+  hubId === 'image-tools' ? t.navImageTools : hubId === 'pdf-tools' ? t.navPdfTools : fallback;
 
 const isLocalized = locale !== 'en';
 const effectivePreloadImages = preloadImages?.length ? preloadImages : preloadImage ? [preloadImage] : [];
@@ -144,8 +152,11 @@ const hrefOf = (id: string) => {
             <span>allmytools<span class="text-ink-muted">.app</span></span>
           </a>
           <nav aria-label={t.primaryNav} class="hidden items-center gap-4 text-xs font-medium text-ink-2 lg:flex">
-            <a href={imageHubHref} class="transition-colors hover:text-ink">{t.navImageTools}</a>
-            <a href={pdfHubHref} class="transition-colors hover:text-ink">{t.navPdfTools}</a>
+            {activeHubs.map((hub) => (
+              <a href={getLocalizedHubPath(hub.slug, locale)} class="transition-colors hover:text-ink">
+                {hubLabel(hub.id, hub.name)}
+              </a>
+            ))}
           </nav>
         </div>
 
@@ -175,17 +186,32 @@ const hrefOf = (id: string) => {
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           </button>
 
-          <!-- Live Zero-Upload Status Pill -->
-          <button
-            type="button"
-            data-amt-action="audit"
-            data-testid="privacy-shield-btn"
-            class="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-verified/25 bg-verified-soft px-2.5 font-mono text-[11px] font-medium text-verified-text transition-colors duration-100 hover:border-verified/50"
-          >
-            <span class="h-1.5 w-1.5 rounded-full bg-verified"></span>
-            <span class="hidden md:inline">{t.privacyBadge}</span>
-            <span dir="ltr" class="md:hidden">0 B</span>
-          </button>
+          <!-- Live Execution Mode & Zero-Upload Status Pill -->
+          {executionMode === 'local' ? (
+            <button
+              type="button"
+              data-amt-action="audit"
+              data-testid="privacy-shield-btn"
+              class="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-verified/25 bg-verified-soft px-2.5 font-mono text-[11px] font-medium text-verified-text transition-colors duration-100 hover:border-verified/50"
+            >
+              <span class="h-1.5 w-1.5 rounded-full bg-verified"></span>
+              <span class="hidden md:inline">{t.privacyBadge}</span>
+              <span dir="ltr" class="md:hidden">0 B</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              data-amt-action="audit"
+              data-testid="hybrid-disclosure-btn"
+              class="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-warn/30 bg-warn-soft px-2.5 font-mono text-[11px] font-medium text-warn-text transition-colors duration-100 hover:border-warn/60"
+            >
+              <span class="h-1.5 w-1.5 rounded-full bg-warn"></span>
+              <span class="hidden md:inline">
+                {executionMode === 'hybrid' ? 'Local Default · Optional Cloud' : 'Cloud-Assisted · Zero-Retention'}
+              </span>
+              <span dir="ltr" class="md:hidden">Zero-Ret</span>
+            </button>
+          )}
 
           <!-- Language Selector -->
           <label class="sr-only" for="amt-lang-select">{t.languageLabel}</label>

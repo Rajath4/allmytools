@@ -3,6 +3,7 @@ import ShellLayout from './ShellLayout.astro';
 import ToolStudioRouter from '../components/ToolStudioRouter';
 import {
   TOOL_REGISTRY,
+  getHubForCategory,
   getLocaleHomePath,
   getLocalizedHubPath,
   getLocalizedToolPath,
@@ -65,8 +66,14 @@ const {
 const t = I18N_STRINGS[locale] || I18N_STRINGS.en;
 const localized = locale !== 'en';
 const toolName = t.toolPrefix[tool.id]?.name || tool.name;
-const hubPath = getLocalizedHubPath(tool.category === 'image' ? 'image-tools' : 'pdf-tools', locale);
-const hubName = tool.category === 'image' ? t.navImageTools : t.navPdfTools;
+const hubMeta = getHubForCategory(tool.category);
+const hubPath = getLocalizedHubPath(hubMeta.slug, locale);
+const hubName =
+  hubMeta.hubId === 'image-tools'
+    ? t.navImageTools
+    : hubMeta.hubId === 'pdf-tools'
+      ? t.navPdfTools
+      : hubMeta.name;
 const homeHref = getLocaleHomePath(locale);
 const toolPath = (slug: string) => getLocalizedToolPath(slug, locale);
 
@@ -125,8 +132,26 @@ const pdfBenchmarkCard: PresetReferenceCard | undefined =
       }
     : undefined;
 
+const genericLocalBenchmarkCard: PresetReferenceCard | undefined =
+  !referenceCard && tool.id !== 'bg-remover' && tool.category !== 'pdf'
+    ? {
+        title: `Local Browser ${hubMeta.name} vs. Cloud Services`,
+        subtitle: 'Objective technical specifications — zero uploads, zero daily caps, full native output quality',
+        rows: [
+          { label: 'File Upload & Privacy', value: '0 B Uploaded', note: 'Runs strictly inside browser WebAssembly / WebGPU / Web APIs' },
+          { label: 'Daily Task & Resolution Limits', value: 'Unlimited · Native', note: 'No watermarks, preview downgrades, or account walls' },
+          {
+            label: 'Batch & File Capacity',
+            value: tool.maxBatchCount > 1 ? `Up to ${tool.maxBatchCount} Files` : `${tool.maxFileSizeMB} MB Desktop`,
+            note: `${tool.mobileMaxFileSizeMB} MB adaptive mobile safety guard`,
+          },
+          { label: 'Offline & Cross-Tool Chain', value: 'PWA + OPFS Handoff', note: 'Works offline and chains locally across all studios' },
+        ],
+      }
+    : undefined;
+
 const captions = dropzoneCaptions(locale);
-const isImageInputTool = tool.id === 'jpg-to-pdf' || tool.id === 'scan-to-pdf';
+const isImageInputTool = tool.category === 'image' || tool.id === 'jpg-to-pdf' || tool.id === 'scan-to-pdf';
 const dropzoneOverrides =
   localized && tool.id !== 'bg-remover'
     ? {
@@ -154,7 +179,9 @@ const localizedBenchmarkCard: PresetReferenceCard | undefined = localized
     }
   : undefined;
 
-const effectiveReferenceCard = localized ? localizedBenchmarkCard : referenceCard || bgBenchmarkCard || pdfBenchmarkCard;
+const effectiveReferenceCard = localized
+  ? localizedBenchmarkCard
+  : referenceCard || bgBenchmarkCard || pdfBenchmarkCard || genericLocalBenchmarkCard;
 const resolvedHowToTitle = howToTitle || (localized ? tReplace(t.howToTitle, { tool: toolName }) : `How ${tool.name} works locally`);
 const resolvedHowToSteps = localized
   ? [
@@ -186,8 +213,9 @@ const resolvedQa = localized
   locale={locale}
   hreflangAlternates={hreflangAlternates}
   jsonLd={jsonLd}
-  ogImage={ogImage || (tool.id === 'bg-remover' ? '/og-remove-bg.jpg' : '/og-pdf-tools.jpg')}
+  ogImage={ogImage || hubMeta.ogImage}
   preloadImages={bgPreloadImages}
+  executionMode={tool.executionMode || 'local'}
 >
   <div class="mx-auto max-w-7xl px-4 pt-6 pb-10 sm:px-6">
     <nav aria-label={t.breadcrumbLabel} class="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-ink-muted">

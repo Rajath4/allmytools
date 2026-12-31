@@ -9,12 +9,13 @@ import {
   TECHNICAL_GUIDES,
   TOOL_REGISTRY,
   TRUST_PAGES,
+  getToolById,
   buildCanonicalUrl,
 } from '@allmytools/core-shell';
 
 export const GET: APIRoute = () => {
-  const pdfPresets = PRESET_DEFINITIONS.filter((p) => p.parentToolId !== 'bg-remover');
-  const imgPresets = PRESET_DEFINITIONS.filter((p) => p.parentToolId === 'bg-remover');
+  const pdfPresets = PRESET_DEFINITIONS.filter((p) => getToolById(p.parentToolId)?.category === 'pdf');
+  const imgPresets = PRESET_DEFINITIONS.filter((p) => getToolById(p.parentToolId)?.category === 'image');
   const localeSummary = SUPPORTED_LOCALES.filter((c) => c !== 'en')
     .map((c) => `/${c} (${LOCALE_META[c].nativeName})`)
     .join(', ');

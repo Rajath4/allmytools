@@ -190,6 +190,188 @@ export function ToolIcon({ name, size = 18, class: cls = '' }: { name: string; s
           <path d="M12 8v8" />
         </svg>
       );
+    case 'resize':
+      return (
+        <svg {...base(size, cls)}>
+          <path d="M15 3h6v6" />
+          <path d="M9 21H3v-6" />
+          <path d="M21 3 14 10" />
+          <path d="M3 21 10 14" />
+        </svg>
+      );
+    case 'convert':
+      return (
+        <svg {...base(size, cls)}>
+          <path d="M16 3h5v5" />
+          <path d="M4 20 21 3" />
+          <path d="M21 16v5h-5" />
+          <path d="M15 15 21 21" />
+          <path d="M4 4 9 9" />
+        </svg>
+      );
+    case 'exif':
+      return (
+        <svg {...base(size, cls)}>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 16v-4" />
+          <path d="M12 8h.01" />
+        </svg>
+      );
+    case 'vector':
+      return (
+        <svg {...base(size, cls)}>
+          <path d="M12 19 19 12 22 15 15 22 12 19Z" />
+          <path d="M18 13 16.5 5.5 2 2 5.5 16.5 13 18l5-5Z" />
+          <path d="m2 2 7.586 7.586" />
+          <circle cx="11" cy="11" r="2" />
+        </svg>
+      );
+    case 'upscale':
+      return (
+        <svg {...base(size, cls)}>
+          <rect width="8" height="8" x="3" y="13" rx="1.5" />
+          <rect width="12" height="12" x="9" y="3" rx="1.5" />
+          <path d="m13 11 4-4" />
+          <path d="M14 7h3v3" />
+        </svg>
+      );
+    case 'eraser':
+      return (
+        <svg {...base(size, cls)}>
+          <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" />
+          <path d="M22 21H7" />
+          <path d="m5 11 9 9" />
+        </svg>
+      );
+    case 'blur':
+      return (
+        <svg {...base(size, cls)}>
+          <circle cx="12" cy="12" r="9" stroke-dasharray="2.5 2.5" />
+          <circle cx="12" cy="12" r="4.5" />
+        </svg>
+      );
+    case 'favicon':
+      return (
+        <svg {...base(size, cls)}>
+          <rect width="18" height="18" x="3" y="3" rx="3" />
+          <path d="M3 9h18" />
+          <circle cx="7.5" cy="6" r="0.8" fill="currentColor" stroke="none" />
+          <rect width="6" height="6" x="9" y="12" rx="1" />
+        </svg>
+      );
+    case 'collage':
+      return (
+        <svg {...base(size, cls)}>
+          <rect width="18" height="18" x="3" y="3" rx="2" />
+          <path d="M3 12h18" />
+          <path d="M12 3v18" />
+        </svg>
+      );
+    case 'video':
+      return (
+        <svg {...base(size, cls)}>
+          <rect width="15" height="14" x="2" y="5" rx="2" />
+          <path d="m17 10 5-3v10l-5-3" />
+        </svg>
+      );
+    case 'audio':
+    case 'waveform':
+      return (
+        <svg {...base(size, cls)}>
+          <path d="M3 12h2" />
+          <path d="M7 8v8" />
+          <path d="M11 4v16" />
+          <path d="M15 7v10" />
+          <path d="M19 10v4" />
+        </svg>
+      );
+    case 'subtitles':
+      return (
+        <svg {...base(size, cls)}>
+          <rect width="20" height="14" x="2" y="5" rx="2" />
+          <path d="M6 12h4" />
+          <path d="M14 12h4" />
+          <path d="M6 15h8" />
+        </svg>
+      );
+    case 'record':
+      return (
+        <svg {...base(size, cls)}>
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case 'sql':
+      return (
+        <svg {...base(size, cls)}>
+          <ellipse cx="12" cy="5" rx="8" ry="3" />
+          <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+          <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" />
+        </svg>
+      );
+    case 'archive':
+      return (
+        <svg {...base(size, cls)}>
+          <rect width="18" height="16" x="3" y="4" rx="2" />
+          <path d="M3 9h18" />
+          <path d="M10 13h4" />
+        </svg>
+      );
+    case 'qr':
+      return (
+        <svg {...base(size, cls)}>
+          <rect width="6" height="6" x="3" y="3" rx="1" />
+          <rect width="6" height="6" x="15" y="3" rx="1" />
+          <rect width="6" height="6" x="3" y="15" rx="1" />
+          <path d="M15 15h3v3h-3z" />
+          <path d="M21 15v6h-6" />
+        </svg>
+      );
+    case 'diff':
+      return (
+        <svg {...base(size, cls)}>
+          <path d="M8 6h13" />
+          <path d="M8 12h13" />
+          <path d="M8 18h13" />
+          <path d="M3 6h2" />
+          <path d="M4 5v2" />
+          <path d="M3 18h2" />
+        </svg>
+      );
+    case 'shield':
+      return (
+        <svg {...base(size, cls)}>
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      );
+    case 'code':
+      return (
+        <svg {...base(size, cls)}>
+          <polyline points="16 18 22 12 16 6" />
+          <polyline points="8 6 2 12 8 18" />
+        </svg>
+      );
+    case 'workflow':
+      return (
+        <svg {...base(size, cls)}>
+          <rect width="6" height="6" x="3" y="3" rx="1.5" />
+          <rect width="6" height="6" x="15" y="15" rx="1.5" />
+          <path d="M9 6h4a2 2 0 0 1 2 2v7" />
+          <path d="M15 9h3" />
+        </svg>
+      );
+    case 'sliders':
+      return (
+        <svg {...base(size, cls)}>
+          <line x1="4" x2="20" y1="6" y2="6" />
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y1="18" y2="18" />
+          <circle cx="9" cy="6" r="2" fill="currentColor" />
+          <circle cx="15" cy="12" r="2" fill="currentColor" />
+          <circle cx="10" cy="18" r="2" fill="currentColor" />
+        </svg>
+      );
     default:
       return (
         <svg {...base(size, cls)}>
@@ -317,5 +499,39 @@ export const IconZoomIn = ({ size = 14, class: cls = '' }: IconProps) => (
 export const IconCheck = ({ size = 14, class: cls = '' }: IconProps) => (
   <svg {...base(size, cls)}>
     <path d="M20 6 9 17l-5-5" />
+  </svg>
+);
+
+export const IconFolder = ({ size = 15, class: cls = '' }: IconProps) => (
+  <svg {...base(size, cls)}>
+    <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+  </svg>
+);
+
+export const IconZoomOut = ({ size = 14, class: cls = '' }: IconProps) => (
+  <svg {...base(size, cls)}>
+    <circle cx="11" cy="11" r="8" />
+    <path d="m21 21-4.3-4.3" />
+    <path d="M8 11h6" />
+  </svg>
+);
+
+export const IconSliders = ({ size = 15, class: cls = '' }: IconProps) => (
+  <svg {...base(size, cls)}>
+    <line x1="4" x2="20" y1="6" y2="6" />
+    <line x1="4" x2="20" y1="12" y2="12" />
+    <line x1="4" x2="20" y1="18" y2="18" />
+    <circle cx="9" cy="6" r="2" fill="currentColor" />
+    <circle cx="15" cy="12" r="2" fill="currentColor" />
+    <circle cx="10" cy="18" r="2" fill="currentColor" />
+  </svg>
+);
+
+export const IconRefresh = ({ size = 14, class: cls = '' }: IconProps) => (
+  <svg {...base(size, cls)}>
+    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+    <path d="M3 3v5h5" />
+    <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+    <path d="M16 16h5v5" />
   </svg>
 );

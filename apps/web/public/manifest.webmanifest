@@ -1,15 +1,43 @@
 {
   "id": "/",
-  "name": "allmytools.app — Local Image & PDF Utilities",
+  "name": "allmytools.app — Local Image, PDF & Media Utilities",
   "short_name": "allmytools",
-  "description": "Local-first AI background removal and PDF suite running entirely in your browser. Zero uploads, offline-ready.",
+  "description": "Local-first AI image, PDF, media, and developer utilities running entirely in your browser. Zero uploads, offline-ready.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0a0a09",
   "theme_color": "#141413",
-  "categories": ["utilities", "productivity", "photo"],
+  "categories": ["utilities", "productivity", "photo", "developer tools"],
+  "file_handlers": [
+    {
+      "action": "/pdf-tools",
+      "accept": {
+        "application/pdf": [".pdf"]
+      }
+    },
+    {
+      "action": "/image-tools",
+      "accept": {
+        "image/jpeg": [".jpg", ".jpeg"],
+        "image/png": [".png"],
+        "image/webp": [".webp"],
+        "image/avif": [".avif"],
+        "image/heic": [".heic", ".heif"],
+        "image/svg+xml": [".svg"]
+      }
+    }
+  ],
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "q",
+      "url": "url"
+    }
+  },
   "shortcuts": [
     {
       "name": "Remove Background",

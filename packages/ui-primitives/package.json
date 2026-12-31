@@ -10,6 +10,10 @@
     "./PrivacyAuditDrawer": "./src/PrivacyAuditDrawer.tsx",
     "./Dropzone": "./src/Dropzone.tsx",
     "./AlertBanner": "./src/AlertBanner.tsx",
+    "./BatchQueueTable": "./src/BatchQueueTable.tsx",
+    "./CompareLoupe": "./src/CompareLoupe.tsx",
+    "./ModelDownloadCard": "./src/ModelDownloadCard.tsx",
+    "./CodeWorkbench": "./src/CodeWorkbench.tsx",
     "./icons": "./src/icons.tsx"
   },
   "dependencies": {

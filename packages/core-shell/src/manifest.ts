@@ -1,4 +1,51 @@
-export type ToolCategory = 'image' | 'pdf' | 'media' | 'dev' | 'data';
+export type ToolCategory = 'image' | 'pdf' | 'video' | 'audio' | 'data' | 'dev' | 'workflow';
+
+export type ToolPermission = 'camera' | 'microphone' | 'display-capture';
+
+export type ToolIconName =
+  | 'cutout'
+  | 'sparkles'
+  | 'merge'
+  | 'split'
+  | 'compress'
+  | 'organize'
+  | 'pdf-to-img'
+  | 'img-to-pdf'
+  | 'lock'
+  | 'unlock'
+  | 'watermark'
+  | 'sign'
+  | 'edit'
+  | 'crop'
+  | 'redact'
+  | 'markdown'
+  | 'compare'
+  | 'repair'
+  | 'scan'
+  | 'forms'
+  | 'ocr'
+  | 'resize'
+  | 'convert'
+  | 'exif'
+  | 'vector'
+  | 'upscale'
+  | 'eraser'
+  | 'blur'
+  | 'favicon'
+  | 'collage'
+  | 'video'
+  | 'audio'
+  | 'waveform'
+  | 'subtitles'
+  | 'record'
+  | 'sql'
+  | 'archive'
+  | 'qr'
+  | 'diff'
+  | 'shield'
+  | 'code'
+  | 'workflow'
+  | 'sliders';
 
 /**
  * Priority #1 is always 'local' (100% browser WebGPU/WASM/Web APIs for peak speed & zero uploads).
@@ -83,32 +130,13 @@ export interface ToolManifest {
   mobileMaxFileSizeMB: number;
   maxBatchCount: number;
   requiresCOI: boolean;
+  /** Hardware browser permissions scoped strictly to this route via Permissions-Policy. */
+  permissions?: ToolPermission[];
   sampleAssetUrl?: string;
   sampleAssetName?: string;
   secondarySampleUrl?: string;
   secondarySampleName?: string;
-  icon:
-    | 'cutout'
-    | 'sparkles'
-    | 'merge'
-    | 'split'
-    | 'compress'
-    | 'organize'
-    | 'pdf-to-img'
-    | 'img-to-pdf'
-    | 'lock'
-    | 'unlock'
-    | 'watermark'
-    | 'sign'
-    | 'edit'
-    | 'crop'
-    | 'redact'
-    | 'markdown'
-    | 'compare'
-    | 'repair'
-    | 'scan'
-    | 'forms'
-    | 'ocr';
+  icon: ToolIconName;
   engines: EngineAsset[];
   chainTargets: string[];
   defaultConfig?: Record<string, unknown>;

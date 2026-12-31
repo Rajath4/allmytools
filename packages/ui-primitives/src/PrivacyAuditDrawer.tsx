@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'preact/hooks';
 import { RUNTIME_CHECKSUMS, MODEL_MANIFEST, formatBytes } from '@allmytools/core-shell/client';
 import {
   clearAllOpfsCache,
+  evictCachedModel,
   getVerifiedEngines,
   inspectOpfsHealth,
   type OpfsHealthReport,
@@ -220,9 +221,22 @@ export function PrivacyAuditPanel({ onClose }: { onClose?: () => void }) {
           {opfs?.cachedModels.length ? (
             <ul class="mt-2.5 divide-y divide-line text-[11px]">
               {opfs.cachedModels.map((m) => (
-                <li key={m.name} class="flex justify-between py-1.5 font-mono text-ink-2">
-                  <span>{m.name}</span>
-                  <span class="tabular-nums">{formatBytes(m.sizeBytes)}</span>
+                <li key={m.name} class="flex items-center justify-between gap-2 py-1.5 font-mono text-ink-2">
+                  <span class="truncate">{m.name}</span>
+                  <div class="flex shrink-0 items-center gap-2">
+                    <span class="tabular-nums">{formatBytes(m.sizeBytes)}</span>
+                    <button
+                      type="button"
+                      aria-label={`Remove cached ${m.name}`}
+                      onClick={async () => {
+                        await evictCachedModel(m.name);
+                        await refresh();
+                      }}
+                      class="cursor-pointer rounded px-1.5 py-0.5 text-[10px] font-medium text-ink-muted transition-colors hover:bg-danger-soft hover:text-danger-text"
+                    >
+                      Remove
+                    </button>
+                  </div>
                 </li>
               ))}
             </ul>

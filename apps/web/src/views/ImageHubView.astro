@@ -12,6 +12,7 @@ import {
   getLocaleHomePath,
   getLocalizedHubPath,
   getLocalizedToolPath,
+  getToolById,
   type LocaleCode,
 } from '@allmytools/core-shell';
 import { I18N_STRINGS } from '../i18n/dictionaries';
@@ -26,7 +27,7 @@ const t = I18N_STRINGS[locale] || I18N_STRINGS.en;
 const dropzone = dropzoneBundle(locale);
 const hub = HUB_DEFINITIONS.find((h) => h.id === 'image-tools')!;
 const tools = hub.toolIds.map((id) => TOOL_REGISTRY.find((tool) => tool.id === id)!).filter(Boolean);
-const presets = locale === 'en' ? PRESET_DEFINITIONS.filter((p) => p.parentToolId === 'bg-remover') : [];
+const presets = locale === 'en' ? PRESET_DEFINITIONS.filter((p) => getToolById(p.parentToolId)?.category === 'image') : [];
 const homeHref = getLocaleHomePath(locale);
 const hubPath = getLocalizedHubPath('image-tools', locale);
 const meta = LOCALE_META[locale] || LOCALE_META.en;

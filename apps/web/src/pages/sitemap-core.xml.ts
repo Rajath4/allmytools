@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { HUB_DEFINITIONS, TOOL_REGISTRY, TRUST_PAGES, buildCanonicalUrl } from '@allmytools/core-shell';
+import { HUB_DEFINITIONS, TOOL_REGISTRY, TRUST_PAGES, buildCanonicalUrl, getHubForCategory } from '@allmytools/core-shell';
 
 function esc(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -22,12 +22,13 @@ export const GET: APIRoute = () => {
       return `  <url><loc>${buildCanonicalUrl(h.path)}</loc><lastmod>${lastmod}</lastmod>${img}</url>`;
     }),
     ...TOOL_REGISTRY.map((t) => {
+      const ogImg = getHubForCategory(t.category).ogImage;
       const imgs =
         t.id === 'bg-remover'
           ? imgTag('/og-remove-bg.jpg', t.seo.h1) +
             imgTag('/samples/specimen-portrait-after.webp', 'AI Background Remover portrait cutout example') +
             imgTag('/samples/specimen-product-after.webp', 'AI Background Remover product cutout example')
-          : imgTag('/og-pdf-tools.jpg', t.seo.h1);
+          : imgTag(ogImg, t.seo.h1);
       return `  <url><loc>${buildCanonicalUrl(`/${t.slug}`)}</loc><lastmod>${lastmod}</lastmod>${imgs}</url>`;
     }),
     ...TRUST_PAGES.map(
