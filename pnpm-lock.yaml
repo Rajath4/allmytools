@@ -209,6 +209,9 @@ importers:
       '@allmytools/worker-bridge':
         specifier: workspace:*
         version: link:../../packages/worker-bridge
+      '@allmytools/workflow-builder':
+        specifier: workspace:*
+        version: link:../../tools/workflow-builder
       '@astrojs/preact':
         specifier: ^6.1.1
         version: 6.1.7(@babel/core@7.29.21)(preact@11.3.0)(rollup@4.71.1)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -1366,6 +1369,30 @@ importers:
       '@allmytools/ui-primitives':
         specifier: workspace:*
         version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.3.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/workflow-builder:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/image-shared-engine':
+        specifier: workspace:*
+        version: link:../image-shared-engine
+      '@allmytools/pdf-impose-nup':
+        specifier: workspace:*
+        version: link:../pdf-impose-nup
+      '@allmytools/pdf-shared-engine':
+        specifier: workspace:*
+        version: link:../pdf-shared-engine
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      fflate:
+        specifier: ^0.8.2
+        version: 0.8.4
       preact:
         specifier: ^11.3.0
         version: 11.3.0(preact-render-to-string@6.8.4)

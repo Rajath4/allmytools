@@ -28,12 +28,12 @@ import { buildCommandPaletteIndexLite } from '@allmytools/core-shell/client';
 import { I18N_STRINGS } from '../../apps/web/src/i18n/dictionaries';
 
 describe('ToolRegistry & SEO Blueprint Compliance', () => {
-  it('ships all canonical English routes (7 hubs + 55 tools + 100 presets + 2 trust)', () => {
+  it('ships all canonical English routes (7 hubs + 56 tools + 102 presets + 2 trust)', () => {
     expect(HUB_DEFINITIONS).toHaveLength(7);
-    expect(TOOL_REGISTRY).toHaveLength(55);
-    expect(PRESET_DEFINITIONS).toHaveLength(100);
+    expect(TOOL_REGISTRY).toHaveLength(56);
+    expect(PRESET_DEFINITIONS).toHaveLength(102);
     expect(TRUST_PAGES).toHaveLength(2);
-    expect(getAllCanonicalEnglishRoutes()).toHaveLength(164);
+    expect(getAllCanonicalEnglishRoutes()).toHaveLength(167);
   });
 
   it('ships localized home, hub, and tool routes across all 55 non-English markets', () => {

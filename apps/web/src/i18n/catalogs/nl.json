@@ -381,6 +381,11 @@
       "name": "Lokale Tekst-naar-Spraak & Voiceover",
       "tagline": "Onbeperkte lokale systeemstemmen, zinstiming, offline WAV & SRT",
       "h1": "Lokale Tekst-naar-Spraak & Voiceover"
+    },
+    "workflow-builder": {
+      "name": "Lokale Visuele Bestand-Workflows",
+      "tagline": "Koppel EXIF-wissen, Lanczos-3, watermerk, WebP, PDF-samenvoegen & Bates",
+      "h1": "Lokale Visuele Bestand-Workflows"
     }
   }
 }

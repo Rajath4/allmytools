@@ -381,6 +381,11 @@
       "name": "Lokaalne Tekst Kõneks (TTS) Stuudio",
       "tagline": "Piiramatu süsteemihäältega lugemine, lauseajajoon, offline WAV ja SRT",
       "h1": "Lokaalne Tekst Kõneks (TTS) Stuudio"
+    },
+    "workflow-builder": {
+      "name": "Lokaalsed Visuaalsed Failitöövood",
+      "tagline": "Ahelda EXIF-i eemaldus, Lanczos-3, vesimärk, WebP, PDF-i liitmine ja Bates",
+      "h1": "Lokaalsed Visuaalsed Failitöövood"
     }
   }
 }

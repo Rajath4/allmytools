@@ -381,6 +381,11 @@
       "name": "Teks ke Suara & Studio Voiceover",
       "tagline": "Pemutaran suara sistem lokal tanpa batas karakter, linimasa, WAV & SRT",
       "h1": "Teks ke Suara & Studio Voiceover"
+    },
+    "workflow-builder": {
+      "name": "Alur Kerja Otomatisasi File Lokal",
+      "tagline": "Rangkai hapus EXIF, resize Lanczos-3, watermark, WebP, Bates & N-Up",
+      "h1": "Alur Kerja Otomatisasi File Lokal"
     }
   }
 }

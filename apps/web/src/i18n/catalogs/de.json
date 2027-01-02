@@ -381,6 +381,11 @@
       "name": "Text-zu-Sprache & Voiceover-Studio",
       "tagline": "Unbegrenzte lokale Systemstimmen, Satz-Timing, Offline-WAV & SRT-Export",
       "h1": "Text-zu-Sprache & Voiceover-Studio"
+    },
+    "workflow-builder": {
+      "name": "Lokale Datei-Workflow-Pipelines",
+      "tagline": "Verkette EXIF-Löschung, Lanczos-3, Wasserzeichen, WebP, Bates & N-Up",
+      "h1": "Lokale Datei-Workflow-Pipelines"
     }
   }
 }

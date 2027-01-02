@@ -8,6 +8,7 @@ import { WAVE2D_EN_SLUGS, WAVE2D_HUB_SLUGS, WAVE2D_LOCALIZED_SLUGS } from './i18
 import { WAVE2D_B2_EN_SLUGS, WAVE2D_B2_HUB_SLUGS, WAVE2D_B2_LOCALIZED_SLUGS } from './i18n-wave2d-b2.mjs';
 import { WAVE2B_EN_SLUGS, WAVE2B_HUB_SLUGS, WAVE2B_LOCALIZED_SLUGS } from './i18n-wave2b.mjs';
 import { WAVE2C_EN_SLUGS, WAVE2C_LOCALIZED_SLUGS } from './i18n-wave2c.mjs';
+import { WAVE2E_EN_SLUGS, WAVE2E_LOCALIZED_SLUGS } from './i18n-wave2e.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const baseTable = { ...LOCALIZED_SLUG_TABLE, ...LOCALIZED_SLUG_TABLE_REST };
@@ -22,10 +23,11 @@ const table = Object.fromEntries(
       ...(WAVE2D_B2_LOCALIZED_SLUGS[locale] || {}),
       ...(WAVE2B_LOCALIZED_SLUGS[locale] || {}),
       ...(WAVE2C_LOCALIZED_SLUGS[locale] || {}),
+      ...(WAVE2E_LOCALIZED_SLUGS[locale] || {}),
     },
   ])
 );
-const ALL_EN_TOOL_SLUGS = [...EN_TOOL_SLUGS, ...WAVE2A_EN_SLUGS, ...WAVE2A_B2_EN_SLUGS, ...WAVE2D_EN_SLUGS, ...WAVE2D_B2_EN_SLUGS, ...WAVE2B_EN_SLUGS, ...WAVE2C_EN_SLUGS];
+const ALL_EN_TOOL_SLUGS = [...EN_TOOL_SLUGS, ...WAVE2A_EN_SLUGS, ...WAVE2A_B2_EN_SLUGS, ...WAVE2D_EN_SLUGS, ...WAVE2D_B2_EN_SLUGS, ...WAVE2B_EN_SLUGS, ...WAVE2C_EN_SLUGS, ...WAVE2E_EN_SLUGS];
 const ALL_HUB_SLUGS = [...HUB_SLUGS, ...WAVE2D_HUB_SLUGS, ...WAVE2D_B2_HUB_SLUGS, ...WAVE2B_HUB_SLUGS];
 const required = [...ALL_EN_TOOL_SLUGS, ...ALL_HUB_SLUGS];
 const locales = Object.keys(table);

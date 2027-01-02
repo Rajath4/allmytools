@@ -1,0 +1,20 @@
+{
+  "name": "@allmytools/workflow-builder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/Studio.tsx",
+    "./engine": "./src/engine.ts",
+    "./manifest": "./manifest.ts"
+  },
+  "dependencies": {
+    "@allmytools/core-shell": "workspace:*",
+    "@allmytools/image-shared-engine": "workspace:*",
+    "@allmytools/pdf-impose-nup": "workspace:*",
+    "@allmytools/pdf-shared-engine": "workspace:*",
+    "@allmytools/ui-primitives": "workspace:*",
+    "fflate": "^0.8.2",
+    "preact": "^11.3.0"
+  }
+}

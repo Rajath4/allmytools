@@ -381,6 +381,11 @@
       "name": "Lokální Převod Textu na Řeč (TTS)",
       "tagline": "Neomezené čtení systémovými hlasy, časová osa vět, offline WAV a SRT",
       "h1": "Lokální Převod Textu na Řeč (TTS)"
+    },
+    "workflow-builder": {
+      "name": "Lokální Vizuální Pracovní Toky",
+      "tagline": "Řetězte mazání EXIF, Lanczos-3, vodoznak, WebP, spojení PDF a Bates",
+      "h1": "Lokální Vizuální Pracovní Toky"
     }
   }
 }

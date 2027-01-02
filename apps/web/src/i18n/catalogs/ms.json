@@ -381,6 +381,11 @@
       "name": "Teks ke Suara & Studio Suara Latar",
       "tagline": "Main balik suara sistem tempatan tanpa had aksara, WAV & sarikata SRT",
       "h1": "Teks ke Suara & Studio Suara Latar"
+    },
+    "workflow-builder": {
+      "name": "Aliran Kerja Automasi Fail Lokal",
+      "tagline": "Rangkaikan buang EXIF, saiz Lanczos-3, tera air, WebP, Bates & N-Up",
+      "h1": "Aliran Kerja Automasi Fail Lokal"
     }
   }
 }

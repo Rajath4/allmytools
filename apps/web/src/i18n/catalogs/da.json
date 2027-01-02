@@ -381,6 +381,11 @@
       "name": "Lokal Tekst-til-Tale & Voiceover",
       "tagline": "Ubegrænset oplæsning med lokale stemmer, sætningstidslinje, WAV og SRT",
       "h1": "Lokal Tekst-til-Tale & Voiceover"
+    },
+    "workflow-builder": {
+      "name": "Lokale Visuelle Fil-Arbejdsgange",
+      "tagline": "Kæd EXIF-fjernelse, Lanczos-3, vandmærke, WebP, PDF-fletning og Bates",
+      "h1": "Lokale Visuelle Fil-Arbejdsgange"
     }
   }
 }

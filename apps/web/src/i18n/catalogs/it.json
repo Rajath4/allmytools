@@ -381,6 +381,11 @@
       "name": "Sintesi Vocale e Studio Voiceover",
       "tagline": "Voci locali senza limiti di caratteri, timeline ritmo, WAV e SRT",
       "h1": "Sintesi Vocale e Studio Voiceover"
+    },
+    "workflow-builder": {
+      "name": "Pipeline Locali di Automazione File",
+      "tagline": "Concatena pulizia EXIF, Lanczos-3, filigrana, WebP, unione PDF e Bates",
+      "h1": "Pipeline Locali di Automazione File"
     }
   }
 }

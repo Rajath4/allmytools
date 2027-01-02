@@ -381,6 +381,11 @@
       "name": "Synthèse Vocale & Studio Voix Off",
       "tagline": "Lecture vocale locale illimitée, rythme par phrase et export WAV & SRT",
       "h1": "Synthèse Vocale & Studio Voix Off"
+    },
+    "workflow-builder": {
+      "name": "Workflows Locaux Multi-Étapes",
+      "tagline": "Chaînez purge EXIF, Lanczos-3, filigrane, WebP, fusion PDF et Bates",
+      "h1": "Workflows Locaux Multi-Étapes"
     }
   }
 }

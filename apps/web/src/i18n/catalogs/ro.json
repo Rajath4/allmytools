@@ -381,6 +381,11 @@
       "name": "Text în Voce și Studio Voiceover",
       "tagline": "Redare vocală locală nelimitată, cronologie frază, ghid WAV și SRT",
       "h1": "Text în Voce și Studio Voiceover"
+    },
+    "workflow-builder": {
+      "name": "Fluxuri Vizuale Locale de Automatizare",
+      "tagline": "Înlănțuie curățare EXIF, Lanczos-3, filigran, WebP, PDF și Bates",
+      "h1": "Fluxuri Vizuale Locale de Automatizare"
     }
   }
 }

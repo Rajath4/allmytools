@@ -381,6 +381,11 @@
       "name": "Texto para Voz e Estúdio Locução",
       "tagline": "Leitura neural local sem limite de caracteres, ritmo, guia WAV e SRT",
       "h1": "Texto para Voz e Estúdio Locução"
+    },
+    "workflow-builder": {
+      "name": "Fluxos de Trabalho Locais em Lote",
+      "tagline": "Encadeie remoção EXIF, Lanczos-3, marca d’água, WebP, Bates e N-Up",
+      "h1": "Fluxos de Trabalho Locais em Lote"
     }
   }
 }

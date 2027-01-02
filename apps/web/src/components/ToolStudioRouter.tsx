@@ -73,6 +73,7 @@ const LOADERS: Record<string, () => Promise<{ default: ComponentType<{ initialCo
   'vocal-remover': () => import('@allmytools/vocal-remover'),
   'ai-transcribe': () => import('@allmytools/ai-transcribe'),
   'ai-tts': () => import('@allmytools/ai-tts'),
+  'workflow-builder': () => import('@allmytools/workflow-builder'),
 };
 
 function labelsFromCaptions(captions: DropzoneCaptions, overrides?: DropzoneOverrides): DropzoneLabels {

@@ -381,6 +381,11 @@
       "name": "Lokalny Syntezator Mowy i Lektor",
       "tagline": "Czytanie tekstu bez limitu znaków głosami systemu, WAV i napisy SRT",
       "h1": "Lokalny Syntezator Mowy i Lektor"
+    },
+    "workflow-builder": {
+      "name": "Lokalne Przepływy Pracy Plików (DAG)",
+      "tagline": "Łącz usuwanie EXIF, Lanczos-3, znak wodny, WebP, scalanie PDF i Bates",
+      "h1": "Lokalne Przepływy Pracy Plików (DAG)"
     }
   }
 }

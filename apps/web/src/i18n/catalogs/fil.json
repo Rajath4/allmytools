@@ -381,6 +381,11 @@
       "name": "Lokal na Text-to-Speech Voiceover",
       "tagline": "Walang limitasyong lokal na boses, script timeline, WAV at SRT",
       "h1": "Lokal na Text-to-Speech Voiceover"
+    },
+    "workflow-builder": {
+      "name": "Lokal na Daloy ng Awtomasyon ng File",
+      "tagline": "Pagsamahin ang EXIF strip, Lanczos-3, watermark, WebP, Bates at N-Up",
+      "h1": "Lokal na Daloy ng Awtomasyon ng File"
     }
   }
 }

@@ -381,6 +381,11 @@
       "name": "Mahalliy Matndan Nutqqa (TTS)",
       "tagline": "Belgi cheklovisiz tizim ovozlari, vaqt jadvali, oflayn WAV va SRT",
       "h1": "Mahalliy Matndan Nutqqa (TTS)"
+    },
+    "workflow-builder": {
+      "name": "Mahalliy Vizual Fayl Ish Oqimlari",
+      "tagline": "EXIF tozalash, Lanczos-3, suv belgisi, WebP, PDF birlashtirish va Bates",
+      "h1": "Mahalliy Vizual Fayl Ish Oqimlari"
     }
   }
 }

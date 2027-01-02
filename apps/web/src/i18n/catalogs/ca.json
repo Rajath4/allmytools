@@ -381,6 +381,11 @@
       "name": "Text a Veu i Estudi de Locució",
       "tagline": "Lectura local il·limitada amb veus del sistema, ritme, WAV i SRT",
       "h1": "Text a Veu i Estudi de Locució"
+    },
+    "workflow-builder": {
+      "name": "Fluxos Visuals Locals de Fitxers",
+      "tagline": "Encadena neteja EXIF, Lanczos-3, filigrana, WebP, fusió PDF i Bates",
+      "h1": "Fluxos Visuals Locals de Fitxers"
     }
   }
 }

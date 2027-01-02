@@ -381,6 +381,11 @@
       "name": "Lokalni Tekst u Govor i Voiceover",
       "tagline": "Neograničeno čitanje sustavnim glasovima, vremenska crta, WAV i SRT",
       "h1": "Lokalni Tekst u Govor i Voiceover"
+    },
+    "workflow-builder": {
+      "name": "Lokalni Vizualni Radni Tijekovi",
+      "tagline": "Povežite brisanje EXIF-a, Lanczos-3, vodeni žig, WebP, PDF i Bates",
+      "h1": "Lokalni Vizualni Radni Tijekovi"
     }
   }
 }

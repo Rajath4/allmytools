@@ -1331,6 +1331,31 @@ export const TOOL_LITE_LIST: ToolLiteMeta[] = [
       "convert-audio",
       "transcribe-audio"
     ]
+  },
+  {
+    "id": "workflow-builder",
+    "slug": "workflows",
+    "name": "Local Visual Workflow Pipelines",
+    "shortName": "Workflows",
+    "tagline": "Chain EXIF strip, Lanczos-3 resize, watermark, compress, Bates & N-Up",
+    "category": "workflow",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".webp",
+      ".pdf"
+    ],
+    "icon": "workflow",
+    "maxFileSizeMB": 250,
+    "mobileMaxFileSizeMB": 80,
+    "maxBatchCount": 100,
+    "chainTargets": [
+      "compress-image",
+      "merge-pdf",
+      "unzip-online"
+    ]
   }
 ];
 
@@ -2042,6 +2067,20 @@ export const PRESET_LITE_LIST: PresetLiteMeta[] = [
     "label": "Voiceover Pacing & WAV Generator",
     "shortLabel": "Voiceover Studio",
     "badge": "STUDIO: VOICEOVER & TIMING"
+  },
+  {
+    "slug": "batch-image-pipeline",
+    "parentToolId": "workflow-builder",
+    "label": "Batch Image Automation Pipeline",
+    "shortLabel": "Image Pipeline",
+    "badge": "PIPELINE: E-COMMERCE IMAGE DAG"
+  },
+  {
+    "slug": "batch-pdf-pipeline",
+    "parentToolId": "workflow-builder",
+    "label": "Batch Legal & Print PDF Pipeline",
+    "shortLabel": "PDF Pipeline",
+    "badge": "PIPELINE: LEGAL & PRINT PDF DAG"
   }
 ];
 

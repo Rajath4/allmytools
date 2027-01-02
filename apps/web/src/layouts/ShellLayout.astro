@@ -332,6 +332,7 @@ const hrefOf = (id: string) => {
               <a href={hrefOf('data-explorer')} class="hover:text-ink">{nameOf('data-explorer')}</a>
               <a href={hrefOf('archive-studio')} class="hover:text-ink">{nameOf('archive-studio')}</a>
               <a href={hrefOf('qr-barcode-studio')} class="hover:text-ink">{nameOf('qr-barcode-studio')}</a>
+              <a href={hrefOf('workflow-builder')} class="font-medium text-accent-text hover:underline">{nameOf('workflow-builder')} →</a>
               {activeHubs
                 .filter((h) => h.id !== 'image-tools' && h.id !== 'pdf-tools')
                 .map((hub) => (

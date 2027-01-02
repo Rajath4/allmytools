@@ -381,6 +381,11 @@
       "name": "Texto a Voz y Estudio de Locución",
       "tagline": "Lectura neuronal local sin límite de caracteres, línea de tiempo, WAV y SRT",
       "h1": "Texto a Voz y Estudio de Locución"
+    },
+    "workflow-builder": {
+      "name": "Flujos de Trabajo Locales por Lotes",
+      "tagline": "Encadena limpieza EXIF, Lanczos-3, marca de agua, WebP, Bates y N-Up",
+      "h1": "Flujos de Trabajo Locales por Lotes"
     }
   }
 }

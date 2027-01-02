@@ -381,6 +381,11 @@
       "name": "Yerel Metinden Sese ve Seslendirme",
       "tagline": "Karakter sınırı olmadan yerel seslendirme, zamanlama, WAV ve SRT indir",
       "h1": "Yerel Metinden Sese ve Seslendirme"
+    },
+    "workflow-builder": {
+      "name": "Yerel Görsel Dosya İş Akışları",
+      "tagline": "EXIF temizleme, Lanczos-3, filigran, WebP sıkıştırma, Bates ve N-Up",
+      "h1": "Yerel Görsel Dosya İş Akışları"
     }
   }
 }

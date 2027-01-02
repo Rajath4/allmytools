@@ -4216,4 +4216,89 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       },
     },
   },
+  // --- Wave 2E: Local Visual Workflow Presets (2) ---
+  {
+    slug: 'batch-image-pipeline',
+    parentToolId: 'workflow-builder',
+    label: 'Batch Image Automation Pipeline',
+    shortLabel: 'Image Pipeline',
+    defaultConfig: { domain: 'image' },
+    seoKey: 'preset.batch_image_pipeline',
+    relatedPresets: ['batch-pdf-pipeline', 'compress-image-to-100kb', 'remove-exif-data', 'resize-image-for-instagram'],
+    seo: {
+      title: 'Batch Image Automation Pipeline Free | allmytools.app',
+      h1: 'Automate Multi-Step Image Processing Locally',
+      metaDescription:
+        'Chain EXIF GPS removal, Lanczos-3 resizing, watermarking, Target-KB WebP compression, and A4 PDF assembly in one local batch workflow. Zero uploads.',
+      badge: 'PIPELINE: E-COMMERCE IMAGE DAG',
+      lead: 'Automate repetitive product photography prep—strip GPS/EXIF, resize cleanly with Lanczos-3, optionally watermark, and compress to WebP in one local click.',
+      howToTitle: 'Run an automated local image batch',
+      howToSteps: [
+        { title: 'Review or customize the image nodes', body: 'Tune max width, WebP/JPEG Target KB, or add a Client Proof watermark node visually.' },
+        { title: 'Drop up to 100 photos locally', body: 'Processes sequentially inside browser memory with live per-step timing and byte metrics.' },
+        { title: 'Download .ZIP & save your recipe', body: 'Exports all processed assets in one .ZIP and lets you save a shareable `.amt-workflow.json` recipe.' },
+      ],
+      edgeCasesTitle: 'Deterministic asset pipelines',
+      edgeCases: [
+        { title: 'Zero cloud storage for product launches', body: 'Unreleased catalog photos stay strictly on your machine with zero Zapier or SaaS upload exposure.' },
+        { title: 'Repeatable team specs via JSON', body: 'Commit your exported `.amt-workflow.json` alongside design specs so every teammate produces identical WebP assets.' },
+      ],
+      qa: [
+        { q: 'Can I turn a batch of watermarked proofs directly into a PDF?', a: 'Yes—select the Confidential Client Proof PDF recipe or add the Assemble A4 PDF Deck node.' },
+        { q: 'Are there monthly task limits like cloud automation platforms?', a: 'Never. Execute unlimited local batch runs for free.' },
+      ],
+      referenceCard: {
+        title: 'Local Image Workflow Specs',
+        subtitle: 'Multi-step browser automation without SaaS limits',
+        rows: [
+          { label: 'Chainable Nodes', value: 'EXIF · Resize · Mark · WebP · PDF', note: 'Reorder, toggle & parameterize inline' },
+          { label: 'Resampling Quality', value: 'Separable Lanczos-3', note: 'Razor-sharp e-commerce scaling' },
+          { label: 'Recipe Portability', value: 'JSON Export / Import', note: 'Share exact pipeline specs with teams' },
+          { label: 'Network Egress', value: '0 B Uploaded', note: '100% client-side execution' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'batch-pdf-pipeline',
+    parentToolId: 'workflow-builder',
+    label: 'Batch Legal & Print PDF Pipeline',
+    shortLabel: 'PDF Pipeline',
+    defaultConfig: { domain: 'pdf' },
+    seoKey: 'preset.batch_pdf_pipeline',
+    relatedPresets: ['batch-image-pipeline', 'bates-numbering-pdf', 'booklet-pdf', 'merge-pdf-offline'],
+    seo: {
+      title: 'Batch PDF Workflow Automation Free | allmytools.app',
+      h1: 'Automate Multi-Step PDF Merge, Bates & N-Up Locally',
+      metaDescription:
+        'Chain PDF merging, Legal Bates Numbering (EXHIBIT-0001), 2/4-Up vector imposition, and metadata scrubbing into one repeatable local workflow. Zero uploads.',
+      badge: 'PIPELINE: LEGAL & PRINT PDF DAG',
+      lead: 'Built for legal discovery teams, educators, and ops—merge multiple PDFs, apply sequential Bates stamps, scrub hidden metadata, or impose N-Up in one run.',
+      howToTitle: 'Automate multi-step PDF processing locally',
+      howToSteps: [
+        { title: 'Pick Litigation Bates or Print Handout', body: 'Customize Bates prefix, start number, digit padding, or 2/4-Up vector imposition live.' },
+        { title: 'Select multiple PDF exhibits', body: 'Confidential client files process entirely in local RAM with zero external server uploads.' },
+        { title: 'Run pipeline & download clean PDF', body: 'Verifies every step’s page count, latency, and byte weight in the live execution log.' },
+      ],
+      edgeCasesTitle: 'Legal & compliance automation',
+      edgeCases: [
+        { title: 'Attorney-client confidentiality preserved', body: 'Zero bytes leave the browser—safe for privileged discovery packages and M&A closing binders.' },
+        { title: '100% pure vector fidelity', body: 'Merging, Bates numbering, N-Up imposition, and metadata scrubbing preserve crisp vector text without rasterizing.' },
+      ],
+      qa: [
+        { q: 'Does the workflow scrub hidden Author/Creator properties?', a: 'Yes—keep the Scrub PDF Metadata node enabled at the end of your pipeline to wipe Info properties cleanly.' },
+        { q: 'Can my paralegal team reuse the exact same Bates configuration?', a: 'Yes—export the configured `.amt-workflow.json` recipe and import it on any workstation.' },
+      ],
+      referenceCard: {
+        title: 'Local PDF Pipeline Specs',
+        subtitle: 'Repeatable legal & print vector PDF automation',
+        rows: [
+          { label: 'Chainable Nodes', value: 'Merge · Bates · N-Up · Scrub', note: '100% pure vector PDF operations' },
+          { label: 'Bates Numbering', value: 'PREFIX + 0001..99999999', note: 'Continuous indexing across exhibits' },
+          { label: 'Audit Trail', value: 'Live Per-Step Telemetry', note: 'Elapsed ms, page count & byte deltas' },
+          { label: 'Confidentiality', value: '0 B Uploaded', note: 'Air-gapped browser RAM execution' },
+        ],
+      },
+    },
+  },
 ];

@@ -381,6 +381,11 @@
       "name": "Lokal Text-till-Tal & Voiceover",
       "tagline": "Obegränsad uppläsning med lokala röster, tidslinje, WAV och SRT",
       "h1": "Lokal Text-till-Tal & Voiceover"
+    },
+    "workflow-builder": {
+      "name": "Lokala Visuella Arbetsflöden (DAG)",
+      "tagline": "Kedja EXIF-rensning, Lanczos-3, vattenmärke, WebP, PDF-sammanfogning",
+      "h1": "Lokala Visuella Arbetsflöden (DAG)"
     }
   }
 }

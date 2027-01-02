@@ -381,6 +381,11 @@
       "name": "Helyi Szövegfelolvasó és Narráció",
       "tagline": "Korlátlan helyi rendszerhangok, mondat-idővonal, offline WAV és SRT",
       "h1": "Helyi Szövegfelolvasó és Narráció"
+    },
+    "workflow-builder": {
+      "name": "Helyi Vizuális Fájl-Munkafolyamatok",
+      "tagline": "Fűzz össze EXIF-törlést, Lanczos-3-at, vízjelet, WebP-t, PDF-et és Bates-t",
+      "h1": "Helyi Vizuális Fájl-Munkafolyamatok"
     }
   }
 }

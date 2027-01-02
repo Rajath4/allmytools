@@ -381,6 +381,11 @@
       "name": "Yerli Mətndən Nitqə (TTS) Studiyası",
       "tagline": "Simvol limiti olmadan yerli sistem səsləri, vaxt xətti, WAV və SRT",
       "h1": "Yerli Mətndən Nitqə (TTS) Studiyası"
+    },
+    "workflow-builder": {
+      "name": "Yerli Vizual Fayl İş Axınları",
+      "tagline": "EXIF silmə, Lanczos-3, filiqran, WebP sıxma, PDF birləşdirmə və Bates",
+      "h1": "Yerli Vizual Fayl İş Axınları"
     }
   }
 }

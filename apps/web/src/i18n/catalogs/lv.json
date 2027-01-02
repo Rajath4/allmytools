@@ -381,6 +381,11 @@
       "name": "Lokāls Teksts uz Runu (TTS) Studija",
       "tagline": "Neierobežota lasīšana ar sistēmas balsīm, laika skala, WAV un SRT",
       "h1": "Lokāls Teksts uz Runu (TTS) Studija"
+    },
+    "workflow-builder": {
+      "name": "Lokālas Vizuālas Failu Darbplūsmas",
+      "tagline": "Savienojiet EXIF dzēšanu, Lanczos-3, ūdenszīmi, WebP, PDF un Bates",
+      "h1": "Lokālas Vizuālas Failu Darbplūsmas"
     }
   }
 }

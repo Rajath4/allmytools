@@ -56,7 +56,8 @@ export const EN_TOOL_SLUGS = [
   "remove-background-noise",
   "vocal-remover",
   "transcribe-audio",
-  "text-to-speech"
+  "text-to-speech",
+  "workflows"
 ] as const;
 
 export const EN_HUB_SLUGS = [
@@ -133,7 +134,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "quitar-ruido-audio",
     "vocal-remover": "eliminar-voz-cancion",
     "transcribe-audio": "transcribir-audio",
-    "text-to-speech": "texto-a-voz"
+    "text-to-speech": "texto-a-voz",
+    "workflows": "flujos-trabajo"
   },
   "de": {
     "remove-background": "hintergrund-entfernen",
@@ -196,7 +198,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "audio-entrauschen",
     "vocal-remover": "gesang-entfernen",
     "transcribe-audio": "audio-transkribieren",
-    "text-to-speech": "text-zu-sprache"
+    "text-to-speech": "text-zu-sprache",
+    "workflows": "workflow-automatisierung"
   },
   "fr": {
     "remove-background": "supprimer-fond",
@@ -259,7 +262,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "reduire-bruit-audio",
     "vocal-remover": "supprimer-voix-chanson",
     "transcribe-audio": "transcrire-audio",
-    "text-to-speech": "texte-en-voix"
+    "text-to-speech": "texte-en-voix",
+    "workflows": "flux-automatises"
   },
   "pt": {
     "remove-background": "remover-fundo",
@@ -322,7 +326,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "remover-ruido-audio",
     "vocal-remover": "remover-vocal",
     "transcribe-audio": "transcrever-audio",
-    "text-to-speech": "texto-para-voz"
+    "text-to-speech": "texto-para-voz",
+    "workflows": "fluxos-trabalho"
   },
   "hi": {
     "remove-background": "background-hataye",
@@ -385,7 +390,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "audio-shor-hataye",
     "vocal-remover": "vocal-hataye",
     "transcribe-audio": "audio-se-text",
-    "text-to-speech": "text-se-awaz"
+    "text-to-speech": "text-se-awaz",
+    "workflows": "workflow-builder-hindi"
   },
   "ja": {
     "remove-background": "haikei-sakujo",
@@ -448,7 +454,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "onsei-noizu-jokyo",
     "vocal-remover": "bokaru-jokyo",
     "transcribe-audio": "onsei-mojiokoshi",
-    "text-to-speech": "tekisuto-yomiage"
+    "text-to-speech": "tekisuto-yomiage",
+    "workflows": "wakufuro"
   },
   "zh": {
     "remove-background": "yichu-beijing",
@@ -511,7 +518,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "yinpin-jiangzao",
     "vocal-remover": "ren-sheng-fenli",
     "transcribe-audio": "yinpin-zhuan-wenzi",
-    "text-to-speech": "wenzi-zhuan-yuyin"
+    "text-to-speech": "wenzi-zhuan-yuyin",
+    "workflows": "gongzuoliu"
   },
   "zh-tw": {
     "remove-background": "qu-bei",
@@ -574,7 +582,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "yinxun-jiangzao",
     "vocal-remover": "rensheng-quchu",
     "transcribe-audio": "yinxun-zhuan-wenzi",
-    "text-to-speech": "wenzi-zhuan-yuyin-tw"
+    "text-to-speech": "wenzi-zhuan-yuyin-tw",
+    "workflows": "gongzuoliu-tw"
   },
   "ar": {
     "remove-background": "izalat-alkhalfia",
@@ -637,7 +646,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "izalat-dawda-sawt",
     "vocal-remover": "azl-sawt-mughanni",
     "transcribe-audio": "tafrigh-sawt",
-    "text-to-speech": "nass-ila-sawt"
+    "text-to-speech": "nass-ila-sawt",
+    "workflows": "masarat-amal"
   },
   "id": {
     "remove-background": "hapus-latar",
@@ -700,7 +710,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "hapus-noise-audio",
     "vocal-remover": "pemisah-vokal",
     "transcribe-audio": "transkrip-audio",
-    "text-to-speech": "teks-ke-suara"
+    "text-to-speech": "teks-ke-suara",
+    "workflows": "alur-kerja"
   },
   "ru": {
     "remove-background": "udalit-fon",
@@ -763,7 +774,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "ubrat-shum-audio",
     "vocal-remover": "udalit-vokal",
     "transcribe-audio": "transkribatsiya-audio",
-    "text-to-speech": "tekst-v-rech"
+    "text-to-speech": "tekst-v-rech",
+    "workflows": "avtomatizatsiya-faylov"
   },
   "ko": {
     "remove-background": "baegyeong-jegeo",
@@ -826,7 +838,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "odio-soeum-jegeo",
     "vocal-remover": "bokeol-jegeo",
     "transcribe-audio": "eumseong-tekseuteu",
-    "text-to-speech": "tekseuteu-eumseong"
+    "text-to-speech": "tekseuteu-eumseong",
+    "workflows": "wokeupeullo"
   },
   "it": {
     "remove-background": "rimuovi-sfondo",
@@ -889,7 +902,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "rimuovi-rumore-audio",
     "vocal-remover": "rimuovi-voce-canzone",
     "transcribe-audio": "trascrivi-audio",
-    "text-to-speech": "testo-in-voce"
+    "text-to-speech": "testo-in-voce",
+    "workflows": "flussi-lavoro"
   },
   "tr": {
     "remove-background": "arka-plan-kaldir",
@@ -952,7 +966,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "ses-gurultu-temizle",
     "vocal-remover": "vokal-ayirici",
     "transcribe-audio": "ses-metne-cevir",
-    "text-to-speech": "metinden-sese"
+    "text-to-speech": "metinden-sese",
+    "workflows": "is-akislari"
   },
   "vi": {
     "remove-background": "xoa-nen",
@@ -1015,7 +1030,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "loc-tieng-on-am-thanh",
     "vocal-remover": "tach-giong-hat",
     "transcribe-audio": "chuyen-giong-noi-van-ban",
-    "text-to-speech": "van-ban-thanh-giong-noi"
+    "text-to-speech": "van-ban-thanh-giong-noi",
+    "workflows": "quy-trinh-tu-dong"
   },
   "bn": {
     "remove-background": "background-soran",
@@ -1078,7 +1094,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "odio-nayej-dur",
     "vocal-remover": "bhokal-rimubhar",
     "transcribe-audio": "odio-theke-tekst",
-    "text-to-speech": "tekst-theke-bhyes"
+    "text-to-speech": "tekst-theke-bhyes",
+    "workflows": "oyarkphlo"
   },
   "th": {
     "remove-background": "lop-phuen-lang",
@@ -1141,7 +1158,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "lot-siang-ropkuan",
     "vocal-remover": "yaek-siang-rong",
     "transcribe-audio": "thot-siang-pen-khokhwam",
-    "text-to-speech": "plang-khokhwam-pen-siang"
+    "text-to-speech": "plang-khokhwam-pen-siang",
+    "workflows": "wokflo-atnomat"
   },
   "pl": {
     "remove-background": "usun-tlo",
@@ -1204,7 +1222,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "odszumianie-audio",
     "vocal-remover": "usuwanie-wokalu",
     "transcribe-audio": "transkrypcja-audio",
-    "text-to-speech": "tekst-na-mowe"
+    "text-to-speech": "tekst-na-mowe",
+    "workflows": "przeplywy-pracy"
   },
   "nl": {
     "remove-background": "achtergrond-verwijderen",
@@ -1267,7 +1286,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "ruis-verwijderen-audio",
     "vocal-remover": "zang-verwijderen",
     "transcribe-audio": "audio-transcriberen",
-    "text-to-speech": "tekst-naar-spraak"
+    "text-to-speech": "tekst-naar-spraak",
+    "workflows": "workflows-lokaal"
   },
   "ms": {
     "remove-background": "buang-latar",
@@ -1330,7 +1350,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "buang-hingar-audio",
     "vocal-remover": "pengasing-vokal",
     "transcribe-audio": "transkripsi-audio",
-    "text-to-speech": "teks-ke-suara-ms"
+    "text-to-speech": "teks-ke-suara-ms",
+    "workflows": "aliran-kerja"
   },
   "uk": {
     "remove-background": "vydalyty-fon",
@@ -1393,7 +1414,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "prybraty-shum-audio",
     "vocal-remover": "vydalyty-vokal",
     "transcribe-audio": "transkrybatsiya-audio",
-    "text-to-speech": "tekst-u-movlennya"
+    "text-to-speech": "tekst-u-movlennya",
+    "workflows": "robochi-potoky"
   },
   "fa": {
     "remove-background": "hazf-paszamine",
@@ -1456,7 +1478,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "hazf-noyz-seda",
     "vocal-remover": "jodasazi-seda-khanande",
     "transcribe-audio": "tabdil-seda-be-matn",
-    "text-to-speech": "tabdil-matn-be-seda"
+    "text-to-speech": "tabdil-matn-be-seda",
+    "workflows": "gardesh-kar"
   },
   "ur": {
     "remove-background": "background-hataein",
@@ -1519,7 +1542,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "audio-shor-khatam",
     "vocal-remover": "vocal-remover-ur",
     "transcribe-audio": "audio-to-text-ur",
-    "text-to-speech": "text-to-speech-ur"
+    "text-to-speech": "text-to-speech-ur",
+    "workflows": "workflow-builder-ur"
   },
   "ta": {
     "remove-background": "pinpulam-neekku",
@@ -1582,7 +1606,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "oli-iraichal-neekku",
     "vocal-remover": "kural-pirippu",
     "transcribe-audio": "oli-urai-maatram",
-    "text-to-speech": "urai-kural-maatram"
+    "text-to-speech": "urai-kural-maatram",
+    "workflows": "seyal-ottangal"
   },
   "te": {
     "remove-background": "nepathya-tolaginchu",
@@ -1645,7 +1670,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "adiyo-nayis-tolaginchu",
     "vocal-remover": "vokal-rimuvar",
     "transcribe-audio": "adiyo-nundi-tekst",
-    "text-to-speech": "tekst-nundi-matalu"
+    "text-to-speech": "tekst-nundi-matalu",
+    "workflows": "varkphlo"
   },
   "mr": {
     "remove-background": "background-kadha",
@@ -1708,7 +1734,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "audio-gongat-kadha",
     "vocal-remover": "vocal-kadha",
     "transcribe-audio": "audio-te-majkur",
-    "text-to-speech": "majkur-te-awaj"
+    "text-to-speech": "majkur-te-awaj",
+    "workflows": "karyapravah"
   },
   "gu": {
     "remove-background": "background-dur-karo",
@@ -1771,7 +1798,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "audio-shor-dur",
     "vocal-remover": "vocal-remover-gu",
     "transcribe-audio": "audio-thi-tekst",
-    "text-to-speech": "tekst-thi-awaj"
+    "text-to-speech": "tekst-thi-awaj",
+    "workflows": "varkphlo-gu"
   },
   "fil": {
     "remove-background": "alisin-background",
@@ -1834,7 +1862,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "alisin-ingay-audio",
     "vocal-remover": "alisin-boses-kanta",
     "transcribe-audio": "isalin-audio-teksto",
-    "text-to-speech": "teksto-sa-boses"
+    "text-to-speech": "teksto-sa-boses",
+    "workflows": "daloy-ng-trabaho"
   },
   "he": {
     "remove-background": "hasarat-reka",
@@ -1897,7 +1926,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "hasarat-raash-audio",
     "vocal-remover": "hafradat-shira",
     "transcribe-audio": "timlul-audio",
-    "text-to-speech": "tekst-le-dibbur"
+    "text-to-speech": "tekst-le-dibbur",
+    "workflows": "tahlichim-mekomiim"
   },
   "cs": {
     "remove-background": "odstranit-pozadi",
@@ -1960,7 +1990,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "odstranit-sum-audio",
     "vocal-remover": "odstranit-zpev",
     "transcribe-audio": "prepis-audia",
-    "text-to-speech": "text-na-rec"
+    "text-to-speech": "text-na-rec",
+    "workflows": "automatizace-souboru"
   },
   "ro": {
     "remove-background": "elimina-fundal",
@@ -2023,7 +2054,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "elimina-zgomot-audio",
     "vocal-remover": "eliminare-voce",
     "transcribe-audio": "transcriere-audio",
-    "text-to-speech": "text-in-voce"
+    "text-to-speech": "text-in-voce",
+    "workflows": "fluxuri-lucru"
   },
   "sv": {
     "remove-background": "ta-bort-bakgrund",
@@ -2086,7 +2118,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "ta-bort-brus-ljud",
     "vocal-remover": "ta-bort-sang",
     "transcribe-audio": "transkribera-ljud",
-    "text-to-speech": "text-till-tal"
+    "text-to-speech": "text-till-tal",
+    "workflows": "arbetsfloden"
   },
   "hu": {
     "remove-background": "hatter-eltavolitasa",
@@ -2149,7 +2182,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "hang-zajszures",
     "vocal-remover": "enek-eltavolitas",
     "transcribe-audio": "hang-atiras",
-    "text-to-speech": "szoveg-felolvasas"
+    "text-to-speech": "szoveg-felolvasas",
+    "workflows": "munkafolyamatok"
   },
   "el": {
     "remove-background": "afairesi-fontoy",
@@ -2212,7 +2246,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "afairesi-thoryvou",
     "vocal-remover": "afairesi-fonis",
     "transcribe-audio": "apomagnetofonisi",
-    "text-to-speech": "keimeno-se-omilia"
+    "text-to-speech": "keimeno-se-omilia",
+    "workflows": "roes-ergasias"
   },
   "ml": {
     "remove-background": "pashchathalam-neekkam",
@@ -2275,7 +2310,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "audio-noise-neekkam",
     "vocal-remover": "vocal-remover-ml",
     "transcribe-audio": "audio-to-text-ml",
-    "text-to-speech": "text-to-speech-ml"
+    "text-to-speech": "text-to-speech-ml",
+    "workflows": "varkphlo-ml"
   },
   "kn": {
     "remove-background": "hinnale-tegeyi",
@@ -2338,7 +2374,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "dhvani-shabda-tege",
     "vocal-remover": "gayana-pratyekisu",
     "transcribe-audio": "dhvani-pathya",
-    "text-to-speech": "pathya-dhvani"
+    "text-to-speech": "pathya-dhvani",
+    "workflows": "karyapravaha"
   },
   "pa": {
     "remove-background": "background-hatao",
@@ -2401,7 +2438,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "audio-shor-hatao",
     "vocal-remover": "vocal-remover-pa",
     "transcribe-audio": "audio-to-text-pa",
-    "text-to-speech": "text-to-speech-pa"
+    "text-to-speech": "text-to-speech-pa",
+    "workflows": "workflow-pa"
   },
   "da": {
     "remove-background": "fjern-baggrund",
@@ -2464,7 +2502,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "fjern-stoej-lyd",
     "vocal-remover": "fjern-vokal",
     "transcribe-audio": "transskriber-lyd",
-    "text-to-speech": "tekst-til-tale"
+    "text-to-speech": "tekst-til-tale",
+    "workflows": "arbejdsgange"
   },
   "fi": {
     "remove-background": "poista-tausta",
@@ -2527,7 +2566,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "poista-kohina-aani",
     "vocal-remover": "poista-laulu",
     "transcribe-audio": "litteroi-aani",
-    "text-to-speech": "teksti-puheeksi"
+    "text-to-speech": "teksti-puheeksi",
+    "workflows": "tyonkulut"
   },
   "nb": {
     "remove-background": "fjern-bakgrunn",
@@ -2590,7 +2630,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "fjern-stoy-lyd",
     "vocal-remover": "fjern-vokal-nb",
     "transcribe-audio": "transkriber-lyd-nb",
-    "text-to-speech": "tekst-til-tale-nb"
+    "text-to-speech": "tekst-til-tale-nb",
+    "workflows": "arbeidsflyter"
   },
   "sk": {
     "remove-background": "odstranit-pozadie",
@@ -2653,7 +2694,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "odstranit-sum-sk",
     "vocal-remover": "odstranit-spev",
     "transcribe-audio": "prepis-audia-sk",
-    "text-to-speech": "text-na-rec-sk"
+    "text-to-speech": "text-na-rec-sk",
+    "workflows": "pracovne-toky"
   },
   "bg": {
     "remove-background": "premahni-fon",
@@ -2716,7 +2758,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "premahni-shum-audio",
     "vocal-remover": "premahni-vokal",
     "transcribe-audio": "transkribirane-audio",
-    "text-to-speech": "tekst-kam-rech"
+    "text-to-speech": "tekst-kam-rech",
+    "workflows": "rabotni-pototsi"
   },
   "hr": {
     "remove-background": "ukloni-pozadinu",
@@ -2779,7 +2822,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "ukloni-sum-zvuka",
     "vocal-remover": "ukloni-vokal",
     "transcribe-audio": "transkribiraj-zvuk",
-    "text-to-speech": "tekst-u-govor"
+    "text-to-speech": "tekst-u-govor",
+    "workflows": "radni-tijekovi"
   },
   "sr": {
     "remove-background": "ukloni-pozadinu",
@@ -2842,7 +2886,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "ukloni-sum-zvuka-sr",
     "vocal-remover": "ukloni-vokal-sr",
     "transcribe-audio": "transkribuj-zvuk",
-    "text-to-speech": "tekst-u-govor-sr"
+    "text-to-speech": "tekst-u-govor-sr",
+    "workflows": "radni-tokovi"
   },
   "ca": {
     "remove-background": "elimina-fons",
@@ -2905,7 +2950,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "treure-soroll-audio",
     "vocal-remover": "eliminar-veu",
     "transcribe-audio": "transcriure-audio",
-    "text-to-speech": "text-a-veu"
+    "text-to-speech": "text-a-veu",
+    "workflows": "fluxos-treball"
   },
   "sw": {
     "remove-background": "ondoa-mandhari",
@@ -2968,7 +3014,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "ondoa-kelele-sauti",
     "vocal-remover": "tenganisha-sauti-wimbo",
     "transcribe-audio": "andika-sauti",
-    "text-to-speech": "maandishi-kuwa-sauti"
+    "text-to-speech": "maandishi-kuwa-sauti",
+    "workflows": "mtiririko-wa-kazi"
   },
   "ne": {
     "remove-background": "background-hataune",
@@ -3031,7 +3078,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "audio-shor-hataunuhos",
     "vocal-remover": "vocal-remover-ne",
     "transcribe-audio": "audio-bata-path",
-    "text-to-speech": "path-bata-awaj"
+    "text-to-speech": "path-bata-awaj",
+    "workflows": "karyapravah-ne"
   },
   "uz": {
     "remove-background": "fonni-ochirish",
@@ -3094,7 +3142,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "audio-shovqin-olish",
     "vocal-remover": "vokal-ajratish",
     "transcribe-audio": "audioni-matnga",
-    "text-to-speech": "matndan-nutqqa"
+    "text-to-speech": "matndan-nutqqa",
+    "workflows": "ish-oqimlari"
   },
   "az": {
     "remove-background": "fonu-sil",
@@ -3157,7 +3206,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "ses-kuy-temizle",
     "vocal-remover": "vokal-ayirma",
     "transcribe-audio": "sesi-metne-cevir",
-    "text-to-speech": "metnden-nitqe"
+    "text-to-speech": "metnden-nitqe",
+    "workflows": "is-axinlari"
   },
   "kk": {
     "remove-background": "fondy-oshiru",
@@ -3220,7 +3270,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "audio-shu-ketiru",
     "vocal-remover": "vokal-bolu",
     "transcribe-audio": "audiony-matin",
-    "text-to-speech": "matindi-dybystau"
+    "text-to-speech": "matindi-dybystau",
+    "workflows": "zhumys-agymdary"
   },
   "lt": {
     "remove-background": "pasalinti-fona",
@@ -3283,7 +3334,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "pasalinti-triuksma",
     "vocal-remover": "pasalinti-vokala",
     "transcribe-audio": "transkribuoti-garsa",
-    "text-to-speech": "tekstas-i-kalba"
+    "text-to-speech": "tekstas-i-kalba",
+    "workflows": "darbo-eigos"
   },
   "sl": {
     "remove-background": "odstrani-ozadje",
@@ -3346,7 +3398,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "odstrani-sum-zvoka",
     "vocal-remover": "odstrani-vokal",
     "transcribe-audio": "prepisi-zvok",
-    "text-to-speech": "besedilo-v-govor"
+    "text-to-speech": "besedilo-v-govor",
+    "workflows": "delovni-tokovi"
   },
   "ka": {
     "remove-background": "fonis-washla",
@@ -3409,7 +3462,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "khmauris-moshoreba",
     "vocal-remover": "vokalis-gamoyofa",
     "transcribe-audio": "audio-transkripcia",
-    "text-to-speech": "tekstis-gakhmovaneba"
+    "text-to-speech": "tekstis-gakhmovaneba",
+    "workflows": "samushao-nakadebi"
   },
   "lv": {
     "remove-background": "nonemt-fonu",
@@ -3472,7 +3526,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "nonemt-troksni-audio",
     "vocal-remover": "nonemt-vokalu",
     "transcribe-audio": "transkribet-audio",
-    "text-to-speech": "teksts-uz-runu"
+    "text-to-speech": "teksts-uz-runu",
+    "workflows": "darbplusmas"
   },
   "et": {
     "remove-background": "eemalda-taust",
@@ -3535,7 +3590,8 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "remove-background-noise": "eemalda-mura-heli",
     "vocal-remover": "eemalda-vokaal",
     "transcribe-audio": "transkribeeri-heli",
-    "text-to-speech": "tekst-koneks"
+    "text-to-speech": "tekst-koneks",
+    "workflows": "toovood"
   }
 };
 

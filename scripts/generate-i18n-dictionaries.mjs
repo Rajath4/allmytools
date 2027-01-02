@@ -11,6 +11,7 @@ import { WAVE2D_TOOL_COPY, WAVE2D_TOOL_IDS } from './i18n-wave2d.mjs';
 import { WAVE2D_B2_TOOL_COPY, WAVE2D_B2_TOOL_IDS } from './i18n-wave2d-b2.mjs';
 import { WAVE2B_TOOL_COPY, WAVE2B_TOOL_IDS } from './i18n-wave2b.mjs';
 import { WAVE2C_TOOL_COPY, WAVE2C_TOOL_IDS } from './i18n-wave2c.mjs';
+import { WAVE2E_TOOL_COPY, WAVE2E_TOOL_IDS } from './i18n-wave2e.mjs';
 import { TOOLS_NEW_1 } from './i18n-tools-new-1.mjs';
 import { TOOLS_NEW_2 } from './i18n-tools-new-2.mjs';
 import { TOOLS_NEW_3 } from './i18n-tools-new-3.mjs';
@@ -65,7 +66,7 @@ Object.assign(
   TOOLS_NEW_9
 );
 
-const ALL_TOOL_IDS = [...TOOL_IDS, ...WAVE2A_TOOL_IDS, ...WAVE2A_B2_TOOL_IDS, ...WAVE2D_TOOL_IDS, ...WAVE2D_B2_TOOL_IDS, ...WAVE2B_TOOL_IDS, ...WAVE2C_TOOL_IDS];
+const ALL_TOOL_IDS = [...TOOL_IDS, ...WAVE2A_TOOL_IDS, ...WAVE2A_B2_TOOL_IDS, ...WAVE2D_TOOL_IDS, ...WAVE2D_B2_TOOL_IDS, ...WAVE2B_TOOL_IDS, ...WAVE2C_TOOL_IDS, ...WAVE2E_TOOL_IDS];
 for (const locale of SUPPORTED_LOCALES) {
   if (tools[locale]) {
     tools[locale] = {
@@ -76,6 +77,7 @@ for (const locale of SUPPORTED_LOCALES) {
       ...(WAVE2D_B2_TOOL_COPY[locale] || {}),
       ...(WAVE2B_TOOL_COPY[locale] || {}),
       ...(WAVE2C_TOOL_COPY[locale] || {}),
+      ...(WAVE2E_TOOL_COPY[locale] || {}),
     };
   }
 }

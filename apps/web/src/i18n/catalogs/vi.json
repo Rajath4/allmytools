@@ -381,6 +381,11 @@
       "name": "Chuyển Văn Bản Thành Giọng Nói Cục Bộ",
       "tagline": "Đọc văn bản không giới hạn ký tự bằng giọng hệ thống, xuất WAV & SRT",
       "h1": "Chuyển Văn Bản Thành Giọng Nói Cục Bộ"
+    },
+    "workflow-builder": {
+      "name": "Quy Trình Xử Lý Tệp Hàng Loạt Cục Bộ",
+      "tagline": "Kết nối xóa EXIF, đổi cỡ Lanczos-3, đóng dấu, WebP, gộp PDF & Bates",
+      "h1": "Quy Trình Xử Lý Tệp Hàng Loạt Cục Bộ"
     }
   }
 }

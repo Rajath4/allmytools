@@ -381,6 +381,11 @@
       "name": "Vietinis Tekstas į Kalbą (TTS)",
       "tagline": "Neribotas skaitymas sistemos balsais, laiko juosta, WAV ir SRT eksportas",
       "h1": "Vietinis Tekstas į Kalbą (TTS)"
+    },
+    "workflow-builder": {
+      "name": "Vietinės Vaizdinės Failų Darbo Eigos",
+      "tagline": "Sujunkite EXIF valymą, Lanczos-3, vandenženklį, WebP, PDF ir Bates",
+      "h1": "Vietinės Vaizdinės Failų Darbo Eigos"
     }
   }
 }

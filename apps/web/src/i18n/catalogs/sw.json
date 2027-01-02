@@ -381,6 +381,11 @@
       "name": "Maandishi Kuwa Sauti (TTS) Ndani",
       "tagline": "Usomaji wa sauti bila kikomo cha herufi, ratiba ya sentensi, WAV na SRT",
       "h1": "Maandishi Kuwa Sauti (TTS) Ndani"
+    },
+    "workflow-builder": {
+      "name": "Mtiririko wa Kiotomatiki wa Faili",
+      "tagline": "Unganisha ufutaji EXIF, Lanczos-3, alama ya maji, WebP, PDF na Bates",
+      "h1": "Mtiririko wa Kiotomatiki wa Faili"
     }
   }
 }

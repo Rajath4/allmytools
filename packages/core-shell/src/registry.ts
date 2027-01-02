@@ -2551,6 +2551,51 @@ export const TOOL_REGISTRY: ToolManifest[] = [
       { slug: 'voiceover-generator', defaultConfig: { mode: 'voiceover' }, seoKey: 'preset.voiceover_generator' },
     ],
   },
+  // --- Wave 2E: Visual Local Batch Workflow DAG Builder ---
+  {
+    id: 'workflow-builder',
+    slug: 'workflows',
+    name: 'Local Visual Workflow Pipelines',
+    shortName: 'Workflows',
+    tagline: 'Chain EXIF strip, Lanczos-3 resize, watermark, compress, Bates & N-Up',
+    description:
+      'Build reusable multi-step local file automation pipelines inside your browser. Chain EXIF stripping, Lanczos-3 resizing, watermarking, Target-KB WebP compression, PDF merging, Legal Bates numbering, and N-Up imposition into 1-click batch recipes with JSON export and 0 bytes uploaded.',
+    category: 'workflow',
+    phase: 2,
+    acceptsMime: ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'],
+    acceptsExt: ['.jpg', '.jpeg', '.png', '.webp', '.pdf'],
+    maxFileSizeMB: 250,
+    mobileMaxFileSizeMB: 80,
+    maxBatchCount: 100,
+    requiresCOI: false,
+    icon: 'workflow',
+    engines: [],
+    chainTargets: ['compress-image', 'merge-pdf', 'unzip-online'],
+    seo: {
+      title: 'Local File Workflow Builder — Batch DAG | allmytools.app',
+      h1: 'Build Local Multi-Step File Workflows',
+      metaDescription:
+        'Chain EXIF stripping, Lanczos-3 resize, watermarks, WebP compression, PDF merge, Bates stamping & N-Up into reusable JSON recipes locally. Zero uploads.',
+      highlights: ['Multi-Step Local DAG Runner', '4 Ready Enterprise Recipes', 'Shareable .JSON Workflow Recipes', 'Live Per-Step Timing & Byte Delta'],
+      howToSteps: [
+        { title: 'Pick a recipe or compose nodes', body: 'Start from E-Commerce Image Pack, Client Proof Deck, or Litigation Bates Pack—add, toggle, and reorder nodes visually.' },
+        { title: 'Drop a batch of images or PDFs', body: 'Queue dozens of files locally or click Load Sample Batch to test the full pipeline in one click.' },
+        { title: 'Execute locally & download ZIP/PDF', body: 'Inspect step-by-step latency and byte savings live, then save outputs or export your reusable `.amt-workflow.json` recipe.' },
+      ],
+      edgeCases: [
+        { title: 'Zero Zapier/Make task billing or cloud retention', body: 'Confidential legal exhibits and unreleased product catalogs automate strictly inside local RAM with zero per-task cloud fees.' },
+        { title: 'Team-shareable JSON recipes', body: 'Export your configured step list as a tiny JSON file so teammates run the exact same resize, watermark, or Bates rules.' },
+      ],
+      qa: [
+        { q: 'Does running a multi-step batch pipeline upload any files?', a: 'Never. Every node executes our local WebAssembly and Canvas engines directly inside browser memory with 0 bytes uploaded.' },
+        { q: 'Can I save and reuse my custom workflow later?', a: 'Yes—click Export Recipe .JSON and re-import it anytime to restore every step and parameter immediately.' },
+      ],
+    },
+    presets: [
+      { slug: 'batch-image-pipeline', defaultConfig: { domain: 'image' }, seoKey: 'preset.batch_image_pipeline' },
+      { slug: 'batch-pdf-pipeline', defaultConfig: { domain: 'pdf' }, seoKey: 'preset.batch_pdf_pipeline' },
+    ],
+  },
 ];
 
 export const HUB_DEFINITIONS: HubDefinition[] = [
@@ -2694,6 +2739,9 @@ const CATEGORY_HUB_META: Record<ToolCategory, CategoryHubMeta> = {
 };
 
 export function getHubForCategory(category: ToolCategory): CategoryHubMeta {
+  if (category === 'workflow') {
+    return { hubId: 'home', slug: '', name: 'Home', ogImage: '/og-card.jpg' };
+  }
   const meta = CATEGORY_HUB_META[category] || CATEGORY_HUB_META.pdf;
   const active = HUB_DEFINITIONS.find((h) => h.id === meta.hubId);
   return active ? meta : CATEGORY_HUB_META.pdf;

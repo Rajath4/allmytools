@@ -381,6 +381,11 @@
       "name": "Local Text-to-Speech & Voiceover Studio",
       "tagline": "Unlimited script neural OS playback, pacing timeline, .WAV & .SRT export",
       "h1": "Local Text-to-Speech & Voiceover Studio"
+    },
+    "workflow-builder": {
+      "name": "Local Visual Workflow Pipelines",
+      "tagline": "Chain EXIF strip, Lanczos-3 resize, watermark, compress, Bates & N-Up",
+      "h1": "Local Visual Workflow Pipelines"
     }
   }
 }

@@ -381,6 +381,11 @@
       "name": "Paikallinen Teksti Puheeksi -Studio",
       "tagline": "Rajaton paikallinen puhesynteesi, lauseaikajana, offline-WAV ja SRT",
       "h1": "Paikallinen Teksti Puheeksi -Studio"
+    },
+    "workflow-builder": {
+      "name": "Paikalliset Visuaaliset Työnkulut",
+      "tagline": "Ketjuta EXIF-poisto, Lanczos-3, vesileima, WebP, PDF-yhdistys ja Bates",
+      "h1": "Paikalliset Visuaaliset Työnkulut"
     }
   }
 }

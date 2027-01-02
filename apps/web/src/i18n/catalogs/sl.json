@@ -381,6 +381,11 @@
       "name": "Lokalno Besedilo v Govor (TTS)",
       "tagline": "Neomejeno branje s sistemskimi glasovi, časovnica, WAV in podnapisi SRT",
       "h1": "Lokalno Besedilo v Govor (TTS)"
+    },
+    "workflow-builder": {
+      "name": "Lokalni Vizualni Delovni Tokovi",
+      "tagline": "Povežite brisanje EXIF, Lanczos-3, vodni žig, WebP, združitev PDF in Bates",
+      "h1": "Lokalni Vizualni Delovni Tokovi"
     }
   }
 }

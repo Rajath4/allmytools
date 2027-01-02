@@ -33,6 +33,7 @@ export default defineConfig({
       '@allmytools/vocal-remover/engine': path.resolve(__dirname, 'tools/vocal-remover/src/engine.ts'),
       '@allmytools/ai-transcribe/engine': path.resolve(__dirname, 'tools/ai-transcribe/src/engine.ts'),
       '@allmytools/ai-tts/engine': path.resolve(__dirname, 'tools/ai-tts/src/engine.ts'),
+      '@allmytools/workflow-builder/engine': path.resolve(__dirname, 'tools/workflow-builder/src/engine.ts'),
       '@allmytools/ocr-pdf/engine': path.resolve(__dirname, 'tools/ocr-pdf/src/ocr-engine.ts'),
       '@allmytools/pdf-forms/engine': path.resolve(__dirname, 'tools/pdf-forms/src/forms-engine.ts'),
       '@allmytools/scan-to-pdf/engine': path.resolve(__dirname, 'tools/scan-to-pdf/src/scan-engine.ts'),
