@@ -326,6 +326,41 @@
       "name": "EPUB patungong PDF at Mambabasa",
       "tagline": "Basahin ang DRM-free na EPUB at i-export bilang A4 o 6×9 vector PDF",
       "h1": "EPUB patungong PDF at Mambabasa"
+    },
+    "video-compress": {
+      "name": "I-compress ang Video sa Target MB",
+      "tagline": "Awtomatikong bitrate para sa Discord 10MB, WhatsApp 16MB at Email lokal",
+      "h1": "I-compress ang Video sa Target MB"
+    },
+    "video-convert": {
+      "name": "Video Converter MP4 at WebM",
+      "tagline": "I-convert ang MOV, MP4, WebM at MKV sa browser nang walang limitasyon",
+      "h1": "Video Converter MP4 at WebM"
+    },
+    "video-trim-merge": {
+      "name": "Gupitin Video at Kunin PNG",
+      "tagline": "Visual na timeline In/Out at 1-click na pagkuha ng HD PNG frame",
+      "h1": "Gupitin Video at Kunin PNG"
+    },
+    "video-to-gif": {
+      "name": "Video patungong GIF89a Lokal",
+      "tagline": "Lokal na GIF89a LZW encoder na may kontrol sa FPS, lapad at kulay",
+      "h1": "Video patungong GIF89a Lokal"
+    },
+    "video-to-audio": {
+      "name": "Kunin ang Audio sa Video WAV",
+      "tagline": "Ihiwalay ang audio gamit ang waveform trim, -16 LUFS at 16/24-bit WAV",
+      "h1": "Kunin ang Audio sa Video WAV"
+    },
+    "screen-recorder": {
+      "name": "Screen Recorder Walang Watermark",
+      "tagline": "Mag-record ng screen, window o tab hanggang 60fps na may mikropono",
+      "h1": "Screen Recorder Walang Watermark"
+    },
+    "audio-convert-trim": {
+      "name": "Audio Trimmer at LUFS Studio",
+      "tagline": "Waveform cutting, smooth fade, -16/-14 LUFS loudness, bilis at WAV",
+      "h1": "Audio Trimmer at LUFS Studio"
     }
   }
 }

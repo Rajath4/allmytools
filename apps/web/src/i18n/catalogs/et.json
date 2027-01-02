@@ -326,6 +326,41 @@
       "name": "EPUB-ist PDF-iks Teisendaja",
       "tagline": "Loe DRM-vabu EPUB-peatükke ning küljenda A4, Letter või 6×9 PDF",
       "h1": "EPUB-ist PDF-iks Teisendaja"
+    },
+    "video-compress": {
+      "name": "Paki Video Sihtsuurusesse MB",
+      "tagline": "Automaatne bitikiirus Discord 10 MB, WhatsApp 16 MB ja e-posti piiridele",
+      "h1": "Paki Video Sihtsuurusesse MB"
+    },
+    "video-convert": {
+      "name": "Videoteisendaja MP4 / WebM",
+      "tagline": "Teisenda MOV, MP4, WebM ja MKV brauseris lokaalselt ilma päevalimiidita",
+      "h1": "Videoteisendaja MP4 / WebM"
+    },
+    "video-trim-merge": {
+      "name": "Lõika Videot ja Salvesta PNG",
+      "tagline": "Visuaalne In/Out ajajoon ja ühe klõpsuga täislahutuses PNG-kaader",
+      "h1": "Lõika Videot ja Salvesta PNG"
+    },
+    "video-to-gif": {
+      "name": "Video GIF-iks Stuudio (LZW)",
+      "tagline": "Lokaalne GIF89a LZW-kooder FPS-i, laiuse ja 256 värvi paletiga",
+      "h1": "Video GIF-iks Stuudio (LZW)"
+    },
+    "video-to-audio": {
+      "name": "Eralda Heli Videost (WAV)",
+      "tagline": "Eralda helirada lainekuju lõikuse, -16 LUFS-i ja 16/24-bitise WAV-iga",
+      "h1": "Eralda Heli Videost (WAV)"
+    },
+    "screen-recorder": {
+      "name": "Ekraanisalvesti Vesimärgita",
+      "tagline": "Salvesta ekraani, akent või vahelehte kuni 60fps mikrofoniga ajapiiranguta",
+      "h1": "Ekraanisalvesti Vesimärgita"
+    },
+    "audio-convert-trim": {
+      "name": "Helilõikur ja LUFS WAV-Stuudio",
+      "tagline": "Lainekuju lõikus, sujuv hajutus, -16/-14 LUFS, kiirus ja 24-bitine WAV",
+      "h1": "Helilõikur ja LUFS WAV-Stuudio"
     }
   }
 }

@@ -62,6 +62,13 @@ const LOADERS: Record<string, () => Promise<{ default: ComponentType<{ initialCo
   'qr-barcode-studio': () => import('@allmytools/qr-barcode-studio'),
   'markdown-to-pdf': () => import('@allmytools/markdown-to-pdf'),
   'epub-ebook-converter': () => import('@allmytools/epub-ebook-converter'),
+  'video-compress': () => import('@allmytools/video-compress'),
+  'video-convert': () => import('@allmytools/video-convert'),
+  'video-trim-merge': () => import('@allmytools/video-trim-merge'),
+  'video-to-gif': () => import('@allmytools/video-to-gif'),
+  'video-to-audio': () => import('@allmytools/video-to-audio'),
+  'screen-recorder': () => import('@allmytools/screen-recorder'),
+  'audio-convert-trim': () => import('@allmytools/audio-convert-trim'),
 };
 
 function labelsFromCaptions(captions: DropzoneCaptions, overrides?: DropzoneOverrides): DropzoneLabels {

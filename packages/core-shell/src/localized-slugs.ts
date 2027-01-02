@@ -45,14 +45,23 @@ export const EN_TOOL_SLUGS = [
   "unzip-online",
   "qr-code-generator",
   "markdown-to-pdf",
-  "epub-to-pdf"
+  "epub-to-pdf",
+  "compress-video",
+  "convert-video",
+  "trim-video",
+  "video-to-gif",
+  "video-to-mp3",
+  "screen-recorder",
+  "convert-audio"
 ] as const;
 
 export const EN_HUB_SLUGS = [
   "pdf-tools",
   "image-tools",
   "dev-tools",
-  "data-tools"
+  "data-tools",
+  "video-tools",
+  "audio-tools"
 ] as const;
 
 export type LocalizedSlugMap = Record<string, string>;
@@ -107,7 +116,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "generador-codigo-qr",
     "markdown-to-pdf": "markdown-a-pdf",
     "epub-to-pdf": "epub-a-pdf",
-    "data-tools": "herramientas-datos"
+    "data-tools": "herramientas-datos",
+    "compress-video": "comprimir-video",
+    "convert-video": "convertir-video",
+    "trim-video": "recortar-video",
+    "video-to-gif": "video-a-gif",
+    "video-to-mp3": "video-a-audio",
+    "screen-recorder": "grabador-pantalla",
+    "convert-audio": "recortar-audio",
+    "video-tools": "herramientas-video",
+    "audio-tools": "herramientas-audio"
   },
   "de": {
     "remove-background": "hintergrund-entfernen",
@@ -157,7 +175,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-code-erstellen",
     "markdown-to-pdf": "markdown-zu-pdf",
     "epub-to-pdf": "epub-zu-pdf",
-    "data-tools": "daten-tools"
+    "data-tools": "daten-tools",
+    "compress-video": "video-komprimieren",
+    "convert-video": "video-konvertieren",
+    "trim-video": "video-schneiden",
+    "video-to-gif": "video-zu-gif",
+    "video-to-mp3": "audio-aus-video",
+    "screen-recorder": "bildschirm-aufnehmen",
+    "convert-audio": "audio-schneiden",
+    "video-tools": "video-tools-de",
+    "audio-tools": "audio-tools-de"
   },
   "fr": {
     "remove-background": "supprimer-fond",
@@ -207,7 +234,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "generateur-qr-code",
     "markdown-to-pdf": "markdown-vers-pdf",
     "epub-to-pdf": "epub-vers-pdf",
-    "data-tools": "outils-donnees"
+    "data-tools": "outils-donnees",
+    "compress-video": "compresser-video",
+    "convert-video": "convertir-video",
+    "trim-video": "couper-video",
+    "video-to-gif": "video-en-gif",
+    "video-to-mp3": "extraire-audio-video",
+    "screen-recorder": "enregistreur-ecran",
+    "convert-audio": "editer-audio",
+    "video-tools": "outils-video",
+    "audio-tools": "outils-audio"
   },
   "pt": {
     "remove-background": "remover-fundo",
@@ -257,7 +293,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "gerador-qr-code",
     "markdown-to-pdf": "markdown-para-pdf",
     "epub-to-pdf": "epub-para-pdf",
-    "data-tools": "ferramentas-dados"
+    "data-tools": "ferramentas-dados",
+    "compress-video": "comprimir-video-pt",
+    "convert-video": "converter-video",
+    "trim-video": "cortar-video",
+    "video-to-gif": "video-para-gif",
+    "video-to-mp3": "video-para-audio",
+    "screen-recorder": "gravador-tela",
+    "convert-audio": "editar-audio",
+    "video-tools": "ferramentas-video",
+    "audio-tools": "ferramentas-audio"
   },
   "hi": {
     "remove-background": "background-hataye",
@@ -307,7 +352,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-code-banaye",
     "markdown-to-pdf": "markdown-se-pdf",
     "epub-to-pdf": "epub-se-pdf",
-    "data-tools": "data-tools-hindi"
+    "data-tools": "data-tools-hindi",
+    "compress-video": "video-compress-hindi",
+    "convert-video": "video-badlen",
+    "trim-video": "video-katna",
+    "video-to-gif": "video-se-gif",
+    "video-to-mp3": "video-se-audio",
+    "screen-recorder": "screen-record-hindi",
+    "convert-audio": "audio-katna",
+    "video-tools": "video-tools-hindi",
+    "audio-tools": "audio-tools-hindi"
   },
   "ja": {
     "remove-background": "haikei-sakujo",
@@ -357,7 +411,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-kodo-sakusei",
     "markdown-to-pdf": "markdown-pdf-henkan",
     "epub-to-pdf": "epub-pdf-henkan",
-    "data-tools": "deta-tsuru"
+    "data-tools": "deta-tsuru",
+    "compress-video": "doga-asshuku",
+    "convert-video": "doga-henkan",
+    "trim-video": "doga-torimingu",
+    "video-to-gif": "doga-gif-henkan",
+    "video-to-mp3": "doga-onsei-chushutsu",
+    "screen-recorder": "gamen-rokuga",
+    "convert-audio": "onsei-henshu",
+    "video-tools": "doga-tsuru",
+    "audio-tools": "onsei-tsuru"
   },
   "zh": {
     "remove-background": "yichu-beijing",
@@ -407,7 +470,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "erweima-shengcheng",
     "markdown-to-pdf": "markdown-zhuan-pdf",
     "epub-to-pdf": "epub-zhuan-pdf",
-    "data-tools": "shuju-gongju"
+    "data-tools": "shuju-gongju",
+    "compress-video": "yasuo-shipin",
+    "convert-video": "zhuanhuan-shipin",
+    "trim-video": "jianji-shipin",
+    "video-to-gif": "shipin-zhuan-gif",
+    "video-to-mp3": "shipin-tiqu-yinpin",
+    "screen-recorder": "zaixian-luping",
+    "convert-audio": "yinpin-jianji",
+    "video-tools": "shipin-gongju",
+    "audio-tools": "yinpin-gongju"
   },
   "zh-tw": {
     "remove-background": "qu-bei",
@@ -457,7 +529,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "erweima-chansheng",
     "markdown-to-pdf": "markdown-zhuan-pdf-tw",
     "epub-to-pdf": "epub-zhuan-pdf-tw",
-    "data-tools": "ziliao-gongju"
+    "data-tools": "ziliao-gongju",
+    "compress-video": "yasuo-yingpian",
+    "convert-video": "zhuanhuan-yingpian",
+    "trim-video": "jianji-yingpian",
+    "video-to-gif": "yingpian-zhuan-gif",
+    "video-to-mp3": "yingpian-chiqu-yinxun",
+    "screen-recorder": "pingmu-luying",
+    "convert-audio": "yinxun-jianji",
+    "video-tools": "yingpian-gongju",
+    "audio-tools": "yinxun-gongju"
   },
   "ar": {
     "remove-background": "izalat-alkhalfia",
@@ -507,7 +588,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "muwallid-ramz-qr",
     "markdown-to-pdf": "markdown-ila-pdf",
     "epub-to-pdf": "epub-ila-pdf",
-    "data-tools": "adawat-bayanat"
+    "data-tools": "adawat-bayanat",
+    "compress-video": "daght-video",
+    "convert-video": "tahwil-video",
+    "trim-video": "qass-video",
+    "video-to-gif": "video-ila-gif",
+    "video-to-mp3": "istikhraj-sawt",
+    "screen-recorder": "musajjil-shasha",
+    "convert-audio": "tahwil-sawt",
+    "video-tools": "adawat-video",
+    "audio-tools": "adawat-sawt"
   },
   "id": {
     "remove-background": "hapus-latar",
@@ -557,7 +647,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "buat-kode-qr",
     "markdown-to-pdf": "markdown-ke-pdf",
     "epub-to-pdf": "epub-ke-pdf",
-    "data-tools": "alat-data"
+    "data-tools": "alat-data",
+    "compress-video": "kompres-video",
+    "convert-video": "konversi-video",
+    "trim-video": "potong-video",
+    "video-to-gif": "video-ke-gif",
+    "video-to-mp3": "video-ke-audio",
+    "screen-recorder": "rekam-layar",
+    "convert-audio": "edit-audio",
+    "video-tools": "alat-video",
+    "audio-tools": "alat-audio"
   },
   "ru": {
     "remove-background": "udalit-fon",
@@ -607,7 +706,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "generator-qr-koda",
     "markdown-to-pdf": "markdown-v-pdf",
     "epub-to-pdf": "epub-v-pdf",
-    "data-tools": "instrumenty-dannyh"
+    "data-tools": "instrumenty-dannyh",
+    "compress-video": "szhat-video",
+    "convert-video": "konvertirovat-video",
+    "trim-video": "obrezat-video",
+    "video-to-gif": "video-v-gif",
+    "video-to-mp3": "izvlech-audio",
+    "screen-recorder": "zapis-ekrana",
+    "convert-audio": "obrezat-audio",
+    "video-tools": "instrumenty-video",
+    "audio-tools": "instrumenty-audio"
   },
   "ko": {
     "remove-background": "baegyeong-jegeo",
@@ -657,7 +765,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-kodeu-saengseong",
     "markdown-to-pdf": "markdown-pdf-byeonhwan",
     "epub-to-pdf": "epub-pdf-byeonhwan",
-    "data-tools": "deiteo-dogu"
+    "data-tools": "deiteo-dogu",
+    "compress-video": "bidio-apchuk",
+    "convert-video": "bidio-byeonhwan",
+    "trim-video": "bidio-jareugi",
+    "video-to-gif": "bidio-gif-byeonhwan",
+    "video-to-mp3": "bidio-odio-chuchul",
+    "screen-recorder": "hwamyeon-nokhwa",
+    "convert-audio": "odio-pyeonjip",
+    "video-tools": "bidio-dogu",
+    "audio-tools": "odio-dogu"
   },
   "it": {
     "remove-background": "rimuovi-sfondo",
@@ -707,7 +824,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "generatore-qr-code",
     "markdown-to-pdf": "markdown-in-pdf",
     "epub-to-pdf": "epub-in-pdf",
-    "data-tools": "strumenti-dati"
+    "data-tools": "strumenti-dati",
+    "compress-video": "comprimi-video",
+    "convert-video": "converti-video",
+    "trim-video": "taglia-video",
+    "video-to-gif": "video-in-gif",
+    "video-to-mp3": "estrai-audio-video",
+    "screen-recorder": "registra-schermo",
+    "convert-audio": "taglia-audio",
+    "video-tools": "strumenti-video",
+    "audio-tools": "strumenti-audio"
   },
   "tr": {
     "remove-background": "arka-plan-kaldir",
@@ -757,7 +883,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-kod-olusturucu",
     "markdown-to-pdf": "markdown-pdf-cevir",
     "epub-to-pdf": "epub-pdf-cevir",
-    "data-tools": "veri-araclari"
+    "data-tools": "veri-araclari",
+    "compress-video": "video-sikistir",
+    "convert-video": "video-donustur",
+    "trim-video": "video-kirp",
+    "video-to-gif": "video-gif-yap",
+    "video-to-mp3": "videodan-ses-al",
+    "screen-recorder": "ekran-kaydedici",
+    "convert-audio": "ses-kirpma",
+    "video-tools": "video-araclari",
+    "audio-tools": "ses-araclari"
   },
   "vi": {
     "remove-background": "xoa-nen",
@@ -807,7 +942,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "tao-ma-qr",
     "markdown-to-pdf": "markdown-sang-pdf",
     "epub-to-pdf": "epub-sang-pdf",
-    "data-tools": "cong-cu-du-lieu"
+    "data-tools": "cong-cu-du-lieu",
+    "compress-video": "nen-video",
+    "convert-video": "chuyen-doi-video",
+    "trim-video": "cat-video",
+    "video-to-gif": "video-sang-gif",
+    "video-to-mp3": "tach-am-thanh-video",
+    "screen-recorder": "quay-man-hinh",
+    "convert-audio": "cat-am-thanh",
+    "video-tools": "cong-cu-video",
+    "audio-tools": "cong-cu-am-thanh"
   },
   "bn": {
     "remove-background": "background-soran",
@@ -857,7 +1001,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-kod-toiri",
     "markdown-to-pdf": "markdown-theke-pdf",
     "epub-to-pdf": "epub-theke-pdf",
-    "data-tools": "deta-tuls"
+    "data-tools": "deta-tuls",
+    "compress-video": "bhidio-kompres",
+    "convert-video": "bhidio-rupantor",
+    "trim-video": "bhidio-kata",
+    "video-to-gif": "bhidio-theke-gif",
+    "video-to-mp3": "bhidio-theke-odio",
+    "screen-recorder": "skrin-rekordar",
+    "convert-audio": "odio-kata",
+    "video-tools": "bhidio-tuls",
+    "audio-tools": "odio-tuls"
   },
   "th": {
     "remove-background": "lop-phuen-lang",
@@ -907,7 +1060,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "sang-qr-code",
     "markdown-to-pdf": "markdown-pen-pdf",
     "epub-to-pdf": "epub-pen-pdf",
-    "data-tools": "khrueang-mue-khomun"
+    "data-tools": "khrueang-mue-khomun",
+    "compress-video": "bip-at-widi-o",
+    "convert-video": "plaeng-widi-o",
+    "trim-video": "tat-widi-o",
+    "video-to-gif": "widi-o-pen-gif",
+    "video-to-mp3": "yaek-siang-widi-o",
+    "screen-recorder": "banthuek-najo",
+    "convert-audio": "tat-siang",
+    "video-tools": "khrueang-mue-widi-o",
+    "audio-tools": "khrueang-mue-siang"
   },
   "pl": {
     "remove-background": "usun-tlo",
@@ -957,7 +1119,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "generator-kodow-qr",
     "markdown-to-pdf": "markdown-do-pdf",
     "epub-to-pdf": "epub-do-pdf",
-    "data-tools": "narzedzia-danych"
+    "data-tools": "narzedzia-danych",
+    "compress-video": "kompresuj-wideo",
+    "convert-video": "konwertuj-wideo",
+    "trim-video": "przytnij-wideo",
+    "video-to-gif": "wideo-do-gif",
+    "video-to-mp3": "wyodrebnij-audio",
+    "screen-recorder": "nagrywanie-ekranu",
+    "convert-audio": "przytnij-audio",
+    "video-tools": "narzedzia-wideo",
+    "audio-tools": "narzedzia-audio"
   },
   "nl": {
     "remove-background": "achtergrond-verwijderen",
@@ -1007,7 +1178,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-code-maken",
     "markdown-to-pdf": "markdown-naar-pdf",
     "epub-to-pdf": "epub-naar-pdf",
-    "data-tools": "data-hulpmiddelen"
+    "data-tools": "data-hulpmiddelen",
+    "compress-video": "video-comprimeren",
+    "convert-video": "video-converteren",
+    "trim-video": "video-knippen",
+    "video-to-gif": "video-naar-gif",
+    "video-to-mp3": "audio-uit-video",
+    "screen-recorder": "scherm-opnemen",
+    "convert-audio": "audio-knippen",
+    "video-tools": "video-hulpmiddelen",
+    "audio-tools": "audio-hulpmiddelen"
   },
   "ms": {
     "remove-background": "buang-latar",
@@ -1057,7 +1237,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "penjana-kod-qr",
     "markdown-to-pdf": "markdown-ke-pdf-ms",
     "epub-to-pdf": "epub-ke-pdf-ms",
-    "data-tools": "alat-data-ms"
+    "data-tools": "alat-data-ms",
+    "compress-video": "mampat-video",
+    "convert-video": "tukar-video",
+    "trim-video": "potong-video-ms",
+    "video-to-gif": "video-ke-gif-ms",
+    "video-to-mp3": "ekstrak-audio-video",
+    "screen-recorder": "perakam-skrin",
+    "convert-audio": "potong-audio",
+    "video-tools": "alat-video-ms",
+    "audio-tools": "alat-audio-ms"
   },
   "uk": {
     "remove-background": "vydalyty-fon",
@@ -1107,7 +1296,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "henerator-qr-kodu",
     "markdown-to-pdf": "markdown-u-pdf",
     "epub-to-pdf": "epub-u-pdf",
-    "data-tools": "instrumenty-danykh"
+    "data-tools": "instrumenty-danykh",
+    "compress-video": "stysnuty-video",
+    "convert-video": "konvertuvaty-video",
+    "trim-video": "obrizaty-video",
+    "video-to-gif": "video-u-gif",
+    "video-to-mp3": "vytyahty-audio",
+    "screen-recorder": "zapys-ekranu",
+    "convert-audio": "obrizaty-audio",
+    "video-tools": "instrumenty-video-uk",
+    "audio-tools": "instrumenty-audio-uk"
   },
   "fa": {
     "remove-background": "hazf-paszamine",
@@ -1157,7 +1355,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "sakht-ramz-qr",
     "markdown-to-pdf": "markdown-be-pdf",
     "epub-to-pdf": "epub-be-pdf",
-    "data-tools": "abzar-dade"
+    "data-tools": "abzar-dade",
+    "compress-video": "feshorde-video",
+    "convert-video": "tabdil-video",
+    "trim-video": "boresh-video",
+    "video-to-gif": "video-be-gif",
+    "video-to-mp3": "estekhraj-seda",
+    "screen-recorder": "zabt-safhe",
+    "convert-audio": "boresh-seda",
+    "video-tools": "abzar-video",
+    "audio-tools": "abzar-seda"
   },
   "ur": {
     "remove-background": "background-hataein",
@@ -1207,7 +1414,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-code-ur",
     "markdown-to-pdf": "markdown-to-pdf-ur",
     "epub-to-pdf": "epub-to-pdf-ur",
-    "data-tools": "data-tools-ur"
+    "data-tools": "data-tools-ur",
+    "compress-video": "video-compress-ur",
+    "convert-video": "video-convert-ur",
+    "trim-video": "video-trim-ur",
+    "video-to-gif": "video-to-gif-ur",
+    "video-to-mp3": "video-to-audio-ur",
+    "screen-recorder": "screen-recorder-ur",
+    "convert-audio": "audio-trim-ur",
+    "video-tools": "video-tools-ur",
+    "audio-tools": "audio-tools-ur"
   },
   "ta": {
     "remove-background": "pinpulam-neekku",
@@ -1257,7 +1473,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-kuriyeedu",
     "markdown-to-pdf": "markdown-pdf-ta",
     "epub-to-pdf": "epub-pdf-ta",
-    "data-tools": "tharavu-karuvigal"
+    "data-tools": "tharavu-karuvigal",
+    "compress-video": "kanoli-surukku",
+    "convert-video": "kanoli-maatru",
+    "trim-video": "kanoli-vettu",
+    "video-to-gif": "kanoli-gif",
+    "video-to-mp3": "kanoli-oli-piri",
+    "screen-recorder": "thirai-pathivu",
+    "convert-audio": "oli-vettu",
+    "video-tools": "kanoli-karuvigal",
+    "audio-tools": "oli-karuvigal"
   },
   "te": {
     "remove-background": "nepathya-tolaginchu",
@@ -1307,7 +1532,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-kod-tayaru",
     "markdown-to-pdf": "markdown-nundi-pdf",
     "epub-to-pdf": "epub-nundi-pdf",
-    "data-tools": "deta-sadhanalu"
+    "data-tools": "deta-sadhanalu",
+    "compress-video": "vidiyo-kompres",
+    "convert-video": "vidiyo-marpu",
+    "trim-video": "vidiyo-kat",
+    "video-to-gif": "vidiyo-gif",
+    "video-to-mp3": "vidiyo-adiyo",
+    "screen-recorder": "skrin-rikardar",
+    "convert-audio": "adiyo-kat",
+    "video-tools": "vidiyo-sadhanalu",
+    "audio-tools": "adiyo-sadhanalu"
   },
   "mr": {
     "remove-background": "background-kadha",
@@ -1357,7 +1591,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-code-banva",
     "markdown-to-pdf": "markdown-te-pdf",
     "epub-to-pdf": "epub-te-pdf",
-    "data-tools": "data-sadhane"
+    "data-tools": "data-sadhane",
+    "compress-video": "video-kompres-mr",
+    "convert-video": "video-rupantar",
+    "trim-video": "video-kapne",
+    "video-to-gif": "video-te-gif",
+    "video-to-mp3": "video-te-audio",
+    "screen-recorder": "skrin-rekordar-mr",
+    "convert-audio": "audio-kapne",
+    "video-tools": "video-sadhane",
+    "audio-tools": "audio-sadhane"
   },
   "gu": {
     "remove-background": "background-dur-karo",
@@ -1407,7 +1650,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-code-banavo",
     "markdown-to-pdf": "markdown-thi-pdf",
     "epub-to-pdf": "epub-thi-pdf",
-    "data-tools": "data-sadhano"
+    "data-tools": "data-sadhano",
+    "compress-video": "video-kompres-gu",
+    "convert-video": "video-rupantar-gu",
+    "trim-video": "video-kapo",
+    "video-to-gif": "video-thi-gif",
+    "video-to-mp3": "video-thi-audio",
+    "screen-recorder": "skrin-rekord-gu",
+    "convert-audio": "audio-kapo",
+    "video-tools": "video-sadhano",
+    "audio-tools": "audio-sadhano"
   },
   "fil": {
     "remove-background": "alisin-background",
@@ -1457,7 +1709,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "gumawa-qr-code",
     "markdown-to-pdf": "markdown-sa-pdf",
     "epub-to-pdf": "epub-sa-pdf",
-    "data-tools": "mga-tool-data"
+    "data-tools": "mga-tool-data",
+    "compress-video": "i-compress-video",
+    "convert-video": "i-convert-video",
+    "trim-video": "gupitin-video",
+    "video-to-gif": "video-sa-gif",
+    "video-to-mp3": "kunin-audio-video",
+    "screen-recorder": "recorder-ng-screen",
+    "convert-audio": "gupitin-audio",
+    "video-tools": "mga-tool-video",
+    "audio-tools": "mga-tool-audio"
   },
   "he": {
     "remove-background": "hasarat-reka",
@@ -1507,7 +1768,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "meholl-qr",
     "markdown-to-pdf": "markdown-le-pdf",
     "epub-to-pdf": "epub-le-pdf",
-    "data-tools": "klei-netunim"
+    "data-tools": "klei-netunim",
+    "compress-video": "dhisat-video",
+    "convert-video": "hamarat-video",
+    "trim-video": "hituch-video",
+    "video-to-gif": "video-le-gif",
+    "video-to-mp3": "hilutz-audio",
+    "screen-recorder": "haklatat-masach",
+    "convert-audio": "hituch-audio",
+    "video-tools": "klei-video",
+    "audio-tools": "klei-audio"
   },
   "cs": {
     "remove-background": "odstranit-pozadi",
@@ -1557,7 +1827,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "generator-qr-kodu",
     "markdown-to-pdf": "markdown-do-pdf-cs",
     "epub-to-pdf": "epub-do-pdf-cs",
-    "data-tools": "datove-nastroje"
+    "data-tools": "datove-nastroje",
+    "compress-video": "komprimovat-video",
+    "convert-video": "prevod-videa",
+    "trim-video": "oriznout-video",
+    "video-to-gif": "video-na-gif",
+    "video-to-mp3": "extrahovat-zvuk",
+    "screen-recorder": "nahravani-obrazovky",
+    "convert-audio": "oriznout-audio",
+    "video-tools": "video-nastroje",
+    "audio-tools": "audio-nastroje"
   },
   "ro": {
     "remove-background": "elimina-fundal",
@@ -1607,7 +1886,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "generator-cod-qr",
     "markdown-to-pdf": "markdown-in-pdf-ro",
     "epub-to-pdf": "epub-in-pdf-ro",
-    "data-tools": "unelte-date"
+    "data-tools": "unelte-date",
+    "compress-video": "comprimare-video",
+    "convert-video": "conversie-video",
+    "trim-video": "decupare-video",
+    "video-to-gif": "video-in-gif-ro",
+    "video-to-mp3": "extrage-audio",
+    "screen-recorder": "inregistrare-ecran",
+    "convert-audio": "decupare-audio",
+    "video-tools": "unelte-video",
+    "audio-tools": "unelte-audio"
   },
   "sv": {
     "remove-background": "ta-bort-bakgrund",
@@ -1657,7 +1945,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-kod-generator",
     "markdown-to-pdf": "markdown-till-pdf",
     "epub-to-pdf": "epub-till-pdf",
-    "data-tools": "dataverktyg"
+    "data-tools": "dataverktyg",
+    "compress-video": "komprimera-video",
+    "convert-video": "konvertera-video",
+    "trim-video": "klipp-video",
+    "video-to-gif": "video-till-gif",
+    "video-to-mp3": "extrahera-ljud",
+    "screen-recorder": "skarminspelare",
+    "convert-audio": "klipp-ljud",
+    "video-tools": "videoverktyg",
+    "audio-tools": "ljudverktyg"
   },
   "hu": {
     "remove-background": "hatter-eltavolitasa",
@@ -1707,7 +2004,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-kod-keszito",
     "markdown-to-pdf": "markdown-pdf-hu",
     "epub-to-pdf": "epub-pdf-hu",
-    "data-tools": "adat-eszkozok"
+    "data-tools": "adat-eszkozok",
+    "compress-video": "video-tomorites",
+    "convert-video": "video-konvertalas",
+    "trim-video": "video-vagas",
+    "video-to-gif": "video-gif-hu",
+    "video-to-mp3": "hang-kinyeres",
+    "screen-recorder": "kepernyofelvetel",
+    "convert-audio": "hang-vagas",
+    "video-tools": "video-eszkozok",
+    "audio-tools": "hang-eszkozok"
   },
   "el": {
     "remove-background": "afairesi-fontoy",
@@ -1757,7 +2063,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "dimiourgia-qr",
     "markdown-to-pdf": "markdown-se-pdf-el",
     "epub-to-pdf": "epub-se-pdf-el",
-    "data-tools": "ergaleia-dedomenon"
+    "data-tools": "ergaleia-dedomenon",
+    "compress-video": "sympiesi-video",
+    "convert-video": "metatropi-video",
+    "trim-video": "perikopi-video",
+    "video-to-gif": "video-se-gif-el",
+    "video-to-mp3": "exagogi-ichou",
+    "screen-recorder": "egrafi-othonis",
+    "convert-audio": "perikopi-ichou",
+    "video-tools": "ergaleia-video",
+    "audio-tools": "ergaleia-ichou"
   },
   "ml": {
     "remove-background": "pashchathalam-neekkam",
@@ -1807,7 +2122,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-code-ml",
     "markdown-to-pdf": "markdown-pdf-ml",
     "epub-to-pdf": "epub-pdf-ml",
-    "data-tools": "data-tools-ml"
+    "data-tools": "data-tools-ml",
+    "compress-video": "video-compress-ml",
+    "convert-video": "video-convert-ml",
+    "trim-video": "video-trim-ml",
+    "video-to-gif": "video-gif-ml",
+    "video-to-mp3": "video-audio-ml",
+    "screen-recorder": "screen-record-ml",
+    "convert-audio": "audio-trim-ml",
+    "video-tools": "video-tools-ml",
+    "audio-tools": "audio-tools-ml"
   },
   "kn": {
     "remove-background": "hinnale-tegeyi",
@@ -1857,7 +2181,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-code-kn",
     "markdown-to-pdf": "markdown-inda-pdf",
     "epub-to-pdf": "epub-inda-pdf",
-    "data-tools": "data-sadhanagalu"
+    "data-tools": "data-sadhanagalu",
+    "compress-video": "video-sankuchita",
+    "convert-video": "video-parivartane",
+    "trim-video": "video-kattarisu",
+    "video-to-gif": "video-gif-kn",
+    "video-to-mp3": "video-dhvani",
+    "screen-recorder": "parade-dakhale",
+    "convert-audio": "dhvani-kattarisu",
+    "video-tools": "video-sadhanagalu",
+    "audio-tools": "dhvani-sadhanagalu"
   },
   "pa": {
     "remove-background": "background-hatao",
@@ -1907,7 +2240,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-code-banao",
     "markdown-to-pdf": "markdown-to-pdf-pa",
     "epub-to-pdf": "epub-to-pdf-pa",
-    "data-tools": "data-tools-pa"
+    "data-tools": "data-tools-pa",
+    "compress-video": "video-compress-pa",
+    "convert-video": "video-convert-pa",
+    "trim-video": "video-trim-pa",
+    "video-to-gif": "video-gif-pa",
+    "video-to-mp3": "video-audio-pa",
+    "screen-recorder": "screen-record-pa",
+    "convert-audio": "audio-trim-pa",
+    "video-tools": "video-tools-pa",
+    "audio-tools": "audio-tools-pa"
   },
   "da": {
     "remove-background": "fjern-baggrund",
@@ -1957,7 +2299,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-kode-generator",
     "markdown-to-pdf": "markdown-til-pdf",
     "epub-to-pdf": "epub-til-pdf",
-    "data-tools": "datavaerktoejer"
+    "data-tools": "datavaerktoejer",
+    "compress-video": "komprimer-video",
+    "convert-video": "konverter-video",
+    "trim-video": "klip-video",
+    "video-to-gif": "video-til-gif",
+    "video-to-mp3": "udtraek-lyd",
+    "screen-recorder": "skaermoptager",
+    "convert-audio": "klip-lyd",
+    "video-tools": "videovaerktoejer",
+    "audio-tools": "lydvaerktoejer"
   },
   "fi": {
     "remove-background": "poista-tausta",
@@ -2007,7 +2358,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-koodi-luonti",
     "markdown-to-pdf": "markdown-pdf-muunnos",
     "epub-to-pdf": "epub-pdf-muunnos",
-    "data-tools": "datatyokalut"
+    "data-tools": "datatyokalut",
+    "compress-video": "pakkaa-video",
+    "convert-video": "muunna-video",
+    "trim-video": "leikkaa-video",
+    "video-to-gif": "video-gif-muunnos",
+    "video-to-mp3": "irrota-aani",
+    "screen-recorder": "nayton-tallennus",
+    "convert-audio": "leikkaa-aani",
+    "video-tools": "videotyokalut",
+    "audio-tools": "aanityokalut"
   },
   "nb": {
     "remove-background": "fjern-bakgrunn",
@@ -2057,7 +2417,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-kode-lager",
     "markdown-to-pdf": "markdown-til-pdf-nb",
     "epub-to-pdf": "epub-til-pdf-nb",
-    "data-tools": "dataverktoy-nb"
+    "data-tools": "dataverktoy-nb",
+    "compress-video": "komprimer-video-nb",
+    "convert-video": "konverter-video-nb",
+    "trim-video": "trim-video-nb",
+    "video-to-gif": "video-til-gif-nb",
+    "video-to-mp3": "hent-lyd-fra-video",
+    "screen-recorder": "skjermopptaker",
+    "convert-audio": "trim-lyd-nb",
+    "video-tools": "videoverktoy-nb",
+    "audio-tools": "lydverktoy-nb"
   },
   "sk": {
     "remove-background": "odstranit-pozadie",
@@ -2107,7 +2476,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "generator-qr-kodu-sk",
     "markdown-to-pdf": "markdown-do-pdf-sk",
     "epub-to-pdf": "epub-do-pdf-sk",
-    "data-tools": "datove-nastroje-sk"
+    "data-tools": "datove-nastroje-sk",
+    "compress-video": "komprimovat-video-sk",
+    "convert-video": "prevod-videa-sk",
+    "trim-video": "orezat-video",
+    "video-to-gif": "video-na-gif-sk",
+    "video-to-mp3": "extrahovat-zvuk-sk",
+    "screen-recorder": "nahravanie-obrazovky",
+    "convert-audio": "orezat-audio",
+    "video-tools": "video-nastroje-sk",
+    "audio-tools": "audio-nastroje-sk"
   },
   "bg": {
     "remove-background": "premahni-fon",
@@ -2157,7 +2535,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "generator-qr-kod",
     "markdown-to-pdf": "markdown-kam-pdf",
     "epub-to-pdf": "epub-kam-pdf",
-    "data-tools": "instrumenti-danni"
+    "data-tools": "instrumenti-danni",
+    "compress-video": "kompresirane-video",
+    "convert-video": "konvertirane-video",
+    "trim-video": "izryazvane-video",
+    "video-to-gif": "video-kam-gif",
+    "video-to-mp3": "izvlichane-audio",
+    "screen-recorder": "zapis-ekran",
+    "convert-audio": "izryazvane-audio",
+    "video-tools": "instrumenti-video-bg",
+    "audio-tools": "instrumenti-audio-bg"
   },
   "hr": {
     "remove-background": "ukloni-pozadinu",
@@ -2207,7 +2594,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "generator-qr-koda",
     "markdown-to-pdf": "markdown-u-pdf-hr",
     "epub-to-pdf": "epub-u-pdf-hr",
-    "data-tools": "alati-za-podatke"
+    "data-tools": "alati-za-podatke",
+    "compress-video": "komprimiraj-video",
+    "convert-video": "pretvori-video",
+    "trim-video": "izrezi-video",
+    "video-to-gif": "video-u-gif-hr",
+    "video-to-mp3": "izdvoji-zvuk",
+    "screen-recorder": "snimac-zaslona",
+    "convert-audio": "izrezi-zvuk",
+    "video-tools": "alati-za-video",
+    "audio-tools": "alati-za-zvuk"
   },
   "sr": {
     "remove-background": "ukloni-pozadinu",
@@ -2257,7 +2653,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "generator-qr-koda-sr",
     "markdown-to-pdf": "markdown-u-pdf-sr",
     "epub-to-pdf": "epub-u-pdf-sr",
-    "data-tools": "alati-podaci"
+    "data-tools": "alati-podaci",
+    "compress-video": "komprimuj-video",
+    "convert-video": "konvertuj-video",
+    "trim-video": "iseci-video",
+    "video-to-gif": "video-u-gif-sr",
+    "video-to-mp3": "izvuci-zvuk",
+    "screen-recorder": "snimac-ekrana",
+    "convert-audio": "iseci-zvuk",
+    "video-tools": "alati-video-sr",
+    "audio-tools": "alati-zvuk-sr"
   },
   "ca": {
     "remove-background": "elimina-fons",
@@ -2307,7 +2712,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "generador-codi-qr",
     "markdown-to-pdf": "markdown-a-pdf-ca",
     "epub-to-pdf": "epub-a-pdf-ca",
-    "data-tools": "eines-dades"
+    "data-tools": "eines-dades",
+    "compress-video": "comprimir-video-ca",
+    "convert-video": "convertir-video-ca",
+    "trim-video": "retallar-video",
+    "video-to-gif": "video-a-gif-ca",
+    "video-to-mp3": "extreure-audio",
+    "screen-recorder": "gravador-pantalla",
+    "convert-audio": "retallar-audio",
+    "video-tools": "eines-video",
+    "audio-tools": "eines-audio"
   },
   "sw": {
     "remove-background": "ondoa-mandhari",
@@ -2357,7 +2771,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "tengeneza-qr",
     "markdown-to-pdf": "markdown-hadi-pdf",
     "epub-to-pdf": "epub-hadi-pdf",
-    "data-tools": "zana-za-data"
+    "data-tools": "zana-za-data",
+    "compress-video": "bana-video",
+    "convert-video": "badilisha-video",
+    "trim-video": "kata-video",
+    "video-to-gif": "video-hadi-gif",
+    "video-to-mp3": "toa-sauti-video",
+    "screen-recorder": "rekodi-skrini",
+    "convert-audio": "kata-sauti",
+    "video-tools": "zana-za-video",
+    "audio-tools": "zana-za-sauti"
   },
   "ne": {
     "remove-background": "background-hataune",
@@ -2407,7 +2830,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-code-ne",
     "markdown-to-pdf": "markdown-bata-pdf",
     "epub-to-pdf": "epub-bata-pdf",
-    "data-tools": "data-upakaran"
+    "data-tools": "data-upakaran",
+    "compress-video": "video-compress-ne",
+    "convert-video": "video-convert-ne",
+    "trim-video": "video-katne",
+    "video-to-gif": "video-bata-gif",
+    "video-to-mp3": "video-bata-audio",
+    "screen-recorder": "screen-record-ne",
+    "convert-audio": "audio-katne",
+    "video-tools": "video-upakaran",
+    "audio-tools": "audio-upakaran"
   },
   "uz": {
     "remove-background": "fonni-ochirish",
@@ -2457,7 +2889,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-kod-yaratish",
     "markdown-to-pdf": "markdown-dan-pdf",
     "epub-to-pdf": "epub-dan-pdf",
-    "data-tools": "malumot-vositalari"
+    "data-tools": "malumot-vositalari",
+    "compress-video": "video-siqish",
+    "convert-video": "video-aylantirish",
+    "trim-video": "video-kesish",
+    "video-to-gif": "video-dan-gif",
+    "video-to-mp3": "videodan-ovoz",
+    "screen-recorder": "ekran-yozish",
+    "convert-audio": "audio-kesish",
+    "video-tools": "video-vositalari",
+    "audio-tools": "audio-vositalari"
   },
   "az": {
     "remove-background": "fonu-sil",
@@ -2507,7 +2948,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-kod-yarat",
     "markdown-to-pdf": "markdown-pdf-az",
     "epub-to-pdf": "epub-pdf-az",
-    "data-tools": "melumat-aletleri"
+    "data-tools": "melumat-aletleri",
+    "compress-video": "video-sixma",
+    "convert-video": "video-cevirme",
+    "trim-video": "video-kesme",
+    "video-to-gif": "video-gif-az",
+    "video-to-mp3": "videodan-ses",
+    "screen-recorder": "ekran-qeydi",
+    "convert-audio": "ses-kesme",
+    "video-tools": "video-aletleri",
+    "audio-tools": "ses-aletleri"
   },
   "kk": {
     "remove-background": "fondy-oshiru",
@@ -2557,7 +3007,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-kod-zhasau",
     "markdown-to-pdf": "markdown-pdf-kk",
     "epub-to-pdf": "epub-pdf-kk",
-    "data-tools": "derekter-kuraldary"
+    "data-tools": "derekter-kuraldary",
+    "compress-video": "video-sygu",
+    "convert-video": "video-turlendiru",
+    "trim-video": "video-kesu",
+    "video-to-gif": "video-gif-kk",
+    "video-to-mp3": "videodan-dybys",
+    "screen-recorder": "ekran-zhazu",
+    "convert-audio": "audio-kesu",
+    "video-tools": "video-kuraldary",
+    "audio-tools": "audio-kuraldary"
   },
   "lt": {
     "remove-background": "pasalinti-fona",
@@ -2607,7 +3066,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-kodo-generatorius",
     "markdown-to-pdf": "markdown-i-pdf",
     "epub-to-pdf": "epub-i-pdf",
-    "data-tools": "duomenu-irankiai"
+    "data-tools": "duomenu-irankiai",
+    "compress-video": "suspausti-vaizda",
+    "convert-video": "konvertuoti-vaizda",
+    "trim-video": "apkarpyti-vaizda",
+    "video-to-gif": "vaizdas-i-gif",
+    "video-to-mp3": "istraukti-garsa",
+    "screen-recorder": "ekrano-irasymas",
+    "convert-audio": "apkarpyti-garsa",
+    "video-tools": "vaizdo-irankiai",
+    "audio-tools": "garso-irankiai"
   },
   "sl": {
     "remove-background": "odstrani-ozadje",
@@ -2657,7 +3125,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "generator-qr-kode",
     "markdown-to-pdf": "markdown-v-pdf-sl",
     "epub-to-pdf": "epub-v-pdf-sl",
-    "data-tools": "orodja-podatki"
+    "data-tools": "orodja-podatki",
+    "compress-video": "stisni-video",
+    "convert-video": "pretvori-video-sl",
+    "trim-video": "obrezi-video",
+    "video-to-gif": "video-v-gif-sl",
+    "video-to-mp3": "izvleci-zvok",
+    "screen-recorder": "snemalnik-zaslona",
+    "convert-audio": "obrezi-zvok",
+    "video-tools": "orodja-video",
+    "audio-tools": "orodja-zvok"
   },
   "ka": {
     "remove-background": "fonis-washla",
@@ -2707,7 +3184,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-kodis-shekmna",
     "markdown-to-pdf": "markdown-pdf-ka",
     "epub-to-pdf": "epub-pdf-ka",
-    "data-tools": "monacemta-khelsatsqo"
+    "data-tools": "monacemta-khelsatsqo",
+    "compress-video": "video-shekumshva",
+    "convert-video": "video-konvertacia",
+    "trim-video": "video-mochra",
+    "video-to-gif": "video-gif-ka",
+    "video-to-mp3": "video-khmis-amogeba",
+    "screen-recorder": "ekranis-chawera",
+    "convert-audio": "khmis-mochra",
+    "video-tools": "video-khelsatsqo",
+    "audio-tools": "audio-khelsatsqo"
   },
   "lv": {
     "remove-background": "nonemt-fonu",
@@ -2757,7 +3243,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-koda-generators",
     "markdown-to-pdf": "markdown-uz-pdf",
     "epub-to-pdf": "epub-uz-pdf",
-    "data-tools": "datu-riki"
+    "data-tools": "datu-riki",
+    "compress-video": "saspiest-video",
+    "convert-video": "konvertet-video",
+    "trim-video": "apgriezt-video",
+    "video-to-gif": "video-uz-gif",
+    "video-to-mp3": "izvilkt-audio",
+    "screen-recorder": "ekrana-ieraksts",
+    "convert-audio": "apgriezt-audio",
+    "video-tools": "video-riki",
+    "audio-tools": "audio-riki"
   },
   "et": {
     "remove-background": "eemalda-taust",
@@ -2807,7 +3302,16 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "qr-code-generator": "qr-koodi-looja",
     "markdown-to-pdf": "markdown-pdf-ks",
     "epub-to-pdf": "epub-pdf-ks",
-    "data-tools": "andmetooriistad"
+    "data-tools": "andmetooriistad",
+    "compress-video": "paki-video",
+    "convert-video": "teisenda-video",
+    "trim-video": "loika-video",
+    "video-to-gif": "video-gif-ks",
+    "video-to-mp3": "eralda-heli",
+    "screen-recorder": "ekraanisalvesti",
+    "convert-audio": "loika-heli",
+    "video-tools": "videotooriistad",
+    "audio-tools": "helitooriistad"
   }
 };
 

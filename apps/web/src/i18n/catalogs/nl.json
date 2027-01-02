@@ -326,6 +326,41 @@
       "name": "EPUB naar PDF Converter & Lezer",
       "tagline": "Lees DRM-vrije EPUB-hoofdstukken en maak A4-, Letter- of 6×9-PDF",
       "h1": "EPUB naar PDF Converter & Lezer"
+    },
+    "video-compress": {
+      "name": "Video Comprimeren (Doel-MB)",
+      "tagline": "Automatische bitrate voor Discord 10MB, WhatsApp 16MB en e-mail lokaal",
+      "h1": "Video Comprimeren (Doel-MB)"
+    },
+    "video-convert": {
+      "name": "Video Converter MP4 / WebM",
+      "tagline": "Zet MOV, MP4, WebM en MKV lokaal om in je browser zonder daglimiet",
+      "h1": "Video Converter MP4 / WebM"
+    },
+    "video-trim-merge": {
+      "name": "Video Knippen & PNG Frame",
+      "tagline": "Visuele In/Out-tijdlijn en met 1 klik PNG-frames in originele resolutie",
+      "h1": "Video Knippen & PNG Frame"
+    },
+    "video-to-gif": {
+      "name": "Video naar GIF Studio Lokaal",
+      "tagline": "Lokale GIF89a LZW-encoder met FPS, breedte en 64–256 kleurenpalet",
+      "h1": "Video naar GIF Studio Lokaal"
+    },
+    "video-to-audio": {
+      "name": "Audio uit Video Halen (WAV)",
+      "tagline": "Haal geluid uit video met golfvormknip, -16 LUFS en 16/24-bit WAV",
+      "h1": "Audio uit Video Halen (WAV)"
+    },
+    "screen-recorder": {
+      "name": "Schermrecorder Zonder Watermerk",
+      "tagline": "Neem scherm, venster of tabblad op tot 60fps met microfoon zonder limiet",
+      "h1": "Schermrecorder Zonder Watermerk"
+    },
+    "audio-convert-trim": {
+      "name": "Audio Knippen & LUFS Studio",
+      "tagline": "Golfvorm knippen, cosinus-fades, -16/-14 LUFS normalisatie en snelheid",
+      "h1": "Audio Knippen & LUFS Studio"
     }
   }
 }

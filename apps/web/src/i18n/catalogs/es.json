@@ -326,6 +326,41 @@
       "name": "Convertidor EPUB a PDF y Lector",
       "tagline": "Lee capítulos EPUB sin DRM y maqueta PDFs vectoriales A4 o 6×9",
       "h1": "Convertidor EPUB a PDF y Lector"
+    },
+    "video-compress": {
+      "name": "Comprimir Video a MB Exacto",
+      "tagline": "Ajusta tus clips a 10MB Discord, 16MB WhatsApp y 25MB correo localmente",
+      "h1": "Comprimir Video a MB Exacto"
+    },
+    "video-convert": {
+      "name": "Convertidor de Video MP4/WebM",
+      "tagline": "Convierte MOV, MP4, WebM y MKV en tu navegador sin límites diarios",
+      "h1": "Convertidor de Video MP4/WebM"
+    },
+    "video-trim-merge": {
+      "name": "Recortar Video y Capturar PNG",
+      "tagline": "Línea de tiempo visual In/Out y captura instantánea de fotogramas PNG",
+      "h1": "Recortar Video y Capturar PNG"
+    },
+    "video-to-gif": {
+      "name": "Convertir Video a GIF Local",
+      "tagline": "Codificador GIF89a LZW local con FPS, ancho y paleta de 64–256 colores",
+      "h1": "Convertir Video a GIF Local"
+    },
+    "video-to-audio": {
+      "name": "Extraer Audio de Video (WAV)",
+      "tagline": "Separa pistas de audio con recorte de onda, -16 LUFS y WAV 16/24 bits",
+      "h1": "Extraer Audio de Video (WAV)"
+    },
+    "screen-recorder": {
+      "name": "Grabador de Pantalla Sin Marca",
+      "tagline": "Graba pantalla, ventana o pestaña hasta 60fps con micrófono y sin marcas",
+      "h1": "Grabador de Pantalla Sin Marca"
+    },
+    "audio-convert-trim": {
+      "name": "Editor, Recorte y Mastering WAV",
+      "tagline": "Recorta onda visual, fundidos coseno, -16/-14 LUFS, velocidad y WAV",
+      "h1": "Editor, Recorte y Mastering WAV"
     }
   }
 }

@@ -326,6 +326,41 @@
       "name": "Convertidor EPUB a PDF i Lector",
       "tagline": "Llegeix capítols EPUB sense DRM i maqueta PDFs vectorials A4/6×9",
       "h1": "Convertidor EPUB a PDF i Lector"
+    },
+    "video-compress": {
+      "name": "Comprimir Vídeo a MB Exacte",
+      "tagline": "Bitrate automàtic per als límits Discord 10MB, WhatsApp 16MB i correu",
+      "h1": "Comprimir Vídeo a MB Exacte"
+    },
+    "video-convert": {
+      "name": "Convertidor de Vídeo MP4/WebM",
+      "tagline": "Converteix MOV, MP4, WebM i MKV al navegador sense quotes diàries",
+      "h1": "Convertidor de Vídeo MP4/WebM"
+    },
+    "video-trim-merge": {
+      "name": "Retallar Vídeo i Capturar PNG",
+      "tagline": "Línia de temps visual In/Out i captura instantània de fotogrames PNG",
+      "h1": "Retallar Vídeo i Capturar PNG"
+    },
+    "video-to-gif": {
+      "name": "Convertir Vídeo a GIF Local",
+      "tagline": "Codificador local GIF89a LZW amb control d’FPS, amplada i 256 colors",
+      "h1": "Convertir Vídeo a GIF Local"
+    },
+    "video-to-audio": {
+      "name": "Extreure Àudio de Vídeo WAV",
+      "tagline": "Separa pistes d’àudio amb retall d’ona, -16 LUFS i WAV de 16/24 bits",
+      "h1": "Extreure Àudio de Vídeo WAV"
+    },
+    "screen-recorder": {
+      "name": "Gravador de Pantalla Sense Marca",
+      "tagline": "Grava pantalla, finestra o pestanya fins a 60fps amb micròfon gratis",
+      "h1": "Gravador de Pantalla Sense Marca"
+    },
+    "audio-convert-trim": {
+      "name": "Retall d’Àudio i Estudi LUFS",
+      "tagline": "Retall de forma d’ona, foses suaus, -16/-14 LUFS, velocitat i WAV",
+      "h1": "Retall d’Àudio i Estudi LUFS"
     }
   }
 }

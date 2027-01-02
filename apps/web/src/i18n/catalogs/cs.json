@@ -326,6 +326,41 @@
       "name": "Převodník EPUB do PDF a Čtečka",
       "tagline": "Čtení kapitol EPUB bez DRM a sazba do vektorového PDF A4 nebo 6×9",
       "h1": "Převodník EPUB do PDF a Čtečka"
+    },
+    "video-compress": {
+      "name": "Komprese Videa na Cílové MB",
+      "tagline": "Automatický datový tok pro limity Discord 10 MB, WhatsApp 16 MB a e-mail",
+      "h1": "Komprese Videa na Cílové MB"
+    },
+    "video-convert": {
+      "name": "Převodník Videa MP4 / WebM",
+      "tagline": "Převádějte MOV, MP4, WebM a MKV lokálně v prohlížeči bez denních limitů",
+      "h1": "Převodník Videa MP4 / WebM"
+    },
+    "video-trim-merge": {
+      "name": "Oříznutí Videa a Snímek PNG",
+      "tagline": "Vizuální časová osa In/Out a okamžité uložení snímku PNG v plném rozlišení",
+      "h1": "Oříznutí Videa a Snímek PNG"
+    },
+    "video-to-gif": {
+      "name": "Převod Videa na GIF (LZW)",
+      "tagline": "Lokální GIF89a LZW kodér s volbou FPS, šířky a palety až 256 barev",
+      "h1": "Převod Videa na GIF (LZW)"
+    },
+    "video-to-audio": {
+      "name": "Extrakce Zvuku z Videa WAV",
+      "tagline": "Oddělení zvukové stopy se střihem vlny, -16 LUFS a 16/24bitovým WAV",
+      "h1": "Extrakce Zvuku z Videa WAV"
+    },
+    "screen-recorder": {
+      "name": "Nahrávání Obrazovky Bez Vodoznaku",
+      "tagline": "Nahrávejte obrazovku, okno či kartu až v 60fps s mikrofonem bez limitu",
+      "h1": "Nahrávání Obrazovky Bez Vodoznaku"
+    },
+    "audio-convert-trim": {
+      "name": "Střih Audia a Studio WAV LUFS",
+      "tagline": "Střih vlny, plynulé přechody, normalizace -16/-14 LUFS, rychlost a WAV",
+      "h1": "Střih Audia a Studio WAV LUFS"
     }
   }
 }

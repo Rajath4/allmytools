@@ -326,6 +326,41 @@
       "name": "EPUB-dan PDF-ə Çevirici və Oxucu",
       "tagline": "DRM-siz EPUB fəsillərini oxuyun və A4 və ya 6×9 vektor PDF alın",
       "h1": "EPUB-dan PDF-ə Çevirici və Oxucu"
+    },
+    "video-compress": {
+      "name": "Videonu Hədəf MB-a Sıxma",
+      "tagline": "Discord 10MB, WhatsApp 16MB və e-poçt üçün avtomatik yerli bitreyt",
+      "h1": "Videonu Hədəf MB-a Sıxma"
+    },
+    "video-convert": {
+      "name": "Video Çevirici MP4 / WebM",
+      "tagline": "MOV, MP4, WebM və MKV fayllarını gündəlik limit olmadan brauzerdə çevir",
+      "h1": "Video Çevirici MP4 / WebM"
+    },
+    "video-trim-merge": {
+      "name": "Video Kəsmə və PNG Kadr",
+      "tagline": "Vizual In/Out zaman xətti və 1 kliklə orijinal keyfiyyətli PNG kadr",
+      "h1": "Video Kəsmə və PNG Kadr"
+    },
+    "video-to-gif": {
+      "name": "Videodan GIF Studiyası (LZW)",
+      "tagline": "FPS, en və 256 rəng palitralı yerli GIF89a LZW kodlayıcı",
+      "h1": "Videodan GIF Studiyası (LZW)"
+    },
+    "video-to-audio": {
+      "name": "Videodan Səs Çıxarma (WAV)",
+      "tagline": "Dalğa forması kəsmə, -16 LUFS səviyyələmə və 16/24-bit WAV ixracı",
+      "h1": "Videodan Səs Çıxarma (WAV)"
+    },
+    "screen-recorder": {
+      "name": "Filigransız Ekran Qeydedici",
+      "tagline": "5 dəqiqə limiti olmadan 60fps ekran, pəncərə və mikrofon qeydi",
+      "h1": "Filigransız Ekran Qeydedici"
+    },
+    "audio-convert-trim": {
+      "name": "Səs Kəsmə və LUFS WAV",
+      "tagline": "Dalğa kəsimi, hamar keçid, -16/-14 LUFS, sürət və 24-bit WAV",
+      "h1": "Səs Kəsmə və LUFS WAV"
     }
   }
 }

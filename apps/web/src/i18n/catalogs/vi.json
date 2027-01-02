@@ -326,6 +326,41 @@
       "name": "Chuyển Đổi EPUB sang PDF & Đọc",
       "tagline": "Đọc chương EPUB không DRM và dàn trang PDF vector A4 hoặc 6×9",
       "h1": "Chuyển Đổi EPUB sang PDF & Đọc"
+    },
+    "video-compress": {
+      "name": "Nén Video Theo Dung Lượng MB",
+      "tagline": "Tự động tính bitrate chuẩn giới hạn Discord 10MB, WhatsApp 16MB cục bộ",
+      "h1": "Nén Video Theo Dung Lượng MB"
+    },
+    "video-convert": {
+      "name": "Chuyển Đổi Video MP4 / WebM",
+      "tagline": "Chuyển đổi MOV, MP4, WebM, MKV ngay trên trình duyệt không giới hạn ngày",
+      "h1": "Chuyển Đổi Video MP4 / WebM"
+    },
+    "video-trim-merge": {
+      "name": "Cắt Video & Chụp Ảnh Khung PNG",
+      "tagline": "Thanh thời gian In/Out trực quan và chụp khung hình PNG gốc 1 chạm",
+      "h1": "Cắt Video & Chụp Ảnh Khung PNG"
+    },
+    "video-to-gif": {
+      "name": "Chuyển Video Sang GIF Cục Bộ",
+      "tagline": "Mã hóa GIF89a LZW cục bộ tùy chỉnh FPS, chiều rộng và bảng 256 màu",
+      "h1": "Chuyển Video Sang GIF Cục Bộ"
+    },
+    "video-to-audio": {
+      "name": "Tách Âm Thanh Từ Video (WAV)",
+      "tagline": "Tách âm thanh kèm cắt sóng âm, chuẩn hóa -16 LUFS và xuất WAV 16/24-bit",
+      "h1": "Tách Âm Thanh Từ Video (WAV)"
+    },
+    "screen-recorder": {
+      "name": "Quay Màn Hình Không Logo",
+      "tagline": "Quay màn hình, cửa sổ, tab tới 60fps kèm micro không giới hạn 5 phút",
+      "h1": "Quay Màn Hình Không Logo"
+    },
+    "audio-convert-trim": {
+      "name": "Cắt Ghép & Chuẩn Hóa Âm Thanh",
+      "tagline": "Cắt sóng âm, fade mượt, chuẩn hóa -16/-14 LUFS, chỉnh tốc độ và xuất WAV",
+      "h1": "Cắt Ghép & Chuẩn Hóa Âm Thanh"
     }
   }
 }

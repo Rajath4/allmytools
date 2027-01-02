@@ -326,6 +326,41 @@
       "name": "EPUB–PDF Konvertáló és Olvasó",
       "tagline": "DRM-mentes EPUB fejezetek olvasása és A4 vagy 6×9 vektor PDF",
       "h1": "EPUB–PDF Konvertáló és Olvasó"
+    },
+    "video-compress": {
+      "name": "Videó Tömörítés Cél MB-ra",
+      "tagline": "Automatikus bitráta Discord 10 MB, WhatsApp 16 MB és e-mail limitekhez",
+      "h1": "Videó Tömörítés Cél MB-ra"
+    },
+    "video-convert": {
+      "name": "Videó Konvertáló MP4 / WebM",
+      "tagline": "MOV, MP4, WebM és MKV helyi konvertálása napi korlát nélkül",
+      "h1": "Videó Konvertáló MP4 / WebM"
+    },
+    "video-trim-merge": {
+      "name": "Videó Vágás és PNG Képkocka",
+      "tagline": "Vizuális In/Out idővonal és azonnali natív felbontású PNG képmentés",
+      "h1": "Videó Vágás és PNG Képkocka"
+    },
+    "video-to-gif": {
+      "name": "Videóból GIF Készítő (LZW)",
+      "tagline": "Helyi GIF89a LZW kódoló FPS, szélesség és 256 színű paletta vezérléssel",
+      "h1": "Videóból GIF Készítő (LZW)"
+    },
+    "video-to-audio": {
+      "name": "Hang Kinyerése Videóból WAV",
+      "tagline": "Hangsáv leválasztása hullámforma-vágással, -16 LUFS és 16/24-bit WAV",
+      "h1": "Hang Kinyerése Videóból WAV"
+    },
+    "screen-recorder": {
+      "name": "Képernyőfelvevő Vízjel Nélkül",
+      "tagline": "Képernyő, ablak vagy lap felvétele akár 60fps-sel mikrofonnal ingyen",
+      "h1": "Képernyőfelvevő Vízjel Nélkül"
+    },
+    "audio-convert-trim": {
+      "name": "Hangvágó és LUFS WAV Stúdió",
+      "tagline": "Hullámforma-vágás, lágy lekeverés, -16/-14 LUFS, sebesség és WAV",
+      "h1": "Hangvágó és LUFS WAV Stúdió"
     }
   }
 }

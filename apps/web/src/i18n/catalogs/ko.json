@@ -326,6 +326,41 @@
       "name": "EPUB 전자책 PDF 변환 및 뷰어",
       "tagline": "DRM 없는 EPUB 챕터 읽기 및 A4·이북용 6×9 벡터 PDF 변환",
       "h1": "EPUB 전자책 PDF 변환 및 뷰어"
+    },
+    "video-compress": {
+      "name": "동영상 용량 압축 (목표 MB)",
+      "tagline": "Discord 10MB·WhatsApp 16MB·이메일 한도에 맞춘 자동 비트레이트 로컬 압축",
+      "h1": "동영상 용량 압축 (목표 MB)"
+    },
+    "video-convert": {
+      "name": "동영상 변환기 (MP4 / WebM)",
+      "tagline": "MOV·MP4·WebM·MKV를 업로드와 일일 제한 없이 브라우저에서 즉시 변환",
+      "h1": "동영상 변환기 (MP4 / WebM)"
+    },
+    "video-trim-merge": {
+      "name": "동영상 자르기 및 PNG 프레임",
+      "tagline": "시각적 타임라인 구간 자르기와 원본 해상도 PNG 프레임 즉시 캡처",
+      "h1": "동영상 자르기 및 PNG 프레임"
+    },
+    "video-to-gif": {
+      "name": "동영상 GIF 변환 스튜디오",
+      "tagline": "FPS·가로 크기·256색 팔레트를 조절하는 순수 로컬 GIF89a LZW 인코더",
+      "h1": "동영상 GIF 변환 스튜디오"
+    },
+    "video-to-audio": {
+      "name": "동영상에서 오디오 추출 (WAV)",
+      "tagline": "파형 자르기·-16 LUFS 음량 정규화·16/24비트 WAV 스튜디오 추출",
+      "h1": "동영상에서 오디오 추출 (WAV)"
+    },
+    "screen-recorder": {
+      "name": "워터마크 없는 로컬 화면 녹화",
+      "tagline": "5분 제한·워터마크 없이 최대 60fps 화면·창·탭 및 마이크 녹화",
+      "h1": "워터마크 없는 로컬 화면 녹화"
+    },
+    "audio-convert-trim": {
+      "name": "오디오 자르기 및 LUFS 정규화",
+      "tagline": "파형 트리밍, 코사인 페이드, -16/-14 LUFS 정규화, 배속 및 WAV 저장",
+      "h1": "오디오 자르기 및 LUFS 정규화"
     }
   }
 }

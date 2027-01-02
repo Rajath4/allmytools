@@ -326,6 +326,41 @@
       "name": "Konverter EPUB ke PDF & Pembaca",
       "tagline": "Baca bab EPUB bebas DRM dan cetak PDF vektor A4, Letter atau 6×9",
       "h1": "Konverter EPUB ke PDF & Pembaca"
+    },
+    "video-compress": {
+      "name": "Kompres Video Target MB Lokal",
+      "tagline": "Hitung bitrate otomatis untuk batas Discord 10MB, WhatsApp 16MB & Email",
+      "h1": "Kompres Video Target MB Lokal"
+    },
+    "video-convert": {
+      "name": "Konverter Video MP4 & WebM",
+      "tagline": "Konversi MOV, MP4, WebM & MKV langsung di browser tanpa batas harian",
+      "h1": "Konverter Video MP4 & WebM"
+    },
+    "video-trim-merge": {
+      "name": "Potong Video & Tangkap Frame",
+      "tagline": "Garis waktu In/Out visual dan tangkap frame PNG resolusi asli 1 klik",
+      "h1": "Potong Video & Tangkap Frame"
+    },
+    "video-to-gif": {
+      "name": "Ubah Video ke GIF89a Lokal",
+      "tagline": "Encoder GIF89a LZW lokal dengan pengaturan FPS, lebar & palet warna",
+      "h1": "Ubah Video ke GIF89a Lokal"
+    },
+    "video-to-audio": {
+      "name": "Ekstrak Audio dari Video WAV",
+      "tagline": "Pisahkan trek audio dengan potong gelombang, -16 LUFS & WAV 16/24-bit",
+      "h1": "Ekstrak Audio dari Video WAV"
+    },
+    "screen-recorder": {
+      "name": "Perekam Layar Tanpa Watermark",
+      "tagline": "Rekam layar, jendela & tab hingga 60fps + mikrofon tanpa batas 5 menit",
+      "h1": "Perekam Layar Tanpa Watermark"
+    },
+    "audio-convert-trim": {
+      "name": "Pemotong & Normalizer Audio WAV",
+      "tagline": "Potong waveform, fade halus, normalisasi -16/-14 LUFS, tempo & WAV",
+      "h1": "Pemotong & Normalizer Audio WAV"
     }
   }
 }

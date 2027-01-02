@@ -18,3 +18,4 @@ export * from './BatchQueueTable';
 export * from './CompareLoupe';
 export * from './ModelDownloadCard';
 export * from './CodeWorkbench';
+export * from './TimelineScrubber';

@@ -1065,6 +1065,176 @@ export const TOOL_LITE_LIST: ToolLiteMeta[] = [
       "nup-pdf",
       "protect-pdf"
     ]
+  },
+  {
+    "id": "video-compress",
+    "slug": "compress-video",
+    "name": "Compress Video (Target MB)",
+    "shortName": "Compress Video",
+    "tagline": "Hit exact Discord 10MB, WhatsApp 16MB & Email 25MB limits locally",
+    "category": "video",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".mp4",
+      ".webm",
+      ".mov",
+      ".mkv"
+    ],
+    "icon": "video",
+    "maxFileSizeMB": 1024,
+    "mobileMaxFileSizeMB": 250,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "trim-video",
+      "video-to-gif",
+      "video-to-mp3"
+    ]
+  },
+  {
+    "id": "video-convert",
+    "slug": "convert-video",
+    "name": "Video Converter (MP4 / WebM)",
+    "shortName": "Convert Video",
+    "tagline": "Hardware-accelerated MOV, MP4, WebM & MKV conversion locally",
+    "category": "video",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".mp4",
+      ".webm",
+      ".mov",
+      ".mkv",
+      ".m4v"
+    ],
+    "icon": "convert",
+    "maxFileSizeMB": 1024,
+    "mobileMaxFileSizeMB": 250,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "compress-video",
+      "trim-video",
+      "video-to-gif"
+    ]
+  },
+  {
+    "id": "video-trim-merge",
+    "slug": "trim-video",
+    "name": "Trim Video & Capture Frames",
+    "shortName": "Trim Video",
+    "tagline": "Interactive In/Out timeline scrubber & 1-click HD PNG frame capture",
+    "category": "video",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".mp4",
+      ".webm",
+      ".mov",
+      ".mkv"
+    ],
+    "icon": "sliders",
+    "maxFileSizeMB": 1024,
+    "mobileMaxFileSizeMB": 250,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "compress-video",
+      "video-to-gif",
+      "video-to-mp3"
+    ]
+  },
+  {
+    "id": "video-to-gif",
+    "slug": "video-to-gif",
+    "name": "Video to GIF Studio",
+    "shortName": "Video to GIF",
+    "tagline": "Pure-TS LZW GIF89a encoder with FPS, width, palette & timeline trim",
+    "category": "video",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".mp4",
+      ".webm",
+      ".mov",
+      ".mkv"
+    ],
+    "icon": "video",
+    "maxFileSizeMB": 500,
+    "mobileMaxFileSizeMB": 150,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "compress-image",
+      "trim-video"
+    ]
+  },
+  {
+    "id": "video-to-audio",
+    "slug": "video-to-mp3",
+    "name": "Extract Audio from Video",
+    "shortName": "Video to Audio",
+    "tagline": "Demux soundtracks locally with waveform trim, -16 LUFS & 16/24-bit WAV",
+    "category": "audio",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".mp4",
+      ".mov",
+      ".webm",
+      ".mkv",
+      ".mp3",
+      ".wav",
+      ".m4a",
+      ".ogg"
+    ],
+    "icon": "audio",
+    "maxFileSizeMB": 1024,
+    "mobileMaxFileSizeMB": 250,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "convert-audio",
+      "compress-video"
+    ]
+  },
+  {
+    "id": "screen-recorder",
+    "slug": "screen-recorder",
+    "name": "Local Screen Recorder",
+    "shortName": "Screen Recorder",
+    "tagline": "Zero-watermark screen, window & tab capture up to 60fps + mic audio",
+    "category": "video",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".webm",
+      ".mp4"
+    ],
+    "icon": "record",
+    "maxFileSizeMB": 2048,
+    "mobileMaxFileSizeMB": 250,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "trim-video",
+      "compress-video",
+      "video-to-gif"
+    ]
+  },
+  {
+    "id": "audio-convert-trim",
+    "slug": "convert-audio",
+    "name": "Audio Trimmer, Normalizer & WAV Studio",
+    "shortName": "Audio Studio",
+    "tagline": "Waveform trim, cosine fades, -16/-14 LUFS loudness, speed & 24-bit WAV",
+    "category": "audio",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".mp3",
+      ".wav",
+      ".flac",
+      ".m4a",
+      ".ogg",
+      ".aac",
+      ".webm"
+    ],
+    "icon": "waveform",
+    "maxFileSizeMB": 500,
+    "mobileMaxFileSizeMB": 150,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "video-to-mp3"
+    ]
   }
 ];
 
@@ -1706,6 +1876,48 @@ export const PRESET_LITE_LIST: PresetLiteMeta[] = [
     "label": "Client Invoice PDF Generator",
     "shortLabel": "Invoice PDF",
     "badge": "TEMPLATE: B2B CLIENT INVOICE"
+  },
+  {
+    "slug": "compress-video-for-discord",
+    "parentToolId": "video-compress",
+    "label": "Compress Video for Discord (10MB)",
+    "shortLabel": "Discord 10MB Video",
+    "badge": "TARGET: <= 10 MB (DISCORD FREE)"
+  },
+  {
+    "slug": "compress-video-for-whatsapp",
+    "parentToolId": "video-compress",
+    "label": "Compress Video for WhatsApp (16MB)",
+    "shortLabel": "WhatsApp 16MB Video",
+    "badge": "TARGET: <= 16 MB (WHATSAPP)"
+  },
+  {
+    "slug": "compress-video-for-email",
+    "parentToolId": "video-compress",
+    "label": "Compress Video for Email (25MB)",
+    "shortLabel": "Email 25MB Video",
+    "badge": "TARGET: <= 25 MB (EMAIL)"
+  },
+  {
+    "slug": "mov-to-mp4",
+    "parentToolId": "video-convert",
+    "label": "MOV to MP4 Converter",
+    "shortLabel": "MOV to MP4",
+    "badge": "CONVERT: MOV → MP4"
+  },
+  {
+    "slug": "extract-audio-from-video",
+    "parentToolId": "video-to-audio",
+    "label": "Extract Audio from Video",
+    "shortLabel": "Extract Audio",
+    "badge": "MODE: DEMUX VIDEO AUDIO"
+  },
+  {
+    "slug": "trim-audio",
+    "parentToolId": "audio-convert-trim",
+    "label": "Trim Audio & Cut MP3/WAV",
+    "shortLabel": "Trim Audio",
+    "badge": "MODE: WAVEFORM AUDIO TRIM"
   }
 ];
 
@@ -1745,6 +1957,20 @@ export const ACTIVE_HUB_LITE_LIST: ActiveHubLiteMeta[] = [
     "path": "/data-tools",
     "name": "Data Tools",
     "category": "data"
+  },
+  {
+    "id": "video-tools",
+    "slug": "video-tools",
+    "path": "/video-tools",
+    "name": "Video Tools",
+    "category": "video"
+  },
+  {
+    "id": "audio-tools",
+    "slug": "audio-tools",
+    "path": "/audio-tools",
+    "name": "Audio Tools",
+    "category": "audio"
   }
 ];
 

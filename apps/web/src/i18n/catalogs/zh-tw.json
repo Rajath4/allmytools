@@ -326,6 +326,41 @@
       "name": "EPUB 電子書轉 PDF 與閱讀器",
       "tagline": "本機解析無 DRM 的 EPUB 章節，排版 A4/Letter/電子紙向量 PDF",
       "h1": "EPUB 電子書轉 PDF 與閱讀器"
+    },
+    "video-compress": {
+      "name": "本機影片壓縮 (精準 MB)",
+      "tagline": "自動計算位元率，精準符合 Discord 10MB、WhatsApp 16MB 與信件上限",
+      "h1": "本機影片壓縮 (精準 MB)"
+    },
+    "video-convert": {
+      "name": "影片格式轉換 (MP4/WebM)",
+      "tagline": "免上傳硬體加速轉換 MOV、MP4、WebM 與 MKV，無每日額度限制",
+      "h1": "影片格式轉換 (MP4/WebM)"
+    },
+    "video-trim-merge": {
+      "name": "影片剪輯與高畫質截圖 PNG",
+      "tagline": "互動時間軸精確裁剪起迄點，一鍵擷取原始解析度 PNG 靜態影格",
+      "h1": "影片剪輯與高畫質截圖 PNG"
+    },
+    "video-to-gif": {
+      "name": "影片轉 GIF 動圖工作室",
+      "tagline": "純本機 GIF89a LZW 編碼，自訂幀率、寬度與 64/128/256 色盤",
+      "h1": "影片轉 GIF 動圖工作室"
+    },
+    "video-to-audio": {
+      "name": "從影片擷取無損音訊 WAV",
+      "tagline": "本機分離影片音軌，支援波形剪輯、-16 LUFS 響度標準化與 24 位元 WAV",
+      "h1": "從影片擷取無損音訊 WAV"
+    },
+    "screen-recorder": {
+      "name": "本機無浮水印螢幕錄影",
+      "tagline": "無 5 分鐘上限與浮水印，最高 60fps 錄製螢幕、視窗與麥克風旁白",
+      "h1": "本機無浮水印螢幕錄影"
+    },
+    "audio-convert-trim": {
+      "name": "音訊剪輯、淡入淡出與 WAV",
+      "tagline": "波形修剪、平滑淡入淡出、-16/-14 LUFS 標準化、變速與 WAV 匯出",
+      "h1": "音訊剪輯、淡入淡出與 WAV"
     }
   }
 }

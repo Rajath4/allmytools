@@ -326,6 +326,41 @@
       "name": "Convertisseur EPUB vers PDF",
       "tagline": "Lisez vos e-books EPUB sans DRM et publiez en PDF vectoriel A4/6×9",
       "h1": "Convertisseur EPUB vers PDF"
+    },
+    "video-compress": {
+      "name": "Compresser Vidéo (Mo Cible)",
+      "tagline": "Atteignez 10 Mo Discord, 16 Mo WhatsApp et 25 Mo e-mail sans envoi",
+      "h1": "Compresser Vidéo (Mo Cible)"
+    },
+    "video-convert": {
+      "name": "Convertisseur Vidéo MP4/WebM",
+      "tagline": "Convertissez MOV, MP4, WebM et MKV localement sans quota quotidien",
+      "h1": "Convertisseur Vidéo MP4/WebM"
+    },
+    "video-trim-merge": {
+      "name": "Couper Vidéo & Capture PNG",
+      "tagline": "Curseur temporel In/Out précis et capture d’image PNG en résolution native",
+      "h1": "Couper Vidéo & Capture PNG"
+    },
+    "video-to-gif": {
+      "name": "Convertir Vidéo en GIF Local",
+      "tagline": "Encodeur GIF89a LZW local avec FPS, largeur, palette 256 couleurs",
+      "h1": "Convertir Vidéo en GIF Local"
+    },
+    "video-to-audio": {
+      "name": "Extraire l’Audio d’une Vidéo",
+      "tagline": "Démultiplexez l’audio avec découpe d’onde, -16 LUFS et WAV 16/24 bits",
+      "h1": "Extraire l’Audio d’une Vidéo"
+    },
+    "screen-recorder": {
+      "name": "Enregistreur d’Écran Sans Filigrane",
+      "tagline": "Capturez écran, fenêtre ou onglet à 60 ips avec micro sans limite 5 min",
+      "h1": "Enregistreur d’Écran Sans Filigrane"
+    },
+    "audio-convert-trim": {
+      "name": "Studio Audio, Découpe & WAV",
+      "tagline": "Découpe de forme d’onde, fondus cosinus, -16/-14 LUFS et vitesse WAV",
+      "h1": "Studio Audio, Découpe & WAV"
     }
   }
 }

@@ -15,7 +15,7 @@ import { dropzoneBundle } from '../i18n/dropzone';
 const t = I18N_STRINGS.en;
 const dropzone = dropzoneBundle('en');
 const jsonLd = buildWebSiteJsonLd(
-  TOOL_REGISTRY.map((tool) => ({ name: tool.name, url: `/${tool.slug}` })),
+  TOOL_REGISTRY.slice(0, 24).map((tool) => ({ name: tool.name, url: `/${tool.slug}` })),
   {
     url: '/',
     searchUrl: '/',
@@ -117,6 +117,18 @@ const toolSections: Array<{ title: string; toolIds: string[] }> = [
     ],
   },
   {
+    title: 'Video & Audio Studio',
+    toolIds: [
+      'video-compress',
+      'video-convert',
+      'video-trim-merge',
+      'video-to-gif',
+      'screen-recorder',
+      'video-to-audio',
+      'audio-convert-trim',
+    ],
+  },
+  {
     title: 'Developer, Security & Crypto Workbench',
     toolIds: [
       'json-yaml-workbench',
@@ -174,11 +186,13 @@ const toolSections: Array<{ title: string; toolIds: string[] }> = [
         <h2 class="font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
           Primary Workspaces
         </h2>
-        <div class="flex flex-wrap gap-4 text-xs font-medium">
-          <a href="/image-tools" class="text-ink-2 transition-colors hover:text-accent-text">Image Tools →</a>
-          <a href="/pdf-tools" class="text-ink-2 transition-colors hover:text-accent-text">PDF Tools →</a>
-          <a href="/dev-tools" class="text-ink-2 transition-colors hover:text-accent-text">Dev Tools →</a>
-          <a href="/data-tools" class="text-ink-2 transition-colors hover:text-accent-text">Data Tools →</a>
+        <div class="flex flex-wrap gap-3 text-xs font-medium">
+          <a href="/image-tools" class="text-ink-2 transition-colors hover:text-accent-text">Image →</a>
+          <a href="/pdf-tools" class="text-ink-2 transition-colors hover:text-accent-text">PDF →</a>
+          <a href="/video-tools" class="text-ink-2 transition-colors hover:text-accent-text">Video →</a>
+          <a href="/audio-tools" class="text-ink-2 transition-colors hover:text-accent-text">Audio →</a>
+          <a href="/dev-tools" class="text-ink-2 transition-colors hover:text-accent-text">Dev →</a>
+          <a href="/data-tools" class="text-ink-2 transition-colors hover:text-accent-text">Data →</a>
         </div>
       </div>
 
@@ -252,7 +266,7 @@ const toolSections: Array<{ title: string; toolIds: string[] }> = [
         </h2>
       </div>
       <div class="flex flex-wrap gap-2">
-        {PRESET_DEFINITIONS.slice(0, 24).map((p) => (
+        {PRESET_DEFINITIONS.slice(0, 18).map((p) => (
           <a
             href={`/${p.slug}`}
             class="rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-2 transition-colors duration-100 hover:border-accent hover:text-accent-text"

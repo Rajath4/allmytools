@@ -14,6 +14,7 @@
     "./CompareLoupe": "./src/CompareLoupe.tsx",
     "./ModelDownloadCard": "./src/ModelDownloadCard.tsx",
     "./CodeWorkbench": "./src/CodeWorkbench.tsx",
+    "./TimelineScrubber": "./src/TimelineScrubber.tsx",
     "./icons": "./src/icons.tsx"
   },
   "dependencies": {

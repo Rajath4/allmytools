@@ -3794,4 +3794,257 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       },
     },
   },
+  // --- Wave 2B: Hardware-Accelerated Video & Audio Presets (6) ---
+  {
+    slug: 'compress-video-for-discord',
+    parentToolId: 'video-compress',
+    label: 'Compress Video for Discord (10MB)',
+    shortLabel: 'Discord 10MB Video',
+    defaultConfig: { targetMB: 10 },
+    seoKey: 'preset.video_discord',
+    relatedPresets: ['compress-video-for-whatsapp', 'compress-video-for-email', 'mov-to-mp4', 'extract-audio-from-video'],
+    seo: {
+      title: 'Compress Video for Discord 10MB Free | allmytools.app',
+      h1: 'Compress Videos Under Discord’s 10MB Limit Locally',
+      metaDescription:
+        'Shrink gameplay and screen clips cleanly below Discord’s 10MB free upload cap inside your browser using automatic bitrate math. Zero watermarks or uploads.',
+      badge: 'TARGET: <= 10 MB (DISCORD FREE)',
+      lead: 'Locked to Discord’s 10MB ceiling—automatically calculates optimal video + audio bitrate for your exact clip duration with zero Nitro paywall.',
+      howToTitle: 'Fit any clip under Discord’s 10MB cap',
+      howToSteps: [
+        { title: 'Drop your gameplay or screen clip', body: 'Stays strictly inside local browser RAM with zero cloud upload queue.' },
+        { title: 'Auto 10MB bitrate calculation', body: 'Calculates target kbps for your trimmed span with optional 720p/480p scale and 24fps cap.' },
+        { title: 'Download & drop straight into Discord', body: 'Exports clean, unwatermarked video sized specifically to clear Discord’s 10MB wall.' },
+      ],
+      edgeCasesTitle: 'Keeping Discord clips razor-sharp under 10MB',
+      edgeCases: [
+        { title: 'Trim idle seconds first', body: 'Cutting 5 seconds off a 30-second clip increases available video bitrate by 20% automatically.' },
+        { title: 'Drop to 720p @ 24fps for longer clips', body: 'A clean 720p clip looks dramatically sharper than a blocky, starved 1080p encode at the same 10MB size.' },
+      ],
+      qa: [
+        { q: 'Does this work for Discord’s updated 10MB free upload limit?', a: 'Yes—pre-configured to 10MB with a 6% container safety margin so files upload on the first try.' },
+        { q: 'Does it stamp an "8mb.video" watermark or expire links?', a: 'Never. You get a clean local video file with zero branding and zero server uploads.' },
+      ],
+      referenceCard: {
+        title: 'Discord 10MB Video Compression Specs',
+        subtitle: 'Engineered for non-Nitro Discord sharing',
+        rows: [
+          { label: 'Target Ceiling', value: '<= 10 MB (6% margin)', note: 'Clears Discord free upload cap reliably' },
+          { label: 'Bitrate Planner', value: 'Automatic kbps Math', note: 'Scales cleanly to exact trimmed duration' },
+          { label: 'Watermarks', value: 'None', note: '100% clean local output' },
+          { label: 'Privacy Guarantee', value: '0 B Uploaded', note: 'Runs locally inside browser memory' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'compress-video-for-whatsapp',
+    parentToolId: 'video-compress',
+    label: 'Compress Video for WhatsApp (16MB)',
+    shortLabel: 'WhatsApp 16MB Video',
+    defaultConfig: { targetMB: 16 },
+    seoKey: 'preset.video_whatsapp',
+    relatedPresets: ['compress-video-for-discord', 'compress-video-for-email', 'mov-to-mp4', 'trim-audio'],
+    seo: {
+      title: 'Compress Video for WhatsApp 16MB Free | allmytools.app',
+      h1: 'Compress Videos to 16MB for WhatsApp Locally',
+      metaDescription:
+        'Shrink iPhone MOV and Android MP4 clips under WhatsApp’s 16MB media limit locally with timeline trimming, resolution presets, and zero family video uploads.',
+      badge: 'TARGET: <= 16 MB (WHATSAPP)',
+      lead: 'Pre-set to WhatsApp’s 16MB inline video cap so personal family clips send smoothly without WhatsApp brutally re-compressing or truncating them.',
+      howToTitle: 'Optimize a video for WhatsApp in seconds',
+      howToSteps: [
+        { title: 'Select your mobile or desktop clip', body: 'Personal videos stay strictly on your device—0 bytes uploaded.' },
+        { title: 'Locked to 16MB bitrate planner', body: 'Optionally trim highlights and pick 720p or 480p for crisp playback on phones.' },
+        { title: 'Save & share directly on WhatsApp', body: 'Clean local export with zero watermarks or forced sign-ups.' },
+      ],
+      edgeCasesTitle: 'WhatsApp sharing quality tips',
+      edgeCases: [
+        { title: 'Preventing WhatsApp auto-truncation', body: 'Clips over 16MB get automatically cut short by WhatsApp’s media picker; targeting <= 16MB preserves your full clip.' },
+        { title: 'Private family moments stay private', body: 'Never upload private kids’ or travel videos to ad-filled cloud compressors.' },
+      ],
+      qa: [
+        { q: 'Are my family videos uploaded to a server during compression?', a: 'Never. Transcoding runs 100% inside your browser with 0 bytes uploaded.' },
+        { q: 'Can I trim the video to just the best 20 seconds first?', a: 'Yes—use the built-in In/Out timeline scrubber right above the encode button.' },
+      ],
+      referenceCard: {
+        title: 'WhatsApp 16MB Video Specs',
+        subtitle: 'Clean mobile-friendly compression without cloud uploads',
+        rows: [
+          { label: 'Target Ceiling', value: '<= 16 MB', note: 'Matches WhatsApp inline media cap' },
+          { label: 'Recommended Scale', value: '720p HD @ 24–30fps', note: 'Crisp on OLED mobile displays' },
+          { label: 'Built-In Trimmer', value: 'In / Out Scrubber', note: 'Trim before encoding in one pass' },
+          { label: 'Privacy', value: '0 B Uploaded', note: 'Local browser processing only' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'compress-video-for-email',
+    parentToolId: 'video-compress',
+    label: 'Compress Video for Email (25MB)',
+    shortLabel: 'Email 25MB Video',
+    defaultConfig: { targetMB: 25 },
+    seoKey: 'preset.video_email',
+    relatedPresets: ['compress-video-for-whatsapp', 'compress-video-for-discord', 'mov-to-mp4', 'compress-pdf-to-2mb'],
+    seo: {
+      title: 'Compress Video for Email 25MB Free | allmytools.app',
+      h1: 'Compress Video Under Gmail & Outlook 25MB Limit',
+      metaDescription:
+        'Shrink client demos and product clips cleanly beneath Gmail and Outlook’s 25MB attachment limit locally in your browser. Zero uploads or watermarks.',
+      badge: 'TARGET: <= 25 MB (EMAIL)',
+      lead: 'Locked to <= 25MB for Gmail, Outlook, and corporate email attachments—keeping client demos sharp and strictly confidential on your workstation.',
+      howToTitle: 'Fit a video into a 25MB email attachment',
+      howToSteps: [
+        { title: 'Drop your demo or walkthrough video', body: 'Confidential client recordings stay strictly offline in browser RAM.' },
+        { title: 'Auto 25MB bitrate optimization', body: 'Computes crisp HD bitrate for your clip length with optional 720p scaling.' },
+        { title: 'Attach directly to Gmail or Outlook', body: 'Download an unwatermarked clip ready to email without external drive links.' },
+      ],
+      edgeCasesTitle: 'Email MIME overhead note',
+      edgeCases: [
+        { title: 'Base64 attachment expansion', body: 'Email MIME encoding adds ~33% size overhead on some legacy mail servers—if Outlook rejects a 24MB file, dial Custom Target to 18 MB.' },
+        { title: 'Mute silent walkthroughs for extra sharpness', body: 'Toggle Remove Audio Track when emailing silent UI bug demos to keep text razor-sharp.' },
+      ],
+      qa: [
+        { q: 'Does Gmail accept 25MB video attachments?', a: 'Yes—Gmail allows attachments up to 25MB directly without forcing a Google Drive link.' },
+        { q: 'Is this safe for NDA client screen recordings?', a: 'Yes—0 bytes ever leave your local machine.' },
+      ],
+      referenceCard: {
+        title: 'Email 25MB Attachment Specs',
+        subtitle: 'Built for Gmail, Apple Mail & Outlook attachments',
+        rows: [
+          { label: 'Target Ceiling', value: '<= 25 MB (Editable)', note: 'Adjust to 18 MB for strict Outlook MIME limits' },
+          { label: 'Audio Option', value: 'Keep or Mute Track', note: 'Extra bitrate for sharp UI screen text' },
+          { label: 'Branding', value: 'Zero Watermarks', note: 'Professional client-ready output' },
+          { label: 'Confidentiality', value: '0 B Uploaded', note: '100% browser-local execution' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'mov-to-mp4',
+    parentToolId: 'video-convert',
+    label: 'MOV to MP4 Converter',
+    shortLabel: 'MOV to MP4',
+    defaultConfig: { format: 'mp4' },
+    seoKey: 'preset.mov_to_mp4',
+    relatedPresets: ['compress-video-for-discord', 'compress-video-for-whatsapp', 'extract-audio-from-video', 'compress-video-for-email'],
+    seo: {
+      title: 'MOV to MP4 Converter Free — Local | allmytools.app',
+      h1: 'Convert Apple MOV Videos to MP4 Locally',
+      metaDescription:
+        'Convert QuickTime .MOV screen recordings and iPhone clips into web-compatible MP4 or WebM locally in your browser with zero uploads or daily caps.',
+      badge: 'CONVERT: MOV → MP4',
+      lead: 'Pre-selected to MP4 output—turn macOS QuickTime and iPhone `.mov` captures into universally playable video files locally with zero server wait.',
+      howToTitle: 'Convert MOV files locally in 3 steps',
+      howToSteps: [
+        { title: 'Drop your .MOV video file', body: 'Decodes directly inside browser memory with zero multi-minute upload.' },
+        { title: 'Select quality tier & resolution', body: 'Keep native resolution or scale to 1080p/720p at 2–8 Mbps.' },
+        { title: 'Download converted video', body: 'Negotiates native hardware MP4 (or VP9 WebM fallback) cleanly with zero watermarks.' },
+      ],
+      edgeCasesTitle: 'QuickTime MOV compatibility notes',
+      edgeCases: [
+        { title: 'Windows & Slack playback compatibility', body: 'macOS QuickTime screen recordings often fail to preview inline on Windows; converting to MP4/WebM ensures smooth playback everywhere.' },
+        { title: 'Browser H.264 MP4 vs WebM support', body: 'Modern Chrome, Edge, and Safari support native MP4 MediaRecorder; browsers without H.264 recording fall back cleanly to crisp VP9 WebM.' },
+      ],
+      qa: [
+        { q: 'Are there file size caps or 25-minute daily quotas?', a: 'No daily quotas, no login walls, and zero cloud queues.' },
+        { q: 'Does it keep the original video audio?', a: 'Yes—audio stays synced automatically unless you check Strip Audio Track.' },
+      ],
+      referenceCard: {
+        title: 'MOV to MP4 Conversion Specs',
+        subtitle: 'Zero-upload QuickTime video transcoding',
+        rows: [
+          { label: 'Preferred Output', value: 'MP4 (H.264 / Auto WebM)', note: 'Hardware-accelerated browser encoder' },
+          { label: 'Quality Tiers', value: '2 · 4 · 8 Mbps', note: 'Selectable Web, Balanced, or High clarity' },
+          { label: 'Daily Quota', value: 'Unlimited', note: 'Uses local CPU/GPU compute' },
+          { label: 'Privacy', value: '0 B Uploaded', note: '100% browser RAM processing' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'extract-audio-from-video',
+    parentToolId: 'video-to-audio',
+    label: 'Extract Audio from Video',
+    shortLabel: 'Extract Audio',
+    defaultConfig: { mode: 'extract' },
+    seoKey: 'preset.extract_audio_video',
+    relatedPresets: ['trim-audio', 'mov-to-mp4', 'compress-video-for-discord', 'compress-video-for-whatsapp'],
+    seo: {
+      title: 'Extract Audio from Video Free — Local | allmytools.app',
+      h1: 'Extract Clean Audio Tracks from Video Locally',
+      metaDescription:
+        'Separate audio from MP4, MOV, and WebM recordings directly inside your browser with waveform trimming, -16 LUFS leveling, and 16/24-bit studio WAV export.',
+      badge: 'MODE: DEMUX VIDEO AUDIO',
+      lead: 'Strip clean audio from interviews, Zoom calls, and lectures locally in seconds—with waveform trim, broadcast -16 LUFS normalization, and studio WAV export.',
+      howToTitle: 'Pull audio out of any video locally',
+      howToSteps: [
+        { title: 'Drop your MP4, MOV, or WebM video', body: 'Decodes the audio track directly via Web Audio API with zero cloud upload.' },
+        { title: 'Trim waveform & level loudness', body: 'Cut unwanted silence, enable -16 LUFS podcast normalization, or mix down to mono.' },
+        { title: 'Download lossless 16/24-bit .WAV', body: 'Exports clean studio PCM WAV ready for podcasts, DAWs, or transcription.' },
+      ],
+      edgeCasesTitle: 'Broadcast & podcast preparation',
+      edgeCases: [
+        { title: 'Halving file weight for voice interviews', body: 'Check Downmix to Mono for single-speaker interviews or Zoom calls to cut WAV size by 50% with zero voice loss.' },
+        { title: 'Keeping confidential recordings private', body: 'Board meetings, legal depositions, and medical notes never leave your device.' },
+      ],
+      qa: [
+        { q: 'Why export 16-bit or 24-bit WAV instead of low-bitrate MP3?', a: 'Lossless PCM WAV avoids re-compression artifacts and imports cleanly into Premiere, DaVinci Resolve, Audacity, and podcast hosts.' },
+        { q: 'Does extracting audio from a 500MB video require uploading 500MB?', a: 'No! 0 bytes are uploaded—your browser reads the local file directly from disk.' },
+      ],
+      referenceCard: {
+        title: 'Local Video Audio Extraction Specs',
+        subtitle: 'Instant client-side Web Audio demux & mastering',
+        rows: [
+          { label: 'Output Formats', value: '16-bit & 24-bit PCM WAV', note: 'Lossless RIFF WAVE standard' },
+          { label: 'Loudness Engine', value: '-16 LUFS + Soft Limiter', note: 'Broadcast-ready voice leveling' },
+          { label: 'Waveform Trim', value: 'Visual In / Out Scrubber', note: 'Export only the clip you need' },
+          { label: 'Network Egress', value: '0 B Uploaded', note: '100% browser memory decoding' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'trim-audio',
+    parentToolId: 'audio-convert-trim',
+    label: 'Trim Audio & Cut MP3/WAV',
+    shortLabel: 'Trim Audio',
+    defaultConfig: { mode: 'trim' },
+    seoKey: 'preset.trim_audio',
+    relatedPresets: ['extract-audio-from-video', 'compress-video-for-whatsapp', 'compress-video-for-discord', 'mov-to-mp4'],
+    seo: {
+      title: 'Audio Trimmer Online Free — Local WAV | allmytools.app',
+      h1: 'Trim & Cut Audio Waveforms Locally — Zero Uploads',
+      metaDescription:
+        'Cut MP3, WAV, FLAC, M4A, and OGG tracks visually with waveform scrubbing, smooth cosine fade-in/out, speed shift, and studio WAV export offline.',
+      badge: 'MODE: WAVEFORM AUDIO TRIM',
+      lead: 'Opens ready for crisp sample-accurate audio cutting—visual peak waveform scrubber, smooth click-free cosine fades, and studio 16/24-bit WAV output.',
+      howToTitle: 'Trim any audio track in seconds',
+      howToSteps: [
+        { title: 'Drop an MP3, WAV, FLAC, or M4A track', body: 'Renders a 140-bar visual peak waveform with live peak dBFS & LUFS telemetry.' },
+        { title: 'Set In/Out handles & smooth fades', body: 'Trim exact start and end timestamps and add 0.1–3.0s cosine fade-in/fade-out.' },
+        { title: 'Audition & export clean .WAV', body: 'Preview your trimmed edit immediately and download clean PCM WAV with zero uploads.' },
+      ],
+      edgeCasesTitle: 'Click-free audio editing craft',
+      edgeCases: [
+        { title: 'Eliminating harsh start/end pops', body: 'Adding even a 0.1s cosine fade-in and fade-out guarantees zero-crossing smooth edges with zero audible clicks.' },
+        { title: 'Protecting unreleased music & podcasts', body: 'Audio files stay strictly in browser RAM—never uploaded to external cloud cutters.' },
+      ],
+      qa: [
+        { q: 'Can I also normalize quiet recordings while trimming?', a: 'Yes—select -16 LUFS (Podcasts) or -14 LUFS (YouTube/Spotify) in the Loudness Target selector.' },
+        { q: 'Does it support FLAC and M4A tracks?', a: 'Yes—decodes MP3, WAV, FLAC, M4A, AAC, and OGG natively via browser Web Audio.' },
+      ],
+      referenceCard: {
+        title: 'Waveform Audio Trimmer Specs',
+        subtitle: 'Sample-accurate local cutting & mastering',
+        rows: [
+          { label: 'Input Formats', value: 'MP3 · WAV · FLAC · M4A · OGG', note: 'Native Web Audio PCM decoding' },
+          { label: 'Fade Curve', value: 'Raised-Cosine (Click-Free)', note: '0.0s – 3.0s smooth In/Out ramps' },
+          { label: 'Bonus Mastering', value: 'Speed · Gain · -16/-14 LUFS', note: 'Built-in soft-clip limiter' },
+          { label: 'Privacy Guarantee', value: '0 B Uploaded', note: '100% client-side DSP' },
+        ],
+      },
+    },
+  },
 ];

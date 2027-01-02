@@ -326,6 +326,41 @@
       "name": "EPUB 電子書籍 PDF 変換・閲覧",
       "tagline": "DRM フリー EPUB を章ごとに閲覧し A4・電子書籍サイズ PDF 化",
       "h1": "EPUB 電子書籍 PDF 変換・閲覧"
+    },
+    "video-compress": {
+      "name": "動画圧縮 (目標 MB 指定)",
+      "tagline": "Discord 10MB・WhatsApp 16MB などの容量制限にビットレートを自動計算",
+      "h1": "動画圧縮 (目標 MB 指定)"
+    },
+    "video-convert": {
+      "name": "動画変換 (MP4・WebM・MOV)",
+      "tagline": "MOV・MP4・WebM・MKV をアップロードなしで高速ローカル変換",
+      "h1": "動画変換 (MP4・WebM・MOV)"
+    },
+    "video-trim-merge": {
+      "name": "動画トリミング＆PNG 切り出し",
+      "tagline": "タイムラインで開始・終了を精密指定し高解像度 PNG 静止画も保存",
+      "h1": "動画トリミング＆PNG 切り出し"
+    },
+    "video-to-gif": {
+      "name": "動画から GIF アニメ作成",
+      "tagline": "純ローカル LZW GIF89a 変換、FPS・幅・色数パレットを自在に調整",
+      "h1": "動画から GIF アニメ作成"
+    },
+    "video-to-audio": {
+      "name": "動画から高音質音声を抽出",
+      "tagline": "波形トリム・-16 LUFS 音量正規化対応の 16/24-bit WAV 音声抽出",
+      "h1": "動画から高音質音声を抽出"
+    },
+    "screen-recorder": {
+      "name": "透かしなしローカル画面録画",
+      "tagline": "時間制限・透かしゼロで最大 60fps の画面・ウィンドウ・マイク録画",
+      "h1": "透かしなしローカル画面録画"
+    },
+    "audio-convert-trim": {
+      "name": "音声トリミング＆LUFS 音量正規化",
+      "tagline": "波形カット、フェードイン/アウト、-16/-14 LUFS 正規化と再生速度変更",
+      "h1": "音声トリミング＆LUFS 音量正規化"
     }
   }
 }

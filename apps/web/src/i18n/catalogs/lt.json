@@ -326,6 +326,41 @@
       "name": "EPUB į PDF Keitiklis ir Skaityklė",
       "tagline": "Skaitykite EPUB be DRM ir maketuokite A4, Letter arba 6×9 PDF",
       "h1": "EPUB į PDF Keitiklis ir Skaityklė"
+    },
+    "video-compress": {
+      "name": "Suspausti Vaizdą iki Tikslo MB",
+      "tagline": "Automatinis bitreitas Discord 10 MB, WhatsApp 16 MB ir el. pašto riboms",
+      "h1": "Suspausti Vaizdą iki Tikslo MB"
+    },
+    "video-convert": {
+      "name": "Vaizdo Keitiklis MP4 / WebM",
+      "tagline": "Konvertuokite MOV, MP4, WebM ir MKV naršyklėje be dienos limitų",
+      "h1": "Vaizdo Keitiklis MP4 / WebM"
+    },
+    "video-trim-merge": {
+      "name": "Apkarpyti Vaizdą ir PNG Kadras",
+      "tagline": "Vaizdinė In/Out laiko juosta ir akimirksniu išsaugomas PNG kadras",
+      "h1": "Apkarpyti Vaizdą ir PNG Kadras"
+    },
+    "video-to-gif": {
+      "name": "Vaizdas į GIF Studija (LZW)",
+      "tagline": "Vietinis GIF89a LZW koduotuvas su FPS, pločio ir 256 spalvų valdymu",
+      "h1": "Vaizdas į GIF Studija (LZW)"
+    },
+    "video-to-audio": {
+      "name": "Ištraukti Garsą iš Vaizdo WAV",
+      "tagline": "Atskirkite garso takelį su bangos karpymu, -16 LUFS ir 16/24 bitų WAV",
+      "h1": "Ištraukti Garsą iš Vaizdo WAV"
+    },
+    "screen-recorder": {
+      "name": "Ekrano Įrašymas Be Vandens Ženklo",
+      "tagline": "Įrašykite ekraną, langą ar kortelę iki 60fps su mikrofonu be 5 min. ribos",
+      "h1": "Ekrano Įrašymas Be Vandens Ženklo"
+    },
+    "audio-convert-trim": {
+      "name": "Garso Karpymas ir LUFS WAV",
+      "tagline": "Garso bangos karpymas, sklandus slopinimas, -16/-14 LUFS, greitis ir WAV",
+      "h1": "Garso Karpymas ir LUFS WAV"
     }
   }
 }

@@ -326,6 +326,41 @@
       "name": "Pretvarač EPUB u PDF i Čitač",
       "tagline": "Čitaj EPUB poglavlja bez DRM-a i pripremi vektorski PDF A4 ili 6×9",
       "h1": "Pretvarač EPUB u PDF i Čitač"
+    },
+    "video-compress": {
+      "name": "Komprimiraj Video na Cilj MB",
+      "tagline": "Automatski bitrate za ograničenja Discord 10 MB, WhatsApp 16 MB i e-pošte",
+      "h1": "Komprimiraj Video na Cilj MB"
+    },
+    "video-convert": {
+      "name": "Pretvarač Videa MP4 / WebM",
+      "tagline": "Pretvaraj MOV, MP4, WebM i MKV u pregledniku bez dnevnih ograničenja",
+      "h1": "Pretvarač Videa MP4 / WebM"
+    },
+    "video-trim-merge": {
+      "name": "Izreži Video i Spremi PNG",
+      "tagline": "Vizualna vremenska crta In/Out i 1-klik PNG snimka u izvornoj rezoluciji",
+      "h1": "Izreži Video i Spremi PNG"
+    },
+    "video-to-gif": {
+      "name": "Video u GIF Studio Lokalno",
+      "tagline": "Lokalni GIF89a LZW koder s kontrolom FPS-a, širine i palete 256 boja",
+      "h1": "Video u GIF Studio Lokalno"
+    },
+    "video-to-audio": {
+      "name": "Izdvoji Zvuk iz Videa (WAV)",
+      "tagline": "Izdvoji audio zapis uz rezanje valnog oblika, -16 LUFS i 16/24-bit WAV",
+      "h1": "Izdvoji Zvuk iz Videa (WAV)"
+    },
+    "screen-recorder": {
+      "name": "Snimač Zaslona Bez Vodenog Žiga",
+      "tagline": "Snimaj zaslon, prozor ili karticu do 60fps s mikrofonom bez ograničenja",
+      "h1": "Snimač Zaslona Bez Vodenog Žiga"
+    },
+    "audio-convert-trim": {
+      "name": "Izrezivanje Zvuka i LUFS WAV",
+      "tagline": "Rezanje valnog oblika, glatki prijelazi, -16/-14 LUFS, brzina i WAV",
+      "h1": "Izrezivanje Zvuka i LUFS WAV"
     }
   }
 }

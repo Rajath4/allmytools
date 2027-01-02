@@ -1,0 +1,16 @@
+{
+  "name": "@allmytools/video-to-audio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/Studio.tsx",
+    "./manifest": "./manifest.ts"
+  },
+  "dependencies": {
+    "@allmytools/core-shell": "workspace:*",
+    "@allmytools/media-shared-engine": "workspace:*",
+    "@allmytools/ui-primitives": "workspace:*",
+    "preact": "^11.3.0"
+  }
+}

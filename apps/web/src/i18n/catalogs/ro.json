@@ -326,6 +326,41 @@
       "name": "Convertor EPUB în PDF și Cititor",
       "tagline": "Citește capitole EPUB fără DRM și exportă PDF vectorial A4/6×9",
       "h1": "Convertor EPUB în PDF și Cititor"
+    },
+    "video-compress": {
+      "name": "Comprimare Video la MB Exact",
+      "tagline": "Calculează automat bitrate pentru limitele Discord 10MB și WhatsApp 16MB",
+      "h1": "Comprimare Video la MB Exact"
+    },
+    "video-convert": {
+      "name": "Convertor Video MP4 și WebM",
+      "tagline": "Convertește MOV, MP4, WebM și MKV în browser fără cote zilnice",
+      "h1": "Convertor Video MP4 și WebM"
+    },
+    "video-trim-merge": {
+      "name": "Decupare Video și Cadru PNG",
+      "tagline": "Cronologie vizuală In/Out și captură instantanee de cadre PNG native",
+      "h1": "Decupare Video și Cadru PNG"
+    },
+    "video-to-gif": {
+      "name": "Convertor Video în GIF Local",
+      "tagline": "Codificator local GIF89a LZW cu control FPS, lățime și paletă 256 culori",
+      "h1": "Convertor Video în GIF Local"
+    },
+    "video-to-audio": {
+      "name": "Extrage Audio din Video WAV",
+      "tagline": "Separă pista audio cu tăiere undă, normalizare -16 LUFS și WAV 24-bit",
+      "h1": "Extrage Audio din Video WAV"
+    },
+    "screen-recorder": {
+      "name": "Înregistrare Ecran Fără Filigran",
+      "tagline": "Înregistrează ecran, fereastră sau filă până la 60fps cu microfon gratis",
+      "h1": "Înregistrare Ecran Fără Filigran"
+    },
+    "audio-convert-trim": {
+      "name": "Decupare Audio și Studio WAV",
+      "tagline": "Decupare formă de undă, fade lin, -16/-14 LUFS, viteză și export WAV",
+      "h1": "Decupare Audio și Studio WAV"
     }
   }
 }

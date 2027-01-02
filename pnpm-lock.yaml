@@ -26,6 +26,9 @@ importers:
       '@allmytools/archive-studio':
         specifier: workspace:*
         version: link:../../tools/archive-studio
+      '@allmytools/audio-convert-trim':
+        specifier: workspace:*
+        version: link:../../tools/audio-convert-trim
       '@allmytools/bg-remover':
         specifier: workspace:*
         version: link:../../tools/bg-remover
@@ -92,6 +95,9 @@ importers:
       '@allmytools/markdown-to-pdf':
         specifier: workspace:*
         version: link:../../tools/markdown-to-pdf
+      '@allmytools/media-shared-engine':
+        specifier: workspace:*
+        version: link:../../tools/media-shared-engine
       '@allmytools/ocr-pdf':
         specifier: workspace:*
         version: link:../../tools/ocr-pdf
@@ -161,6 +167,9 @@ importers:
       '@allmytools/scan-to-pdf':
         specifier: workspace:*
         version: link:../../tools/scan-to-pdf
+      '@allmytools/screen-recorder':
+        specifier: workspace:*
+        version: link:../../tools/screen-recorder
       '@allmytools/storage-opfs':
         specifier: workspace:*
         version: link:../../packages/storage-opfs
@@ -170,6 +179,21 @@ importers:
       '@allmytools/ui-primitives':
         specifier: workspace:*
         version: link:../../packages/ui-primitives
+      '@allmytools/video-compress':
+        specifier: workspace:*
+        version: link:../../tools/video-compress
+      '@allmytools/video-convert':
+        specifier: workspace:*
+        version: link:../../tools/video-convert
+      '@allmytools/video-to-audio':
+        specifier: workspace:*
+        version: link:../../tools/video-to-audio
+      '@allmytools/video-to-gif':
+        specifier: workspace:*
+        version: link:../../tools/video-to-gif
+      '@allmytools/video-trim-merge':
+        specifier: workspace:*
+        version: link:../../tools/video-trim-merge
       '@allmytools/worker-bridge':
         specifier: workspace:*
         version: link:../../packages/worker-bridge
@@ -253,6 +277,21 @@ importers:
         version: 0.8.4
       preact:
         specifier: ^11.0.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/audio-convert-trim:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/media-shared-engine':
+        specifier: workspace:*
+        version: link:../media-shared-engine
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.3.0
         version: 11.3.0(preact-render-to-string@6.8.4)
 
   tools/bg-remover:
@@ -638,6 +677,8 @@ importers:
       preact:
         specifier: ^11.3.0
         version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/media-shared-engine: {}
 
   tools/ocr-pdf:
     dependencies:
@@ -1155,6 +1196,21 @@ importers:
         specifier: '>=10'
         version: 11.3.0(preact-render-to-string@6.8.4)
 
+  tools/screen-recorder:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/media-shared-engine':
+        specifier: workspace:*
+        version: link:../media-shared-engine
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.3.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
   tools/text-diff:
     dependencies:
       '@allmytools/core-shell':
@@ -1165,6 +1221,81 @@ importers:
         version: link:../../packages/ui-primitives
       preact:
         specifier: ^11.0.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/video-compress:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/media-shared-engine':
+        specifier: workspace:*
+        version: link:../media-shared-engine
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.3.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/video-convert:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/media-shared-engine':
+        specifier: workspace:*
+        version: link:../media-shared-engine
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.3.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/video-to-audio:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/media-shared-engine':
+        specifier: workspace:*
+        version: link:../media-shared-engine
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.3.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/video-to-gif:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/media-shared-engine':
+        specifier: workspace:*
+        version: link:../media-shared-engine
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.3.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
+
+  tools/video-trim-merge:
+    dependencies:
+      '@allmytools/core-shell':
+        specifier: workspace:*
+        version: link:../../packages/core-shell
+      '@allmytools/media-shared-engine':
+        specifier: workspace:*
+        version: link:../media-shared-engine
+      '@allmytools/ui-primitives':
+        specifier: workspace:*
+        version: link:../../packages/ui-primitives
+      preact:
+        specifier: ^11.3.0
         version: 11.3.0(preact-render-to-string@6.8.4)
 
 packages:

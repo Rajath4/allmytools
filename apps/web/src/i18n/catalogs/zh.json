@@ -326,6 +326,41 @@
       "name": "EPUB 电子书转 PDF 与阅读",
       "tagline": "本地解析无 DRM 的 EPUB 章节，排版 A4/Letter/电纸书矢量 PDF",
       "h1": "EPUB 电子书转 PDF 与阅读"
+    },
+    "video-compress": {
+      "name": "本地视频压缩 (精确 MB)",
+      "tagline": "本地自动计算码率，精准满足 Discord 10MB、WhatsApp 16MB 与邮件限制",
+      "h1": "本地视频压缩 (精确 MB)"
+    },
+    "video-convert": {
+      "name": "视频格式转换 (MP4/WebM)",
+      "tagline": "硬件加速本地转换 MOV、MP4、WebM 与 MKV，无每日时长限制",
+      "h1": "视频格式转换 (MP4/WebM)"
+    },
+    "video-trim-merge": {
+      "name": "视频裁剪与高清截帧",
+      "tagline": "可视化时间轴精确裁剪起止点，一键导出原始分辨率 PNG 帧画面",
+      "h1": "视频裁剪与高清截帧"
+    },
+    "video-to-gif": {
+      "name": "视频转 GIF 动图工作室",
+      "tagline": "纯本地 GIF89a LZW 编码，自定义帧率、宽度与 64/128/256 色板",
+      "h1": "视频转 GIF 动图工作室"
+    },
+    "video-to-audio": {
+      "name": "从视频提取无损音频",
+      "tagline": "本地分离视频音轨，支持波形裁剪、-16 LUFS 响度均衡与 24 位 WAV",
+      "h1": "从视频提取无损音频"
+    },
+    "screen-recorder": {
+      "name": "本地无水印录屏工具",
+      "tagline": "无 5 分钟限制与水印，最高 60fps 录制屏幕、窗口与麦克风音频",
+      "h1": "本地无水印录屏工具"
+    },
+    "audio-convert-trim": {
+      "name": "音频裁剪、淡入淡出与 WAV",
+      "tagline": "交互式波形裁剪、余弦淡入淡出、-16/-14 LUFS 标准化与变速导出",
+      "h1": "音频裁剪、淡入淡出与 WAV"
     }
   }
 }

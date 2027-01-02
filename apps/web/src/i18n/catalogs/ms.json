@@ -326,6 +326,41 @@
       "name": "Penukar EPUB ke PDF & Pembaca",
       "tagline": "Baca bab EPUB bebas DRM dan terbitkan PDF vektor A4 atau 6×9",
       "h1": "Penukar EPUB ke PDF & Pembaca"
+    },
+    "video-compress": {
+      "name": "Mampat Video Sasaran MB Lokal",
+      "tagline": "Kira kadar bit automatik untuk had Discord 10MB, WhatsApp 16MB & E-mel",
+      "h1": "Mampat Video Sasaran MB Lokal"
+    },
+    "video-convert": {
+      "name": "Penukar Video MP4 & WebM",
+      "tagline": "Tukar MOV, MP4, WebM & MKV terus dalam pelayar tanpa kuota harian",
+      "h1": "Penukar Video MP4 & WebM"
+    },
+    "video-trim-merge": {
+      "name": "Potong Video & Tangkap PNG",
+      "tagline": "Garis masa In/Out visual dan tangkapan bingkai PNG resolusi penuh",
+      "h1": "Potong Video & Tangkap PNG"
+    },
+    "video-to-gif": {
+      "name": "Video ke GIF89a Tanpa Logo",
+      "tagline": "Pengekod GIF89a LZW tempatan dengan kawalan FPS, lebar & palet warna",
+      "h1": "Video ke GIF89a Tanpa Logo"
+    },
+    "video-to-audio": {
+      "name": "Ekstrak Audio daripada Video",
+      "tagline": "Asingkan audio video dengan potongan gelombang, -16 LUFS & WAV 24-bit",
+      "h1": "Ekstrak Audio daripada Video"
+    },
+    "screen-recorder": {
+      "name": "Perakam Skrin Tanpa Tera Air",
+      "tagline": "Rakam skrin, tetingkap atau tab hingga 60fps dengan mikrofon percuma",
+      "h1": "Perakam Skrin Tanpa Tera Air"
+    },
+    "audio-convert-trim": {
+      "name": "Pemotong Audio & Studio WAV",
+      "tagline": "Potong gelombang bunyi, pudar halus, -16/-14 LUFS, kelajuan & WAV",
+      "h1": "Pemotong Audio & Studio WAV"
     }
   }
 }

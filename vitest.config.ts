@@ -28,6 +28,7 @@ export default defineConfig({
       '@allmytools/qr-barcode-studio/encoder': path.resolve(__dirname, 'tools/qr-barcode-studio/src/qr-encoder.ts'),
       '@allmytools/markdown-to-pdf/engine': path.resolve(__dirname, 'tools/markdown-to-pdf/src/engine.ts'),
       '@allmytools/epub-ebook-converter/engine': path.resolve(__dirname, 'tools/epub-ebook-converter/src/engine.ts'),
+      '@allmytools/media-shared-engine': path.resolve(__dirname, 'tools/media-shared-engine/src/index.ts'),
       '@allmytools/ocr-pdf/engine': path.resolve(__dirname, 'tools/ocr-pdf/src/ocr-engine.ts'),
       '@allmytools/pdf-forms/engine': path.resolve(__dirname, 'tools/pdf-forms/src/forms-engine.ts'),
       '@allmytools/scan-to-pdf/engine': path.resolve(__dirname, 'tools/scan-to-pdf/src/scan-engine.ts'),

@@ -326,6 +326,41 @@
       "name": "EPUB till PDF-Konverterare",
       "tagline": "Läs DRM-fria EPUB-kapitel och sätt vektor-PDF i A4, Letter eller 6×9",
       "h1": "EPUB till PDF-Konverterare"
+    },
+    "video-compress": {
+      "name": "Komprimera Video till Mål-MB",
+      "tagline": "Automatisk bithastighet för Discord 10 MB, WhatsApp 16 MB och e-post",
+      "h1": "Komprimera Video till Mål-MB"
+    },
+    "video-convert": {
+      "name": "Videokonverterare MP4 / WebM",
+      "tagline": "Konvertera MOV, MP4, WebM och MKV lokalt i webbläsaren utan dagsgräns",
+      "h1": "Videokonverterare MP4 / WebM"
+    },
+    "video-trim-merge": {
+      "name": "Klipp Video & Fånga PNG-Bild",
+      "tagline": "Visuell tidslinje med In/Out och 1-klicks PNG-stillbild i full upplösning",
+      "h1": "Klipp Video & Fånga PNG-Bild"
+    },
+    "video-to-gif": {
+      "name": "Video till GIF-Studio Lokalt",
+      "tagline": "Lokal GIF89a LZW-kodare med FPS, bredd och 64–256 färgpalett",
+      "h1": "Video till GIF-Studio Lokalt"
+    },
+    "video-to-audio": {
+      "name": "Extrahera Ljud från Video WAV",
+      "tagline": "Plocka ut ljudspår med vågformsklipp, -16 LUFS och 16/24-bitars WAV",
+      "h1": "Extrahera Ljud från Video WAV"
+    },
+    "screen-recorder": {
+      "name": "Skärminspelare Utan Vattenstämpel",
+      "tagline": "Spela in skärm, fönster eller flik i upp till 60fps med mikrofon fritt",
+      "h1": "Skärminspelare Utan Vattenstämpel"
+    },
+    "audio-convert-trim": {
+      "name": "Ljudklippare & LUFS WAV-Studio",
+      "tagline": "Vågformsklipp, mjuka toningar, -16/-14 LUFS, hastighet och 24-bit WAV",
+      "h1": "Ljudklippare & LUFS WAV-Studio"
     }
   }
 }

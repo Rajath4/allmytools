@@ -326,6 +326,41 @@
       "name": "EPUB’dan PDF’e Dönüştürücü",
       "tagline": "DRM’siz EPUB bölümlerini oku ve A4, Letter veya 6×9 PDF’e çevir",
       "h1": "EPUB’dan PDF’e Dönüştürücü"
+    },
+    "video-compress": {
+      "name": "Video Sıkıştır (Hedef MB)",
+      "tagline": "Discord 10MB, WhatsApp 16MB ve E-posta için otomatik yerel bit hızı",
+      "h1": "Video Sıkıştır (Hedef MB)"
+    },
+    "video-convert": {
+      "name": "Video Dönüştürücü MP4 / WebM",
+      "tagline": "MOV, MP4, WebM ve MKV dosyalarını günlük limit olmadan tarayıcıda çevir",
+      "h1": "Video Dönüştürücü MP4 / WebM"
+    },
+    "video-trim-merge": {
+      "name": "Video Kırp ve PNG Kare Yakala",
+      "tagline": "Görsel zaman çizelgesi ile kırp ve tek tıkla doğal çözünürlükte PNG al",
+      "h1": "Video Kırp ve PNG Kare Yakala"
+    },
+    "video-to-gif": {
+      "name": "Videodan GIF Oluşturucu (LZW)",
+      "tagline": "FPS, genişlik ve 64–256 renk paleti ile filigransız yerel GIF89a",
+      "h1": "Videodan GIF Oluşturucu (LZW)"
+    },
+    "video-to-audio": {
+      "name": "Videodan Ses Ayır (WAV PCM)",
+      "tagline": "Dalga formu kırpma, -16 LUFS ses dengeleme ve 16/24-bit WAV ayırma",
+      "h1": "Videodan Ses Ayır (WAV PCM)"
+    },
+    "screen-recorder": {
+      "name": "Filigransız Ekran Kaydedici",
+      "tagline": "5 dakika sınırı olmadan 60fps ekran, pencere ve mikrofon kaydı yap",
+      "h1": "Filigransız Ekran Kaydedici"
+    },
+    "audio-convert-trim": {
+      "name": "Ses Kırpma ve LUFS Stüdyosu",
+      "tagline": "Dalga formu kırpma, yumuşak geçiş, -16/-14 LUFS normalizasyon ve hız",
+      "h1": "Ses Kırpma ve LUFS Stüdyosu"
     }
   }
 }
