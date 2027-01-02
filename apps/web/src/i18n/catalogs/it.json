@@ -361,6 +361,26 @@
       "name": "Taglia Audio e Studio WAV LUFS",
       "tagline": "Taglio forma d’onda, dissolvenze coseno, -16/-14 LUFS, velocità e WAV",
       "h1": "Taglia Audio e Studio WAV LUFS"
+    },
+    "audio-enhance": {
+      "name": "Rimuovi Rumore di Fondo e Voce HD",
+      "tagline": "Riduzione spettrale STFT Wiener, filtro 50/60Hz, passa-alto e -16 LUFS",
+      "h1": "Rimuovi Rumore di Fondo e Voce HD"
+    },
+    "vocal-remover": {
+      "name": "Rimozione Voce e Mixer Karaoke",
+      "tagline": "Separazione Mid/Side a 3 bande con bassi integri per karaoke e acapella",
+      "h1": "Rimozione Voce e Mixer Karaoke"
+    },
+    "ai-transcribe": {
+      "name": "Trascrizione Audio e Sottotitoli SRT",
+      "tagline": "Segmentazione VAD locale, dettatura microfono live ed export SRT/VTT",
+      "h1": "Trascrizione Audio e Sottotitoli SRT"
+    },
+    "ai-tts": {
+      "name": "Sintesi Vocale e Studio Voiceover",
+      "tagline": "Voci locali senza limiti di caratteri, timeline ritmo, WAV e SRT",
+      "h1": "Sintesi Vocale e Studio Voiceover"
     }
   }
 }

@@ -361,6 +361,26 @@
       "name": "Obrezovanje Zvoka in LUFS WAV",
       "tagline": "Rezanje valovne oblike, gladki prehodi, -16/-14 LUFS, hitrost in WAV",
       "h1": "Obrezovanje Zvoka in LUFS WAV"
+    },
+    "audio-enhance": {
+      "name": "Odstrani Šum v Ozadju in Izboljšaj Glas",
+      "tagline": "Spektralno odstranjevanje šuma STFT, filter 50/60Hz in -16 LUFS A/B",
+      "h1": "Odstrani Šum v Ozadju in Izboljšaj Glas"
+    },
+    "vocal-remover": {
+      "name": "Odstranjevalec Vokala in Karaoke Mešalnik",
+      "tagline": "3-pasovno Mid/Side ločevanje z ohranjenim basom za karaoke in akapelo",
+      "h1": "Odstranjevalec Vokala in Karaoke Mešalnik"
+    },
+    "ai-transcribe": {
+      "name": "Prepis Zvoka in Podnapisi SRT / VTT",
+      "tagline": "Samodejna VAD segmentacija, narekovanje v živo in izvoz SRT/VTT",
+      "h1": "Prepis Zvoka in Podnapisi SRT / VTT"
+    },
+    "ai-tts": {
+      "name": "Lokalno Besedilo v Govor (TTS)",
+      "tagline": "Neomejeno branje s sistemskimi glasovi, časovnica, WAV in podnapisi SRT",
+      "h1": "Lokalno Besedilo v Govor (TTS)"
     }
   }
 }

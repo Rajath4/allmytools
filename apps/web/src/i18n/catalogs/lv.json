@@ -361,6 +361,26 @@
       "name": "Audio Apgriešana un LUFS WAV",
       "tagline": "Skaņas viļņa griešana, vienmērīga izzušana, -16/-14 LUFS, ātrums un WAV",
       "h1": "Audio Apgriešana un LUFS WAV"
+    },
+    "audio-enhance": {
+      "name": "Noņemt Fona Troksni un Uzlabot Balsi",
+      "tagline": "Spektrālā STFT Wiener trokšņa mazināšana, 50/60Hz filtrs un -16 LUFS",
+      "h1": "Noņemt Fona Troksni un Uzlabot Balsi"
+    },
+    "vocal-remover": {
+      "name": "Vokāla Noņemšana un Karaoke Mikseris",
+      "tagline": "3 joslu Mid/Side atdalīšana saglabājot basu karaoke un akapella WAV",
+      "h1": "Vokāla Noņemšana un Karaoke Mikseris"
+    },
+    "ai-transcribe": {
+      "name": "Audio Transkripcija un SRT Subtitri",
+      "tagline": "Automātiska VAD segmentēšana, diktēšana ar mikrofonu un SRT/VTT eksports",
+      "h1": "Audio Transkripcija un SRT Subtitri"
+    },
+    "ai-tts": {
+      "name": "Lokāls Teksts uz Runu (TTS) Studija",
+      "tagline": "Neierobežota lasīšana ar sistēmas balsīm, laika skala, WAV un SRT",
+      "h1": "Lokāls Teksts uz Runu (TTS) Studija"
     }
   }
 }

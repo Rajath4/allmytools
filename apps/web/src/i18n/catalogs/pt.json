@@ -361,6 +361,26 @@
       "name": "Cortador e Mastering de Áudio",
       "tagline": "Corte de onda visual, fades suaves, -16/-14 LUFS, velocidade e WAV",
       "h1": "Cortador e Mastering de Áudio"
+    },
+    "audio-enhance": {
+      "name": "Remover Ruído de Fundo e Melhorar Voz",
+      "tagline": "Redução espectral STFT Wiener, filtro 50/60Hz, passa-alta e -16 LUFS A/B",
+      "h1": "Remover Ruído de Fundo e Melhorar Voz"
+    },
+    "vocal-remover": {
+      "name": "Removedor de Vocal e Mixer Karaoke",
+      "tagline": "Separação Mid/Side em 3 bandas preservando graves para karaokê e acapella",
+      "h1": "Removedor de Vocal e Mixer Karaoke"
+    },
+    "ai-transcribe": {
+      "name": "Transcrever Áudio e Legendas SRT",
+      "tagline": "Segmentação VAD automática, ditado ao vivo e exportação SRT/VTT limpa",
+      "h1": "Transcrever Áudio e Legendas SRT"
+    },
+    "ai-tts": {
+      "name": "Texto para Voz e Estúdio Locução",
+      "tagline": "Leitura neural local sem limite de caracteres, ritmo, guia WAV e SRT",
+      "h1": "Texto para Voz e Estúdio Locução"
     }
   }
 }

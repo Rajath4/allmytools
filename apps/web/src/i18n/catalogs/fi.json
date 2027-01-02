@@ -361,6 +361,26 @@
       "name": "Äänen Leikkaus & LUFS WAV",
       "tagline": "Aaltomuodon leikkaus, pehmeät häivytykset, -16/-14 LUFS ja nopeudensäätö",
       "h1": "Äänen Leikkaus & LUFS WAV"
+    },
+    "audio-enhance": {
+      "name": "Poista Taustakohina & Paranna Ääntä",
+      "tagline": "Spektrinen STFT Wiener -kohinanpoisto, 50/60Hz-suodin ja -16 LUFS A/B",
+      "h1": "Poista Taustakohina & Paranna Ääntä"
+    },
+    "vocal-remover": {
+      "name": "Laulun Poisto & Karaoke-Mikseri",
+      "tagline": "3-kaistainen Mid/Side-erotus säilyttää basson karaoke- ja acapella-WAV:ssa",
+      "h1": "Laulun Poisto & Karaoke-Mikseri"
+    },
+    "ai-transcribe": {
+      "name": "Äänen Litterointi & SRT/VTT-Tekstitys",
+      "tagline": "Automaattinen VAD-ajastus, mikrofonisanelu ja 42 merkin SRT/VTT-vienti",
+      "h1": "Äänen Litterointi & SRT/VTT-Tekstitys"
+    },
+    "ai-tts": {
+      "name": "Paikallinen Teksti Puheeksi -Studio",
+      "tagline": "Rajaton paikallinen puhesynteesi, lauseaikajana, offline-WAV ja SRT",
+      "h1": "Paikallinen Teksti Puheeksi -Studio"
     }
   }
 }

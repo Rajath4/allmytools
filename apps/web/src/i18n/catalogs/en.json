@@ -361,6 +361,26 @@
       "name": "Audio Trimmer & WAV Studio",
       "tagline": "Waveform trim, cosine fades, -16/-14 LUFS loudness, speed & 24-bit WAV",
       "h1": "Audio Trimmer & WAV Studio"
+    },
+    "audio-enhance": {
+      "name": "Remove Background Noise & Enhance Voice",
+      "tagline": "STFT Wiener spectral denoise, 50/60Hz hum notch, HPF & -16 LUFS A/B",
+      "h1": "Remove Background Noise & Enhance Voice"
+    },
+    "vocal-remover": {
+      "name": "Vocal Remover & Karaoke Stem Mixer",
+      "tagline": "3-band Mid/Side vocal isolation & bass-preserving karaoke backing tracks",
+      "h1": "Vocal Remover & Karaoke Stem Mixer"
+    },
+    "ai-transcribe": {
+      "name": "Audio Transcription & SRT Subtitle Studio",
+      "tagline": "Auto-VAD speech timing, live mic dictation & 42-char wrapped SRT/VTT",
+      "h1": "Audio Transcription & SRT Subtitle Studio"
+    },
+    "ai-tts": {
+      "name": "Local Text-to-Speech & Voiceover Studio",
+      "tagline": "Unlimited script neural OS playback, pacing timeline, .WAV & .SRT export",
+      "h1": "Local Text-to-Speech & Voiceover Studio"
     }
   }
 }

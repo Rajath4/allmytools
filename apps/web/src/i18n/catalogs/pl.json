@@ -361,6 +361,26 @@
       "name": "Przycinanie Audio i Studio WAV",
       "tagline": "Cięcie fali audio, płynne zanikanie, -16/-14 LUFS, tempo i eksport WAV",
       "h1": "Przycinanie Audio i Studio WAV"
+    },
+    "audio-enhance": {
+      "name": "Usuń Szum Tła i Wzmocnij Głos",
+      "tagline": "Widmowe odszumianie STFT Wiener, filtr 50/60Hz, górnoprzepust i -16 LUFS",
+      "h1": "Usuń Szum Tła i Wzmocnij Głos"
+    },
+    "vocal-remover": {
+      "name": "Usuwanie Wokalu i Mikser Karaoke",
+      "tagline": "3-pasmowa separacja Mid/Side zachowująca bas w podkładach karaoke WAV",
+      "h1": "Usuwanie Wokalu i Mikser Karaoke"
+    },
+    "ai-transcribe": {
+      "name": "Transkrypcja Audio i Napisy SRT",
+      "tagline": "Automatyczna segmentacja VAD, dyktowanie na żywo i eksport SRT/VTT",
+      "h1": "Transkrypcja Audio i Napisy SRT"
+    },
+    "ai-tts": {
+      "name": "Lokalny Syntezator Mowy i Lektor",
+      "tagline": "Czytanie tekstu bez limitu znaków głosami systemu, WAV i napisy SRT",
+      "h1": "Lokalny Syntezator Mowy i Lektor"
     }
   }
 }

@@ -361,6 +361,26 @@
       "name": "Hangvágó és LUFS WAV Stúdió",
       "tagline": "Hullámforma-vágás, lágy lekeverés, -16/-14 LUFS, sebesség és WAV",
       "h1": "Hangvágó és LUFS WAV Stúdió"
+    },
+    "audio-enhance": {
+      "name": "Háttérzaj Eltávolítás és Hangjavítás",
+      "tagline": "STFT Wiener spektrális zajszűrés, 50/60Hz búgásszűrő és -16 LUFS A/B",
+      "h1": "Háttérzaj Eltávolítás és Hangjavítás"
+    },
+    "vocal-remover": {
+      "name": "Ének Eltávolító és Karaoke Keverő",
+      "tagline": "3 sávos Mid/Side szétválasztás basszusmegőrzéssel karaoke és acapella WAV",
+      "h1": "Ének Eltávolító és Karaoke Keverő"
+    },
+    "ai-transcribe": {
+      "name": "Hangátírás és SRT / VTT Feliratok",
+      "tagline": "Automatikus VAD időzítés, élő mikrofondiktálás és 42 kar. SRT/VTT",
+      "h1": "Hangátírás és SRT / VTT Feliratok"
+    },
+    "ai-tts": {
+      "name": "Helyi Szövegfelolvasó és Narráció",
+      "tagline": "Korlátlan helyi rendszerhangok, mondat-idővonal, offline WAV és SRT",
+      "h1": "Helyi Szövegfelolvasó és Narráció"
     }
   }
 }

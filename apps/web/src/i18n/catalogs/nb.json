@@ -361,6 +361,26 @@
       "name": "Lydklipp og LUFS WAV-Studio",
       "tagline": "Bølgeformklipp, myke overganger, -16/-14 LUFS, tempo og 24-bit WAV",
       "h1": "Lydklipp og LUFS WAV-Studio"
+    },
+    "audio-enhance": {
+      "name": "Fjern Bakgrunnsstøy og Forbedre Stemme",
+      "tagline": "Spektral STFT Wiener-støyfjerning, 50/60Hz brumfilter og -16 LUFS A/B",
+      "h1": "Fjern Bakgrunnsstøy og Forbedre Stemme"
+    },
+    "vocal-remover": {
+      "name": "Vokalfjerner og Karaoke-Mikser",
+      "tagline": "3-bånds Mid/Side-separasjon som beholder bassen i karaoke og acapella",
+      "h1": "Vokalfjerner og Karaoke-Mikser"
+    },
+    "ai-transcribe": {
+      "name": "Transkriber Lyd og Lag SRT/VTT",
+      "tagline": "Automatisk VAD-tidsdeling, direkte mikrofondiktering og SRT/VTT-eksport",
+      "h1": "Transkriber Lyd og Lag SRT/VTT"
+    },
+    "ai-tts": {
+      "name": "Lokal Tekst-til-Tale og Voiceover",
+      "tagline": "Ubegrenset lokal opplesning med systemstemmer, tidslinje, WAV og SRT",
+      "h1": "Lokal Tekst-til-Tale og Voiceover"
     }
   }
 }

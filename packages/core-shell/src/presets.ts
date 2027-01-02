@@ -4047,4 +4047,173 @@ export const PRESET_DEFINITIONS: ToolPreset[] = [
       },
     },
   },
+  // --- Wave 2C: AI Audio, Denoise, Vocal Remover & Speech Presets (4) ---
+  {
+    slug: 'enhance-voice-podcast',
+    parentToolId: 'audio-enhance',
+    label: 'Podcast Voice Enhancer (-16 LUFS)',
+    shortLabel: 'Podcast Enhancer',
+    defaultConfig: { denoiseStrength: 80 },
+    seoKey: 'preset.enhance_voice_podcast',
+    relatedPresets: ['extract-vocals-acapella', 'audio-to-srt-subtitles', 'trim-audio', 'extract-audio-from-video'],
+    seo: {
+      title: 'Podcast Voice Enhancer Free — -16 LUFS | allmytools.app',
+      h1: 'Enhance Podcast & Mic Voice Locally — Zero Uploads',
+      metaDescription:
+        'Clean background fan hiss, cut 50/60Hz mic hum, add 3.2 kHz vocal clarity, and level podcasts to broadcast -16 LUFS inside your browser. Zero uploads.',
+      badge: 'PRESET: PODCAST STUDIO -16 LUFS',
+      lead: 'Pre-tuned to 80% STFT Wiener noise suppression, 95 Hz rumble cut, +2.5 dB vocal presence, and -16 LUFS loudness for instant studio-grade voiceovers.',
+      howToTitle: 'Master podcast voice recordings locally',
+      howToSteps: [
+        { title: 'Drop your raw mic or Zoom recording', body: 'Accepts WAV, MP3, M4A, FLAC, and MP4 video interviews without cloud upload delays.' },
+        { title: 'Audition Original (A) vs Enhanced (B)', body: 'Verify measured dB noise floor reduction and broadcast -16 LUFS loudness live.' },
+        { title: 'Download studio 16-bit .WAV', body: 'Ready for Apple Podcasts, Spotify, YouTube, or Premiere Pro with zero daily limits.' },
+      ],
+      edgeCasesTitle: 'Broadcast voice cleaning craft',
+      edgeCases: [
+        { title: 'Eliminating laptop fan & AC buzz', body: 'Combines automatic stationary-noise Wiener subtraction with targeted 50/60Hz biquad notch filters.' },
+        { title: 'Zero 30-minute daily caps', body: 'Unlike cloud speech enhancers that throttle free minutes, local browser DSP processes unlimited episodes.' },
+      ],
+      qa: [
+        { q: 'Why does the preset normalize to -16 LUFS?', a: '-16 LUFS is the official Apple Podcasts and stereo spoken-word standard so listeners never have to crank volume.' },
+        { q: 'Do unreleased podcast interviews leave my computer?', a: 'Never. 0 bytes are uploaded—all FFT filtering and mastering execute locally in RAM.' },
+      ],
+      referenceCard: {
+        title: 'Podcast Voice Enhancement Specs',
+        subtitle: 'Local broadcast mastering chain',
+        rows: [
+          { label: 'Denoiser Engine', value: '512-pt STFT Wiener (80%)', note: 'Automatic stationary noise-floor profiling' },
+          { label: 'Hum & Rumble Cut', value: '95 Hz HPF + 50/60 Hz Notch', note: 'Clears desk bumps & AC mains buzz' },
+          { label: 'Loudness Target', value: '-16 LUFS + Soft Limiter', note: 'Apple Podcasts & broadcast compliant' },
+          { label: 'Privacy Guarantee', value: '0 B Uploaded', note: '100% browser memory DSP' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'extract-vocals-acapella',
+    parentToolId: 'vocal-remover',
+    label: 'Extract Vocals & Acapella Maker',
+    shortLabel: 'Extract Vocals',
+    defaultConfig: { mode: 'acapella' },
+    seoKey: 'preset.extract_vocals_acapella',
+    relatedPresets: ['enhance-voice-podcast', 'trim-audio', 'extract-audio-from-video', 'audio-to-srt-subtitles'],
+    seo: {
+      title: 'Extract Vocals & Acapella Maker Free | allmytools.app',
+      h1: 'Isolate Vocals & Create Acapella Stems Locally',
+      metaDescription:
+        'Isolate center-panned lead vocals from stereo songs to create clean acapella tracks or karaoke instrumentals locally in your browser. Zero uploads.',
+      badge: 'MODE: ISOLATE ACAPELLA VOCALS',
+      lead: 'Opens directly in Acapella mode—isolating center vocal energy (180 Hz – 5.5 kHz) from stereo backing tracks with live stem mixing and WAV export.',
+      howToTitle: 'Extract acapella vocals from a track locally',
+      howToSteps: [
+        { title: 'Drop your stereo audio file', body: 'Supports MP3, WAV, FLAC, M4A, and OGG completely offline in browser memory.' },
+        { title: 'Audition Acapella or fine-tune stems', body: 'Switch between Acapella, Karaoke, and Custom Balance sliders to dial in the cleanest vocal presence.' },
+        { title: 'Export isolated .WAV stems', body: 'Download clean uncompressed 16-bit WAV stems with zero per-minute paywalls.' },
+      ],
+      edgeCasesTitle: 'Best results for vocal extraction',
+      edgeCases: [
+        { title: 'Stereo commercial mixes work best', body: 'Modern stereo tracks center the lead vocal while spreading instruments wide, yielding crisp Mid/Side isolation.' },
+        { title: 'Clean remix & practice workflow', body: 'Export both Isolated Vocals and Instrumental Karaoke stems from the same session in two clicks.' },
+      ],
+      qa: [
+        { q: 'Are my music files uploaded to an external AI server?', a: 'Never. All 3-band Mid/Side crossover separation runs locally in your browser.' },
+        { q: 'Is there a limit on song duration or daily tracks?', a: 'No minute limits, no login prompts, and zero watermarks.' },
+      ],
+      referenceCard: {
+        title: 'Acapella Stem Extraction Specs',
+        subtitle: '3-band frequency-aware Mid/Side isolation',
+        rows: [
+          { label: 'Default Preset', value: 'Acapella (100% Vocal)', note: '1-click switch to Karaoke Instrumental' },
+          { label: 'Crossover Bands', value: '180 Hz & 5.5 kHz', note: 'Separates sub-bass, vocal presence & air' },
+          { label: 'Export Format', value: '16-bit Stereo PCM WAV', note: 'Zero lossy re-encoding' },
+          { label: 'Network Egress', value: '0 B Uploaded', note: 'Runs strictly in browser memory' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'audio-to-srt-subtitles',
+    parentToolId: 'ai-transcribe',
+    label: 'Audio to SRT Subtitle Generator',
+    shortLabel: 'Audio to SRT',
+    defaultConfig: { format: 'srt' },
+    seoKey: 'preset.audio_to_srt',
+    relatedPresets: ['voiceover-generator', 'enhance-voice-podcast', 'extract-audio-from-video', 'trim-audio'],
+    seo: {
+      title: 'Audio to SRT Subtitle Generator Free | allmytools.app',
+      h1: 'Create Time-Synced .SRT & .VTT Subtitles Locally',
+      metaDescription:
+        'Segment speech audio into timed cue blocks via local VAD, edit synchronized captions with click-to-seek audio, and export 42-char wrapped .SRT & .VTT.',
+      badge: 'OUTPUT: BROADCAST .SRT / .VTT',
+      lead: 'Built for YouTube creators, editors, and educators—auto-segments speech cues locally via VAD and exports cleanly wrapped SubRip `.srt` and WebVTT `.vtt`.',
+      howToTitle: 'Generate synced .SRT subtitles locally',
+      howToSteps: [
+        { title: 'Drop audio/video or dictate live', body: 'Voice Activity Detection detects speech timestamps cleanly without uploading private videos.' },
+        { title: 'Click cues to seek & edit text', body: 'Jump straight to each segment in the audio player to polish spelling and speaker pacing.' },
+        { title: 'Download broadcast-wrapped .SRT', body: 'Lines wrap at <= 42 characters automatically for YouTube, Premiere Pro, and DaVinci Resolve.' },
+      ],
+      edgeCasesTitle: 'Subtitle formatting standards',
+      edgeCases: [
+        { title: 'SRT vs WebVTT timestamps', body: 'SubRip `.srt` uses commas (`00:00:01,500`) while HTML5 `.vtt` uses dots (`00:00:01.500`) with a `WEBVTT` header—both export cleanly.' },
+        { title: 'Clean noisy recordings first', body: 'Chain noisy tracks through Remove Background Noise first so VAD detects speech pauses sharply.' },
+      ],
+      qa: [
+        { q: 'Will these .SRT files upload directly to YouTube Studio?', a: 'Yes—100% standards-compliant UTF-8 SubRip with sequential numbering and exact millisecond timestamps.' },
+        { q: 'Does subtitle authoring work completely locally?', a: 'Yes—0 bytes uploaded, zero account sign-up, and unlimited video length.' },
+      ],
+      referenceCard: {
+        title: 'SRT & WebVTT Subtitle Specs',
+        subtitle: 'Standards-compliant caption authoring in browser',
+        rows: [
+          { label: 'Cue Segmentation', value: 'Local Energy VAD', note: 'Automatic utterance & pause timing' },
+          { label: 'Line Wrap Standard', value: '<= 42 Chars / Line', note: 'YouTube & broadcast readability spec' },
+          { label: 'Export Formats', value: '.SRT · .VTT · .TXT · .JSON', note: '1-click local file downloads' },
+          { label: 'Privacy Guarantee', value: '0 B Uploaded', note: 'Zero cloud media uploads' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'voiceover-generator',
+    parentToolId: 'ai-tts',
+    label: 'Voiceover Pacing & WAV Generator',
+    shortLabel: 'Voiceover Studio',
+    defaultConfig: { mode: 'voiceover' },
+    seoKey: 'preset.voiceover_generator',
+    relatedPresets: ['audio-to-srt-subtitles', 'enhance-voice-podcast', 'trim-audio', 'extract-audio-from-video'],
+    seo: {
+      title: 'Voiceover Script Timing & WAV Studio | allmytools.app',
+      h1: 'Generate Local Voiceover Previews, Pacing & SRT',
+      metaDescription:
+        'Draft unlimited voiceover scripts locally with OS neural voices, sentence-by-sentence timing, offline guide .WAV export, and synced .SRT captions.',
+      badge: 'STUDIO: VOICEOVER & TIMING',
+      lead: 'Time explainer scripts, audition local system neural voices with rate/pitch control, and export synced `.srt` subtitles plus an offline guide `.wav` free.',
+      howToTitle: 'Time & audition voiceover scripts locally',
+      howToSteps: [
+        { title: 'Paste your narration script', body: 'Calculates exact word count and sentence-by-sentence spoken duration immediately.' },
+        { title: 'Audition rate, pitch & OS voice', body: 'Listen locally via Web Speech Synthesis with zero monthly character credits.' },
+        { title: 'Export timed .SRT or guide .WAV', body: 'Download ready-to-import subtitle cues or an offline synthesized WAV timing track.' },
+      ],
+      edgeCasesTitle: 'Video editor pacing workflow',
+      edgeCases: [
+        { title: 'Matching 30s / 60s ad slots', body: 'Watch the live estimated duration in the header as you trim words or dial speaking rate from 1.0× to 1.15×.' },
+        { title: 'Confidential product launch scripts', body: 'Unreleased marketing copy never hits third-party TTS APIs.' },
+      ],
+      qa: [
+        { q: 'Are there character limits or API key requirements?', a: 'Never. Paste unlimited scripts locally with zero credit counters.' },
+        { q: 'Can I export synchronized subtitles for my voiceover?', a: 'Yes—click Export Timed Captions (.SRT) for matching sentence timestamps.' },
+      ],
+      referenceCard: {
+        title: 'Local Voiceover Studio Specs',
+        subtitle: 'Unlimited script rehearsal, pacing & export',
+        rows: [
+          { label: 'Character Limit', value: 'Unlimited', note: 'Zero credit walls or sign-ups' },
+          { label: 'Speech Controls', value: 'Voice · 0.5–2× Rate · Pitch', note: 'Uses native OS/browser voices locally' },
+          { label: 'Exports', value: 'Offline .WAV & Timed .SRT', note: 'Ready for video timelines immediately' },
+          { label: 'Script Privacy', value: '0 B Uploaded', note: '100% client-side execution' },
+        ],
+      },
+    },
+  },
 ];

@@ -361,6 +361,26 @@
       "name": "Pemotong Audio & Studio WAV",
       "tagline": "Potong gelombang bunyi, pudar halus, -16/-14 LUFS, kelajuan & WAV",
       "h1": "Pemotong Audio & Studio WAV"
+    },
+    "audio-enhance": {
+      "name": "Buang Hingar & Tingkatkan Suara",
+      "tagline": "Penyahhingar spektrum STFT Wiener, penapis 50/60Hz & -16 LUFS A/B",
+      "h1": "Buang Hingar & Tingkatkan Suara"
+    },
+    "vocal-remover": {
+      "name": "Pemisah Vokal & Pengadun Karaoke",
+      "tagline": "Pemisahan Mid/Side 3-jalur mengekalkan bes untuk karaoke dan akapela",
+      "h1": "Pemisah Vokal & Pengadun Karaoke"
+    },
+    "ai-transcribe": {
+      "name": "Transkripsi Audio & Sarikata SRT",
+      "tagline": "Pengesanan suara VAD automatik, imlak mikrofon langsung & eksport SRT",
+      "h1": "Transkripsi Audio & Sarikata SRT"
+    },
+    "ai-tts": {
+      "name": "Teks ke Suara & Studio Suara Latar",
+      "tagline": "Main balik suara sistem tempatan tanpa had aksara, WAV & sarikata SRT",
+      "h1": "Teks ke Suara & Studio Suara Latar"
     }
   }
 }

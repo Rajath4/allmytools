@@ -361,6 +361,26 @@
       "name": "Səs Kəsmə və LUFS WAV",
       "tagline": "Dalğa kəsimi, hamar keçid, -16/-14 LUFS, sürət və 24-bit WAV",
       "h1": "Səs Kəsmə və LUFS WAV"
+    },
+    "audio-enhance": {
+      "name": "Səs Küyünü Təmizlə və Səsi Gücləndir",
+      "tagline": "STFT Wiener spektral küy silmə, 50/60Hz süzgəc və -16 LUFS A/B",
+      "h1": "Səs Küyünü Təmizlə və Səsi Gücləndir"
+    },
+    "vocal-remover": {
+      "name": "Vokal Ayırıcı və Karaoke Mikseri",
+      "tagline": "Bası qoruyan 3-zolaqlı Mid/Side karaoke və akapella WAV ayrılması",
+      "h1": "Vokal Ayırıcı və Karaoke Mikseri"
+    },
+    "ai-transcribe": {
+      "name": "Səs Transkripsiyası və SRT Altyazı",
+      "tagline": "Avtomatik VAD nitq vaxtı, canlı mikrofon diktəsi və SRT/VTT ixracı",
+      "h1": "Səs Transkripsiyası və SRT Altyazı"
+    },
+    "ai-tts": {
+      "name": "Yerli Mətndən Nitqə (TTS) Studiyası",
+      "tagline": "Simvol limiti olmadan yerli sistem səsləri, vaxt xətti, WAV və SRT",
+      "h1": "Yerli Mətndən Nitqə (TTS) Studiyası"
     }
   }
 }

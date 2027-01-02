@@ -52,7 +52,11 @@ export const EN_TOOL_SLUGS = [
   "video-to-gif",
   "video-to-mp3",
   "screen-recorder",
-  "convert-audio"
+  "convert-audio",
+  "remove-background-noise",
+  "vocal-remover",
+  "transcribe-audio",
+  "text-to-speech"
 ] as const;
 
 export const EN_HUB_SLUGS = [
@@ -125,7 +129,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "grabador-pantalla",
     "convert-audio": "recortar-audio",
     "video-tools": "herramientas-video",
-    "audio-tools": "herramientas-audio"
+    "audio-tools": "herramientas-audio",
+    "remove-background-noise": "quitar-ruido-audio",
+    "vocal-remover": "eliminar-voz-cancion",
+    "transcribe-audio": "transcribir-audio",
+    "text-to-speech": "texto-a-voz"
   },
   "de": {
     "remove-background": "hintergrund-entfernen",
@@ -184,7 +192,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "bildschirm-aufnehmen",
     "convert-audio": "audio-schneiden",
     "video-tools": "video-tools-de",
-    "audio-tools": "audio-tools-de"
+    "audio-tools": "audio-tools-de",
+    "remove-background-noise": "audio-entrauschen",
+    "vocal-remover": "gesang-entfernen",
+    "transcribe-audio": "audio-transkribieren",
+    "text-to-speech": "text-zu-sprache"
   },
   "fr": {
     "remove-background": "supprimer-fond",
@@ -243,7 +255,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "enregistreur-ecran",
     "convert-audio": "editer-audio",
     "video-tools": "outils-video",
-    "audio-tools": "outils-audio"
+    "audio-tools": "outils-audio",
+    "remove-background-noise": "reduire-bruit-audio",
+    "vocal-remover": "supprimer-voix-chanson",
+    "transcribe-audio": "transcrire-audio",
+    "text-to-speech": "texte-en-voix"
   },
   "pt": {
     "remove-background": "remover-fundo",
@@ -302,7 +318,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "gravador-tela",
     "convert-audio": "editar-audio",
     "video-tools": "ferramentas-video",
-    "audio-tools": "ferramentas-audio"
+    "audio-tools": "ferramentas-audio",
+    "remove-background-noise": "remover-ruido-audio",
+    "vocal-remover": "remover-vocal",
+    "transcribe-audio": "transcrever-audio",
+    "text-to-speech": "texto-para-voz"
   },
   "hi": {
     "remove-background": "background-hataye",
@@ -361,7 +381,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "screen-record-hindi",
     "convert-audio": "audio-katna",
     "video-tools": "video-tools-hindi",
-    "audio-tools": "audio-tools-hindi"
+    "audio-tools": "audio-tools-hindi",
+    "remove-background-noise": "audio-shor-hataye",
+    "vocal-remover": "vocal-hataye",
+    "transcribe-audio": "audio-se-text",
+    "text-to-speech": "text-se-awaz"
   },
   "ja": {
     "remove-background": "haikei-sakujo",
@@ -420,7 +444,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "gamen-rokuga",
     "convert-audio": "onsei-henshu",
     "video-tools": "doga-tsuru",
-    "audio-tools": "onsei-tsuru"
+    "audio-tools": "onsei-tsuru",
+    "remove-background-noise": "onsei-noizu-jokyo",
+    "vocal-remover": "bokaru-jokyo",
+    "transcribe-audio": "onsei-mojiokoshi",
+    "text-to-speech": "tekisuto-yomiage"
   },
   "zh": {
     "remove-background": "yichu-beijing",
@@ -479,7 +507,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "zaixian-luping",
     "convert-audio": "yinpin-jianji",
     "video-tools": "shipin-gongju",
-    "audio-tools": "yinpin-gongju"
+    "audio-tools": "yinpin-gongju",
+    "remove-background-noise": "yinpin-jiangzao",
+    "vocal-remover": "ren-sheng-fenli",
+    "transcribe-audio": "yinpin-zhuan-wenzi",
+    "text-to-speech": "wenzi-zhuan-yuyin"
   },
   "zh-tw": {
     "remove-background": "qu-bei",
@@ -538,7 +570,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "pingmu-luying",
     "convert-audio": "yinxun-jianji",
     "video-tools": "yingpian-gongju",
-    "audio-tools": "yinxun-gongju"
+    "audio-tools": "yinxun-gongju",
+    "remove-background-noise": "yinxun-jiangzao",
+    "vocal-remover": "rensheng-quchu",
+    "transcribe-audio": "yinxun-zhuan-wenzi",
+    "text-to-speech": "wenzi-zhuan-yuyin-tw"
   },
   "ar": {
     "remove-background": "izalat-alkhalfia",
@@ -597,7 +633,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "musajjil-shasha",
     "convert-audio": "tahwil-sawt",
     "video-tools": "adawat-video",
-    "audio-tools": "adawat-sawt"
+    "audio-tools": "adawat-sawt",
+    "remove-background-noise": "izalat-dawda-sawt",
+    "vocal-remover": "azl-sawt-mughanni",
+    "transcribe-audio": "tafrigh-sawt",
+    "text-to-speech": "nass-ila-sawt"
   },
   "id": {
     "remove-background": "hapus-latar",
@@ -656,7 +696,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "rekam-layar",
     "convert-audio": "edit-audio",
     "video-tools": "alat-video",
-    "audio-tools": "alat-audio"
+    "audio-tools": "alat-audio",
+    "remove-background-noise": "hapus-noise-audio",
+    "vocal-remover": "pemisah-vokal",
+    "transcribe-audio": "transkrip-audio",
+    "text-to-speech": "teks-ke-suara"
   },
   "ru": {
     "remove-background": "udalit-fon",
@@ -715,7 +759,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "zapis-ekrana",
     "convert-audio": "obrezat-audio",
     "video-tools": "instrumenty-video",
-    "audio-tools": "instrumenty-audio"
+    "audio-tools": "instrumenty-audio",
+    "remove-background-noise": "ubrat-shum-audio",
+    "vocal-remover": "udalit-vokal",
+    "transcribe-audio": "transkribatsiya-audio",
+    "text-to-speech": "tekst-v-rech"
   },
   "ko": {
     "remove-background": "baegyeong-jegeo",
@@ -774,7 +822,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "hwamyeon-nokhwa",
     "convert-audio": "odio-pyeonjip",
     "video-tools": "bidio-dogu",
-    "audio-tools": "odio-dogu"
+    "audio-tools": "odio-dogu",
+    "remove-background-noise": "odio-soeum-jegeo",
+    "vocal-remover": "bokeol-jegeo",
+    "transcribe-audio": "eumseong-tekseuteu",
+    "text-to-speech": "tekseuteu-eumseong"
   },
   "it": {
     "remove-background": "rimuovi-sfondo",
@@ -833,7 +885,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "registra-schermo",
     "convert-audio": "taglia-audio",
     "video-tools": "strumenti-video",
-    "audio-tools": "strumenti-audio"
+    "audio-tools": "strumenti-audio",
+    "remove-background-noise": "rimuovi-rumore-audio",
+    "vocal-remover": "rimuovi-voce-canzone",
+    "transcribe-audio": "trascrivi-audio",
+    "text-to-speech": "testo-in-voce"
   },
   "tr": {
     "remove-background": "arka-plan-kaldir",
@@ -892,7 +948,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "ekran-kaydedici",
     "convert-audio": "ses-kirpma",
     "video-tools": "video-araclari",
-    "audio-tools": "ses-araclari"
+    "audio-tools": "ses-araclari",
+    "remove-background-noise": "ses-gurultu-temizle",
+    "vocal-remover": "vokal-ayirici",
+    "transcribe-audio": "ses-metne-cevir",
+    "text-to-speech": "metinden-sese"
   },
   "vi": {
     "remove-background": "xoa-nen",
@@ -951,7 +1011,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "quay-man-hinh",
     "convert-audio": "cat-am-thanh",
     "video-tools": "cong-cu-video",
-    "audio-tools": "cong-cu-am-thanh"
+    "audio-tools": "cong-cu-am-thanh",
+    "remove-background-noise": "loc-tieng-on-am-thanh",
+    "vocal-remover": "tach-giong-hat",
+    "transcribe-audio": "chuyen-giong-noi-van-ban",
+    "text-to-speech": "van-ban-thanh-giong-noi"
   },
   "bn": {
     "remove-background": "background-soran",
@@ -1010,7 +1074,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "skrin-rekordar",
     "convert-audio": "odio-kata",
     "video-tools": "bhidio-tuls",
-    "audio-tools": "odio-tuls"
+    "audio-tools": "odio-tuls",
+    "remove-background-noise": "odio-nayej-dur",
+    "vocal-remover": "bhokal-rimubhar",
+    "transcribe-audio": "odio-theke-tekst",
+    "text-to-speech": "tekst-theke-bhyes"
   },
   "th": {
     "remove-background": "lop-phuen-lang",
@@ -1069,7 +1137,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "banthuek-najo",
     "convert-audio": "tat-siang",
     "video-tools": "khrueang-mue-widi-o",
-    "audio-tools": "khrueang-mue-siang"
+    "audio-tools": "khrueang-mue-siang",
+    "remove-background-noise": "lot-siang-ropkuan",
+    "vocal-remover": "yaek-siang-rong",
+    "transcribe-audio": "thot-siang-pen-khokhwam",
+    "text-to-speech": "plang-khokhwam-pen-siang"
   },
   "pl": {
     "remove-background": "usun-tlo",
@@ -1128,7 +1200,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "nagrywanie-ekranu",
     "convert-audio": "przytnij-audio",
     "video-tools": "narzedzia-wideo",
-    "audio-tools": "narzedzia-audio"
+    "audio-tools": "narzedzia-audio",
+    "remove-background-noise": "odszumianie-audio",
+    "vocal-remover": "usuwanie-wokalu",
+    "transcribe-audio": "transkrypcja-audio",
+    "text-to-speech": "tekst-na-mowe"
   },
   "nl": {
     "remove-background": "achtergrond-verwijderen",
@@ -1187,7 +1263,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "scherm-opnemen",
     "convert-audio": "audio-knippen",
     "video-tools": "video-hulpmiddelen",
-    "audio-tools": "audio-hulpmiddelen"
+    "audio-tools": "audio-hulpmiddelen",
+    "remove-background-noise": "ruis-verwijderen-audio",
+    "vocal-remover": "zang-verwijderen",
+    "transcribe-audio": "audio-transcriberen",
+    "text-to-speech": "tekst-naar-spraak"
   },
   "ms": {
     "remove-background": "buang-latar",
@@ -1246,7 +1326,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "perakam-skrin",
     "convert-audio": "potong-audio",
     "video-tools": "alat-video-ms",
-    "audio-tools": "alat-audio-ms"
+    "audio-tools": "alat-audio-ms",
+    "remove-background-noise": "buang-hingar-audio",
+    "vocal-remover": "pengasing-vokal",
+    "transcribe-audio": "transkripsi-audio",
+    "text-to-speech": "teks-ke-suara-ms"
   },
   "uk": {
     "remove-background": "vydalyty-fon",
@@ -1305,7 +1389,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "zapys-ekranu",
     "convert-audio": "obrizaty-audio",
     "video-tools": "instrumenty-video-uk",
-    "audio-tools": "instrumenty-audio-uk"
+    "audio-tools": "instrumenty-audio-uk",
+    "remove-background-noise": "prybraty-shum-audio",
+    "vocal-remover": "vydalyty-vokal",
+    "transcribe-audio": "transkrybatsiya-audio",
+    "text-to-speech": "tekst-u-movlennya"
   },
   "fa": {
     "remove-background": "hazf-paszamine",
@@ -1364,7 +1452,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "zabt-safhe",
     "convert-audio": "boresh-seda",
     "video-tools": "abzar-video",
-    "audio-tools": "abzar-seda"
+    "audio-tools": "abzar-seda",
+    "remove-background-noise": "hazf-noyz-seda",
+    "vocal-remover": "jodasazi-seda-khanande",
+    "transcribe-audio": "tabdil-seda-be-matn",
+    "text-to-speech": "tabdil-matn-be-seda"
   },
   "ur": {
     "remove-background": "background-hataein",
@@ -1423,7 +1515,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "screen-recorder-ur",
     "convert-audio": "audio-trim-ur",
     "video-tools": "video-tools-ur",
-    "audio-tools": "audio-tools-ur"
+    "audio-tools": "audio-tools-ur",
+    "remove-background-noise": "audio-shor-khatam",
+    "vocal-remover": "vocal-remover-ur",
+    "transcribe-audio": "audio-to-text-ur",
+    "text-to-speech": "text-to-speech-ur"
   },
   "ta": {
     "remove-background": "pinpulam-neekku",
@@ -1482,7 +1578,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "thirai-pathivu",
     "convert-audio": "oli-vettu",
     "video-tools": "kanoli-karuvigal",
-    "audio-tools": "oli-karuvigal"
+    "audio-tools": "oli-karuvigal",
+    "remove-background-noise": "oli-iraichal-neekku",
+    "vocal-remover": "kural-pirippu",
+    "transcribe-audio": "oli-urai-maatram",
+    "text-to-speech": "urai-kural-maatram"
   },
   "te": {
     "remove-background": "nepathya-tolaginchu",
@@ -1541,7 +1641,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "skrin-rikardar",
     "convert-audio": "adiyo-kat",
     "video-tools": "vidiyo-sadhanalu",
-    "audio-tools": "adiyo-sadhanalu"
+    "audio-tools": "adiyo-sadhanalu",
+    "remove-background-noise": "adiyo-nayis-tolaginchu",
+    "vocal-remover": "vokal-rimuvar",
+    "transcribe-audio": "adiyo-nundi-tekst",
+    "text-to-speech": "tekst-nundi-matalu"
   },
   "mr": {
     "remove-background": "background-kadha",
@@ -1600,7 +1704,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "skrin-rekordar-mr",
     "convert-audio": "audio-kapne",
     "video-tools": "video-sadhane",
-    "audio-tools": "audio-sadhane"
+    "audio-tools": "audio-sadhane",
+    "remove-background-noise": "audio-gongat-kadha",
+    "vocal-remover": "vocal-kadha",
+    "transcribe-audio": "audio-te-majkur",
+    "text-to-speech": "majkur-te-awaj"
   },
   "gu": {
     "remove-background": "background-dur-karo",
@@ -1659,7 +1767,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "skrin-rekord-gu",
     "convert-audio": "audio-kapo",
     "video-tools": "video-sadhano",
-    "audio-tools": "audio-sadhano"
+    "audio-tools": "audio-sadhano",
+    "remove-background-noise": "audio-shor-dur",
+    "vocal-remover": "vocal-remover-gu",
+    "transcribe-audio": "audio-thi-tekst",
+    "text-to-speech": "tekst-thi-awaj"
   },
   "fil": {
     "remove-background": "alisin-background",
@@ -1718,7 +1830,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "recorder-ng-screen",
     "convert-audio": "gupitin-audio",
     "video-tools": "mga-tool-video",
-    "audio-tools": "mga-tool-audio"
+    "audio-tools": "mga-tool-audio",
+    "remove-background-noise": "alisin-ingay-audio",
+    "vocal-remover": "alisin-boses-kanta",
+    "transcribe-audio": "isalin-audio-teksto",
+    "text-to-speech": "teksto-sa-boses"
   },
   "he": {
     "remove-background": "hasarat-reka",
@@ -1777,7 +1893,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "haklatat-masach",
     "convert-audio": "hituch-audio",
     "video-tools": "klei-video",
-    "audio-tools": "klei-audio"
+    "audio-tools": "klei-audio",
+    "remove-background-noise": "hasarat-raash-audio",
+    "vocal-remover": "hafradat-shira",
+    "transcribe-audio": "timlul-audio",
+    "text-to-speech": "tekst-le-dibbur"
   },
   "cs": {
     "remove-background": "odstranit-pozadi",
@@ -1836,7 +1956,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "nahravani-obrazovky",
     "convert-audio": "oriznout-audio",
     "video-tools": "video-nastroje",
-    "audio-tools": "audio-nastroje"
+    "audio-tools": "audio-nastroje",
+    "remove-background-noise": "odstranit-sum-audio",
+    "vocal-remover": "odstranit-zpev",
+    "transcribe-audio": "prepis-audia",
+    "text-to-speech": "text-na-rec"
   },
   "ro": {
     "remove-background": "elimina-fundal",
@@ -1895,7 +2019,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "inregistrare-ecran",
     "convert-audio": "decupare-audio",
     "video-tools": "unelte-video",
-    "audio-tools": "unelte-audio"
+    "audio-tools": "unelte-audio",
+    "remove-background-noise": "elimina-zgomot-audio",
+    "vocal-remover": "eliminare-voce",
+    "transcribe-audio": "transcriere-audio",
+    "text-to-speech": "text-in-voce"
   },
   "sv": {
     "remove-background": "ta-bort-bakgrund",
@@ -1954,7 +2082,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "skarminspelare",
     "convert-audio": "klipp-ljud",
     "video-tools": "videoverktyg",
-    "audio-tools": "ljudverktyg"
+    "audio-tools": "ljudverktyg",
+    "remove-background-noise": "ta-bort-brus-ljud",
+    "vocal-remover": "ta-bort-sang",
+    "transcribe-audio": "transkribera-ljud",
+    "text-to-speech": "text-till-tal"
   },
   "hu": {
     "remove-background": "hatter-eltavolitasa",
@@ -2013,7 +2145,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "kepernyofelvetel",
     "convert-audio": "hang-vagas",
     "video-tools": "video-eszkozok",
-    "audio-tools": "hang-eszkozok"
+    "audio-tools": "hang-eszkozok",
+    "remove-background-noise": "hang-zajszures",
+    "vocal-remover": "enek-eltavolitas",
+    "transcribe-audio": "hang-atiras",
+    "text-to-speech": "szoveg-felolvasas"
   },
   "el": {
     "remove-background": "afairesi-fontoy",
@@ -2072,7 +2208,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "egrafi-othonis",
     "convert-audio": "perikopi-ichou",
     "video-tools": "ergaleia-video",
-    "audio-tools": "ergaleia-ichou"
+    "audio-tools": "ergaleia-ichou",
+    "remove-background-noise": "afairesi-thoryvou",
+    "vocal-remover": "afairesi-fonis",
+    "transcribe-audio": "apomagnetofonisi",
+    "text-to-speech": "keimeno-se-omilia"
   },
   "ml": {
     "remove-background": "pashchathalam-neekkam",
@@ -2131,7 +2271,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "screen-record-ml",
     "convert-audio": "audio-trim-ml",
     "video-tools": "video-tools-ml",
-    "audio-tools": "audio-tools-ml"
+    "audio-tools": "audio-tools-ml",
+    "remove-background-noise": "audio-noise-neekkam",
+    "vocal-remover": "vocal-remover-ml",
+    "transcribe-audio": "audio-to-text-ml",
+    "text-to-speech": "text-to-speech-ml"
   },
   "kn": {
     "remove-background": "hinnale-tegeyi",
@@ -2190,7 +2334,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "parade-dakhale",
     "convert-audio": "dhvani-kattarisu",
     "video-tools": "video-sadhanagalu",
-    "audio-tools": "dhvani-sadhanagalu"
+    "audio-tools": "dhvani-sadhanagalu",
+    "remove-background-noise": "dhvani-shabda-tege",
+    "vocal-remover": "gayana-pratyekisu",
+    "transcribe-audio": "dhvani-pathya",
+    "text-to-speech": "pathya-dhvani"
   },
   "pa": {
     "remove-background": "background-hatao",
@@ -2249,7 +2397,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "screen-record-pa",
     "convert-audio": "audio-trim-pa",
     "video-tools": "video-tools-pa",
-    "audio-tools": "audio-tools-pa"
+    "audio-tools": "audio-tools-pa",
+    "remove-background-noise": "audio-shor-hatao",
+    "vocal-remover": "vocal-remover-pa",
+    "transcribe-audio": "audio-to-text-pa",
+    "text-to-speech": "text-to-speech-pa"
   },
   "da": {
     "remove-background": "fjern-baggrund",
@@ -2308,7 +2460,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "skaermoptager",
     "convert-audio": "klip-lyd",
     "video-tools": "videovaerktoejer",
-    "audio-tools": "lydvaerktoejer"
+    "audio-tools": "lydvaerktoejer",
+    "remove-background-noise": "fjern-stoej-lyd",
+    "vocal-remover": "fjern-vokal",
+    "transcribe-audio": "transskriber-lyd",
+    "text-to-speech": "tekst-til-tale"
   },
   "fi": {
     "remove-background": "poista-tausta",
@@ -2367,7 +2523,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "nayton-tallennus",
     "convert-audio": "leikkaa-aani",
     "video-tools": "videotyokalut",
-    "audio-tools": "aanityokalut"
+    "audio-tools": "aanityokalut",
+    "remove-background-noise": "poista-kohina-aani",
+    "vocal-remover": "poista-laulu",
+    "transcribe-audio": "litteroi-aani",
+    "text-to-speech": "teksti-puheeksi"
   },
   "nb": {
     "remove-background": "fjern-bakgrunn",
@@ -2426,7 +2586,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "skjermopptaker",
     "convert-audio": "trim-lyd-nb",
     "video-tools": "videoverktoy-nb",
-    "audio-tools": "lydverktoy-nb"
+    "audio-tools": "lydverktoy-nb",
+    "remove-background-noise": "fjern-stoy-lyd",
+    "vocal-remover": "fjern-vokal-nb",
+    "transcribe-audio": "transkriber-lyd-nb",
+    "text-to-speech": "tekst-til-tale-nb"
   },
   "sk": {
     "remove-background": "odstranit-pozadie",
@@ -2485,7 +2649,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "nahravanie-obrazovky",
     "convert-audio": "orezat-audio",
     "video-tools": "video-nastroje-sk",
-    "audio-tools": "audio-nastroje-sk"
+    "audio-tools": "audio-nastroje-sk",
+    "remove-background-noise": "odstranit-sum-sk",
+    "vocal-remover": "odstranit-spev",
+    "transcribe-audio": "prepis-audia-sk",
+    "text-to-speech": "text-na-rec-sk"
   },
   "bg": {
     "remove-background": "premahni-fon",
@@ -2544,7 +2712,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "zapis-ekran",
     "convert-audio": "izryazvane-audio",
     "video-tools": "instrumenti-video-bg",
-    "audio-tools": "instrumenti-audio-bg"
+    "audio-tools": "instrumenti-audio-bg",
+    "remove-background-noise": "premahni-shum-audio",
+    "vocal-remover": "premahni-vokal",
+    "transcribe-audio": "transkribirane-audio",
+    "text-to-speech": "tekst-kam-rech"
   },
   "hr": {
     "remove-background": "ukloni-pozadinu",
@@ -2603,7 +2775,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "snimac-zaslona",
     "convert-audio": "izrezi-zvuk",
     "video-tools": "alati-za-video",
-    "audio-tools": "alati-za-zvuk"
+    "audio-tools": "alati-za-zvuk",
+    "remove-background-noise": "ukloni-sum-zvuka",
+    "vocal-remover": "ukloni-vokal",
+    "transcribe-audio": "transkribiraj-zvuk",
+    "text-to-speech": "tekst-u-govor"
   },
   "sr": {
     "remove-background": "ukloni-pozadinu",
@@ -2662,7 +2838,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "snimac-ekrana",
     "convert-audio": "iseci-zvuk",
     "video-tools": "alati-video-sr",
-    "audio-tools": "alati-zvuk-sr"
+    "audio-tools": "alati-zvuk-sr",
+    "remove-background-noise": "ukloni-sum-zvuka-sr",
+    "vocal-remover": "ukloni-vokal-sr",
+    "transcribe-audio": "transkribuj-zvuk",
+    "text-to-speech": "tekst-u-govor-sr"
   },
   "ca": {
     "remove-background": "elimina-fons",
@@ -2721,7 +2901,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "gravador-pantalla",
     "convert-audio": "retallar-audio",
     "video-tools": "eines-video",
-    "audio-tools": "eines-audio"
+    "audio-tools": "eines-audio",
+    "remove-background-noise": "treure-soroll-audio",
+    "vocal-remover": "eliminar-veu",
+    "transcribe-audio": "transcriure-audio",
+    "text-to-speech": "text-a-veu"
   },
   "sw": {
     "remove-background": "ondoa-mandhari",
@@ -2780,7 +2964,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "rekodi-skrini",
     "convert-audio": "kata-sauti",
     "video-tools": "zana-za-video",
-    "audio-tools": "zana-za-sauti"
+    "audio-tools": "zana-za-sauti",
+    "remove-background-noise": "ondoa-kelele-sauti",
+    "vocal-remover": "tenganisha-sauti-wimbo",
+    "transcribe-audio": "andika-sauti",
+    "text-to-speech": "maandishi-kuwa-sauti"
   },
   "ne": {
     "remove-background": "background-hataune",
@@ -2839,7 +3027,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "screen-record-ne",
     "convert-audio": "audio-katne",
     "video-tools": "video-upakaran",
-    "audio-tools": "audio-upakaran"
+    "audio-tools": "audio-upakaran",
+    "remove-background-noise": "audio-shor-hataunuhos",
+    "vocal-remover": "vocal-remover-ne",
+    "transcribe-audio": "audio-bata-path",
+    "text-to-speech": "path-bata-awaj"
   },
   "uz": {
     "remove-background": "fonni-ochirish",
@@ -2898,7 +3090,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "ekran-yozish",
     "convert-audio": "audio-kesish",
     "video-tools": "video-vositalari",
-    "audio-tools": "audio-vositalari"
+    "audio-tools": "audio-vositalari",
+    "remove-background-noise": "audio-shovqin-olish",
+    "vocal-remover": "vokal-ajratish",
+    "transcribe-audio": "audioni-matnga",
+    "text-to-speech": "matndan-nutqqa"
   },
   "az": {
     "remove-background": "fonu-sil",
@@ -2957,7 +3153,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "ekran-qeydi",
     "convert-audio": "ses-kesme",
     "video-tools": "video-aletleri",
-    "audio-tools": "ses-aletleri"
+    "audio-tools": "ses-aletleri",
+    "remove-background-noise": "ses-kuy-temizle",
+    "vocal-remover": "vokal-ayirma",
+    "transcribe-audio": "sesi-metne-cevir",
+    "text-to-speech": "metnden-nitqe"
   },
   "kk": {
     "remove-background": "fondy-oshiru",
@@ -3016,7 +3216,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "ekran-zhazu",
     "convert-audio": "audio-kesu",
     "video-tools": "video-kuraldary",
-    "audio-tools": "audio-kuraldary"
+    "audio-tools": "audio-kuraldary",
+    "remove-background-noise": "audio-shu-ketiru",
+    "vocal-remover": "vokal-bolu",
+    "transcribe-audio": "audiony-matin",
+    "text-to-speech": "matindi-dybystau"
   },
   "lt": {
     "remove-background": "pasalinti-fona",
@@ -3075,7 +3279,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "ekrano-irasymas",
     "convert-audio": "apkarpyti-garsa",
     "video-tools": "vaizdo-irankiai",
-    "audio-tools": "garso-irankiai"
+    "audio-tools": "garso-irankiai",
+    "remove-background-noise": "pasalinti-triuksma",
+    "vocal-remover": "pasalinti-vokala",
+    "transcribe-audio": "transkribuoti-garsa",
+    "text-to-speech": "tekstas-i-kalba"
   },
   "sl": {
     "remove-background": "odstrani-ozadje",
@@ -3134,7 +3342,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "snemalnik-zaslona",
     "convert-audio": "obrezi-zvok",
     "video-tools": "orodja-video",
-    "audio-tools": "orodja-zvok"
+    "audio-tools": "orodja-zvok",
+    "remove-background-noise": "odstrani-sum-zvoka",
+    "vocal-remover": "odstrani-vokal",
+    "transcribe-audio": "prepisi-zvok",
+    "text-to-speech": "besedilo-v-govor"
   },
   "ka": {
     "remove-background": "fonis-washla",
@@ -3193,7 +3405,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "ekranis-chawera",
     "convert-audio": "khmis-mochra",
     "video-tools": "video-khelsatsqo",
-    "audio-tools": "audio-khelsatsqo"
+    "audio-tools": "audio-khelsatsqo",
+    "remove-background-noise": "khmauris-moshoreba",
+    "vocal-remover": "vokalis-gamoyofa",
+    "transcribe-audio": "audio-transkripcia",
+    "text-to-speech": "tekstis-gakhmovaneba"
   },
   "lv": {
     "remove-background": "nonemt-fonu",
@@ -3252,7 +3468,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "ekrana-ieraksts",
     "convert-audio": "apgriezt-audio",
     "video-tools": "video-riki",
-    "audio-tools": "audio-riki"
+    "audio-tools": "audio-riki",
+    "remove-background-noise": "nonemt-troksni-audio",
+    "vocal-remover": "nonemt-vokalu",
+    "transcribe-audio": "transkribet-audio",
+    "text-to-speech": "teksts-uz-runu"
   },
   "et": {
     "remove-background": "eemalda-taust",
@@ -3311,7 +3531,11 @@ export const LOCALIZED_SLUGS: Record<Exclude<LocaleCode, 'en'>, LocalizedSlugMap
     "screen-recorder": "ekraanisalvesti",
     "convert-audio": "loika-heli",
     "video-tools": "videotooriistad",
-    "audio-tools": "helitooriistad"
+    "audio-tools": "helitooriistad",
+    "remove-background-noise": "eemalda-mura-heli",
+    "vocal-remover": "eemalda-vokaal",
+    "transcribe-audio": "transkribeeri-heli",
+    "text-to-speech": "tekst-koneks"
   }
 };
 

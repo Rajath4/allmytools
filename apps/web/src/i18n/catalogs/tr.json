@@ -361,6 +361,26 @@
       "name": "Ses Kırpma ve LUFS Stüdyosu",
       "tagline": "Dalga formu kırpma, yumuşak geçiş, -16/-14 LUFS normalizasyon ve hız",
       "h1": "Ses Kırpma ve LUFS Stüdyosu"
+    },
+    "audio-enhance": {
+      "name": "Ses Arka Plan Gürültüsü Temizleme",
+      "tagline": "STFT Wiener gürültü azaltma, 50/60Hz uğultu filtresi ve -16 LUFS A/B",
+      "h1": "Ses Arka Plan Gürültüsü Temizleme"
+    },
+    "vocal-remover": {
+      "name": "Vokal Ayırıcı ve Karaoke Mikseri",
+      "tagline": "Bası koruyan 3 bantlı Mid/Side vokal ayırma ve karaoke WAV dışa aktarım",
+      "h1": "Vokal Ayırıcı ve Karaoke Mikseri"
+    },
+    "ai-transcribe": {
+      "name": "Ses Deşifre ve SRT/VTT Altyazı",
+      "tagline": "Otomatik VAD konuşma zamanlama, canlı mikrofon dikte ve SRT/VTT çıktı",
+      "h1": "Ses Deşifre ve SRT/VTT Altyazı"
+    },
+    "ai-tts": {
+      "name": "Yerel Metinden Sese ve Seslendirme",
+      "tagline": "Karakter sınırı olmadan yerel seslendirme, zamanlama, WAV ve SRT indir",
+      "h1": "Yerel Metinden Sese ve Seslendirme"
     }
   }
 }

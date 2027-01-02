@@ -361,6 +361,26 @@
       "name": "Audio Kesish va LUFS WAV",
       "tagline": "Audio to‘lqinni kesish, yumshoq o‘tish, -16/-14 LUFS, tezlik va WAV",
       "h1": "Audio Kesish va LUFS WAV"
+    },
+    "audio-enhance": {
+      "name": "Audio Shovqinini Olish va Ovozni Tozalash",
+      "tagline": "STFT Wiener shovqin kamaytirish, 50/60Hz filtr va -16 LUFS A/B solishtirish",
+      "h1": "Audio Shovqinini Olish va Ovozni Tozalash"
+    },
+    "vocal-remover": {
+      "name": "Vokal Ajratish va Karaoke Mikser",
+      "tagline": "Basni saqlovchi 3-diapazonli Mid/Side karaoke va akapella WAV ajratish",
+      "h1": "Vokal Ajratish va Karaoke Mikser"
+    },
+    "ai-transcribe": {
+      "name": "Audio Transkripsiya va SRT Subtitr",
+      "tagline": "Avtomatik VAD vaqt belgilash, jonli mikrofon diktovkasi va SRT/VTT",
+      "h1": "Audio Transkripsiya va SRT Subtitr"
+    },
+    "ai-tts": {
+      "name": "Mahalliy Matndan Nutqqa (TTS)",
+      "tagline": "Belgi cheklovisiz tizim ovozlari, vaqt jadvali, oflayn WAV va SRT",
+      "h1": "Mahalliy Matndan Nutqqa (TTS)"
     }
   }
 }

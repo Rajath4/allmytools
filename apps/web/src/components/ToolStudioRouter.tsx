@@ -69,6 +69,10 @@ const LOADERS: Record<string, () => Promise<{ default: ComponentType<{ initialCo
   'video-to-audio': () => import('@allmytools/video-to-audio'),
   'screen-recorder': () => import('@allmytools/screen-recorder'),
   'audio-convert-trim': () => import('@allmytools/audio-convert-trim'),
+  'audio-enhance': () => import('@allmytools/audio-enhance'),
+  'vocal-remover': () => import('@allmytools/vocal-remover'),
+  'ai-transcribe': () => import('@allmytools/ai-transcribe'),
+  'ai-tts': () => import('@allmytools/ai-tts'),
 };
 
 function labelsFromCaptions(captions: DropzoneCaptions, overrides?: DropzoneOverrides): DropzoneLabels {

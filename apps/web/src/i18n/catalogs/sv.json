@@ -361,6 +361,26 @@
       "name": "Ljudklippare & LUFS WAV-Studio",
       "tagline": "Vågformsklipp, mjuka toningar, -16/-14 LUFS, hastighet och 24-bit WAV",
       "h1": "Ljudklippare & LUFS WAV-Studio"
+    },
+    "audio-enhance": {
+      "name": "Ta Bort Bakgrundsbrus & Röstförbättring",
+      "tagline": "Spektral STFT Wiener-brusreducering, 50/60Hz-filter och -16 LUFS A/B",
+      "h1": "Ta Bort Bakgrundsbrus & Röstförbättring"
+    },
+    "vocal-remover": {
+      "name": "Röstborttagning & Karaoke-Mixer",
+      "tagline": "3-bands Mid/Side-separation som bevarar basen för karaoke och acapella",
+      "h1": "Röstborttagning & Karaoke-Mixer"
+    },
+    "ai-transcribe": {
+      "name": "Ljudtranskribering & SRT/VTT-Studio",
+      "tagline": "Automatisk VAD-segmentering, live-diktering med mikrofon och SRT/VTT",
+      "h1": "Ljudtranskribering & SRT/VTT-Studio"
+    },
+    "ai-tts": {
+      "name": "Lokal Text-till-Tal & Voiceover",
+      "tagline": "Obegränsad uppläsning med lokala röster, tidslinje, WAV och SRT",
+      "h1": "Lokal Text-till-Tal & Voiceover"
     }
   }
 }

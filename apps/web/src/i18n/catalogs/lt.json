@@ -361,6 +361,26 @@
       "name": "Garso Karpymas ir LUFS WAV",
       "tagline": "Garso bangos karpymas, sklandus slopinimas, -16/-14 LUFS, greitis ir WAV",
       "h1": "Garso Karpymas ir LUFS WAV"
+    },
+    "audio-enhance": {
+      "name": "Pašalinti Fono Triukšmą ir Paryškinti Balsą",
+      "tagline": "Spektrinis STFT Wiener triukšmo šalinimas, 50/60Hz filtras ir -16 LUFS",
+      "h1": "Pašalinti Fono Triukšmą ir Paryškinti Balsą"
+    },
+    "vocal-remover": {
+      "name": "Vokalo Šalinimas ir Karaokė Mikseris",
+      "tagline": "3 juostų Mid/Side atskyrimas išsaugantis bosą karaokė ir akapela WAV",
+      "h1": "Vokalo Šalinimas ir Karaokė Mikseris"
+    },
+    "ai-transcribe": {
+      "name": "Garso Transkripcija ir SRT Subtitrai",
+      "tagline": "Automatinis VAD segmentavimas, gyvas diktavimas mikrofonu ir SRT/VTT",
+      "h1": "Garso Transkripcija ir SRT Subtitrai"
+    },
+    "ai-tts": {
+      "name": "Vietinis Tekstas į Kalbą (TTS)",
+      "tagline": "Neribotas skaitymas sistemos balsais, laiko juosta, WAV ir SRT eksportas",
+      "h1": "Vietinis Tekstas į Kalbą (TTS)"
     }
   }
 }

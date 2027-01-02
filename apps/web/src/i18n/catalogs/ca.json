@@ -361,6 +361,26 @@
       "name": "Retall d’Àudio i Estudi LUFS",
       "tagline": "Retall de forma d’ona, foses suaus, -16/-14 LUFS, velocitat i WAV",
       "h1": "Retall d’Àudio i Estudi LUFS"
+    },
+    "audio-enhance": {
+      "name": "Treure Soroll de Fons i Millorar Veu",
+      "tagline": "Supressió espectral STFT Wiener, filtre 50/60Hz, passa-alt i -16 LUFS",
+      "h1": "Treure Soroll de Fons i Millorar Veu"
+    },
+    "vocal-remover": {
+      "name": "Eliminador de Veu i Mesclador Karaoke",
+      "tagline": "Separació Mid/Side en 3 bandes conservant greus per a karaoke i acapella",
+      "h1": "Eliminador de Veu i Mesclador Karaoke"
+    },
+    "ai-transcribe": {
+      "name": "Transcripció d’Àudio i Subtítols SRT",
+      "tagline": "Detecció VAD automàtica, dictat per micròfon i exportació SRT/VTT",
+      "h1": "Transcripció d’Àudio i Subtítols SRT"
+    },
+    "ai-tts": {
+      "name": "Text a Veu i Estudi de Locució",
+      "tagline": "Lectura local il·limitada amb veus del sistema, ritme, WAV i SRT",
+      "h1": "Text a Veu i Estudi de Locució"
     }
   }
 }

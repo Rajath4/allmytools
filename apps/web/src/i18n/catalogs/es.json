@@ -361,6 +361,26 @@
       "name": "Editor, Recorte y Mastering WAV",
       "tagline": "Recorta onda visual, fundidos coseno, -16/-14 LUFS, velocidad y WAV",
       "h1": "Editor, Recorte y Mastering WAV"
+    },
+    "audio-enhance": {
+      "name": "Quitar Ruido de Fondo y Mejorar Voz",
+      "tagline": "Supresión espectral STFT Wiener, filtro 50/60Hz, paso alto y -16 LUFS",
+      "h1": "Quitar Ruido de Fondo y Mejorar Voz"
+    },
+    "vocal-remover": {
+      "name": "Separador de Voz y Karaoke Local",
+      "tagline": "Separación Mid/Side en 3 bandas conservando graves para karaoke y acapella",
+      "h1": "Separador de Voz y Karaoke Local"
+    },
+    "ai-transcribe": {
+      "name": "Transcribir Audio y Subtítulos SRT",
+      "tagline": "Detección VAD automática, dictado por micrófono y exportación SRT/VTT",
+      "h1": "Transcribir Audio y Subtítulos SRT"
+    },
+    "ai-tts": {
+      "name": "Texto a Voz y Estudio de Locución",
+      "tagline": "Lectura neuronal local sin límite de caracteres, línea de tiempo, WAV y SRT",
+      "h1": "Texto a Voz y Estudio de Locución"
     }
   }
 }

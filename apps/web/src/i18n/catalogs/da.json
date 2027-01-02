@@ -361,6 +361,26 @@
       "name": "Lydklipper & LUFS WAV-Studie",
       "tagline": "Bølgeformsklip, bløde fades, -16/-14 LUFS normalisering og 24-bit WAV",
       "h1": "Lydklipper & LUFS WAV-Studie"
+    },
+    "audio-enhance": {
+      "name": "Fjern Baggrundsstøj & Forbedr Stemme",
+      "tagline": "STFT Wiener støjreduktion, 50/60Hz brumfilter, HPF og -16 LUFS A/B",
+      "h1": "Fjern Baggrundsstøj & Forbedr Stemme"
+    },
+    "vocal-remover": {
+      "name": "Fjern Vokal & Karaoke-Mikser",
+      "tagline": "3-bånds Mid/Side-adskillelse der bevarer bassen til karaoke og acapella",
+      "h1": "Fjern Vokal & Karaoke-Mikser"
+    },
+    "ai-transcribe": {
+      "name": "Transskriber Lyd & SRT-Undertekster",
+      "tagline": "Automatisk VAD-segmentering, live mikrofondiktering og SRT/VTT-eksport",
+      "h1": "Transskriber Lyd & SRT-Undertekster"
+    },
+    "ai-tts": {
+      "name": "Lokal Tekst-til-Tale & Voiceover",
+      "tagline": "Ubegrænset oplæsning med lokale stemmer, sætningstidslinje, WAV og SRT",
+      "h1": "Lokal Tekst-til-Tale & Voiceover"
     }
   }
 }

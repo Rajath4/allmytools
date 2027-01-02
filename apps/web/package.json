@@ -12,8 +12,11 @@
     "typecheck": "astro check"
   },
   "dependencies": {
+    "@allmytools/ai-transcribe": "workspace:*",
+    "@allmytools/ai-tts": "workspace:*",
     "@allmytools/archive-studio": "workspace:*",
     "@allmytools/audio-convert-trim": "workspace:*",
+    "@allmytools/audio-enhance": "workspace:*",
     "@allmytools/bg-remover": "workspace:*",
     "@allmytools/core-shell": "workspace:*",
     "@allmytools/data-explorer": "workspace:*",
@@ -69,6 +72,7 @@
     "@allmytools/video-to-audio": "workspace:*",
     "@allmytools/video-to-gif": "workspace:*",
     "@allmytools/video-trim-merge": "workspace:*",
+    "@allmytools/vocal-remover": "workspace:*",
     "@allmytools/worker-bridge": "workspace:*",
     "@astrojs/preact": "^6.1.1",
     "@cantoo/pdf-lib": "^2.11.1",

@@ -361,6 +361,26 @@
       "name": "Decupare Audio și Studio WAV",
       "tagline": "Decupare formă de undă, fade lin, -16/-14 LUFS, viteză și export WAV",
       "h1": "Decupare Audio și Studio WAV"
+    },
+    "audio-enhance": {
+      "name": "Elimină Zgomotul și Clarifică Vocea",
+      "tagline": "Reducere spectrală STFT Wiener, filtru 50/60Hz, HPF și -16 LUFS A/B",
+      "h1": "Elimină Zgomotul și Clarifică Vocea"
+    },
+    "vocal-remover": {
+      "name": "Separare Voce și Mixer Karaoke",
+      "tagline": "Separare Mid/Side pe 3 benzi păstrând basul pentru karaoke și acapella",
+      "h1": "Separare Voce și Mixer Karaoke"
+    },
+    "ai-transcribe": {
+      "name": "Transcriere Audio și Subtitrări SRT",
+      "tagline": "Segmentare VAD automată, dictare live la microfon și export SRT/VTT",
+      "h1": "Transcriere Audio și Subtitrări SRT"
+    },
+    "ai-tts": {
+      "name": "Text în Voce și Studio Voiceover",
+      "tagline": "Redare vocală locală nelimitată, cronologie frază, ghid WAV și SRT",
+      "h1": "Text în Voce și Studio Voiceover"
     }
   }
 }

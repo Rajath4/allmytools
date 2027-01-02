@@ -361,6 +361,26 @@
       "name": "Audio Schneiden & LUFS-Studio",
       "tagline": "Wellenform-Schnitt, Cosinus-Fades, -16/-14 LUFS, Tempo & 24-Bit-WAV",
       "h1": "Audio Schneiden & LUFS-Studio"
+    },
+    "audio-enhance": {
+      "name": "Hintergrundgeräusche Entfernen (DSP)",
+      "tagline": "STFT-Wiener-Entrauschung, 50/60-Hz-Brummfilter, Hochpass & -16 LUFS A/B",
+      "h1": "Hintergrundgeräusche Entfernen (DSP)"
+    },
+    "vocal-remover": {
+      "name": "Gesang Entfernen & Karaoke-Mixer",
+      "tagline": "3-Band-Mid/Side-Trennung mit Bass-Erhalt für Karaoke & Acapella-WAV",
+      "h1": "Gesang Entfernen & Karaoke-Mixer"
+    },
+    "ai-transcribe": {
+      "name": "Audio Transkribieren & SRT/VTT",
+      "tagline": "Automatische VAD-Segmentierung, Live-Mikrofondiktat & 42-Zeichen-SRT/VTT",
+      "h1": "Audio Transkribieren & SRT/VTT"
+    },
+    "ai-tts": {
+      "name": "Text-zu-Sprache & Voiceover-Studio",
+      "tagline": "Unbegrenzte lokale Systemstimmen, Satz-Timing, Offline-WAV & SRT-Export",
+      "h1": "Text-zu-Sprache & Voiceover-Studio"
     }
   }
 }

@@ -361,6 +361,26 @@
       "name": "Pemotong & Normalizer Audio WAV",
       "tagline": "Potong waveform, fade halus, normalisasi -16/-14 LUFS, tempo & WAV",
       "h1": "Pemotong & Normalizer Audio WAV"
+    },
+    "audio-enhance": {
+      "name": "Hapus Noise & Tingkatkan Suara Lokal",
+      "tagline": "Reduksi noise spektral STFT Wiener, filter dengung 50/60Hz & -16 LUFS",
+      "h1": "Hapus Noise & Tingkatkan Suara Lokal"
+    },
+    "vocal-remover": {
+      "name": "Pemisah Vokal & Karaoke 3-Band",
+      "tagline": "Pemisahan Mid/Side 3-band menjaga bass tetap kuat untuk karaoke & akapela",
+      "h1": "Pemisah Vokal & Karaoke 3-Band"
+    },
+    "ai-transcribe": {
+      "name": "Transkrip Audio & Editor SRT/VTT",
+      "tagline": "Deteksi ucapan VAD otomatis, dikte mikrofon langsung & ekspor SRT/VTT",
+      "h1": "Transkrip Audio & Editor SRT/VTT"
+    },
+    "ai-tts": {
+      "name": "Teks ke Suara & Studio Voiceover",
+      "tagline": "Pemutaran suara sistem lokal tanpa batas karakter, linimasa, WAV & SRT",
+      "h1": "Teks ke Suara & Studio Voiceover"
     }
   }
 }

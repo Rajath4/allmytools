@@ -361,6 +361,26 @@
       "name": "Střih Audia a Studio WAV LUFS",
       "tagline": "Střih vlny, plynulé přechody, normalizace -16/-14 LUFS, rychlost a WAV",
       "h1": "Střih Audia a Studio WAV LUFS"
+    },
+    "audio-enhance": {
+      "name": "Odstranění Šumu a Zlepšení Hlasu",
+      "tagline": "Spektrální odšumění STFT Wiener, filtr brumu 50/60Hz a -16 LUFS A/B",
+      "h1": "Odstranění Šumu a Zlepšení Hlasu"
+    },
+    "vocal-remover": {
+      "name": "Odstranění Zpěvu a Karaoke Mixér",
+      "tagline": "3pásmová separace Mid/Side zachovávající basy pro karaoke a acapellu",
+      "h1": "Odstranění Zpěvu a Karaoke Mixér"
+    },
+    "ai-transcribe": {
+      "name": "Přepis Audia a Titulky SRT / VTT",
+      "tagline": "Automatické VAD časování řeči, diktování mikrofonem a export SRT/VTT",
+      "h1": "Přepis Audia a Titulky SRT / VTT"
+    },
+    "ai-tts": {
+      "name": "Lokální Převod Textu na Řeč (TTS)",
+      "tagline": "Neomezené čtení systémovými hlasy, časová osa vět, offline WAV a SRT",
+      "h1": "Lokální Převod Textu na Řeč (TTS)"
     }
   }
 }

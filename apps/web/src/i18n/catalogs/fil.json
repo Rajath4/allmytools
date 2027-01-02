@@ -361,6 +361,26 @@
       "name": "Audio Trimmer at LUFS Studio",
       "tagline": "Waveform cutting, smooth fade, -16/-14 LUFS loudness, bilis at WAV",
       "h1": "Audio Trimmer at LUFS Studio"
+    },
+    "audio-enhance": {
+      "name": "Alisin ang Ingay at Linawin ang Boses",
+      "tagline": "STFT Wiener spectral denoise, 50/60Hz hum notch, HPF at -16 LUFS A/B",
+      "h1": "Alisin ang Ingay at Linawin ang Boses"
+    },
+    "vocal-remover": {
+      "name": "Tagatanggal ng Boses at Karaoke Mixer",
+      "tagline": "3-band Mid/Side separation na nagpapanatili ng bass para sa karaoke WAV",
+      "h1": "Tagatanggal ng Boses at Karaoke Mixer"
+    },
+    "ai-transcribe": {
+      "name": "Transkripsyon ng Audio at SRT/VTT",
+      "tagline": "Awtomatikong VAD timing, live mic dictation at 42-char SRT/VTT export",
+      "h1": "Transkripsyon ng Audio at SRT/VTT"
+    },
+    "ai-tts": {
+      "name": "Lokal na Text-to-Speech Voiceover",
+      "tagline": "Walang limitasyong lokal na boses, script timeline, WAV at SRT",
+      "h1": "Lokal na Text-to-Speech Voiceover"
     }
   }
 }

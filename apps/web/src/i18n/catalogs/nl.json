@@ -361,6 +361,26 @@
       "name": "Audio Knippen & LUFS Studio",
       "tagline": "Golfvorm knippen, cosinus-fades, -16/-14 LUFS normalisatie en snelheid",
       "h1": "Audio Knippen & LUFS Studio"
+    },
+    "audio-enhance": {
+      "name": "Achtergrondruis Verwijderen & Stem",
+      "tagline": "STFT Wiener ruisonderdrukking, 50/60Hz bromfilter, HPF & -16 LUFS A/B",
+      "h1": "Achtergrondruis Verwijderen & Stem"
+    },
+    "vocal-remover": {
+      "name": "Zang Verwijderen & Karaoke Mixer",
+      "tagline": "3-bands Mid/Side scheiding met behoud van bas voor karaoke en acapella",
+      "h1": "Zang Verwijderen & Karaoke Mixer"
+    },
+    "ai-transcribe": {
+      "name": "Audio Transcriberen & SRT Studio",
+      "tagline": "Automatische VAD-segmentatie, live microfoondictee en SRT/VTT-export",
+      "h1": "Audio Transcriberen & SRT Studio"
+    },
+    "ai-tts": {
+      "name": "Lokale Tekst-naar-Spraak & Voiceover",
+      "tagline": "Onbeperkte lokale systeemstemmen, zinstiming, offline WAV & SRT",
+      "h1": "Lokale Tekst-naar-Spraak & Voiceover"
     }
   }
 }

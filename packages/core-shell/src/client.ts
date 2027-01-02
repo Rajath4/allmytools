@@ -1235,6 +1235,102 @@ export const TOOL_LITE_LIST: ToolLiteMeta[] = [
     "chainTargets": [
       "video-to-mp3"
     ]
+  },
+  {
+    "id": "audio-enhance",
+    "slug": "remove-background-noise",
+    "name": "Remove Background Noise & Enhance Voice",
+    "shortName": "Audio Denoise",
+    "tagline": "STFT Wiener spectral denoise, 50/60Hz hum notch, HPF & -16 LUFS A/B",
+    "category": "audio",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".mp3",
+      ".wav",
+      ".flac",
+      ".m4a",
+      ".ogg",
+      ".mp4",
+      ".webm"
+    ],
+    "icon": "audio",
+    "maxFileSizeMB": 500,
+    "mobileMaxFileSizeMB": 150,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "convert-audio",
+      "transcribe-audio"
+    ]
+  },
+  {
+    "id": "vocal-remover",
+    "slug": "vocal-remover",
+    "name": "Vocal Remover & Karaoke Stem Mixer",
+    "shortName": "Vocal Remover",
+    "tagline": "3-band Mid/Side vocal isolation & bass-preserving karaoke backing tracks",
+    "category": "audio",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".mp3",
+      ".wav",
+      ".flac",
+      ".m4a",
+      ".ogg"
+    ],
+    "icon": "waveform",
+    "maxFileSizeMB": 300,
+    "mobileMaxFileSizeMB": 100,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "convert-audio",
+      "remove-background-noise"
+    ]
+  },
+  {
+    "id": "ai-transcribe",
+    "slug": "transcribe-audio",
+    "name": "Audio Transcription & SRT Subtitle Studio",
+    "shortName": "Transcribe & SRT",
+    "tagline": "Auto-VAD speech timing, live mic dictation & 42-char wrapped SRT/VTT",
+    "category": "audio",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".mp3",
+      ".wav",
+      ".flac",
+      ".m4a",
+      ".ogg",
+      ".mp4",
+      ".webm"
+    ],
+    "icon": "subtitles",
+    "maxFileSizeMB": 500,
+    "mobileMaxFileSizeMB": 150,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "remove-background-noise",
+      "convert-audio"
+    ]
+  },
+  {
+    "id": "ai-tts",
+    "slug": "text-to-speech",
+    "name": "Local Text-to-Speech & Voiceover Studio",
+    "shortName": "Text to Speech",
+    "tagline": "Unlimited script neural OS playback, pacing timeline, .WAV & .SRT export",
+    "category": "audio",
+    "executionMode": "local",
+    "acceptsExt": [
+      ".txt"
+    ],
+    "icon": "audio",
+    "maxFileSizeMB": 10,
+    "mobileMaxFileSizeMB": 5,
+    "maxBatchCount": 1,
+    "chainTargets": [
+      "convert-audio",
+      "transcribe-audio"
+    ]
   }
 ];
 
@@ -1918,6 +2014,34 @@ export const PRESET_LITE_LIST: PresetLiteMeta[] = [
     "label": "Trim Audio & Cut MP3/WAV",
     "shortLabel": "Trim Audio",
     "badge": "MODE: WAVEFORM AUDIO TRIM"
+  },
+  {
+    "slug": "enhance-voice-podcast",
+    "parentToolId": "audio-enhance",
+    "label": "Podcast Voice Enhancer (-16 LUFS)",
+    "shortLabel": "Podcast Enhancer",
+    "badge": "PRESET: PODCAST STUDIO -16 LUFS"
+  },
+  {
+    "slug": "extract-vocals-acapella",
+    "parentToolId": "vocal-remover",
+    "label": "Extract Vocals & Acapella Maker",
+    "shortLabel": "Extract Vocals",
+    "badge": "MODE: ISOLATE ACAPELLA VOCALS"
+  },
+  {
+    "slug": "audio-to-srt-subtitles",
+    "parentToolId": "ai-transcribe",
+    "label": "Audio to SRT Subtitle Generator",
+    "shortLabel": "Audio to SRT",
+    "badge": "OUTPUT: BROADCAST .SRT / .VTT"
+  },
+  {
+    "slug": "voiceover-generator",
+    "parentToolId": "ai-tts",
+    "label": "Voiceover Pacing & WAV Generator",
+    "shortLabel": "Voiceover Studio",
+    "badge": "STUDIO: VOICEOVER & TIMING"
   }
 ];
 

@@ -361,6 +361,26 @@
       "name": "Studio Audio, Découpe & WAV",
       "tagline": "Découpe de forme d’onde, fondus cosinus, -16/-14 LUFS et vitesse WAV",
       "h1": "Studio Audio, Découpe & WAV"
+    },
+    "audio-enhance": {
+      "name": "Supprimer Bruit de Fond & Voix Studio",
+      "tagline": "Débruitage spectral STFT Wiener, filtre 50/60Hz, passe-haut et -16 LUFS",
+      "h1": "Supprimer Bruit de Fond & Voix Studio"
+    },
+    "vocal-remover": {
+      "name": "Séparateur Voix & Karaoké Local",
+      "tagline": "Séparation Mid/Side 3 bandes préservant les basses pour karaoké et acapella",
+      "h1": "Séparateur Voix & Karaoké Local"
+    },
+    "ai-transcribe": {
+      "name": "Transcrire Audio & Sous-Titres SRT",
+      "tagline": "Détection VAD automatique, dictée micro en direct et export SRT/VTT 42c",
+      "h1": "Transcrire Audio & Sous-Titres SRT"
+    },
+    "ai-tts": {
+      "name": "Synthèse Vocale & Studio Voix Off",
+      "tagline": "Lecture vocale locale illimitée, rythme par phrase et export WAV & SRT",
+      "h1": "Synthèse Vocale & Studio Voix Off"
     }
   }
 }

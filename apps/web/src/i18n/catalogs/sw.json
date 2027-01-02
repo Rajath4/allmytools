@@ -361,6 +361,26 @@
       "name": "Kikata Sauti na Studio WAV",
       "tagline": "Kata wimbi la sauti, fifisha laini, -16/-14 LUFS, kasi na pakua WAV",
       "h1": "Kikata Sauti na Studio WAV"
+    },
+    "audio-enhance": {
+      "name": "Ondoa Kelele za Nyuma na Boresha Sauti",
+      "tagline": "Kipunguza kelele STFT Wiener, kichujio 50/60Hz na -16 LUFS A/B",
+      "h1": "Ondoa Kelele za Nyuma na Boresha Sauti"
+    },
+    "vocal-remover": {
+      "name": "Kiondoa Sauti ya Mwimbaji na Karaoke",
+      "tagline": "Mgawanyo wa Mid/Side wa bendi 3 unaohifadhi besi kwa karaoke na acapella",
+      "h1": "Kiondoa Sauti ya Mwimbaji na Karaoke"
+    },
+    "ai-transcribe": {
+      "name": "Andika Sauti na Manukuu ya SRT/VTT",
+      "tagline": "Ugunduzi wa sauti VAD, imla ya maikrofoni na uhamishaji SRT/VTT",
+      "h1": "Andika Sauti na Manukuu ya SRT/VTT"
+    },
+    "ai-tts": {
+      "name": "Maandishi Kuwa Sauti (TTS) Ndani",
+      "tagline": "Usomaji wa sauti bila kikomo cha herufi, ratiba ya sentensi, WAV na SRT",
+      "h1": "Maandishi Kuwa Sauti (TTS) Ndani"
     }
   }
 }

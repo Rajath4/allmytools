@@ -361,6 +361,26 @@
       "name": "Cắt Ghép & Chuẩn Hóa Âm Thanh",
       "tagline": "Cắt sóng âm, fade mượt, chuẩn hóa -16/-14 LUFS, chỉnh tốc độ và xuất WAV",
       "h1": "Cắt Ghép & Chuẩn Hóa Âm Thanh"
+    },
+    "audio-enhance": {
+      "name": "Khử Tiếng Ồn & Nâng Cao Giọng Nói",
+      "tagline": "Lọc nhiễu phổ STFT Wiener, cắt ù 50/60Hz, lọc trầm và chuẩn -16 LUFS",
+      "h1": "Khử Tiếng Ồn & Nâng Cao Giọng Nói"
+    },
+    "vocal-remover": {
+      "name": "Tách Giọng Hát & Beat Karaoke 3 Dải",
+      "tagline": "Tách Mid/Side 3 băng tần giữ trọn âm trầm cho beat karaoke và acapella",
+      "h1": "Tách Giọng Hát & Beat Karaoke 3 Dải"
+    },
+    "ai-transcribe": {
+      "name": "Tạo Phụ Đề SRT / VTT Từ Âm Thanh",
+      "tagline": "Tự động phát hiện giọng nói VAD, đọc chính tả micro và xuất SRT/VTT",
+      "h1": "Tạo Phụ Đề SRT / VTT Từ Âm Thanh"
+    },
+    "ai-tts": {
+      "name": "Chuyển Văn Bản Thành Giọng Nói Cục Bộ",
+      "tagline": "Đọc văn bản không giới hạn ký tự bằng giọng hệ thống, xuất WAV & SRT",
+      "h1": "Chuyển Văn Bản Thành Giọng Nói Cục Bộ"
     }
   }
 }

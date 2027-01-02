@@ -361,6 +361,26 @@
       "name": "Helilõikur ja LUFS WAV-Stuudio",
       "tagline": "Lainekuju lõikus, sujuv hajutus, -16/-14 LUFS, kiirus ja 24-bitine WAV",
       "h1": "Helilõikur ja LUFS WAV-Stuudio"
+    },
+    "audio-enhance": {
+      "name": "Eemalda Taustamüra ja Paranda Häält",
+      "tagline": "Spektraalne STFT Wiener mürasummutus, 50/60Hz filter ja -16 LUFS A/B",
+      "h1": "Eemalda Taustamüra ja Paranda Häält"
+    },
+    "vocal-remover": {
+      "name": "Vokaali Eemaldaja ja Karaoke Mikser",
+      "tagline": "3-ribaline Mid/Side eraldus säilitab bassi karaoke ja acapella WAV-is",
+      "h1": "Vokaali Eemaldaja ja Karaoke Mikser"
+    },
+    "ai-transcribe": {
+      "name": "Heli Transkriptsioon ja SRT Subtiitrid",
+      "tagline": "Automaatne VAD ajastus, mikrofoni dikteerimine ja 42-märgiline SRT/VTT",
+      "h1": "Heli Transkriptsioon ja SRT Subtiitrid"
+    },
+    "ai-tts": {
+      "name": "Lokaalne Tekst Kõneks (TTS) Stuudio",
+      "tagline": "Piiramatu süsteemihäältega lugemine, lauseajajoon, offline WAV ja SRT",
+      "h1": "Lokaalne Tekst Kõneks (TTS) Stuudio"
     }
   }
 }
